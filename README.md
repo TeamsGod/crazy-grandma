@@ -69,3 +69,4 @@ Ostatnie wersje (numeracja od v2):
 | v137 | osiągnięcia za rysowanie |
 | v138 | figury, wypełnianie, losowy kolor, tekst |
 | v139 | linia |
+| v140 | wiewiórki w parku: orzechy u Zenka i karmienie wiewiórek, osiągnięcie „Przyjaciółka wiewiórek” |
