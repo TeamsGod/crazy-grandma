@@ -1,0 +1,37 @@
+# CLAUDE.md: notatki dla osób (i Claude'a) rozwijających Crazy Grandma
+
+## Zasady projektu
+- Cała gra to **jeden plik `index.html`** (~6900 linii, ~1,3 MB): HTML + CSS + JS w jednym. Nie dzielimy go bez uzgodnienia i nie dodajemy kroku budowania.
+- **Każdy tekst widoczny dla gracza** przechodzi przez `_t(pl, en, zh)`: polski, angielski (UK) i chiński. Wersja US powstaje automatycznie z UK przez `_x()` (słownik zamian typu `colour→color`, `queue→line`). Nie wpisuj samego polskiego.
+- Odpowiedzi i opisy zmian dla autora: krótko, po polsku, z listą tego, co dodano.
+- Po każdej zmianie sprawdź konsolę przeglądarki (zero błędów) i zrób zrzut ekranu nowej funkcji.
+
+## Technologia
+- Three.js **r128** z cdnjs (globalny `THREE`); fonty Google: Grandstander (`FD`), Nunito (`FB`), Gochi Hand.
+- Scena 3D + nakładka 2D: canvas `#ui` 960×540, kontekst `c`, rysowany co klatkę.
+- Dźwięk syntetyzowany w Web Audio (sekcja `AUDIO` na końcu pliku), bez plików audio.
+
+## Mapa pliku (komentarze-nagłówki `/* ===== … ===== */`)
+2D helpers → state → three.js setup → levels → bus line 7 → calendar → ŚWIĘTA → sklepy/apteka/ISS/Yellowstone → dom i pokoje → Aleja Milionerów → plac zabaw → stadion → creatures (koty, pies Kostka, akwarium, stolik do rysowania) → townsfolk → ręka i laska → particles → input → interactions → scene switching → shop/vet → update → HUD → environment → dreams → UI overlay → OSIĄGNIĘCIA → loop → AUDIO.
+
+## Najważniejsze helpery
+- 3D: `box`, `boxC`, `cyl`, `sph`, `plane`, `sign`, `canvasTex`, `mat`, `patMat`.
+- 2D: `txt`, `rr`, `circ`, `poly`.
+- Efekty i komunikaty: `part`, `sfx`, `float`, `say`, `toast`, `up`.
+- Czynności: `activity(type, dur, {title, joy, cam, look, done, after})`, `startAnim`, `openChoice`, `closePanel`, `sp3`.
+- Sceny: `go(scene, from)`, `destBase`, `mkLevel`, `LV[view].g`. Zapis: `save()`, `hud()`, `$` = `getElementById`.
+
+## Stan gry
+- Obiekt `S` jest zapisywany w `localStorage['crazyGrandma.v2.save']`. Najważniejsze pola: `S.items` (ekwipunek), `S.cnt` (liczniki do osiągnięć), `S.ach` (zdobyte osiągnięcia), `S.dog` (Kostka), `S.artBook`/`S.fridgeArt` (rysunki).
+- Nowe pola zawsze dodawaj z wartością domyślną (`S.x=S.x||…`), bo stare zapisy ich nie mają.
+
+## Osiągnięcia
+- `ACH`: lista `[id, emoji, nazwa, opis, warunek]`, warunek zwykle `()=>achCnt('licznik')>=N`.
+- Do każdego nowego osiągnięcia dopisz: grafikę w `ART_MAP` (`id:[motyw tła, motyw]`, motywy w `ART_M`), kategorię w `ACH_CAT` i pasek postępu w `ACH_PROG`.
+
+## Pułapki
+- **Kolizje nazw globalnych.** Krótkie nazwy już istnieją. Wcześniej trzeba było zmienić `BK→BKG`, `BS→KLS`, `AQ→AQR`, `HX→HLX`, `WD→WLD`. Przed dodaniem globala zrób grep.
+- **Globalny CSS ustawia canvasom `position:absolute`.** Nowy canvas w DOM-ie potrzebuje `position:relative` (patrz stolik do rysowania, `#drC`).
+- Nie nazywaj parametrów `save`, `go`, `say` itp., bo przesłonią globalne funkcje.
+- Okna DOM (np. `#drawBox`) blokują klawisze gry nasłuchiwaczem `keydown` w fazie capture. Pola tekstowe trzeba z tego wyłączyć.
+- Salon `LR` ma wymiary 8×6 (x ±4, z ±3). Zajęte miejsca: lodówka (3.6, 0, 1.6), akwarium (-3.68, 0, 1.9), stolik (-1.1, 0, 2.52), półka z kasztanami na przedniej ścianie.

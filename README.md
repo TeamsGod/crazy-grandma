@@ -1,0 +1,71 @@
+# Crazy Grandma 👵🐈
+
+Przeglądarkowa gra 3D (widok z pierwszej osoby) o szalonej babci Alice, która chodzi po miasteczku Bridgestone i zbiera koty. Opiekuje się Mruczkiem i resztą pupili, chodzi na zakupy, do weterynarza i na koncerty, jeździ na wycieczki (Mars, ISS, Yellowstone, trasa zabytków), zdobywa osiągnięcia, rysuje obrazki przy stoliku w salonie i rozprawia się z gangiem Zbycha Skutera.
+
+Języki: polski (oryginał), English (US), English (UK), 中文.
+
+## Jak uruchomić
+
+Gra to **jeden plik `index.html`**: nie trzeba niczego budować ani instalować.
+
+- Najprościej: otwórz `index.html` w przeglądarce (Chrome, Edge, Firefox).
+- Albo lokalny serwer: `python3 -m http.server` i wejdź na http://localhost:8000
+- Albo GitHub Pages: *Settings → Pages → Deploy from branch → `main` / root*. Gra będzie pod `https://<konto>.github.io/<repo>/`.
+
+Potrzebny internet: Three.js r128 ładuje się z cdnjs, a fonty z Google Fonts.
+
+## Sterowanie (skrót)
+
+| Klawisz | Akcja |
+|---|---|
+| WASD / strzałki | chodzenie (2× W = bieg) |
+| mysz | rozglądanie się (kliknij w grę, by złapać kursor) |
+| E / Enter | interakcja |
+| Spacja | skok |
+| Shift | skradanie |
+| G | polecenie dla kota / pogroź laską |
+| H / prawy przycisk myszy | kręć się i uderzaj torebką |
+| F | wsiądź / wysiądź z auta |
+| J / K | cukierki / ciasta z mocami |
+| P | mapa |
+| O | osiągnięcia |
+| C | zmiana kamery |
+| M | dźwięk |
+| L | język |
+| Esc | zamknij okno |
+
+## Zapis gry
+
+Postęp zapisuje się w `localStorage` przeglądarki pod kluczem `crazyGrandma.v2.save` (plus `cgLang`, `crazyGrandma.v2.cam`, `crazyGrandma.v2.snd`). Zapis jest osobny dla każdej przeglądarki i domeny.
+
+## Rozwój
+
+Szczegóły budowy kodu i zasady (np. wszystkie teksty w 3 językach) są w [`CLAUDE.md`](CLAUDE.md). Ten plik czyta też Claude Code, jeśli pracujecie z nim nad grą.
+
+## Historia
+
+Ostatnie wersje (numeracja od v2):
+
+| Wersja | Zmiany |
+|---|---|
+| v108 | grafiki osiągnięć, tapety, sklep z klockami „Klockownia” |
+| v110 | scena i koncerty zespołu Cat&Rock |
+| v112 | ciasta z mocami, umiejętności Mruczka, zadania od sąsiadów, nocne napady, boss Zbych Skuter |
+| v113 | kryjówka gangu pod mostem |
+| v114 | balkonik, torebka, atak obrotowy |
+| v117 | pies Kostka |
+| v118 | filtry i kategorie osiągnięć |
+| v119 | kasztany i półka z kasztanowymi ludzikami |
+| v120 | długość dnia zależna od pory roku |
+| v123 | akwarium |
+| v126 | limity czasu zadań z ogłoszeń |
+| v127 | przywoływanie ducha Zbycha |
+| v129 | rozbudowane święta |
+| v131 | kosmiczne niebo (czarne dziury, supernowe) |
+| v132 | wycieczka „Trasa zabytków świata” |
+| v134 | stolik do rysowania, obrazki na lodówce, zeszyt prac |
+| v135 | wybór koloru jak w Scratchu (suwaki, pipeta) |
+| v136 | zielony owal nad chorą Kostką |
+| v137 | osiągnięcia za rysowanie |
+| v138 | figury, wypełnianie, losowy kolor, tekst |
+| v139 | linia |
