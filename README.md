@@ -24,7 +24,7 @@ Potrzebny internet: Three.js r128 ładuje się z cdnjs, a fonty z Google Fonts.
 | Spacja | skok |
 | Shift | skradanie |
 | G | polecenie dla kota / pogroź laską |
-| H / prawy przycisk myszy | kręć się i uderzaj torebką |
+| H / prawy przycisk myszy | kręć się i uderzaj torebką (tylko w trybie AGRO, Q) |
 | F | wsiądź / wysiądź z auta |
 | J / K | cukierki / ciasta z mocami |
 | P | mapa |
@@ -70,3 +70,4 @@ Ostatnie wersje (numeracja od v2):
 | v138 | figury, wypełnianie, losowy kolor, tekst |
 | v139 | linia |
 | v140 | wiewiórki w parku: orzechy u Zenka i karmienie wiewiórek, osiągnięcie „Przyjaciółka wiewiórek” |
+| v141 | kręcenie torebką tylko w trybie AGRO, chleb dla kaczek z piekarni potrzebny do karmienia kaczek w stawie |
