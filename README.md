@@ -20,7 +20,7 @@ Potrzebny internet: Three.js r128 ładuje się z cdnjs, a fonty z Google Fonts.
 |---|---|
 | WASD / strzałki | chodzenie (2× W = bieg) |
 | mysz | rozglądanie się (kliknij w grę, by złapać kursor) |
-| E / Enter | interakcja |
+| E / Enter / klik myszą | interakcja (pierwszy klik chowa kursor; jeśli przeglądarka na to nie pozwala, klik od razu działa jak E, a rozglądasz się przeciągając myszą) |
 | Spacja | skok |
 | Shift | skradanie |
 | G | polecenie dla kota / pogroź laską |
@@ -73,3 +73,4 @@ Ostatnie wersje (numeracja od v2):
 | v141 | kręcenie torebką tylko w trybie AGRO, chleb dla kaczek z piekarni potrzebny do karmienia kaczek w stawie |
 | v142 | karmienie zwierząt na farmie wymaga przysmaków: świnki jabłka lub ziemniaki (warzywniak, jabłka też z sadu na farmie), kaczki chleb z piekarni |
 | v143 | karmienie koni marchewką (warzywniak) i kur ziarnem (worek ziarna u Zenka) na farmie |
+| v144 | poprawki dla Windows: zapasowe źródła Three.js (jsDelivr, unpkg), czytelny komunikat zamiast zawieszenia na 97% i białego ekranu (brak WebGL, nieudane pobranie, reset karty graficznej), lżejszy start na słabszych kartach graficznych, klik myszą działa jak E także wtedy, gdy przeglądarka nie chowa kursora |

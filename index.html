@@ -120,6 +120,15 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
+// load errors: remember them, and show a readable card instead of hanging at 97% / a white screen
+const errs=window.__cgErrs=[];
+addEventListener('error',e=>{if(window.__cgReady)return;const tg=e.target;if(tg&&tg.tagName==='SCRIPT'&&tg.src){errs.push('script: '+tg.src);return}errs.push((e.message||'error')+(e.lineno?' @'+e.lineno+':'+e.colno:''))},true);
+window.__cgFail=function(title,text,detail){if(document.getElementById('cgFail'))return;const b0=document.getElementById('cgLoader');if(b0)b0.remove();
+  const d=document.createElement('div');d.id='cgFail';d.setAttribute('role','alert');
+  d.style.cssText='position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;background:#ecebe7;color:#343438;font-family:Nunito,system-ui,sans-serif';
+  d.innerHTML='<div style="max-width:600px;text-align:center"><h2 style="font-family:Grandstander,\'Comic Sans MS\',cursive;color:#d0306a;font-size:32px;margin:0 0 12px"></h2><p style="font-size:17px;line-height:1.5;margin:0 0 14px"></p><pre style="white-space:pre-wrap;text-align:left;font-size:12px;background:#fff;border-radius:8px;padding:8px 10px;margin:0 0 16px;max-height:140px;overflow:auto"></pre><button type="button" style="font:inherit;font-weight:800;font-size:17px;border:0;border-radius:12px;padding:10px 20px;background:#ff7aa2;color:#2a0c16;cursor:pointer"></button></div>';
+  d.querySelector('h2').textContent=title;d.querySelector('p').textContent=text;const pre=d.querySelector('pre');if(detail)pre.textContent=detail;else pre.remove();
+  const bt=d.querySelector('button');bt.textContent=_t('Odśwież grę','Reload the game','重新加载游戏');bt.onclick=()=>location.reload();document.body.appendChild(d)};
 const t0=performance.now(),INK='#343438',PAPER='#ecebe7';
 let p=0,doneAt=0,W=0,H=0,dpr=1,fontOk=false;
 try{document.fonts.load('900 80px Grandstander').then(()=>fontOk=true);document.fonts.load('40px "Gochi Hand"').then(()=>fontOk=true)}catch(e){}
@@ -156,7 +165,7 @@ function grandma(x,y,s,t){const sway=Math.sin(t*2.2)*.06,tap=Math.max(0,Math.sin
   const r=rnd(5);c.fillStyle='#d8d8e4';{const r2=rnd(5);for(let i=0;i<11;i++){const a=Math.PI*(.95+i*.11),cr=s*(.07+r2()*.03);c.beginPath();c.arc(-s*.02+Math.cos(a)*s*.21+Math.sin(t*3+i)*s*.01,-s*1.5+Math.sin(a)*s*.21,cr,0,7);c.fill()}}pencil(o=>{for(let i=0;i<11;i++){const a=Math.PI*(.95+i*.11),hx=-s*.02+Math.cos(a)*s*.21,hy=-s*1.5+Math.sin(a)*s*.21,cr=s*(.07+r()*.03),wob=Math.sin(t*3+i)*s*.01;c.moveTo(hx+cr+wob,hy);c.arc(hx+wob,hy,cr,0,7)}},2);// curly hair
   c.restore()}
 function bubble(x,y,w,h){c.fillStyle='#fff6c4';c.beginPath();c.moveTo(x-w*.42,y-h*.28);c.bezierCurveTo(x-w*.2,y-h*.62,x+w*.45,y-h*.65,x+w*.5,y-h*.05);c.bezierCurveTo(x+w*.55,y+h*.5,x-w*.1,y+h*.6,x-w*.45,y+h*.3);c.bezierCurveTo(x-w*.62,y+h*.1,x-w*.6,y-h*.12,x-w*.42,y-h*.28);c.fill();pencil(o=>{c.moveTo(x-w*.42,y-h*.28);c.bezierCurveTo(x-w*.2,y-h*.62,x+w*.45,y-h*.65,x+w*.5,y-h*.05);c.bezierCurveTo(x+w*.55,y+h*.5,x-w*.1,y+h*.6,x-w*.45,y+h*.3);c.bezierCurveTo(x-w*.62,y+h*.1,x-w*.6,y-h*.12,x-w*.42+o,y-h*.28)},2.4)}
-function frame(now){const t=(now-t0)/1000;
+function frame(now){if(!box.isConnected)return;const t=(now-t0)/1000;
   // progress target: page parsed → three.js loaded → game built; never faster than a calm fill
   const floor=Math.min(window.__cgReady?1:.97,t/15),tgt=floor;p+=(tgt-p)*Math.min(1,.09);if(window.__cgReady&&p>.995)p=1;
   box.setAttribute('aria-valuenow',Math.round(p*100));
@@ -305,6 +314,8 @@ requestAnimationFrame(frame);
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>window.THREE||document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>')</script>
+<script>window.THREE||document.write('<script src="https://unpkg.com/three@0.128.0/build/three.min.js"><\/script>')</script>
 <script>
 (function(){
 if(!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h)}}
@@ -371,12 +382,13 @@ function loadSave(){try{const s=localStorage.getItem(KEY);return s?JSON.parse(s)
 /* ================= three.js setup ================= */
 let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas:glc,antialias:true})}catch(e){renderer=null}
-if(!renderer){document.getElementById('nogl').hidden=false;return}
+if(!renderer){document.getElementById('nogl').hidden=false;window.__cgNoGL=true;return}
+glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{if(mode==='play')save()}catch(_){}window.__cgFail&&__cgFail(_t('Karta graficzna się zresetowała','The graphics card was reset','显卡被重置了'),_t('Windows zresetował sterownik grafiki (zdarza się na słabszych laptopach). Postęp jest zapisany: kliknij „Odśwież grę”, a potem „Kontynuuj”. Pomaga też zamknięcie innych kart i aktualizacja sterownika karty graficznej.','Windows reset the graphics driver (this happens on weaker laptops). Your progress is saved: click “Reload the game”, then “Continue”. Closing other tabs and updating the graphics driver also helps.','Windows 重置了显卡驱动（较弱的笔记本上会发生）。进度已保存：点击“重新加载游戏”，然后点“继续”。关闭其他标签页、更新显卡驱动也有帮助。'),'webglcontextlost')});
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(70,16/9,.05,1000);camera.rotation.order='YXZ';scene.add(camera);
 const fog=new THREE.Fog('#cfe8f5',45,280);
 let DPR=1;
-function fit(){const r=stage.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);renderer.setPixelRatio(DPR);
+function fit(){const r=stage.getBoundingClientRect();DPR=Math.min(1.5,window.devicePixelRatio||1);renderer.setPixelRatio(DPR);
   renderer.setSize(Math.max(1,r.width),Math.max(1,r.height),false);ui.width=W*DPR;ui.height=H*DPR}
 fit();addEventListener('resize',fit);
 
@@ -5121,14 +5133,17 @@ let running=false,lastFwd=0;
 function fwdTap(){const n=performance.now();if(n-lastFwd<320){running=true;if(Math.random()<.4)say([_t('Babcia w biegu!','Grandma on the run!','奶奶在赶路！'),_t('Z drogi, młodzieży!','Out of the way, youngsters!','让开，年轻人！'),_t('Jak za starych dobrych czasów!','Like the good old days!','就像过去的好时光！')][Math.random()*3|0],1.8)}lastFwd=n}
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;running=false});
 const take=k=>pressed.has(k)?(pressed.delete(k),true):false;
-let locked=false,drag=null;
-document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===ui});
+let locked=false,drag=null,lockFails=0,lockReq=false;
+document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===ui;if(locked){lockFails=0;lockReq=false}});
+function lockFailed(){if(!lockReq)return;lockReq=false;lockFails++;if(lockFails===2&&mode==='play')toast(_t('Kursor się nie chowa? Kliknięcie działa jak E, a rozglądasz się, przeciągając myszą.','Cursor won\'t hide? A click works like E; drag the mouse to look around.','光标无法隐藏？点击等同于 E，按住鼠标拖动可环顾四周。'),6)}
+document.addEventListener('pointerlockerror',lockFailed);
+function reqLock(){lockReq=true;try{const r=ui.requestPointerLock();r&&r.catch&&r.catch(lockFailed)}catch(err){lockFailed()}}
 ui.addEventListener('pointerdown',e=>{
   if(anim&&anim.type==='rock'){const r0=ui.getBoundingClientRect(),x=(e.clientX-r0.left)/r0.width*960,lane=clamp(Math.floor((x-(480-215))/107.5),0,3);rockHit(lane);e.preventDefault();return}
   if(mode==='intro'){skipIntro();return}
   if(e.pointerType==='mouse'){
     if(e.button===2){if(mode==='play'&&!anim)pressed.add('spin');e.preventDefault();return}
-    if(!locked){try{const r=ui.requestPointerLock();r&&r.catch&&r.catch(()=>{})}catch(err){}drag={x:e.clientX,y:e.clientY,moved:0,id:e.pointerId}}
+    if(!locked){reqLock();drag={x:e.clientX,y:e.clientY,moved:0,id:e.pointerId};try{ui.setPointerCapture(e.pointerId)}catch(err){}}
     else pressed.add(P.aggro?'swing':'act');
   }else{drag={x:e.clientX,y:e.clientY,moved:0,id:e.pointerId};try{ui.setPointerCapture(e.pointerId)}catch(err){}}
 });
@@ -5136,7 +5151,9 @@ ui.addEventListener('pointermove',e=>{
   if(locked){look(e.movementX,e.movementY,.0024);return}
   if(drag&&drag.id===e.pointerId){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;drag.moved+=Math.abs(dx)+Math.abs(dy);look(dx,dy,.006)}
 });
-ui.addEventListener('pointerup',e=>{if(drag&&drag.id===e.pointerId){if(e.pointerType!=='mouse'&&drag.moved<8)pressed.add('act');drag=null}});
+ui.addEventListener('pointerup',e=>{if(drag&&drag.id===e.pointerId){if(drag.moved<8){if(e.pointerType!=='mouse')pressed.add('act');
+  // short click and the cursor still isn't captured (browser refused pointer lock): treat the click as E right away
+  else setTimeout(()=>{if(!locked&&mode==='play'&&startEl.hidden&&panelEl.hidden)pressed.add(P.aggro?'swing':'act')},200)}drag=null}});
 ui.addEventListener('pointercancel',()=>{drag=null});
 function look(dx,dy,s){if(mode!=='play'||paused||(anim&&anim.look))return;P.yaw-=dx*s;P.pitch=clamp(P.pitch-dy*s,-1.2,1.1)}
 function releaseLock(){try{if(document.pointerLockElement)document.exitPointerLock()}catch(e){}}
@@ -6976,10 +6993,17 @@ function start(data){
   if(data&&data.S&&data.mode==='play'){S=Object.assign(DEF(),data.S);mode='play';C.state='follow';enter(S.scene,'def');if(data.P){P.x=data.P.x;P.z=data.P.z;P.yaw=data.P.yaw;snapCam=true}}
   applySeason();hud();requestAnimationFrame(t=>{last=t;loop(t)});
   // pre-compile dream shaders so a nap never shows a black screen while the GPU compiles
-  setTimeout(()=>{if(!renderer)return;const v0=view,saved=DRM.cur;try{for(const nm of Object.keys(DRM.defs)){setView('dream');DRM.start(nm);DRM.update({dreamPhase:1},1,false);renderer.compile(scene,camera)}}catch(e){}
-    setView(v0);if(saved)DRM.cur=saved},300);
+  // one dream per step, so weak GPUs (Windows/ANGLE compiles shaders slowly) don't stall or reset the driver
+  setTimeout(()=>{if(!renderer)return;const names=Object.keys(DRM.defs);let i=0;const step=()=>{if(i>=names.length)return;if(view==='dream'){setTimeout(step,2000);return}
+    const v0=view,saved=DRM.cur;try{setView('dream');DRM.start(names[i]);DRM.update({dreamPhase:1},1,false);renderer.compile(scene,camera)}catch(e){}setView(v0);if(saved)DRM.cur=saved;i++;setTimeout(step,300)};step()},1200);
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 window.__cgReady=true;
 })();
+</script>
+<script>
+(function(){if(window.__cgReady||!window.__cgFail)return;var e=(window.__cgErrs||[]).slice(-4).join('\n');
+if(typeof THREE==='undefined')__cgFail(_t('Nie udało się pobrać grafiki 3D','The 3D engine could not be downloaded','无法下载3D引擎'),_t('Gra pobiera bibliotekę Three.js z internetu. Sprawdź połączenie, wyłącz dla tej strony blokowanie reklam lub ochronę przed śledzeniem (w Edge: „Zapobieganie śledzeniu”) i odśwież.','The game downloads the Three.js library from the internet. Check your connection, turn off ad blocking or tracking prevention for this page (in Edge: “Tracking prevention”) and reload.','游戏需要从网络下载 Three.js 库。请检查网络连接，为此页面关闭广告拦截或防跟踪功能（Edge 中的“跟踪防护”），然后刷新。'),e);
+else if(window.__cgNoGL)__cgFail(_t('Brak grafiki 3D','No 3D graphics','没有3D图形'),_t('Przeglądarka nie uruchomiła WebGL. W Chrome lub Edge wejdź w Ustawienia → System, włącz „Używaj akceleracji sprzętowej”, uruchom przeglądarkę ponownie i odśwież grę.','The browser did not start WebGL. In Chrome or Edge go to Settings → System, turn on “Use hardware acceleration”, restart the browser and reload the game.','浏览器没有启动 WebGL。在 Chrome 或 Edge 中打开 设置 → 系统，开启“使用硬件加速”，重启浏览器后刷新游戏。'),e);
+else __cgFail(_t('Gra zatrzymała się podczas ładowania','The game stopped while loading','游戏在加载时停止了'),_t('Odśwież stronę. Jeśli to się powtarza, zrób zrzut tego okna i wyślij go autorowi gry.','Reload the page. If it keeps happening, take a screenshot of this window and send it to the game\'s author.','请刷新页面。如果反复出现，请截图此窗口并发给游戏作者。'),e||'?')})();
 </script>
