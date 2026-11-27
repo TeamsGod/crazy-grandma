@@ -71,3 +71,4 @@ Ostatnie wersje (numeracja od v2):
 | v139 | linia |
 | v140 | wiewiórki w parku: orzechy u Zenka i karmienie wiewiórek, osiągnięcie „Przyjaciółka wiewiórek” |
 | v141 | kręcenie torebką tylko w trybie AGRO, chleb dla kaczek z piekarni potrzebny do karmienia kaczek w stawie |
+| v142 | karmienie zwierząt na farmie wymaga przysmaków: świnki jabłka lub ziemniaki (warzywniak, jabłka też z sadu na farmie), kaczki chleb z piekarni |
