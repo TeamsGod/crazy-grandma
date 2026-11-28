@@ -4291,7 +4291,7 @@ function makeDog(){const g=new THREE.Group(),b=new THREE.Group();g.add(b);const 
   const legs=[[.17,.09],[.17,-.09],[-.17,.09],[-.17,-.09]].map(([x,z])=>{const p=new THREE.Group();p.position.set(x,.24,z);b.add(p);box(p,.07,.24,.07,fur,0,-.24,0);boxC(p,.08,.04,.08,'#f8ecd8',0,-.22,0);return p});
   const tail=new THREE.Group();tail.position.set(-.25,.34,0);b.add(tail);const tm=boxC(tail,.05,.2,.05,fur,0,.09,0);tail.rotation.z=.6;
   const col=new THREE.Mesh(new THREE.TorusGeometry(.12,.018,6,14),mat('#e8303a'));col.rotation.y=Math.PI/2;col.position.set(.2,.44,0);b.add(col);sph(b,.03,'#ffd84a',.27,.36,0,6);
-  g.scale.setScalar(1.0);return{g,b,head,ears,legs,tail,tg}}
+  g.scale.setScalar(.75);return{g,b,head,ears,legs,tail,tg}}
 const DG=makeDog();const D={x:35,z:6,ry:0,walk:0,moving:false,st:'play',t:0,tx:35,tz:6,view:null,stick:null,barkT:3,biteT:0};
 function dogMove(tx,tz,sp,dt){const dx=tx-D.x,dz=tz-D.z,d=Math.hypot(dx,dz);if(d>.05){const s=Math.min(sp,d/Math.max(dt,1e-3));D.x+=dx/d*s*dt;D.z+=dz/d*s*dt;D.ry=Math.atan2(-dz,dx);D.walk+=dt*sp*7;D.moving=true}return d}
 function dogBark(txt0){float(txt0||_t('HAU!','WOOF!','汪！'),D.x,.95,D.z,'#ffe2a0',18);sfx('pop')}

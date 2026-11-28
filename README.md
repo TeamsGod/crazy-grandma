@@ -82,3 +82,4 @@ Ostatnie wersje (numeracja od v2):
 | v149 | Lindory wielkości kasztanów leżą na ziemi, zbiera się je przechodząc obok, je się klawiszem J (menu cukierków) |
 | v150 | sweterek dla kota: do 10 pomyłek (było 3), licznik z paskiem |
 | v151 | sweterek: wystarczy 10 trafień (było 14), szerszy zielony pas |
+| v152 | mniejsza Kostka (skala 0,75 zamiast 1,0) |
