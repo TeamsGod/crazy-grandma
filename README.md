@@ -81,3 +81,4 @@ Ostatnie wersje (numeracja od v2):
 | v148 | cukierki Lindor: 40 unikatowych smaków do znalezienia na planszach (kilka naraz), każdy z małym bonusem, animacja jedzenia, pudełko na papierki w korytarzu, 3 osiągnięcia |
 | v149 | Lindory wielkości kasztanów leżą na ziemi, zbiera się je przechodząc obok, je się klawiszem J (menu cukierków) |
 | v150 | sweterek dla kota: do 10 pomyłek (było 3), licznik z paskiem |
+| v151 | sweterek: wystarczy 10 trafień (było 14), szerszy zielony pas |
