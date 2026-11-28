@@ -74,3 +74,4 @@ Ostatnie wersje (numeracja od v2):
 | v142 | karmienie zwierząt na farmie wymaga przysmaków: świnki jabłka lub ziemniaki (warzywniak, jabłka też z sadu na farmie), kaczki chleb z piekarni |
 | v143 | karmienie koni marchewką (warzywniak) i kur ziarnem (worek ziarna u Zenka) na farmie |
 | v144 | poprawki dla Windows: zapasowe źródła Three.js (jsDelivr, unpkg), czytelny komunikat zamiast zawieszenia na 97% i białego ekranu (brak WebGL, nieudane pobranie, reset karty graficznej), lżejszy start na słabszych kartach graficznych, klik myszą działa jak E także wtedy, gdy przeglądarka nie chowa kursora |
+| v145 | nazwisko rodziny: Alice Wyspowa, Henryk Wyspowy, Kasia (Crazy Mum) Wyspowa, Tymek Wyspowy |
