@@ -32,6 +32,7 @@ Potrzebny internet: Three.js r128 ładuje się z cdnjs, a fonty z Google Fonts.
 | C | zmiana kamery |
 | M | dźwięk |
 | L | język |
+| V | zdjęcie (gdy babcia ma aparat) |
 | Esc | zamknij okno |
 
 ## Zapis gry
@@ -75,3 +76,4 @@ Ostatnie wersje (numeracja od v2):
 | v143 | karmienie koni marchewką (warzywniak) i kur ziarnem (worek ziarna u Zenka) na farmie |
 | v144 | poprawki dla Windows: zapasowe źródła Three.js (jsDelivr, unpkg), czytelny komunikat zamiast zawieszenia na 97% i białego ekranu (brak WebGL, nieudane pobranie, reset karty graficznej), lżejszy start na słabszych kartach graficznych, klik myszą działa jak E także wtedy, gdy przeglądarka nie chowa kursora |
 | v145 | nazwisko rodziny: Alice Wyspowa, Henryk Wyspowy, Kasia (Crazy Mum) Wyspowa, Tymek Wyspowy |
+| v146 | ogródek za domem (grządki, pory roku, ślimaki, Mruczek kopie), listy i paczki w skrzynce przed domem, aparat (V) i album rodzinny Wyspowych, Klub Seniora „Jesienne Róże” (sweterki dla kotów, plotki), pogoda z konsekwencjami (wiata, ślady w śniegu, miauczenie we mgle, burza), Noc Duchów na Halloween; 21 nowych osiągnięć |

@@ -29,9 +29,16 @@
 - `ACH`: lista `[id, emoji, nazwa, opis, warunek]`, warunek zwykle `()=>achCnt('licznik')>=N`.
 - Do każdego nowego osiągnięcia dopisz: grafikę w `ART_MAP` (`id:[motyw tła, motyw]`, motywy w `ART_M`), kategorię w `ACH_CAT` i pasek postępu w `ACH_PROG`.
 
+## Moduł v146 (sekcja `/* ===== v146: OGRÓDEK · POCZTA · … ===== */` przed „rescue button”)
+- Stan: `exS()` tworzy domyślne `S.gd` (grządki, nasiona), `S.mail`/`S.mailArc`, `S.photos`, `S.sweat`, `S.yarn`.
+- Haki: `extTick(dt)` w pętli przed `renderer.render`, `extDay()` w `newDay()`, `photoGrab()` zaraz po renderze (zrzut kanwy WebGL).
+- Opakowane funkcje (wzorzec „zapisz stare, wywołaj w nowej”): `aqThreaten` (G w ogródku), `holSpots` (globalne punkty: burza, dzieci, duch), `strike`, `catchKitten`, `pickWeather` (prognoza z plotek).
+- Poziomy: `GDN` (ogródek, wejście z korytarza), `CLB` (klub, ulica Lipowa).
+
 ## Pułapki
 - **Kolizje nazw globalnych.** Krótkie nazwy już istnieją. Wcześniej trzeba było zmienić `BK→BKG`, `BS→KLS`, `AQ→AQR`, `HX→HLX`, `WD→WLD`. Przed dodaniem globala zrób grep.
 - **Globalny CSS ustawia canvasom `position:absolute`.** Nowy canvas w DOM-ie potrzebuje `position:relative` (patrz stolik do rysowania, `#drC`).
+- `startAnim(type)` sam zwiększa `S.cnt[type]` (achBump) — nie nazywaj typu animacji tak jak własnego licznika.
 - Nie nazywaj parametrów `save`, `go`, `say` itp., bo przesłonią globalne funkcje.
 - Okna DOM (np. `#drawBox`) blokują klawisze gry nasłuchiwaczem `keydown` w fazie capture. Pola tekstowe trzeba z tego wyłączyć.
 - Salon `LR` ma wymiary 8×6 (x ±4, z ±3). Zajęte miejsca: lodówka (3.6, 0, 1.6), akwarium (-3.68, 0, 1.9), stolik (-1.1, 0, 2.52), półka z kasztanami na przedniej ścianie.

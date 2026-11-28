@@ -1487,7 +1487,7 @@ const LA=laneBase('lane1');
 {const g0=plane(LA.g,72,7,patMat('cobble','#c8b8a0','#9a8a78',36,3.5),35,.012,0);g0.rotation.x=-Math.PI/2}
 [[2,7,9,'#f4c8a8','#8a3a2a'],[9,8,10,'#c8e0f0','#3a5a8a',{door:13,sign:_t('ANTYKWARIAT „POD ZEGAREM”','„UNDER THE CLOCK” ANTIQUES','“钟下”古董店'),sb:'#5a3a20',sf:'#ffe8c0',sw:4.2}],[17,6,8.5,'#f8e0a0','#a84a2a',{door:20,dc:'#3a9a5a',sign:_t('APTEKA „POD ŻMIJĄ”','„UNDER THE SNAKE” PHARMACY','“蛇下”药房'),sb:'#3a9a5a',sf:'#ffffff',sw:3.8}],[23,9,11,'#e0c8f0','#5a3a7a',{door:27.5,dc:'#ff8ab0',sign:_t('SALON PIĘKNOŚCI „PERŁA”','„PEARL” BEAUTY SALON','“珍珠”美容院'),sb:'#ff8ab0',sf:'#ffffff',sw:4.4}],
  [40,8,9,'#f4b8c0','#7a2a3a',{door:44,sign:_t('LODZIARNIA „PINGWIN”','„PENGUIN” ICE CREAM','“企鹅”冰淇淋'),sb:'#3a8ad0',sw:4}],[48,7,10,'#d0f0d8','#2f6e5c',{door:51.5,dc:'#2a3a6a',sign:_t('LABORATORIUM „KWARK”','„QUARK” LABORATORY','“夸克”实验室'),sb:'#1a2a4a',sf:'#7af0ff',sw:4.4}],[55,9,9.5,'#ffd8a8','#9a4a2a',{door:58.5,dc:'#d8302a',sign:_t('KLOCKOWNIA „KOSTKA”','„KOSTKA” BRICK SHOP','“方块”积木店'),sb:'#f8c820',sf:'#d8302a',sw:4.4}],[64,6,8,'#c8d8f8','#3a4a8a']].forEach(([x,w,h,c0,r0,o])=>laneHouse(LA,x,w,h,c0,r0,false,o||{}));
-[[2,9,10,'#e8d0b0','#7a3a2a'],[11,7,8.5,'#b8e0d8','#2a6a5a'],[18,8,11,'#f8c8d8','#8a2a4a',{door:22,dc:'#d0443a',sign:_t('SZKOŁA PODSTAWOWA nr 1','PRIMARY SCHOOL No. 1','第一小学'),sb:'#d0443a',sf:'#ffffff',sw:4.8}],[26,6,9,'#f0e0a0','#9a6a2a'],[40,9,10,'#d8c8f0','#4a3a7a',{door:47,sign:_t('GALERIA · MURAL','GALLERY · MURAL','画廊 · 壁画'),sb:'#ffffff',sf:'#5a3a7a'}],[49,8,8,'#f4a9bc','#a8364f'],[57,7,10,'#c0e8f0','#2f5a8a',{door:60.5,dc:'#3a7ad0',sign:_t('„WODNISTA AKWARELKA”','„WATERY WATERCOLOUR”','“水彩”工坊'),sb:'#3a7ad0',sf:'#ffffff',sw:4}],[64,6,9,'#f8e8c0','#9a4a2a']].forEach(([x,w,h,c0,r0,o])=>laneHouse(LA,x,w,h,c0,r0,true,o||{}));
+[[2,9,10,'#e8d0b0','#7a3a2a'],[11,7,8.5,'#b8e0d8','#2a6a5a',{door:14.5,dc:'#b0587a',sign:_t('KLUB SENIORA „JESIENNE RÓŻE”','„AUTUMN ROSES” SENIOR CLUB','“秋玫瑰”老年俱乐部'),sb:'#b0587a',sf:'#ffffff',sw:4.6}],[18,8,11,'#f8c8d8','#8a2a4a',{door:22,dc:'#d0443a',sign:_t('SZKOŁA PODSTAWOWA nr 1','PRIMARY SCHOOL No. 1','第一小学'),sb:'#d0443a',sf:'#ffffff',sw:4.8}],[26,6,9,'#f0e0a0','#9a6a2a'],[40,9,10,'#d8c8f0','#4a3a7a',{door:47,sign:_t('GALERIA · MURAL','GALLERY · MURAL','画廊 · 壁画'),sb:'#ffffff',sf:'#5a3a7a'}],[49,8,8,'#f4a9bc','#a8364f'],[57,7,10,'#c0e8f0','#2f5a8a',{door:60.5,dc:'#3a7ad0',sign:_t('„WODNISTA AKWARELKA”','„WATERY WATERCOLOUR”','“水彩”工坊'),sb:'#3a7ad0',sf:'#ffffff',sw:4}],[64,6,9,'#f8e8c0','#9a4a2a']].forEach(([x,w,h,c0,r0,o])=>laneHouse(LA,x,w,h,c0,r0,true,o||{}));
 LA.cols.push({x1:0,x2:72,z1:-12,z2:-4},{x1:0,x2:72,z1:4,z2:12});
 // little square with the cat fountain
 {const sq=new THREE.Mesh(new THREE.CircleGeometry(6,40),patMat('cobble','#d8c8a8','#a89878',6,6));sq.rotation.x=-Math.PI/2;sq.position.set(35,.016,0);LA.g.add(sq);
@@ -5271,7 +5271,7 @@ function startSleep(forced){
 function dreamPath(a){const t=a.t,dS=a.dS??1.9,dE=a.dE??8.4,inD=t>=dS&&t<dE;
   if(inD){if(view!=='dream'){a.home=view;setView('dream');DRM.start(a.dream);if(renderer)try{renderer.compile(scene,camera)}catch(e){}a.t=dS}const td=t-dS,ph=a.fp?2:1;if(a.dreamPhase!==ph){a.dreamPhase=ph;gmReset(DRM.gm)}DRM.update(a,td,ph===2)}
   else{if(view==='dream'){setView(a.home||S.scene);snapCam=true}a.dreamPhase=0}}
-function newDay(forced){S.day++;S.time=7*60;loanDay();setTimeout(calEvents,4200);applySeason();if(S.hasCat&&catCount()<5&&!S.kitten){S.kitten=true;S.strayTip=1}if(S.hasCat){const k=S.cat;k.full=Math.max(0,k.full-6);k.happy=clamp(k.happy+(forced?-10:10),0,100);k.health=Math.min(100,k.health+4)}save()}
+function newDay(forced){S.day++;S.time=7*60;loanDay();setTimeout(calEvents,4200);applySeason();if(S.hasCat&&catCount()<5&&!S.kitten){S.kitten=true;S.strayTip=1}if(S.hasCat){const k=S.cat;k.full=Math.max(0,k.full-6);k.happy=clamp(k.happy+(forced?-10:10),0,100);k.health=Math.min(100,k.health+4)}try{extDay()}catch(e){window.__cgErr=e.stack}save()}
 function pondWade(){const wc=catHere();P.x=60;P.z=-4.6;P.yaw=0;say(wc?_t('Chlup! Mruczku, ty zostań na brzegu, woda nie dla kotów.','Splash! Mruczek, you stay on the bank, water is not for cats.','扑通！米鲁切克，你待在岸上，水不适合猫。'):_t('Chlup! Woda chłodna, ale przyjemna.','Splash! The water is cool, but nice.','扑通！水有点凉，但很舒服。'));up('ghappy',4);toast(_t('Babcia brodzi w stawie — chodź po wodzie, wyjdź na brzeg kiedy chcesz.','Grandma is wading in the pond — walk through the water, come out on the bank whenever you like.','奶奶在池塘里蹚水 — 在水里走，想上岸随时上岸。'),4)}
 function pondDucks(){if(!(S.items.dbread>0))return say(_t('Nie mam chleba dla kaczek… Kupię go w piekarni „Pączek”!','I have no bread for the ducks… I\'ll buy some at the „Doughnut” bakery!','我没有喂鸭子的面包……去“甜甜圈”面包店买点！'),3);S.items.dbread--;hud();activity('pducks',5,{title:_t('Karmienie kaczek w stawie','Feeding the ducks in the pond','在池塘喂鸭子'),joy:10,catJoy:4,look:[P.x,.4,P.z-1.5],after:wc=>wc?_t('Kwa, kwa! Mruczek z brzegu patrzy na nie bardzo uważnie.','Quack, quack! Mruczek watches them very closely from the bank.','嘎嘎！米鲁切克在岸上非常专注地盯着它们。'):_t('Kwa, kwa! Przypłynęły prosto do mnie.','Quack, quack! They swam straight to me.','嘎嘎！它们直接游到我这儿来了。')})}
 function bench(){say(_t('Ach, jak tu pięknie… widać całą zatokę.','Ah, how beautiful it is here… you can see the whole bay.','啊，这里真美……整个海湾都看得见。'));startAnim('bench',2.4,()=>{S.time+=30;S.ghappy=Math.min(100,S.ghappy+10);if(catHere()){S.cat.happy=Math.min(100,S.cat.happy+8);hearts(C.x,.5,C.z)}},null,{cam:[40,1.05,-2.6],look:[40,1.3,12]})}
@@ -6749,6 +6749,419 @@ ui.addEventListener('wheel',e=>{if(!achOpen||achSel>=0)return;e.preventDefault()
 ui.addEventListener('pointermove',e=>{if(!achOpen)return;const[x,y]=mgPos(e);achHover=achAt(x,y)},true);
 document.getElementById('hAch').addEventListener('click',e=>{e.stopPropagation();toggleAch()});
 
+/* ================= v146: OGRÓDEK · POCZTA · ALBUM · KLUB SENIORA · POGODA · NOC DUCHÓW ================= */
+const EXT={lastScene:null,enterT:0,hourMark:-1};
+const exS=()=>{S.gd=S.gd||{beds:[0,1,2,3,4,5].map(()=>({p:null,g:0,w:0,wilt:0,snail:0,dug:0})),seeds:{carrot:2,straw:2,tulip:1},flowers:0,pumpkin:0,rainD:0};
+  S.mail=S.mail||[];S.mailArc=S.mailArc||[];S.photos=S.photos||[];S.photoPlaces=S.photoPlaces||{};S.sweat=S.sweat||{};S.yarn=S.yarn==null?2:S.yarn;S.cnt=S.cnt||{};return S.gd};
+const cntUp=(k,n=1)=>{S.cnt=S.cnt||{};S.cnt[k]=(S.cnt[k]||0)+n};
+const snowy=()=>['snow','frost'].includes(wNow())||season()===3;
+const L3=(pl,en,zh)=>LANG==='pl'?pl:LANG==='zh'?zh:_x(en);
+function exHalloween(){const h=holNow();return !!h&&h.id==='hallo'}
+function exCandyTake(){for(const k in S.candy||{})if(S.candy[k]>0){S.candy[k]--;return true}return false}
+SC.garden={indoor:0,name:_t('Ogródek babci','Grandma\'s garden','奶奶的小菜园')};
+SC.club={indoor:1,name:_t('Klub Seniora „Jesienne Róże”','„Autumn Roses” Senior Club','“秋玫瑰”老年俱乐部')};
+HOME.add('garden');
+/* ---------- 1. OGRÓDEK BABCI (za domem, wejście z korytarza) ---------- */
+const PLANTS={
+  carrot:{e:'🥕',n:_t('Marchewka','Carrots','胡萝卜'),days:2,seas:[0,1,2],out:['fridge','carrot',3]},
+  potato:{e:'🥔',n:_t('Ziemniaki','Potatoes','土豆'),days:3,seas:[0,1],out:['fridge','potato',4]},
+  straw:{e:'🍓',n:_t('Truskawki','Strawberries','草莓'),days:2,seas:[0,1],out:['fridge','straw',3]},
+  tomato:{e:'🍅',n:_t('Pomidory','Tomatoes','西红柿'),days:3,seas:[1],out:['fridge','tomato',3]},
+  cucumber:{e:'🥒',n:_t('Ogórki','Cucumbers','黄瓜'),days:2,seas:[1],out:['fridge','cucumber',3]},
+  pumpkin:{e:'🎃',n:_t('Dynia','Pumpkin','南瓜'),days:4,seas:[1,2],out:['pumpkin',1]},
+  tulip:{e:'🌷',n:_t('Tulipany','Tulips','郁金香'),days:2,seas:[0,2],out:['flowers',1]},
+  sunflower:{e:'🌻',n:_t('Słoneczniki','Sunflowers','向日葵'),days:3,seas:[1],out:['flowers',1,'nuts',2]}};
+const SEAS_GROW=[1,1.25,.75,0],SEED_P=2;
+const GDN=mkLevel('garden',false);outdoorLights(GDN,0);
+{const g=GDN.g,s0=plane(g,1600,1600,waterMat,0,-.7,0);s0.rotation.x=-Math.PI/2;roundIsland(GDN,0,0,40,30,patMat('grass','#86c063','#76b055',40,30));
+  // back wall of Alice's house with the back door
+  box(g,18,6.5,1.2,'#f4e4c8',0,0,-7.1);roof(g,18,4,2.6,'#a8364f',0,6.5,-8.2);
+  [-6,-3.2,3.2,6].forEach(x=>{plane(g,1.2,1.4,winMat,x,2.4,-6.48);boxC(g,1.4,.1,.12,'#ffffff',x,1.62,-6.44);plane(g,1.2,1.4,winMat,x,4.6,-6.48)});
+  box(g,1.2,2.2,.1,'#5a9a3a',0,0,-6.46);sph(g,.05,'#e3c26a',.42,1.1,-6.38);box(g,1.8,.12,1,'#9a8a7a',0,0,-5.95);
+  // fence + hedge around the yard
+  fence(GDN,-8,-6.4,-8,6);fence(GDN,8,-6.4,8,6);fence(GDN,-8,6,8,6);
+  for(let x=-9;x<=9;x+=1.5)sph(g,.9,x%3?'#4f8f45':'#5fa052',x,.6,7.2,8);
+  [[-11,-2],[-12,4],[11,-3],[12,3],[-6,10],[4,11]].forEach(([x,z],i)=>{cyl(g,.25,.32,2.6,'#7a5230',x,0,z,8);sph(g,1.7,i%2?'#4f8f45':'#5fa052',x,3.1,z,10)});
+  // apple tree in the corner
+  cyl(g,.22,.3,2.2,'#7a5230',-6.6,0,4.6,8);sph(g,1.5,'#5fa052',-6.6,2.9,4.6,10);[[.6,2.6,.9],[-.7,3,.5],[.3,3.5,-.8],[-.4,2.4,-.9]].forEach(([dx,y,dz])=>sph(g,.13,'#e8303a',-6.6+dx,y,4.6+dz,8));GDN.circs.push({x:-6.6,z:4.6,r:.45});
+  // paths
+  {const p1=plane(g,1.4,12,patMat('cobble','#c8b8a0','#9a8a78',2,12),0,.014,0);p1.rotation.x=-Math.PI/2;const p2=plane(g,15,1,patMat('cobble','#c8b8a0','#9a8a78',14,1),0,.016,.6);p2.rotation.x=-Math.PI/2}
+  // tap + watering can
+  cyl(g,.06,.06,1,'#7a7a82',-6.8,0,-5.8,8);boxC(g,.3,.08,.08,'#7a7a82',-6.65,.95,-5.8);GDN.can=new THREE.Group();GDN.can.position.set(-6.3,0,-5.5);g.add(GDN.can);
+  cyl(GDN.can,.18,.2,.36,'#3a9ad0',0,0,0,12);const sp=cyl(GDN.can,.03,.04,.42,'#3a9ad0',.22,.16,0,6);sp.rotation.z=-1;boxC(GDN.can,.06,.2,.04,'#2a7ab0',-.12,.44,0);
+  // seed shed
+  box(g,2.4,2.2,1.8,'#a8743a',6,0,-5.2);{const r=box(g,2.8,.12,2.2,'#6a4a2a',6,2.2,-5.2);r.rotation.x=.12}box(g,.9,1.7,.06,'#7a4a2a',6,0,-4.27);
+  sign(g,_t('NASIONA','SEEDS','种子'),1.6,.34,'#6a4a2a','#ffe8a0',6,1.86,-4.24);GDN.cols.push({x1:4.7,x2:7.3,z1:-6.2,z2:-4.25});
+  // bench + compost
+  box(g,1.9,.08,.5,'#8a5a3a',-5.8,.45,2.6);box(g,1.9,.45,.07,'#8a5a3a',-5.8,.6,2.9);[-6.6,-5].forEach(x=>box(g,.07,.45,.45,'#3a3a44',x,0,2.6));GDN.cols.push({x1:-6.8,x2:-4.8,z1:2.3,z2:3});
+  box(g,1.4,.8,1.2,'#6a4a2a',6.4,0,4.6);box(g,1.3,.1,1.1,'#4a3a22',6.4,.76,4.6);sign(g,_t('kompost','compost','堆肥'),1,.25,'#4a3a22','#d8f0b0',6.4,.95,5.22);GDN.cols.push({x1:5.6,x2:7.2,z1:3.9,z2:5.3})}
+GDN.bounds={x1:-7.6,x2:7.6,z1:-5.6,z2:5.6};GDN.spawn={hall:[0,-5.1,Math.PI],def:[0,-5.1,Math.PI]};
+// beds
+const BEDPOS=[[-4,-2.4],[0,-2.4],[4,-2.4],[-4,3],[0,3],[4,3]];
+GDN.beds=BEDPOS.map(([x,z],i)=>{const g=new THREE.Group();g.position.set(x,0,z);GDN.g.add(g);
+  box(g,2.9,.28,1.7,'#8a5a32',0,0,0);const soil=box(g,2.7,.06,1.5,'#6a4a2e',0,.26,0);const pl=new THREE.Group();g.add(pl);
+  const sn=new THREE.Group();g.add(sn);sph(sn,.08,'#c8a070',0,.38,0,8).scale.set(1.4,.6,1);const sh=sph(sn,.08,'#a8784a',-.02,.44,0,8);sh.scale.set(1,1,.7);sph(sn,.03,'#c8a070',.13,.4,0,6);sn.position.set(.5,0,.2);sn.visible=false;
+  const mound=sph(g,.45,'#5a3a22',-.4,.15,.1,10);mound.scale.set(1,.35,.8);mound.visible=false;
+  GDN.cols.push({x1:x-1.45,x2:x+1.45,z1:z-.85,z2:z+.85});return{g,soil,pl,sn,mound,kind:null}});
+function gdPlantMesh(k){const g=new THREE.Group(),leaf=new THREE.Group(),fruit=new THREE.Group();g.add(leaf);g.add(fruit);
+  for(let i=0;i<6;i++){const x=-.85+(i%3)*.85,z=i<3?-.35:.35,s=new THREE.Group();s.position.set(x,.29,z);leaf.add(s);const f=new THREE.Group();f.position.set(x,.29,z);fruit.add(f);
+    if(k==='carrot'){for(let j=0;j<4;j++){const l=cone(s,.04,.42,'#4fa040',Math.cos(j*1.6)*.05,0,Math.sin(j*1.6)*.05,5);l.rotation.z=(j-1.5)*.25}cone(f,.07,.16,'#f08a24',0,-.02,0,8).rotation.x=Math.PI}
+    else if(k==='potato'){sph(s,.2,'#4f9a45',0,.18,0,8);[0,1,2].forEach(j=>sph(s,.035,'#ffffff',Math.cos(j*2)*.14,.33,Math.sin(j*2)*.14,6));sph(f,.08,'#c8a060',.18,.02,.1,8)}
+    else if(k==='straw'){[0,1,2].forEach(j=>{const l=sph(s,.1,'#3a9a3a',Math.cos(j*2.1)*.1,.07,Math.sin(j*2.1)*.1,7);l.scale.y=.4});[0,1].forEach(j=>{const b=sph(f,.055,'#e8303a',Math.cos(j*3)*.15,.06,Math.sin(j*3)*.15,8);b.scale.y=1.2})}
+    else if(k==='tomato'){cyl(s,.015,.015,.75,'#8a6a3a',.08,0,0,4);sph(s,.16,'#3f8a3a',0,.4,0,8);sph(s,.12,'#4f9a45',0,.62,0,8);[[.1,.32,.08],[-.08,.48,-.06],[.04,.56,.12]].forEach(([a,b2,c2])=>sph(f,.07,'#e83a2a',a,b2,c2,8))}
+    else if(k==='cucumber'){[0,1,2].forEach(j=>{const l=sph(s,.12,'#4fa040',Math.cos(j*2)*.12,.08,Math.sin(j*2)*.12,7);l.scale.y=.5});const cu=cyl(f,.035,.035,.22,'#3a8a3a',.1,.05,0,6);cu.rotation.z=Math.PI/2}
+    else if(k==='pumpkin'){if(i===1||i===4){[0,1,2,3].forEach(j=>{const l=sph(s,.16,'#3f8a3a',Math.cos(j*1.6)*.25,.06,Math.sin(j*1.6)*.25,7);l.scale.y=.35});const p=sph(f,.32,'#ff8a1a',0,.24,0,12);p.scale.y=.72;cyl(f,.03,.04,.1,'#3a5a2a',0,.46,0,5)}}
+    else if(k==='tulip'){cyl(s,.015,.015,.4,'#3f8a3a',0,0,0,4);const l=sph(s,.06,'#4f9a45',.04,.12,0,6);l.scale.set(.4,1.6,.6);const cup=sph(f,.07,['#e8303a','#ffd84a','#ff8ab0','#a060d0'][i%4],0,.44,0,8);cup.scale.y=1.3}
+    else if(k==='sunflower'){if(i%2===0){cyl(s,.025,.03,1.2,'#4f8a3a',0,0,0,5);[.4,.7].forEach(y=>{const l=sph(s,.09,'#4f9a45',.08,y,0,6);l.scale.set(1.6,.4,1)});const h0=new THREE.Group();h0.position.set(0,1.25,.05);f.add(h0);
+      const d0=cyl(h0,.18,.18,.04,'#ffd020',0,0,0,12);d0.rotation.x=Math.PI/2;const d1=cyl(h0,.09,.09,.05,'#6a3a1a',0,0,.01,10);d1.rotation.x=Math.PI/2}}}
+  return{g,leaf,fruit}}
+function gdSync(){const G=exS();GDN.beds.forEach((b,i)=>{const d=G.beds[i];if(b.kind!==d.p){while(b.pl.children.length)b.pl.remove(b.pl.children[0]);b.kind=d.p;b.mesh=d.p&&d.p!=='dead'?gdPlantMesh(d.p):null;if(b.mesh)b.pl.add(b.mesh.g);
+      if(d.p==='dead'){for(let j=0;j<6;j++){const l=cone(b.pl,.05,.25,'#8a6a3a',-.85+(j%3)*.85,.29,j<3?-.35:.35,5);l.rotation.z=.9}}}
+    if(b.mesh){const gg=Math.min(1,d.g),s=.3+.7*gg;b.mesh.leaf.scale.set(s,s,s);b.mesh.fruit.visible=gg>=1;b.mesh.leaf.position.y=0}
+    const wetB=d.w===S.day||G.rainD===S.day||wet();b.soil.material=mat(snowy()&&season()===3?'#eef2f8':wetB?'#4a3220':'#7a5a3a');
+    b.sn.visible=!!d.snail&&d.p&&d.p!=='dead';b.mound.visible=!!d.dug})}
+const gdState=d=>!d.p?'empty':d.p==='dead'?'dead':d.g>=1?'ripe':'grow';
+function gdLabel(i){const G=exS(),d=G.beds[i],p=PLANTS[d.p],st=gdState(d);
+  if(season()===3&&st==='empty')return L3(`❄️ Grządka ${i+1} — zamarznięta ziemia`,`❄️ Bed ${i+1} — frozen ground`,`❄️ 第${i+1}块菜畦 — 土地冻住了`);
+  if(st==='empty')return L3(`🌱 Grządka ${i+1} — posadź coś`,`🌱 Bed ${i+1} — plant something`,`🌱 第${i+1}块菜畦 — 种点什么`);
+  if(st==='dead')return L3(`🥀 Grządka ${i+1} — uschło, wyrwij`,`🥀 Bed ${i+1} — withered, pull it out`,`🥀 第${i+1}块菜畦 — 枯死了，拔掉`);
+  if(d.dug)return L3(`🐾 ${p.e} Mruczek rozkopał grządkę — zagrab`,`🐾 ${p.e} Mruczek dug up the bed — rake it`,`🐾 ${p.e} 米鲁切克刨了菜畦 — 耙平它`);
+  if(d.snail)return L3(`🐌 ${p.e} Ślimaki na grządce! Zdejmij je`,`🐌 ${p.e} Snails on the bed! Pick them off`,`🐌 ${p.e} 菜畦上有蜗牛！把它们拿走`);
+  if(st==='ripe')return L3(`${p.e} ${p.n} — dojrzałe! Zbierz plony`,`${p.e} ${p.n} — ripe! Harvest`,`${p.e} ${p.n} — 成熟了！收获`);
+  const wt=d.w===S.day||G.rainD===S.day||wet();
+  return L3(`${p.e} ${p.n} ${Math.round(d.g*100)}% · ${wt?'💧 podlane':'🚿 podlej!'}`,`${p.e} ${p.n} ${Math.round(d.g*100)}% · ${wt?'💧 watered':'🚿 water me!'}`,`${p.e} ${p.n} ${Math.round(d.g*100)}% · ${wt?'💧 已浇水':'🚿 该浇水了！'}`)}
+function gdAct(i){const G=exS(),d=G.beds[i],p=PLANTS[d.p],st=gdState(d),[x,z]=BEDPOS[i],look=[x,.3,z];
+  if(st==='empty'){if(season()===3)return say(_t('Ziemia zamarznięta na kamień. Posadzę coś wiosną!','The ground is frozen solid. I\'ll plant something in spring!','地冻得像石头。春天再种吧！'),3);return gdPlantMenu(i)}
+  if(st==='dead')return activity('gdpull',2.5,{title:_t('Wyrywanie zeschniętych roślin','Pulling out withered plants','拔掉枯死的植物'),joy:2,mins:10,look,done:()=>{d.p=null;d.g=0;d.wilt=0;d.snail=0;d.dug=0;gdSync();save()},after:_t('Na kompost z nimi. Następnym razem będę pamiętać o konewce!','Onto the compost with them. Next time I\'ll remember the watering can!','扔进堆肥。下次记得浇水！')});
+  if(d.dug)return activity('gdrake',2.5,{title:_t('Grabienie grządki','Raking the bed','耙平菜畦'),joy:2,mins:10,look,done:()=>{d.dug=0;gdSync();save()},after:_t('Mruczku, to nie kuweta! To są moje marchewki!','Mruczek, this is not a litter box! These are my carrots!','米鲁切克，这不是猫砂盆！这是我的胡萝卜！')});
+  if(d.snail)return activity('gdsnail',3,{title:_t('Zdejmowanie ślimaków','Picking off snails','捉蜗牛'),joy:4,mins:10,look,done:()=>{d.snail=0;cntUp('snails',1);gdSync();save();float('🐌→🌳',x,1,z,'#c8f0a0',18)},after:_t('Fruuu, za płot! Idźcie jeść liście sąsiada.','Whoosh, over the fence! Go and eat the neighbour\'s leaves.','嗖，扔到篱笆外！去吃邻居的叶子吧。')});
+  if(st==='ripe')return activity('gdharv',3.5,{title:(LANG==='pl'?'Zbieranie plonów: ':LANG==='zh'?'收获：':_x('Harvesting: '))+p.n,joy:10,catJoy:3,mins:15,look,done:()=>{gdHarvest(i)}});
+  const wt=d.w===S.day||G.rainD===S.day||wet();if(wt)return say(wet()?_t('Deszcz podlewa za mnie. Dziękuję, niebo!','The rain is watering for me. Thank you, sky!','雨替我浇水了。谢谢老天！'):_t('Już podlane. Rośnij, rośnij!','Already watered. Grow, grow!','已经浇过水了。长吧，长吧！'),2.5);
+  activity('gdwater',2.6,{title:_t('Podlewanie konewką','Watering with the can','用水壶浇水'),joy:3,mins:10,look,done:()=>{d.w=S.day;cntUp('watered');gdSync();save();for(let k=0;k<14;k++)part('bubble',x+rand(-1.2,1.2),.8,z+rand(-.6,.6),0,-1,0,.6)},after:_t('Pij, kochana grządko!','Drink up, dear little bed!','喝吧，亲爱的菜畦！')})}
+function gdPlantMenu(i){const G=exS(),sn=season();openChoice(L3(`🌱 Grządka ${i+1} — co sadzimy?`,`🌱 Bed ${i+1} — what shall we plant?`,`🌱 第${i+1}块菜畦 — 种什么？`),
+  _t('Każda roślina lubi inną porę roku. Podlewaj codziennie (deszcz podleje sam), zdejmuj ślimaki i pilnuj Mruczka!','Every plant likes a different season. Water every day (rain does it for you), pick off snails and keep an eye on Mruczek!','每种植物喜欢不同的季节。每天浇水（下雨就不用了），捉蜗牛，看好米鲁切克！'),
+  Object.entries(PLANTS).map(([k,p])=>{const n=G.seeds[k]||0,ok=p.seas.includes(sn);return{label:`${p.e} ${p.n} · ${n}×`,desc:(ok?'':L3('⛔ nie ta pora roku · ','⛔ wrong season · ','⛔ 季节不对 · '))+L3(`rośnie ${p.days} dni · pory: ${p.seas.map(s=>SEAS[s].e).join('')}`,`grows ${p.days} days · seasons: ${p.seas.map(s=>SEAS[s].e).join('')}`,`生长${p.days}天 · 季节：${p.seas.map(s=>SEAS[s].e).join('')}`)+(n?'':L3(' · brak nasion (szopka)',' · no seeds (shed)',' · 没有种子（小棚）')),disabled:!n||!ok,
+    act:()=>activity('gdplant',3,{title:(LANG==='pl'?'Sadzenie: ':LANG==='zh'?'播种：':_x('Planting: '))+p.n,joy:5,mins:15,look:[BEDPOS[i][0],.3,BEDPOS[i][1]],done:()=>{G.seeds[k]--;Object.assign(G.beds[i],{p:k,g:0,w:S.day,wilt:0,snail:0,dug:0,day:S.day});cntUp('planted');gdSync();save()},after:_t('Posadzone i od razu podlane. Teraz cierpliwości!','Planted and watered straight away. Now, patience!','种好了，也浇过水了。现在要耐心等待！')})}}))}
+function gdHarvest(i){const G=exS(),d=G.beds[i],p=PLANTS[d.p],o=p.out,got=[];
+  const give=(where,k,n)=>{if(where==='fridge'){S.fridge=S.fridge||{};S.fridge[k]=(S.fridge[k]||0)+n;got.push(`${FOOD[k].e}×${n}`)}else if(where==='pumpkin'){G.pumpkin+=k;got.push(`🎃×${k}`)}else if(where==='flowers'){G.flowers+=k;got.push(`💐×${k}`)}else if(where==='nuts'){S.items.nuts=(S.items.nuts||0)+k;got.push(`🌻→🌰×${k}`)}};
+  if(o[0]==='fridge')give('fridge',o[1],o[2]);else{give(o[0],o[1]);if(o[2])give(o[2],o[3])}
+  cntUp('harvest');if(d.p==='pumpkin')cntUp('gdPumpkin');d.p=null;d.g=0;d.wilt=0;d.snail=0;d.dug=0;gdSync();hud();save();sfx('sparkle');
+  toast(L3(`🧺 Plony: ${got.join(' ')} — do lodówki, ciast i dla zwierząt na farmie!`,`🧺 Harvest: ${got.join(' ')} — for the fridge, cakes and the farm animals!`,`🧺 收获：${got.join(' ')} — 放冰箱、做蛋糕、喂农场动物！`),4.5)}
+function gdShed(){const G=exS();buyMenu(_t('🌱 Szopka z nasionami','🌱 The seed shed','🌱 种子小棚'),_t('Torebka nasion kosztuje 2 zł. Pan Zenek przynosi je co tydzień.','A packet of seeds costs 2 zł. Mr Zenek brings them every week.','一包种子2兹罗提。泽内克先生每周送来。'),
+  Object.entries(PLANTS).map(([k,p])=>({e:p.e,n:p.n,p:SEED_P,d:L3(`pory: ${p.seas.map(s=>SEAS[s].e).join('')}`,`seasons: ${p.seas.map(s=>SEAS[s].e).join('')}`,`季节：${p.seas.map(s=>SEAS[s].e).join('')}`),have:()=>G.seeds[k]||0,k})),it=>{G.seeds[it.k]=(G.seeds[it.k]||0)+1;save()},gdShed)}
+function gdDay(prev){const G=exS(),m=SEAS_GROW[season()];
+  G.beds.forEach(d=>{if(!d.p||d.p==='dead')return;const p=PLANTS[d.p],wat=d.w===prev||G.rainD===prev;if(m===0){return}
+    if(d.g>=1){d.wilt+=wat?0:1}else if(wat){d.g=Math.min(1,d.g+m/p.days-(d.snail?.3:0)-(d.dug?.2:0));d.wilt=0}else{d.wilt++;if(season()===1)d.g=Math.max(0,d.g-.1)}
+    d.g=Math.max(0,d.g);if(d.wilt>=3)Object.assign(d,{p:'dead',g:0,snail:0,dug:0})});
+  const sn=G.beds.filter(d=>d.p&&d.p!=='dead');if(sn.length&&Math.random()<(wet()?.8:.4))sn[Math.random()*sn.length|0].snail=1}
+GDN.spots=()=>{const L=[sp3(0,-5.4,_t('↩ Do domu (korytarz)','↩ Back inside (hallway)','↩ 回屋（走廊）'),()=>go('hall','garden'),1.4),sp3(6,-3.9,_t('🌱 Szopka z nasionami','🌱 The seed shed','🌱 种子小棚'),gdShed,1.4),
+    sp3(-5.8,2,_t('🪑 Odpocznij na ławce','🪑 Rest on the bench','🪑 在长椅上歇歇'),()=>activity('gdbench',3,{title:_t('Odpoczynek w ogródku','A rest in the garden','在小菜园歇息'),joy:8,catJoy:4,mins:20,look:[0,.6,-1],after:_t('Ptaszki śpiewają, marchewki rosną… życie jest piękne.','The birds are singing, the carrots are growing… life is beautiful.','鸟儿在唱歌，胡萝卜在生长……生活真美好。')}),1.3)];
+  BEDPOS.forEach(([x,z],i)=>L.push(sp3(x,z+(z<0?1.2:-1.2),gdLabel(i),()=>gdAct(i),1.25)));
+  const G=exS();if(G.flowers>0)L.push(sp3(-5,-5.2,L3(`💐 Bukiet kwiatów (${G.flowers}) — wręcz Henrykowi`,`💐 Bouquet (${G.flowers}) — give it to Henryk`,`💐 花束（${G.flowers}）— 送给亨里克`),gdFlowers,1.2));
+  return L};
+function gdFlowers(){const G=exS();if(!(G.flowers>0))return;G.flowers--;cntUp('bouquet');up('ghappy',12);S.gp=S.gp||{};hearts(P.x,1.6,P.z,8);sfx('chime');
+  say(_t('Henryku, z mojego ogródka — dla ciebie!','Henryk, from my garden — for you!','亨里克，我小菜园里的花 — 送给你！'),3);setTimeout(()=>toast(_t('👴 Henryk: „Jak za młodu, Alice! Wstawię je do wazonu.” Radość +12','👴 Henryk: „Just like when we were young, Alice! I\'ll put them in a vase.” Joy +12','👴 亨里克：“就像年轻时一样，爱丽丝！我把它们插进花瓶。”快乐 +12'),4),900);save()}
+// Mruczek digs in the beds — threaten him with the cane (G)
+const GDIG={t:30,on:null};
+function gdTick(dt){if(view!=='garden'){GDIG.on=null;return}const G=exS();gdSync();
+  if(GDIG.on){const o=GDIG.on;o.t-=dt;const[x,z]=BEDPOS[o.i];C.x=x+.9;C.z=z+(z<0?.95:-.95);if(Math.random()<dt*8)part('spark',x+.9,.35,z,rand(-.5,.5),rand(.8,1.6),rand(-.5,.5),.6,'#6a4a2e');
+    if(o.t<=0){GDIG.on=null;C.state='follow';const d=G.beds[o.i];if(d.p&&d.p!=='dead'){d.dug=1;d.g=Math.max(0,d.g-.15);cntUp('catDug')}gdSync();save();say(_t('Ojej! Rozkopał mi grządkę…','Oh no! He\'s dug up my bed…','哎呀！它把我的菜畦刨了……'),2.5)}return}
+  if(!catHere()||anim)return;GDIG.t-=dt;if(GDIG.t>0)return;GDIG.t=rand(35,60);
+  const ok=G.beds.map((d,i)=>i).filter(i=>{const d=G.beds[i];return d.p&&d.p!=='dead'&&!d.dug});if(!ok.length)return;const i=ok[Math.random()*ok.length|0];
+  GDIG.on={i,t:6};C.state='watch';sfx('mrrp');toast(_t('🐾 Mruczek kopie w grządce! Pogroź mu laską — klawisz G!','🐾 Mruczek is digging in the bed! Shake the cane at him — key G!','🐾 米鲁切克在刨菜畦！用拐杖吓唬它 — 按G键！'),4)}
+function gdThreaten(){if(view!=='garden'||!GDIG.on)return false;GDIG.on=null;C.state='follow';P.swing=1;sfx('hiss');cntUp('catShoo');
+  say(_t('Mruczek! Won z grządki! Grządki są dla marchewek!','Mruczek! Off the bed! Beds are for carrots!','米鲁切克！离开菜畦！菜畦是种胡萝卜的！'),2.6);float(_t('MIAU?!','MEOW?!','喵？！'),C.x,.8,C.z,'#ffffff',20);return true}
+{const _aq=aqThreaten;aqThreaten=function(){return gdThreaten()||_aq.apply(this,arguments)}}
+// back door in the hallway
+door(HL,-5,0,Math.PI/2,_t('Ogródek','Garden','小菜园'),'#5a9a3a');HL.spawn.garden=[-4.2,0,-Math.PI/2];
+/* ---------- 2. LISTY I PACZKI (skrzynka przed domem) ---------- */
+const MB=new THREE.Group();MB.position.set(10.5,0,-3.35);ST.g.add(MB);cyl(MB,.06,.06,1.05,'#5a5a62',0,0,0,8);box(MB,.55,.42,.36,'#d8302a',0,1.02,0);
+{const t=cyl(MB,.18,.18,.55,'#d8302a',0,1.44,0,12);t.rotation.z=Math.PI/2;t.scale.set(1,1,1)}plane(MB,.3,.12,mat('#1a1a1a'),0,1.2,.185);
+MB.flag=new THREE.Group();MB.flag.position.set(.3,1.2,0);MB.add(MB.flag);boxC(MB.flag,.03,.4,.03,'#5a5a62',0,.2,0);boxC(MB.flag,.02,.14,.2,'#ffd84a',0,.34,.1);
+sign(MB,'WYSPOWA',.5,.12,'#ffffff','#1a1a1a',0,.8,.2);ST.circs.push({x:10.5,z:-3.35,r:.35});
+const MAIL={
+ kasia:[
+  {t:_t('Mamo! Kupiłam świecące wrotki i jeżdżę nimi do pracy. Szef mówi, że jestem jak latarnia morska. Jak tam Mruczek? Całuję, Kasia Wyspowa','Mum! I bought light-up roller skates and I ride them to work. My boss says I look like a lighthouse. How is Mruczek? Love, Kasia Wyspowa','妈！我买了会发光的轮滑鞋，穿着它去上班。老板说我像座灯塔。米鲁切克怎么样？爱你的，卡霞·维斯波娃'),
+   r:[_t('Mruczek rośnie jak na drożdżach!','Mruczek is growing like a weed!','米鲁切克长得飞快！'),_t('Uważaj na zakrętach, córeczko!','Careful on the corners, sweetheart!','转弯时小心点，宝贝女儿！'),_t('Pożycz mi je na niedzielę!','Lend them to me for Sunday!','星期天借我穿穿！')]},
+  {t:_t('Mamo, ugotowałam rosół według twojego przepisu… ale wyszedł fioletowy. Czy to przez buraki? Tymek mówi, że to zupa czarodziejów. Kasia','Mum, I made chicken soup from your recipe… but it came out purple. Is it the beetroot? Tymek says it is wizard soup. Kasia','妈，我照你的食谱煮了鸡汤……结果是紫色的。是因为甜菜吗？蒂梅克说这是巫师汤。卡霞'),
+   r:[_t('Buraki do rosołu? Ojej, córeczko!','Beetroot in chicken soup? Oh my, sweetheart!','鸡汤里放甜菜？天哪，宝贝！'),_t('Zupa czarodziejów to też zupa!','Wizard soup is still soup!','巫师汤也是汤嘛！'),_t('Przyjdę i ugotujemy razem.','I\'ll come over and we\'ll cook together.','我过去，我们一起做。')]},
+  {t:_t('Mamo, w niedzielę mam koncert z moim zespołem w piwnicy u sąsiada. Gram na tamburynie! Przyjdziesz? Załączam bilet (narysowany długopisem). Kasia Wyspowa','Mum, on Sunday I have a gig with my band in the neighbour\'s basement. I play the tambourine! Will you come? Ticket attached (drawn in biro). Kasia Wyspowa','妈，星期天我和乐队在邻居家地下室演出。我打铃鼓！你来吗？附上门票（圆珠笔画的）。卡霞·维斯波娃'),
+   r:[_t('Będę w pierwszym rzędzie!','I\'ll be in the front row!','我会坐第一排！'),_t('Wezmę zatyczki do uszu…','I\'ll bring earplugs…','我会带耳塞……'),_t('Zabiorę Henryka i Mruczka!','I\'ll bring Henryk and Mruczek!','我带上亨里克和米鲁切克！')]},
+  {t:_t('Mamo, Tymek pyta, czy babcia Wyspowa naprawdę pokonała szefa gangu torebką. Powiedziałam, że tak, bo z tobą wszystko jest możliwe. Kasia','Mum, Tymek is asking whether Grandma Wyspowa really defeated a gang boss with her handbag. I said yes, because with you anything is possible. Kasia','妈，蒂梅克问维斯波娃奶奶是不是真的用手提包打败了帮派老大。我说是的，因为有你什么都可能。卡霞'),
+   r:[_t('Prawda! I to dwa razy!','True! And twice!','是真的！还两次呢！'),_t('Torebka to najlepsza broń.','A handbag is the best weapon.','手提包是最好的武器。'),_t('Powiedz mu, że babcia jest skromna.','Tell him Grandma is modest.','告诉他奶奶很谦虚。')]},
+  {t:_t('Mamo, przesyłam 15 zł na kocie smakołyki. Nie kłóć się! Kocham cię najbardziej na świecie. Kasia Wyspowa','Mum, I\'m sending 15 zł for cat treats. Don\'t argue! I love you more than anything. Kasia Wyspowa','妈，寄给你15兹罗提买猫零食。别推辞！我最爱你了。卡霞·维斯波娃'),money:15,
+   r:[_t('Dziękuję, kochanie!','Thank you, darling!','谢谢你，亲爱的！'),_t('Nie trzeba było… ale dziękuję!','You shouldn\'t have… but thank you!','不用啦……不过谢谢！'),_t('Mruczek mówi: miau dziękuję!','Mruczek says: meow thank you!','米鲁切克说：喵，谢谢！')]},
+  {t:_t('Mamo, czy pamiętasz, jak w dzieciństwie zbierałyśmy truskawki w ogródku? Posadź w tym roku trochę dla Tymka, proszę! Kasia','Mum, do you remember picking strawberries in the garden when I was little? Please plant some this year for Tymek! Kasia','妈，还记得我小时候我们在小菜园摘草莓吗？今年给蒂梅克种一些吧！卡霞'),seeds:'straw',
+   r:[_t('Już mam nasiona!','I already have the seeds!','我已经有种子了！'),_t('Pamiętam, zjadałaś połowę!','I remember, you ate half of them!','记得，你吃掉了一半！'),_t('Posadzę cały rząd!','I\'ll plant a whole row!','我种一整排！')]}],
+ tymek:[
+  {t:_t('Pozdrowienia z Zakopanego! Widziałem kozicę i zjadłem oscypka większego niż moja głowa. Babciu, tu są góry wyższe niż nasz blok! Tymek Wyspowy','Greetings from Zakopane! I saw a chamois and ate a smoked cheese bigger than my head. Grandma, the mountains here are taller than our block of flats! Tymek Wyspowy','来自扎科帕内的问候！我看见了岩羚羊，还吃了比我头还大的烟熏奶酪。奶奶，这里的山比我们的公寓楼还高！蒂梅克·维斯波维'),pic:'⛰️🐐',
+   r:[_t('Przywieź mi oscypka!','Bring me some smoked cheese!','给我带块烟熏奶酪！'),_t('Ubieraj się ciepło, wnusiu!','Dress warmly, sweetie!','穿暖和点，孙子！'),_t('Narysuj mi tę kozicę!','Draw me that chamois!','给我画一只岩羚羊！')]},
+  {t:_t('Babciu! Na koloniach nad morzem złapałem kraba. Nazwałem go Mruczek Drugi. Pani wychowawczyni kazała go wypuścić. Buuu. Tymek','Grandma! At summer camp by the sea I caught a crab. I named him Mruczek the Second. The teacher made me let him go. Boo hoo. Tymek','奶奶！我在海边夏令营抓到一只螃蟹，给它取名叫米鲁切克二世。老师让我把它放了。呜呜。蒂梅克'),pic:'🦀🌊',
+   r:[_t('Krab wróci do swojej mamy!','The crab will go back to his mummy!','螃蟹会回到它妈妈身边的！'),_t('Mruczek Pierwszy jest zazdrosny.','Mruczek the First is jealous.','米鲁切克一世吃醋了。'),_t('Przyślij zdjęcie kraba!','Send a photo of the crab!','寄张螃蟹的照片来！')]},
+  {t:_t('Cześć babciu! Na obozie harcerskim nauczyłem się rozpalać ognisko jednym zapałkiem. Druh mówi, że mam talent. Mama mówi, że mam zakaz w domu. Tymek Wyspowy','Hi Grandma! At scout camp I learned to light a campfire with one match. The leader says I have talent. Mum says I\'m banned at home. Tymek Wyspowy','嗨奶奶！在童子军营地我学会了用一根火柴生篝火。队长说我有天赋。妈妈说在家里禁止。蒂梅克·维斯波维'),pic:'🔥⛺',
+   r:[_t('Brawo, harcerzu!','Well done, scout!','干得好，童子军！'),_t('Mama ma rację…','Mum is right…','妈妈说得对……'),_t('Upieczemy razem kiełbaski!','We\'ll roast sausages together!','我们一起烤香肠！')]},
+  {t:_t('Babciu, jestem na wycieczce w Krakowie. Smok Wawelski zieje ogniem co 5 minut! Kupiłem ci magnes na lodówkę. Tymek','Grandma, I\'m on a school trip to Kraków. The Wawel Dragon breathes fire every 5 minutes! I bought you a fridge magnet. Tymek','奶奶，我在克拉科夫旅行。瓦维尔龙每5分钟喷一次火！我给你买了冰箱贴。蒂梅克'),pic:'🐉🏰',
+   r:[_t('Powieszę go obok twoich rysunków!','I\'ll put it next to your drawings!','我把它贴在你的画旁边！'),_t('Nie podchodź za blisko smoka!','Don\'t get too close to the dragon!','别离龙太近！'),_t('Smok czy Zbych Skuter — kto groźniejszy?','The dragon or Zbych the Scooter — who\'s scarier?','龙和摩托兹比赫，谁更可怕？')]},
+  {t:_t('Babciu! Na koloniach mamy konkurs talentów. Zrobiłem „SIX SEVEN” i wygrałem! Pani mówi, że nikt tego nie rozumie, ale wszyscy klaskali. Tymek Wyspowy','Grandma! At camp we have a talent show. I did „SIX SEVEN” and won! The teacher says nobody understands it, but everyone clapped. Tymek Wyspowy','奶奶！夏令营有才艺比赛。我表演了“SIX SEVEN”，赢了！老师说没人看得懂，但大家都鼓掌了。蒂梅克·维斯波维'),pic:'🏆🤷',
+   r:[_t('SIX… SEVEN! Jestem dumna!','SIX… SEVEN! I\'m proud!','SIX… SEVEN！我很骄傲！'),_t('Ja też nic nie rozumiem, ale brawo!','I don\'t understand it either, but bravo!','我也看不懂，但是棒！'),_t('Nauczysz mnie?','Will you teach me?','你教我好吗？')]},
+  {t:_t('Babciu, w lesie na obozie widziałem wiewiórkę, która ukradła druhowi kanapkę! Myślisz, że to kuzynka wiewiórek z naszego parku? Tymek','Grandma, in the forest at camp I saw a squirrel steal the leader\'s sandwich! Do you think she\'s a cousin of the squirrels in our park? Tymek','奶奶，我在营地的森林里看见一只松鼠偷了队长的三明治！你觉得它是我们公园松鼠的表亲吗？蒂梅克'),pic:'🐿️🥪',
+   r:[_t('Na pewno! Rodzinny talent.','Definitely! A family talent.','肯定是！家族天赋。'),_t('Nakarmię nasze wiewiórki za ciebie.','I\'ll feed our squirrels for you.','我替你喂我们的松鼠。'),_t('Pilnuj swojej kanapki!','Guard your sandwich!','看好你的三明治！')]}],
+ bill:[
+  {k:'power',e:'💡',n:_t('Rachunek za prąd','Electricity bill','电费账单'),p:12},{k:'water',e:'🚰',n:_t('Rachunek za wodę','Water bill','水费账单'),p:8},{k:'gas',e:'🔥',n:_t('Rachunek za gaz','Gas bill','燃气账单'),p:10}],
+ parcel:[
+  {k:'treat',e:'🐟',t:_t('Paczka od Kasi: 3 puszki kocich smakołyków!','A parcel from Kasia: 3 tins of cat treats!','卡霞寄来的包裹：3罐猫零食！')},
+  {k:'seeds',e:'🌱',t:_t('Paczka z centrum ogrodniczego: 4 torebki nasion na próbę!','A parcel from the garden centre: 4 sample seed packets!','园艺中心的包裹：4包试用种子！')},
+  {k:'yarn',e:'🧶',t:_t('Paczka od pani Krysi z klubu seniora: 3 motki włóczki!','A parcel from Mrs Krysia at the senior club: 3 balls of yarn!','老年俱乐部克丽霞太太的包裹：3团毛线！')},
+  {k:'candy',e:'🍬',t:_t('Paczka od Tymka: cukierki „dla babci, nie dla Mruczka”!','A parcel from Tymek: sweets „for Grandma, not for Mruczek”!','蒂梅克的包裹：糖果，“给奶奶的，不是给米鲁切克的”！')},
+  {k:'money',e:'💌',t:_t('Paczka od Billa z Alei Milionerów: złota koperta z 20 zł „na nasiona”!','A parcel from Bill on Millionaires\' Avenue: a golden envelope with 20 zł „for seeds”!','百万富翁大道的比尔寄来的包裹：金色信封里装着20兹罗提，“买种子用”！')},
+  {k:'kitten',e:'📦',t:_t('Tajemnicza paczka z dziurkami… coś w niej mruczy!','A mysterious parcel with holes in it… something inside is purring!','一个带小孔的神秘包裹……里面有东西在打呼噜！')}]};
+function mailNew(){exS();const q=S.mail,id=Date.now()+Math.random(),r=Math.random();let L;
+  if(!S.camera&&!q.some(m=>m.type==='camera'))L={type:'camera'};
+  else if(S.day%4===0&&!q.some(m=>m.type==='bill'&&!m.done))L={type:'bill',k:Math.random()*3|0};
+  else if(r<.38)L={type:'kasia',k:Math.random()*MAIL.kasia.length|0};
+  else if(r<.68)L={type:'tymek',k:Math.random()*MAIL.tymek.length|0};
+  else{let k=Math.random()*(MAIL.parcel.length-1)|0;if(S.hasCat&&catCount()<5&&nextCat()&&!S.pkKit&&Math.random()<.25)k=MAIL.parcel.length-1;L={type:'parcel',k}}
+  q.push(Object.assign({id,day:S.day,read:0,done:0},L));if(q.length>8)q.splice(0,q.length-8)}
+const mailUnread=()=>(S.mail||[]).filter(m=>!m.done).length;
+function mailTitle(m){if(m.type==='camera')return _t('📦 Paczka od Tymka (z kokardą!)','📦 A parcel from Tymek (with a bow!)','📦 蒂梅克寄来的包裹（系着蝴蝶结！）');
+  if(m.type==='kasia')return _t('✉️ List od Kasi','✉️ A letter from Kasia','✉️ 卡霞的来信');if(m.type==='tymek')return _t('🏞️ Pocztówka od Tymka','🏞️ A postcard from Tymek','🏞️ 蒂梅克的明信片');
+  if(m.type==='bill'){const b=MAIL.bill[m.k];return `${b.e} ${b.n} — ${b.p+(m.late||0)} zł${m.late?L3(' (upomnienie!)',' (reminder!)','（催缴！）'):''}`}
+  return _t('📦 Paczka','📦 A parcel','📦 包裹')}
+function mailOpen(){exS();const q=S.mail.filter(m=>!m.done);
+  openChoice(L3(`📮 Skrzynka Wyspowych — nowe: ${q.length}`,`📮 The Wyspowy mailbox — new: ${q.length}`,`📮 维斯波维家的信箱 — 新邮件：${q.length}`),q.length?_t('Listonosz pan Czesio był rano. Co otwieramy?','Mr Czesio the postman came this morning. What shall we open?','邮递员切西奥先生早上来过。打开哪个？'):_t('Pusto. Listonosz przyjdzie jutro rano!','Empty. The postman will come tomorrow morning!','空的。邮递员明天早上来！'),
+    q.map(m=>({label:mailTitle(m),desc:L3(`dzień ${m.day}`,`day ${m.day}`,`第${m.day}天`),act:()=>setTimeout(()=>mailRead(m),60)})).concat([{label:L3(`📂 Stare listy (${S.mailArc.length})`,`📂 Old letters (${S.mailArc.length})`,`📂 旧信件（${S.mailArc.length}）`),desc:_t('Pudełko po butach z korespondencją','A shoebox full of correspondence','装满信件的鞋盒'),disabled:!S.mailArc.length,act:()=>setTimeout(mailArchive,60)}]));
+  $('pClose').textContent=_t('Zamknij skrzynkę','Close the mailbox','关上信箱')}
+function mailDone(m,line){m.done=1;S.mailArc.unshift({type:m.type,k:m.k,day:m.day,line});if(S.mailArc.length>30)S.mailArc.length=30;S.mail=S.mail.filter(x=>x!==m);hud();save()}
+function mailRead(m){m.read=1;
+  if(m.type==='camera')return openChoice(mailTitle(m),_t('„Babciu! Kupiłem ci aparat ze swojego kieszonkowego. Rób dużo zdjęć Mruczkowi, dziadkowi i wszystkim! Będziemy mieć album rodzinny Wyspowych. Tymek” W środku: aparat i album ze skóry.','„Grandma! I bought you a camera with my pocket money. Take lots of photos of Mruczek, Grandpa and everyone! We\'ll have a Wyspowy family album. Tymek” Inside: a camera and a leather album.','“奶奶！我用零花钱给你买了相机。多给米鲁切克、爷爷和大家拍照！我们要有一本维斯波维家庭相册。蒂梅克”里面有：一台相机和一本皮面相册。'),
+    [{label:_t('📸 Dziękuję, wnusiu! Biorę aparat','📸 Thank you, sweetie! I\'ll take the camera','📸 谢谢孙子！我收下相机'),desc:_t('Zdjęcie robisz klawiszem V. Album leży na komodzie w korytarzu.','Take a photo with the V key. The album is on the cabinet in the hallway.','按V键拍照。相册放在走廊的柜子上。'),act:()=>{S.camera=1;mailDone(m,_t('Aparat od Tymka','A camera from Tymek','蒂梅克送的相机'));sfx('camera');toast(_t('📸 Masz aparat! Naciśnij V, aby zrobić zdjęcie. Album: komoda w korytarzu.','📸 You have a camera! Press V to take a photo. Album: the cabinet in the hallway.','📸 你有相机了！按V拍照。相册：走廊的柜子。'),5)}}]);
+  if(m.type==='kasia'||m.type==='tymek'){const L=MAIL[m.type][m.k];
+    return openChoice(mailTitle(m)+(L.pic?' '+L.pic:''),L.t,L.r.map(r=>({label:'✍️ '+r,desc:_t('Odpisz i wrzuć list do skrzynki','Reply and post the letter','回信并投进信箱'),act:()=>{cntUp('replies');up('ghappy',8);if(L.money){S.money+=L.money;hud()}if(L.seeds){exS().seeds[L.seeds]=(exS().seeds[L.seeds]||0)+3}
+      mailDone(m,r);sfx('stamp');toast(L3(`✉️ Odpowiedź wysłana: „${r}” · radość +8${L.money?` · +${L.money} zł`:''}${L.seeds?' · 🍓 nasiona ×3':''}`,`✉️ Reply sent: „${r}” · joy +8${L.money?` · +${L.money} zł`:''}${L.seeds?' · 🍓 seeds ×3':''}`,`✉️ 回信已寄出：“${r}” · 快乐 +8${L.money?` · +${L.money} 兹罗提`:''}${L.seeds?' · 🍓 种子 ×3':''}`),4)}})))}
+  if(m.type==='bill'){const b=MAIL.bill[m.k],cost=b.p+(m.late||0);
+    return openChoice(mailTitle(m),L3(`Zakład Energetyczny Bridgestone uprzejmie prosi Panią Alice Wyspową o zapłatę ${cost} zł. Termin: 3 dni.`,`The Bridgestone Utility Company kindly asks Mrs Alice Wyspowa to pay ${cost} zł. Due within 3 days.`,`布里奇斯通公用事业公司恳请爱丽丝·维斯波娃女士支付${cost}兹罗提。期限：3天。`),
+      [{label:L3(`💳 Zapłać ${cost} zł`,`💳 Pay ${cost} zł`,`💳 支付${cost}兹罗提`),desc:_t('Porządek musi być!','Order must be kept!','做事要有条理！'),disabled:S.money<cost,act:()=>{S.money-=cost;cntUp('billsPaid');sfx('chaching');mailDone(m,L3(`Zapłacono ${cost} zł`,`Paid ${cost} zł`,`已付${cost}兹罗提`));say(_t('Zapłacone. Światło nam nie zgaśnie!','Paid. The lights won\'t go out on us!','付清了。不会停电了！'),2.5)}},
+       {label:_t('⏳ Zapłacę później','⏳ I\'ll pay later','⏳ 以后再付'),desc:_t('Po 3 dniach przyjdzie upomnienie (+2 zł)','After 3 days a reminder will come (+2 zł)','3天后会收到催缴单（+2兹罗提）'),act:()=>say(_t('Najpierw kocie smakołyki, potem rachunki…','Cat treats first, bills later…','先买猫零食，再付账单……'),2.5)}])}
+  if(m.type==='parcel'){const p=MAIL.parcel[m.k];
+    return openChoice(`${p.e} ${mailTitle(m)}`,p.t,[{label:_t('🎁 Otwórz paczkę!','🎁 Open the parcel!','🎁 打开包裹！'),desc:_t('Nożyczki, taśma, szelest papieru…','Scissors, tape, rustling paper…','剪刀、胶带、纸张沙沙响……'),act:()=>{mailParcel(m,p)}}])}}
+function mailParcel(m,p){exS();cntUp('parcels');sfx('sparkle');let msg='';
+  if(p.k==='treat'){S.items.treat=(S.items.treat||0)+3;msg=_t('🐟 Smakołyki ×3','🐟 Treats ×3','🐟 零食 ×3')}
+  else if(p.k==='seeds'){const ks=Object.keys(PLANTS);for(let i=0;i<4;i++){const k=ks[Math.random()*ks.length|0];S.gd.seeds[k]=(S.gd.seeds[k]||0)+1}msg=_t('🌱 Nasiona ×4 (szopka w ogródku)','🌱 Seeds ×4 (garden shed)','🌱 种子 ×4（小菜园的棚子）')}
+  else if(p.k==='yarn'){S.yarn+=3;msg=_t('🧶 Włóczka ×3','🧶 Yarn ×3','🧶 毛线 ×3')}
+  else if(p.k==='candy'){const ks=Object.keys(CANDY);S.candy=S.candy||{};for(let i=0;i<3;i++){const k=ks[Math.random()*ks.length|0];S.candy[k]=(S.candy[k]||0)+1}msg=_t('🍬 Cukierki ×3','🍬 Sweets ×3','🍬 糖果 ×3')}
+  else if(p.k==='money'){S.money+=20;msg='💌 +20 zł'}
+  else if(p.k==='kitten'){const n=nextCat();if(S.hasCat&&n&&catCount()<5){S.pkKit=1;S.extra=S.extra||[];S.extra.push({name:n.name,acc:n.acc,col:n.col,happy:70,full:60,clean:80,health:95});xcModel(S.extra.length-1);cntUp('pkKit');hearts(P.x,1.2,P.z,10);
+      msg=L3(`📦🐱 W paczce był kotek! Witaj w rodzinie, ${n.name}! Kotów: ${catCount()}/5`,`📦🐱 There was a kitten in the parcel! Welcome to the family, ${n.name}! Cats: ${catCount()}/5`,`📦🐱 包裹里是一只小猫！欢迎加入家庭，${n.name}！猫咪：${catCount()}/5`)}
+    else{S.items.treat=(S.items.treat||0)+2;msg=_t('📦 W środku… mruczący budzik! I 2 smakołyki.','📦 Inside… a purring alarm clock! And 2 treats.','📦 里面是……一个会打呼噜的闹钟！还有2份零食。')}}
+  mailDone(m,msg);hud();toast(msg,5)}
+function mailArchive(){openChoice(_t('📂 Stare listy w pudełku po butach','📂 Old letters in the shoebox','📂 鞋盒里的旧信'),_t('Najnowsze na górze.','Newest on top.','最新的在最上面。'),
+  S.mailArc.slice(0,12).map(a=>({label:(a.type==='kasia'?'✉️ ':a.type==='tymek'?'🏞️ ':a.type==='bill'?'💡 ':'📦 ')+L3(`dzień ${a.day}`,`day ${a.day}`,`第${a.day}天`),desc:a.line||'',act:()=>{}})))}
+function mailDay(){exS();S.mail.forEach(m=>{if(m.type==='bill'&&!m.done&&S.day-m.day>=3&&!m.late){m.late=2;m.day=S.day}});mailNew();if(Math.random()<.35)mailNew()}
+{const s0=ST.spots;ST.spots=()=>{const n=mailUnread();return s0().concat([sp3(10.5,-2.6,n?L3(`📮 Skrzynka pocztowa — nowe: ${n}`,`📮 Mailbox — new: ${n}`,`📮 信箱 — 新邮件：${n}`):_t('📮 Skrzynka pocztowa','📮 Mailbox','📮 信箱'),mailOpen,1.1)])}}
+function mailTick(){if(view==='street')MB.flag.rotation.x=mailUnread()?0:-Math.PI/2}
+/* ---------- 3. ALBUM RODZINNY WYSPOWYCH (aparat: klawisz V) ---------- */
+const PHOTO={req:false,flash:0};
+{const b=new THREE.Group();b.position.set(-.48,.8,1.76);HL.g.add(b);box(b,.5,.08,.36,'#7a3a2a',0,0,0);box(b,.46,.012,.32,'#f4ead2',0,.08,0);sph(b,.03,'#e3c26a',.2,.05,.18,6)}
+function photoTake(){if(!S.camera||mode!=='play'||anim||paused||!$('panel').hidden||PHOTO.req)return false;PHOTO.req=true;return true}
+function photoSubjects(){const out=[],v=new THREE.Vector3(),cp=camera.position;
+  const seen=(obj,dy=.3)=>{if(!obj||!obj.visible||!obj.parent)return false;obj.getWorldPosition(v);v.y+=dy;const d=v.distanceTo(cp);if(d>16)return false;v.project(camera);return v.z<1&&Math.abs(v.x)<.92&&Math.abs(v.y)<.92};
+  catsHereList().forEach(k=>{const m=k.o===S.cat?cat:XC[(S.extra||[]).indexOf(k.o)];if(m&&seen(m.g,.25))out.push({k:'cat',n:k.o===S.cat?'Mruczek':k.o.name})});
+  if(dogHere()&&seen(DG.g,.35))out.push({k:'dog',n:'Kostka'});if(gpHere()&&seen(GP.g,1.2))out.push({k:'gp'});
+  if(view==='park'&&S.kitten&&kit.g.visible&&seen(kit.g,.2))out.push({k:'kit'});
+  if(view==='park'&&SQW.list.some(s=>seen(s.g,.2)))out.push({k:'sq'});
+  return out}
+function photoCap(e){const nm=e.subj.map(s=>s.k==='cat'||s.k==='dog'?s.n:s.k==='gp'?_t('dziadek Henryk','Grandpa Henryk','亨里克爷爷'):s.k==='kit'?_t('kotek-przybłęda','a stray kitten','流浪小猫'):_t('wiewiórki','squirrels','松鼠'));
+  const who=nm.length?nm.join(', '):_t('widoczek','a nice view','风景'),pl=SC[e.place]?SC[e.place].name:'';return `${who} · ${pl}`}
+function photoGrab(){PHOTO.req=false;const src=renderer.domElement,W=320,H=200,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const sw=src.width,sh=src.height,k=Math.max(W/sw,H/sh),dw=sw*k,dh=sh*k;x.drawImage(src,(W-dw)/2,(H-dh)/2,dw,dh);
+  const subj=photoSubjects(),e={id:Date.now(),img:cv.toDataURL('image/jpeg',.72),day:S.day,place:view,subj};exS();S.photos.push(e);if(S.photos.length>30)S.photos.shift();
+  cntUp('photos');S.photoPlaces[view]=1;S.cnt.photoPlaces=Object.keys(S.photoPlaces).length;
+  const cats0=subj.filter(s=>s.k==='cat').length;if(cats0>=2&&cats0>=catCount())S.cnt.allCatsPhoto=1;
+  if(subj.some(s=>s.k==='gp')&&subj.some(s=>s.k==='cat'&&s.n==='Mruczek')&&subj.some(s=>s.k==='dog'))S.cnt.famPhoto=1;
+  PHOTO.flash=1;sfx('camera');toast('📸 '+photoCap(e),3);try{save()}catch(err){S.photos.shift();toast(_t('Album pełny — usuń kilka zdjęć.','The album is full — delete a few photos.','相册满了 — 删掉几张照片吧。'),3)}}
+function albumOpen(){exS();const st=$('stage'),ov=document.createElement('div');ov.style.cssText='position:absolute;inset:0;z-index:40;background:#3a2a22;background-image:radial-gradient(#4a3428 1px,transparent 1px);background-size:14px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px;box-sizing:border-box;overflow:auto;color:#fff';releaseLock();paused=true;
+  const list=S.photos.slice().reverse();
+  ov.innerHTML=`<div style="font-weight:900;font-size:clamp(14px,2vw,20px)">${_t('📸 Album rodzinny Wyspowych','📸 The Wyspowy family album','📸 维斯波维家庭相册')}</div><div style="font-size:12px;opacity:.75">${L3(`zdjęć: ${list.length}/30 · aparat: klawisz V`,`photos: ${list.length}/30 · camera: V key`,`照片：${list.length}/30 · 相机：V键`)}</div><div id="alG" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;width:100%;max-width:860px"></div><div id="alB"></div>`;st.appendChild(ov);
+  const G0=ov.querySelector('#alG');list.forEach((e,i)=>{const d=document.createElement('div');d.style.cssText=`background:#fffdf6;color:#3a2a22;padding:8px 8px 6px;box-shadow:0 3px 10px rgba(0,0,0,.45);transform:rotate(${((i*37)%7-3)*.6}deg);display:flex;flex-direction:column;gap:4px`;
+    d.innerHTML=`<img src="${e.img}" alt="" style="width:100%;display:block"><div style="font-family:'Gochi Hand',cursive;font-size:15px;line-height:1.1;min-height:2.2em">${photoCap(e)}</div><div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;opacity:.7"><span>${L3(`dzień ${e.day}`,`day ${e.day}`,`第${e.day}天`)}</span></div>`;
+    const del=document.createElement('button');del.type='button';del.textContent='🗑️';del.title=_t('Usuń zdjęcie','Delete photo','删除照片');del.style.cssText='border:0;background:none;cursor:pointer;font-size:13px';del.onclick=ev=>{ev.stopPropagation();S.photos=S.photos.filter(q=>q.id!==e.id);save();ov.remove();albumOpen()};d.lastChild.appendChild(del);G0.appendChild(d)});
+  if(!list.length)G0.innerHTML=`<div style="opacity:.75;grid-column:1/-1;text-align:center">${S.camera?_t('Pusto… naciśnij V, żeby zrobić pierwsze zdjęcie!','Empty… press V to take your first photo!','空的……按V拍第一张照片！'):_t('Pusto. Tymek obiecał przysłać aparat — zajrzyj do skrzynki pocztowej przed domem.','Empty. Tymek promised to send a camera — check the mailbox in front of the house.','空的。蒂梅克答应寄相机 — 看看屋前的信箱。')}</div>`;
+  const cl=document.createElement('button');cl.type='button';cl.textContent=_t('Zamknij album','Close the album','合上相册');cl.style.cssText='font:inherit;font-weight:900;border:0;border-radius:10px;padding:8px 18px;cursor:pointer;background:#ffd84a;color:#1a1a1a';cl.onclick=e=>{e.stopPropagation();ov.remove();paused=false};ov.querySelector('#alB').appendChild(cl);DRW_BOOK=ov}
+addEventListener('keydown',e=>{if(e.code!=='KeyV'||e.repeat)return;const tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;if(mode!=='play'||!startEl.hidden)return;
+  if(!S.camera){if(panelEl.hidden)toast(_t('Nie mam jeszcze aparatu… Może Tymek coś przyśle pocztą?','I don\'t have a camera yet… Maybe Tymek will send something by post?','我还没有相机……也许蒂梅克会寄点什么来？'),3);return}
+  if(photoTake())e.preventDefault()});
+function photoFlashDraw(){if(PHOTO.flash>0){c.fillStyle=`rgba(255,255,255,${PHOTO.flash})`;c.fillRect(0,0,960,540);PHOTO.flash=Math.max(0,PHOTO.flash-.08)}}
+{const s0=HL.spots;HL.spots=()=>s0().concat([sp3(-4.5,0,_t('🌱 Tylne drzwi — do ogródka','🌱 Back door — to the garden','🌱 后门 — 去小菜园'),()=>go('garden','hall'),1.2),sp3(-.2,1.3,_t('📸 Album rodzinny Wyspowych','📸 The Wyspowy family album','📸 维斯波维家庭相册'),albumOpen,1.1)])}
+/* ---------- 4. KLUB SENIORA „JESIENNE RÓŻE” — kółko robótek, sweterki dla kotów, plotki ---------- */
+const CLB=shopRoom('club',10,8,['stripes','#f6e6dc','#eed6c8'],['wood','#b8865a','#a8764a'],'lane1',_t('Ulica Lipowa','Linden Street','椴树街'),'#b0587a',_t('KLUB SENIORA „JESIENNE RÓŻE”','„AUTUMN ROSES” SENIOR CLUB','“秋玫瑰”老年俱乐部'),'#b0587a','#ffffff');
+LA.spawn.club=[14.5,2.3,0];
+{const g=CLB.g;cyl(g,1.2,1.2,.06,'#f4f0e8',0,.72,-.8,24);cyl(g,.12,.18,.72,'#7a5232',0,0,-.8,10);
+  [['#e8306a',-.5,-.6],['#3a7ad0',.35,-1.1],['#ffd84a',.6,-.5],['#5ccf7a',-.2,-1.25]].forEach(([c0,x,z])=>{sph(g,.11,c0,x,.88,z,10)});
+  [[-.75,-1.2],[.8,-.95]].forEach(([x,z])=>{cyl(g,.07,.06,.1,'#ffffff',x,.78,z,10);cyl(g,.06,.06,.01,'#8a4a2a',x,.88,z,10)});
+  [[-3.1,.4,'#c05a7a'],[3.1,.4,'#6a8ac0'],[0,-3.3,'#8ac06a']].forEach(([x,z,c0])=>{box(g,.9,.45,.8,c0,x,0,z);box(g,.9,.6,.16,c0,x,.45,z+(z>0?.32:-.32));CLB.cols.push({x1:x-.5,x2:x+.5,z1:z-.45,z2:z+.45})});
+  box(g,1.4,.9,.5,'#8a5a3a',-4.1,0,1.8);for(let i=0;i<6;i++)sph(g,.13,['#e8306a','#3a7ad0','#ffd84a','#5ccf7a','#a060d0','#ff8a1a'][i],-4.5+(i%3)*.35,1.02,1.7+(i>2?.2:0),8);
+  sign(g,_t('KOSZ WŁÓCZKI','YARN BASKET','毛线篮'),1.3,.28,'#8a5a3a','#fff4e0',-4.1,1.45,2.06,Math.PI);
+  picture(g,3,1.7,-3.97,0,1.4,1,(w,h)=>{R(0,0,w,h,'#fff4e8');txt('🌹',w/2,h*.42,60,'#c0304a','center',900);txt(_t('Jesienne Róże','Autumn Roses','秋玫瑰'),w/2,h*.82,22,'#7a2a3a','center',800,FB)});
+  CLB.cols.push({x1:-1.3,x2:1.3,z1:-2.1,z2:.5},{x1:-4.8,x2:-3.4,z1:1.5,z2:2.1});
+  const l2=new THREE.PointLight('#ffe8c8',.5,10);l2.position.set(0,2.4,-1);g.add(l2)}
+CLB.npcs=[{id:'krysia',name:_t('Pani Krysia','Mrs Krysia','克丽霞太太'),desc:_t('przewodnicząca kółka, wie wszystko o wszystkich','head of the knitting circle, knows everything about everyone','编织小组组长，什么都知道'),s:.92,old:1,glasses:1,skirt:'#8a3a5a',shirt:'#c05a7a',pants:'#5a3a4a',skin:'#f1c7a6',hair:'#d8d8e0',hairType:'perm',x1:-2.2,x2:-2.2,z:.1,v:0,home:[1,-.4],
+   topics:[{q:_t('Alice, kochana! Robisz już sweterek dla Mruczka? Ja zrobiłam mojemu kanarkowi szaliczek.','Alice, darling! Are you knitting a jumper for Mruczek yet? I made my canary a little scarf.','爱丽丝，亲爱的！你开始给米鲁切克织毛衣了吗？我给我的金丝雀织了条小围巾。'),a:[[_t('Kanarek w szaliczku?','A canary in a scarf?','戴围巾的金丝雀？'),_t('Zimą w domu przeciągi, moja droga!','There are draughts at home in winter, my dear!','冬天家里有穿堂风，亲爱的！')],[_t('Zaraz zaczynam!','I\'m about to start!','我马上就开始！'),_t('Tylko pilnuj oczek, bo uciekają jak koty!','Just watch the stitches, they run off like cats!','注意针脚，它们会像猫一样溜走！')]]}]},
+  {id:'danusia',name:_t('Pani Danusia','Mrs Danusia','达努霞太太'),desc:_t('przepowiada pogodę z kolana','forecasts the weather with her knee','用膝盖预测天气'),s:.9,old:1,skirt:'#3a5a8a',shirt:'#6a8ac0',pants:'#3a3a5a',skin:'#f0caa8',hair:'#c8c8d0',hairType:'short',x1:2.2,x2:2.2,z:.1,v:0,home:[-1,-.4],
+   topics:[{q:_t('Moje kolano wie lepiej niż radio, Alice. Nigdy się nie myli!','My knee knows better than the radio, Alice. It\'s never wrong!','爱丽丝，我的膝盖比收音机还准。从来不会错！'),a:[[_t('A co mówi na jutro?','And what does it say about tomorrow?','那它说明天怎样？'),_t('Usiądź przy herbatce, to ci powiem!','Sit down for tea and I\'ll tell you!','坐下喝杯茶我就告诉你！')],[_t('Moje biodro też coś wie.','My hip knows a thing or two as well.','我的髋关节也知道点什么。'),_t('Hihi, założymy stację meteo!','Hehe, we\'ll open a weather station!','嘻嘻，我们开个气象站吧！')]]}]},
+  {id:'gienia',name:_t('Pani Gienia','Mrs Gienia','吉妮娅太太'),desc:_t('sprzedaje włóczkę z własnych owiec','sells yarn from her own sheep','卖自家羊毛织的毛线'),s:.94,old:1,glasses:1,skirt:'#4a7a3a',shirt:'#8ac06a',pants:'#3a4a3a',skin:'#e8c4a6',hair:'#e8e8ee',hairType:'perm',x1:0,x2:0,z:-2.2,v:0,home:[0,1],
+   topics:[{q:_t('Włóczka od moich owieczek: Beci, Celinki i Zdzisia. Zdzisio to baran, ale ma najmiększą wełnę.','Yarn from my sheep: Becia, Celinka and Zdzisio. Zdzisio is a ram, but he has the softest wool.','毛线来自我的羊：贝霞、采琳卡和兹季肖。兹季肖是只公羊，但毛最软。'),a:[[_t('Poproszę od Zdzisia!','Zdzisio\'s, please!','请给我兹季肖的！'),_t('Dobry wybór! Koty go uwielbiają.','Good choice! Cats adore it.','好选择！猫咪最喜欢了。')],[_t('Ile kosztuje motek?','How much is a ball?','一团多少钱？'),_t('3 zł, dla ciebie po sąsiedzku.','3 zł, a neighbourly price for you.','3兹罗提，给你邻居价。')]]}]}];
+CLB.npcs=CLB.npcs.map(d=>{const n=Object.assign({x:(d.x1+d.x2)/2,dir:1,wait:rand(0,2),walk:0,ti:-1,lastFace:d.home||[1,0]},d);n.o=makePerson(n);CLB.g.add(n.o.g);return n});
+const SWEATERS=[{k:'stripes',c1:'#e8306a',c2:'#ffe0ec',n:_t('Malinowe paski','Raspberry stripes','覆盆子条纹')},{k:'dots',c1:'#3a7ad0',c2:'#ffffff',n:_t('Niebieskie kropki','Blue polka dots','蓝色圆点')},
+  {k:'checker',c1:'#2f7a4a',c2:'#f4e8c8',n:_t('Leśna kratka','Forest check','森林格纹')},{k:'stripes',c1:'#ffb020',c2:'#8a4a1a',n:_t('Miodowe paski','Honey stripes','蜂蜜条纹')},{k:'dots',c1:'#a060d0',c2:'#ffd84a',n:_t('Fioletowe gwiazdki','Purple stars','紫色星星')}];
+const KSPOTS=[{x:40,z:-4.3,n:_t('pod ławką przy alejce','under the bench by the path','在小路边的长椅下')},{x:23.4,z:-8.6,n:_t('przy drzewie wiewiórek','by the squirrel tree','在松鼠树旁')},{x:53,z:-5.4,n:_t('w trzcinach przy stawie','in the reeds by the pond','在池塘边的芦苇里')},{x:16,z:7,n:_t('pod lipą przy bramie','under the linden by the gate','在大门边的椴树下')}];
+const GOSSIP=[_t('Pani Krysia: Słyszałaś? Bill z Alei Milionerów kupił sobie drugi helikopter. Do pierwszego!','Mrs Krysia: Did you hear? Bill from Millionaires\' Avenue bought a second helicopter. For the first one!','克丽霞太太：你听说了吗？百万富翁大道的比尔又买了一架直升机。给第一架作伴！'),
+  _t('Pani Danusia: Pan Henryk znowu płakał na filmie o pingwinach. Taki wrażliwy!','Mrs Danusia: Mr Henryk cried at the penguin film again. So sensitive!','达努霞太太：亨里克先生又看企鹅电影哭了。真多愁善感！'),
+  _t('Pani Gienia: Mój baran Zdzisio uciekł na farmę „Pod Lipą” i zjadł kurom całe ziarno. Wstyd!','Mrs Gienia: My ram Zdzisio ran off to the „Linden Tree” farm and ate all the hens\' grain. Shameful!','吉妮娅太太：我的公羊兹季肖跑到“椴树”农场，把母鸡的谷子全吃了。丢人！'),
+  _t('Pani Krysia: Podobno duch Zbycha Skutera straszy w Halloween. Ja tam się nie boję — mam druty!','Mrs Krysia: They say Zbych the Scooter\'s ghost haunts on Halloween. I\'m not scared — I have knitting needles!','克丽霞太太：听说摩托兹比赫的鬼魂会在万圣节闹鬼。我才不怕呢 — 我有毛衣针！'),
+  _t('Pani Danusia: Kasia znowu jechała na wrotkach przez rynek. Gołębie do dziś się nie pozbierały.','Mrs Danusia: Kasia rolled across the market square on skates again. The pigeons still haven\'t recovered.','达努霞太太：卡霞又穿着轮滑鞋穿过集市广场。鸽子到现在还没缓过神来。'),
+  _t('Pani Gienia: Ślimaki najbardziej lubią deszcz. Po ulewie leć od razu do ogródka!','Mrs Gienia: Snails love the rain most of all. After a downpour, rush straight to the garden!','吉妮娅太太：蜗牛最爱下雨。大雨过后马上去小菜园！'),
+  _t('Pani Krysia: W śniegu widać kocie łapki. Idź po śladach, to znajdziesz każdego przybłędę!','Mrs Krysia: You can see cat paw prints in the snow. Follow the tracks and you\'ll find any stray!','克丽霞太太：雪地上能看到猫爪印。顺着脚印走，就能找到任何流浪猫！')];
+function clubGossip(){exS();if(S.gossD!==S.day){S.gossD=S.day;S.gossN=0}if(S.gossN>=3)return say(_t('Herbatka wypita, plotki wyczerpane. Jutro będą nowe!','The tea is drunk, the gossip is used up. There\'ll be more tomorrow!','茶喝完了，八卦也聊完了。明天还有新的！'),3);
+  activity('clubtea',4,{title:_t('Herbatka i plotki','Tea and gossip','喝茶聊八卦'),joy:8,mins:30,look:[0,.9,-.8],done:()=>{S.gossN++;cntUp('gossip');let line;
+    if(S.kitten&&S.kitSpot==null){S.kitSpot=Math.random()*KSPOTS.length|0;line=L3(`Pani Krysia: Alice, widziałam rano małego kotka w parku — chował się ${KSPOTS[S.kitSpot].n}! Idź tam szybko.`,`Mrs Krysia: Alice, this morning I saw a little kitten in the park — it was hiding ${KSPOTS[S.kitSpot].n}! Go there quickly.`,`克丽霞太太：爱丽丝，今早我在公园看见一只小猫 — 它躲${KSPOTS[S.kitSpot].n}！快去吧。`)}
+    else if(S.wNextD!==S.day){S.wNext=EXT.pw();S.wNextD=S.day;const w=WEATHER[S.wNext];line=L3(`Pani Danusia: Kolano mi mówi, że jutro będzie… ${w.e} ${w.n.toLowerCase()}! Zapamiętaj.`,`Mrs Danusia: My knee tells me that tomorrow will be… ${w.e} ${w.n.toLowerCase()}! Remember that.`,`达努霞太太：我的膝盖告诉我，明天会是……${w.e} ${w.n}！记住了。`)}
+    else line=GOSSIP[Math.random()*GOSSIP.length|0];
+    setTimeout(()=>{toast('☕ '+line,7);say(_t('No proszę! Kto by pomyślał…','Well I never! Who would have thought…','哎呀！谁能想到呢……'),2.5)},300)}})}
+function clubYarn(){exS();buyMenu(_t('🧺 Kosz włóczki pani Gieni','🧺 Mrs Gienia\'s yarn basket','🧺 吉妮娅太太的毛线篮'),_t('Motek włóczki od owieczek pani Gieni. Na sweterek potrzeba 2 motków.','A ball of yarn from Mrs Gienia\'s sheep. A jumper takes 2 balls.','吉妮娅太太的羊毛毛线。织一件毛衣需要2团。'),
+  [{e:'🧶',n:_t('Motek włóczki','Ball of yarn','一团毛线'),p:3,d:_t('miękka jak Zdzisio','soft as Zdzisio','像兹季肖一样软'),have:()=>S.yarn}],()=>{S.yarn++;save()},clubYarn)}
+function clubKnitMenu(){exS();const cs=[];if(S.hasCat)cs.push('Mruczek');(S.extra||[]).forEach(e=>cs.push(e.name));
+  if(!cs.length)return say(_t('Najpierw muszę mieć kota, żeby zrobić mu sweterek!','First I need a cat to knit a jumper for!','我得先有只猫才能给它织毛衣！'),3);
+  if(S.yarn<2)return say(L3(`Potrzebuję 2 motków włóczki (mam ${S.yarn}). Pani Gienia ma kosz przy oknie.`,`I need 2 balls of yarn (I have ${S.yarn}). Mrs Gienia has a basket by the window.`,`我需要2团毛线（我有${S.yarn}团）。吉妮娅太太在窗边有个篮子。`),3);
+  openChoice(_t('🧶 Kółko robótek — dla kogo sweterek?','🧶 Knitting circle — who is the jumper for?','🧶 编织小组 — 给谁织毛衣？'),_t('Sweterek grzeje jak kubraczek i wygląda o wiele lepiej. Kosztuje 2 motki włóczki.','A jumper keeps them warm like a jacket and looks much nicer. It takes 2 balls of yarn.','毛衣像小外套一样保暖，还好看得多。需要2团毛线。'),
+    cs.map(n=>({label:'🐱 '+n+(S.sweat[n]?' ✓':''),desc:S.sweat[n]?L3('ma już sweterek — zrobimy nowy','already has a jumper — we\'ll knit a new one','已经有毛衣了 — 再织一件新的'):_t('jeszcze bez sweterka','no jumper yet','还没有毛衣'),act:()=>setTimeout(()=>clubPattern(n),60)})))}
+function clubPattern(name){openChoice(L3(`🧶 Wzór sweterka dla: ${name}`,`🧶 Jumper pattern for: ${name}`,`🧶 给${name}的毛衣图案`),_t('Pani Krysia podsuwa katalog wzorów z 1974 roku.','Mrs Krysia passes you a pattern catalogue from 1974.','克丽霞太太递来一本1974年的花样目录。'),
+  SWEATERS.map((p,i)=>({label:'🧶 '+p.n,desc:_t('Dziergaj w rytm: wciskaj Spację, gdy igła jest w zielonym polu','Knit in rhythm: press Space when the needle is in the green zone','跟着节奏织：针在绿色区域时按空格'),act:()=>setTimeout(()=>knitGame(name,i),60)})))}
+function knitGame(name,pi){const pat=SWEATERS[pi],st=$('stage'),ov=document.createElement('div');ov.style.cssText='position:absolute;inset:0;z-index:40;background:rgba(58,30,44,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;font-weight:800';releaseLock();paused=true;
+  ov.innerHTML=`<div style="font-size:clamp(14px,2vw,20px)">${L3(`🧶 Sweterek „${pat.n}” dla: ${name}`,`🧶 „${pat.n}” jumper for: ${name}`,`🧶 给${name}的“${pat.n}”毛衣`)}</div><canvas id="knC" width="640" height="300" style="position:relative;width:min(92vw,640px);background:#fff4ec;border-radius:14px"></canvas><div style="font-size:13px;opacity:.85">${_t('Spacja / klik — oczko! · Esc — przerwij','Space / click — stitch! · Esc — stop','空格 / 点击 — 织一针！· Esc — 停止')}</div>`;st.appendChild(ov);
+  const cv=ov.querySelector('#knC'),x=cv.getContext('2d'),G={rows:0,need:14,miss:0,t:0,pos:0,dir:1,sp:1.1,zone:.2,done:0,fl:0,flc:'#5ccf7a'};S.yarn-=2;
+  const stitch=()=>{if(G.done)return;const ok=Math.abs(G.pos-.5)<G.zone/2;if(ok){G.rows++;G.sp+=.09;G.zone=Math.max(.08,G.zone-.008);G.fl=1;G.flc='#5ccf7a';sfx('click');if(G.rows>=G.need)fin(true)}else{G.miss++;G.fl=1;G.flc='#e8306a';sfx('fail');if(G.miss>=3)fin(false)}};
+  const fin=ok=>{G.done=ok?1:2;setTimeout(()=>{close();if(ok){S.sweat[name]={k:pat.k,c1:pat.c1,c2:pat.c2};S.catCoat=true;cntUp('sweaters');S.cnt.sweaterCats=Object.keys(S.sweat).length;up('ghappy',15);sfx('sparkle');
+      toast(L3(`🧶 Sweterek gotowy! ${name} ma nowy „${pat.n}”. Koty noszą sweterki zamiast kubraczków.`,`🧶 The jumper is ready! ${name} has a new „${pat.n}”. The cats wear jumpers instead of jackets.`,`🧶 毛衣织好了！${name}有了新的“${pat.n}”。猫咪们穿毛衣代替小外套。`),5);save()}
+    else{toast(_t('🧶 Oczka uciekły jak koty… Włóczka się splątała. Spróbuj jeszcze raz!','🧶 The stitches ran off like cats… The yarn got tangled. Try again!','🧶 针脚像猫一样溜走了……毛线缠住了。再试一次！'),4);save()}},900)};
+  const close=()=>{ov.remove();paused=false;removeEventListener('keydown',kd,true);KNIT.on=false};
+  const kd=e=>{e.stopImmediatePropagation();e.preventDefault();if(e.repeat)return;if(e.code==='Space'||e.code==='Enter'||e.code==='KeyE')stitch();if(e.code==='Escape'&&!G.done){S.yarn+=1;close()}};addEventListener('keydown',kd,true);KNIT.G=G;cv.addEventListener('pointerdown',e=>{e.preventDefault();stitch()});KNIT.on=true;
+  let last=performance.now();const fr=now=>{if(!ov.isConnected)return;const dt=Math.min(.05,(now-last)/1000);last=now;if(!G.done){G.pos+=G.dir*G.sp*dt;if(G.pos>1){G.pos=1;G.dir=-1}if(G.pos<0){G.pos=0;G.dir=1}}G.fl=Math.max(0,G.fl-dt*3);
+    x.clearRect(0,0,640,300);// cat silhouette with growing jumper
+    x.save();x.translate(170,160);x.fillStyle='#ef9d48';x.beginPath();x.ellipse(0,20,110,62,0,0,Math.PI*2);x.fill();x.beginPath();x.arc(-112,-28,48,0,Math.PI*2);x.fill();
+    [[-140,-70],[-88,-70]].forEach(([ex,ey])=>{x.beginPath();x.moveTo(ex-14,ey+14);x.lineTo(ex,ey-14);x.lineTo(ex+14,ey+14);x.fill()});x.fillStyle='#2a2a2a';x.beginPath();x.arc(-128,-32,5,0,7);x.arc(-98,-32,5,0,7);x.fill();
+    x.strokeStyle='#ef9d48';x.lineWidth=12;x.lineCap='round';x.beginPath();x.moveTo(108,10);x.quadraticCurveTo(160,-40,140,-80);x.stroke();
+    x.beginPath();x.ellipse(0,20,104,56,0,0,Math.PI*2);x.clip();const rowH=112/G.need;for(let r=0;r<G.rows;r++){const y=76-(r+1)*rowH;x.fillStyle=pat.k==='stripes'?(r%2?pat.c2:pat.c1):pat.c1;x.fillRect(-110,y,220,rowH+.5);
+      if(pat.k==='dots'&&r%2===0){x.fillStyle=pat.c2;for(let i=-100;i<110;i+=26)x.fillRect(i+(r%4?13:0),y+rowH*.3,6,6)}if(pat.k==='checker'){x.fillStyle=pat.c2;for(let i=-110;i<110;i+=20)if(((i+110)/20+r)%2<1)x.fillRect(i,y,10,rowH+.5)}}x.restore();
+    // needle bar
+    const bx=340,bw=270,by=130;x.fillStyle='#e8d8cc';x.fillRect(bx,by,bw,26);x.fillStyle='#5ccf7a';x.fillRect(bx+bw*(.5-G.zone/2),by,bw*G.zone,26);
+    if(G.fl>0){x.fillStyle=G.flc;x.globalAlpha=G.fl*.5;x.fillRect(bx-6,by-6,bw+12,38);x.globalAlpha=1}
+    const nx=bx+bw*G.pos;x.strokeStyle='#8a5a3a';x.lineWidth=6;x.beginPath();x.moveTo(nx,by-30);x.lineTo(nx,by+52);x.stroke();x.fillStyle='#e8306a';x.beginPath();x.arc(nx,by-32,8,0,7);x.fill();
+    x.fillStyle='#3a1e2c';x.font=`800 20px ${FB}`;x.textAlign='left';x.fillText(L3(`Rzędy: ${G.rows}/${G.need}`,`Rows: ${G.rows}/${G.need}`,`行数：${G.rows}/${G.need}`),bx,by-56);x.fillText(L3(`Pomyłki: ${'✗'.repeat(G.miss)}${'·'.repeat(3-G.miss)}`,`Mistakes: ${'✗'.repeat(G.miss)}${'·'.repeat(3-G.miss)}`,`失误：${'✗'.repeat(G.miss)}${'·'.repeat(3-G.miss)}`),bx,by+90);
+    if(G.done){x.font=`900 30px ${FB}`;x.textAlign='center';x.fillStyle=G.done===1?'#2a8a4a':'#c0304a';x.fillText(G.done===1?_t('Gotowe! ✨','Done! ✨','完成！✨'):_t('Splątane! 🧶','Tangled! 🧶','缠住了！🧶'),bx+bw/2,by+130)}
+    requestAnimationFrame(fr)};requestAnimationFrame(fr)}
+const KNIT={on:false};
+const swMatC={};function swMat(sw){const k=sw.k+sw.c1+sw.c2;return swMatC[k]||(swMatC[k]=patMat(sw.k,sw.c1,sw.c2,3,2))}
+const PUMPM=patMat('stripes','#ff8a1a','#e06a0a',6,1);
+function sweaterTick(){exS();const apply=(m,name,isM)=>{if(!m||!m.coat)return;const co=m.coat;if(!co.userData.m0)co.userData.m0=co.material;const pump=isM&&S.pumpD===S.day;
+    if(pump){co.visible=true;co.material=PUMPM;co.scale.set(.17,.135,.14);if(!m.stem){m.stem=cyl(m.head||m.g,.012,.015,.06,'#3a6a2a',0,.13,0,5);}m.stem.visible=true;return}
+    if(m.stem)m.stem.visible=false;co.scale.set(.15,.118,.122);const sw=S.sweat[name];co.material=co.visible&&sw?swMat(sw):co.userData.m0};
+  apply(cat,'Mruczek',true);(S.extra||[]).forEach((e,i)=>apply(XC[i],e.name,false))}
+CLB.spots=()=>[CLB.exitSpot(),sp3(0,.9,L3(`🧶 Kółko robótek — sweterek dla kota (włóczka: ${S.yarn||0})`,`🧶 Knitting circle — a jumper for a cat (yarn: ${S.yarn||0})`,`🧶 编织小组 — 给猫织毛衣（毛线：${S.yarn||0}）`),clubKnitMenu,1.3),
+  sp3(1.4,-.2,_t('☕ Herbatka i plotki','☕ Tea and gossip','☕ 喝茶聊八卦'),clubGossip,1.1),sp3(-4.1,1.1,_t('🧺 Kosz włóczki pani Gieni','🧺 Mrs Gienia\'s yarn basket','🧺 吉妮娅太太的毛线篮'),clubYarn,1.2)].concat(npcSpots(CLB));
+{const s0=LA.spots;LA.spots=()=>s0().concat([sp3(14.5,2.95,_t('🌹 Klub Seniora „Jesienne Róże” — robótki i plotki','🌹 „Autumn Roses” Senior Club — knitting and gossip','🌹 “秋玫瑰”老年俱乐部 — 编织和八卦'),()=>go('club','lane1'),1.2)])}
+/* ---------- 5. POGODA Z KONSEKWENCJAMI ---------- */
+EXT.pw=pickWeather;pickWeather=function(){if(S.wNext&&S.wNextD===S.day-1){const w=S.wNext;S.wNext=null;return w}return EXT.pw()};
+// wiata (shelter) in the park — kittens hide here when it rains
+const WIATA=new THREE.Group();WIATA.position.set(31,0,-5.2);PK.g.add(WIATA);
+[[-1.4,-1],[1.4,-1],[-1.4,1],[1.4,1]].forEach(([x,z])=>{cyl(WIATA,.08,.08,2.3,'#6b4226',x,0,z,6);PK.circs.push({x:31+x,z:-5.2+z,r:.15})});
+{const r1=box(WIATA,3.4,.1,1.4,'#8a3a2a',0,2.35,-.62);r1.rotation.x=.28;const r2=box(WIATA,3.4,.1,1.4,'#9a4a32',0,2.35,.62);r2.rotation.x=-.28}
+box(WIATA,2.2,.08,.45,'#8a5a3a',0,.42,-.6);[-.9,.9].forEach(x=>box(WIATA,.07,.42,.4,'#3a3a44',x,0,-.6));sign(WIATA,_t('WIATA','SHELTER','凉亭'),1.2,.3,'#6b4226','#fff7e6',0,2.05,1.05);
+const PAWS={g:new THREE.Group(),n:0,end:null,on:false};PK.g.add(PAWS.g);
+const pawMat=new THREE.MeshBasicMaterial({color:'#5a6a80',transparent:true,opacity:.55,depthWrite:false});
+function pawAdd(x,z,a,side){if(PAWS.g.children.length>220)PAWS.g.remove(PAWS.g.children[0]);const g=new THREE.Group();g.position.set(x+Math.cos(a+Math.PI/2)*.07*side,.03,z-Math.sin(a+Math.PI/2)*.07*side);g.rotation.y=a;
+  const m=new THREE.Mesh(new THREE.CircleGeometry(.05,8),pawMat);m.rotation.x=-Math.PI/2;g.add(m);for(let i=0;i<3;i++){const t=new THREE.Mesh(new THREE.CircleGeometry(.018,6),pawMat);t.rotation.x=-Math.PI/2;t.position.set(.06,0,(i-1)*.035);g.add(t)}PAWS.g.add(g)}
+function pawLine(x0,z0,x1,z1){const d=Math.hypot(x1-x0,z1-z0);if(d<.3)return;const a=Math.atan2(-(z1-z0),x1-x0),n=Math.floor(d/.32);for(let i=0;i<=n;i++){const u=i/Math.max(1,n),w=Math.sin(u*9+x0)*.25;pawAdd(x0+(x1-x0)*u+Math.sin(a)*w,z0+(z1-z0)*u+Math.cos(a)*w,a,i%2?1:-1)}PAWS.end={x:x1,z:z1}}
+function pawReset(){while(PAWS.g.children.length)PAWS.g.remove(PAWS.g.children[0]);PAWS.end=null}
+function parkEnter(){pawReset();PAWS.on=false;K.shel=0;if(!S.kitten)return;
+  if(wet()){K.x=31+rand(-.5,.5);K.z=-5.6;K.shel=1;K.state='idle';setTimeout(()=>toast(_t('🌧️ Pada! Kotek-przybłęda schował się pod wiatą w parku. Pod daszkiem nie ucieknie — łatwiej go złapać!','🌧️ It\'s raining! The stray kitten is hiding under the shelter in the park. It won\'t run out into the rain — easier to catch!','🌧️ 下雨了！流浪小猫躲在公园的凉亭下。它不会跑进雨里 — 更容易抓到！'),5),600)}
+  else if(S.kitSpot!=null&&KSPOTS[S.kitSpot]){const s=KSPOTS[S.kitSpot];K.x=s.x;K.z=s.z;setTimeout(()=>toast(L3(`☕ Pani Krysia mówiła: kotek chowa się ${s.n}!`,`☕ Mrs Krysia said: the kitten is hiding ${s.n}!`,`☕ 克丽霞太太说：小猫躲${s.n}！`),4.5),600)}
+  if(snowy()){PAWS.on=true;pawLine(3.2,0,K.x,K.z);setTimeout(()=>toast(_t('🐾 Na śniegu widać ślady małych łapek… Idź po śladach!','🐾 Little paw prints in the snow… Follow the tracks!','🐾 雪地上有小爪印……跟着脚印走！'),4.5),wet()?5600:1400)}
+  if(wNow()==='fog')setTimeout(()=>toast(_t('🌫️ Gęsta mgła… ale gdzieś w parku słychać ciche „miau”.','🌫️ Thick fog… but somewhere in the park there\'s a quiet „meow”.','🌫️ 浓雾……但公园某处传来轻轻的“喵”。'),4.5),1400)}
+const WXK={meow:3};
+function weatherTick(dt){if(wet())exS().rainD=S.day;
+  if(view!=='park'||!S.kitten)return;
+  if(K.shel){if(!wet())K.shel=0;else{if(K.state==='flee'){K.state='idle';K.t=1.2;if(Math.random()<.5)float(_t('Nie wyjdę na deszcz!','Not going out in the rain!','我才不出去淋雨！'),K.x,.7,K.z,'#cfe8ff',14)}const dx=K.x-31,dz=K.z+5.2,d=Math.hypot(dx,dz);if(d>1.1){K.x=31+dx/d*1.1;K.z=-5.2+dz/d*1.1}}}
+  if(PAWS.on&&PAWS.end&&Math.hypot(K.x-PAWS.end.x,K.z-PAWS.end.z)>1)pawLine(PAWS.end.x,PAWS.end.z,K.x,K.z);
+  if(wNow()==='fog'){WXK.meow-=dt;if(WXK.meow<=0){WXK.meow=rand(4,7);float(_t('miau~','meow~','喵~'),K.x,.9,K.z,'#ffffff',16);sfx('meow')}}}
+{const _st=strike;strike=function(force){_st.apply(this,arguments);if(catHere()&&!force){S.scare=T;float('🙀',C.x,.9,C.z,'#ffffff',26);try{S.cat.happy=Math.max(0,S.cat.happy-4)}catch(e){}if(!S.scareTip){S.scareTip=1;toast(_t('⛈️ Mruczek boi się burzy! Podejdź i przytul go (E).','⛈️ Mruczek is scared of the storm! Go and give him a hug (E).','⛈️ 米鲁切克害怕雷暴！过去抱抱它（E）。'),4.5)}}}}
+function stormSpots(){if(!S.scare||T-S.scare>12||!catHere())return[];return[sp3(C.x,C.z,_t('🤗 Przytul przestraszonego Mruczka','🤗 Hug frightened Mruczek','🤗 抱抱受惊的米鲁切克'),()=>{S.scare=0;activity('stormhug',3,{title:_t('Przytulanie w czasie burzy','A hug during the storm','雷暴中的拥抱'),joy:6,catJoy:15,mins:10,look:[C.x,.3,C.z],done:()=>cntUp('stormHug'),after:_t('Cichutko, kochanie… to tylko chmury się kłócą.','Hush, sweetheart… it\'s just the clouds arguing.','嘘，宝贝……只是云朵在吵架。')})},2.2)]}
+{const _ck=catchKitten;catchKitten=function(){const had=S.kitten,w=!!K.shel&&wet(),sn=PAWS.on;_ck.apply(this,arguments);if(had&&!S.kitten){if(w)S.cnt.rainKit=1;if(sn)S.cnt.snowKit=1;S.kitSpot=null;K.shel=0;PAWS.on=false;pawReset()}}}
+/* ---------- 6. HALLOWEEN / NOC DUCHÓW W BRIDGESTONE ---------- */
+HOLX.hallo.push(
+  {k:'catpump',e:'🎃',l:hT('Przebierz Mruczka za dynię','Dress Mruczek up as a pumpkin','把米鲁切克打扮成南瓜'),d:hT('Pomarańczowy kubraczek z ogonkiem-łodyżką. Radość kota +12','An orange jacket with a little stalk. Cat joy +12','带小藤蔓的橙色小外套。猫咪快乐 +12'),
+   ok:()=>S.hasCat||hT('Najpierw trzeba mieć kota!','First you need a cat!','得先有只猫！'),
+   act:()=>hAct('hallo','catpump','hcatp',4,{title:hT('Mruczek-dynia','Mruczek the pumpkin','南瓜米鲁切克'),joy:10,catJoy:12,look:[C.x,.3,C.z],done:()=>{S.pumpD=S.day;cntUp('catPumpkin')},after:hT('Najsłodsza dynia w Bridgestone! Tylko nie daj się wydrążyć, Mruczku.','The sweetest pumpkin in Bridgestone! Just don\'t let anyone carve you, Mruczek.','布里奇斯通最可爱的南瓜！米鲁切克，可别让人把你掏空了。')})},
+  {k:'mypump',e:'🏮',l:hT('Lampion z dyni z ogródka','A lantern from a garden pumpkin','用小菜园的南瓜做灯笼'),d:hT('Potrzebna dynia z własnej grządki. Radość +16','Needs a pumpkin from your own bed. Joy +16','需要自家菜畦的南瓜。快乐 +16'),
+   ok:()=>exS().pumpkin>0||hT('Najpierw wyhoduj dynię w ogródku (lato/jesień)!','Grow a pumpkin in the garden first (summer/autumn)!','先在小菜园种出南瓜（夏天/秋天）！'),
+   act:()=>hAct('hallo','mypump','hmyp',6,{title:hT('Lampion z własnej dyni','A lantern from my own pumpkin','自家南瓜灯笼'),joy:16,catJoy:4,look:[-1.3,.3,.6],done:()=>{exS().pumpkin--;cntUp('myLantern')},after:hT('Moja dynia, moja grządka, mój lampion. Świeci jak księżyc!','My pumpkin, my bed, my lantern. It glows like the moon!','我的南瓜，我的菜畦，我的灯笼。像月亮一样亮！')})});
+// trick-or-treaters on the street (17:00–22:00)
+const HKIDS=[{n:_t('Ola-czarownica','Ola the witch','女巫奥拉'),shirt:'#5a2a8a',pants:'#2a1a3a',hair:'#3a2a1a',hairType:'hat',x:30},{n:_t('Szymon-dynia','Szymon the pumpkin','南瓜西蒙'),shirt:'#ff8a1a',pants:'#2a5a2a',hair:'#6a3a1a',hairType:'short',x:55},
+  {n:_t('Zuzia-duszek','Zuzia the little ghost','小幽灵祖霞'),shirt:'#f4f4f8',pants:'#e8e8f0',hair:'#f4f4f8',hairType:'long',x:85},{n:_t('Franek-szkielet','Franek the skeleton','骷髅弗兰克'),shirt:'#1a1a1a',pants:'#1a1a1a',hair:'#1a1a1a',hairType:'short',x:105}];
+HKIDS.forEach((k,i)=>{k.o=makePerson({s:.6,shirt:k.shirt,pants:k.pants,skin:'#f1c7a6',hair:k.hair,hairType:k.hairType,bag:1});k.o.g.visible=false;ST.g.add(k.o.g);k.z=1.2+(i%2)*.8;k.dir=i%2?1:-1;k.walk=0;
+  const b=sph(k.o.g,.14,'#ff8a1a',.2,.55,.25,10);b.scale.y=.8});
+const hkActive=()=>exHalloween()&&S.time/60>=17&&S.time/60<22;
+function hkTick(dt){const on=hkActive()&&view==='street',hd=S.hkD===S.day?S.hk||{}:{};HKIDS.forEach((k,i)=>{k.o.g.visible=on;if(!on)return;const d=Math.hypot(P.x-k.x,P.z-k.z);
+  if(d<3&&!hd[i]){k.o.g.rotation.y=Math.atan2(-(P.z-k.z),P.x-k.x);if(Math.random()<dt*.5)float(_t('Cukierek albo psikus!','Trick or treat!','不给糖就捣蛋！'),k.x,1.4,k.z,'#ffd84a',15)}
+  else{k.x+=k.dir*dt*1.2;k.walk+=dt*5;if(k.x<20||k.x>115)k.dir*=-1;k.o.g.rotation.y=k.dir>0?0:Math.PI;if(k.o.legs)k.o.legs.forEach((l,j)=>l.rotation.z=Math.sin(k.walk+j*Math.PI)*.5)}
+  k.o.g.position.set(k.x,0,k.z)})}
+function hkSpots(){if(!hkActive()||view!=='street')return[];const hd=S.hkD===S.day?S.hk||{}:{};return HKIDS.map((k,i)=>hd[i]?null:sp3(k.x,k.z,L3(`🍬 Cukierek albo psikus! — ${k.n}`,`🍬 Trick or treat! — ${k.n}`,`🍬 不给糖就捣蛋！— ${k.n}`),()=>hkGive(i),1.8)).filter(Boolean)}
+function hkGive(i){const k=HKIDS[i];if(S.hkD!==S.day){S.hkD=S.day;S.hk={}}S.hk[i]=1;
+  if(exCandyTake()){cntUp('hkids');up('ghappy',6);hearts(k.x,1.3,k.z,5);sfx('chime');say(L3(`Proszę, ${k.n}! Wesołego Halloween!`,`Here you go, ${k.n}! Happy Halloween!`,`给你，${k.n}！万圣节快乐！`),2.5);float(_t('Dziękujęęę!','Thank youuu!','谢谢～！'),k.x,1.5,k.z,'#ffd84a',18)}
+  else{cntUp('hkTricked');S.gclean=Math.max(0,S.gclean-12);for(let j=0;j<16;j++)part('spark',P.x+rand(-.6,.6),1.6,P.z+rand(-.6,.6),rand(-1,1),rand(.5,2),rand(-1,1),1.2,'#ffffff');sfx('boing');
+    say(_t('Nie mam cukierków… i już jestem owinięta papierem toaletowym! Psikus!','I have no sweets… and now I\'m wrapped in toilet paper! A trick!','我没有糖……结果被卫生纸缠住了！被捣蛋了！'),3);toast(_t('🧻 Psikus! Następnym razem kup cukierki u Zenka (J — słodycze).','🧻 Tricked! Next time buy sweets at Zenek\'s (J — sweets).','🧻 被捣蛋了！下次去泽内克那儿买糖（J — 糖果）。'),4)}save()}
+// Zbych's ghost returns uninvited after 21:00
+const HGH={m:null,t:0,ang:0,say:0};
+function hghActive(){return exHalloween()&&S.time/60>=21&&S.bossDone&&S.hghD!==S.day&&['street','park','lane1','lane2','garden'].includes(view)&&!SMN.ghost}
+function hghTick(dt){if(!hghActive()){if(HGH.m){HGH.m.g.parent&&HGH.m.g.parent.remove(HGH.m.g);HGH.m=null}return}
+  if(!HGH.m){HGH.m=bossModel();ghostify(HGH.m);HGH.m.g.scale.setScalar(.9);LV[view].g.add(HGH.m.g);HGH.ang=0;HGH.say=1;sfx('whoosh');
+    toast(_t('👻 Noc Duchów! Duch Zbycha Skutera wrócił z zaświatów — nieproszony! Podejdź do niego (E).','👻 Night of Ghosts! Zbych the Scooter\'s ghost is back from the underworld — uninvited! Go up to him (E).','👻 鬼魂之夜！摩托兹比赫的鬼魂从阴间回来了 — 不请自来！走近他（E）。'),5)}
+  if(HGH.m.g.parent!==LV[view].g)LV[view].g.add(HGH.m.g);HGH.ang+=dt*.7;const r=3.2,x=P.x+Math.cos(HGH.ang)*r,z=P.z+Math.sin(HGH.ang)*r;HGH.m.g.position.set(x,.5+Math.sin(T*2)*.25,z);HGH.m.g.rotation.y=Math.atan2(-(P.z-z),P.x-x);HGH.x=x;HGH.z=z;
+  HGH.say-=dt;if(HGH.say<=0){HGH.say=rand(4,7);float([_t('Buuuu! Cukierek albo… motor!','Boooo! Trick or… motorbike!','呜～！不给糖就……摩托！'),_t('Brum brum… z zaświatów!','Vroom vroom… from beyond!','嗡嗡……来自阴间！'),_t('Alice! Tęskniłaś?','Alice! Did you miss me?','爱丽丝！想我了吗？')][Math.random()*3|0],x,2.4,z,'#9affd8',16)}}
+function hghSpots(){if(!HGH.m)return[];return[sp3(HGH.x,HGH.z,_t('👻 Duch Zbycha Skutera','👻 Zbych the Scooter\'s ghost','👻 摩托兹比赫的鬼魂'),hghMenu,2.6)]}
+function hghMenu(){openChoice(_t('👻 Duch Zbycha Skutera','👻 Zbych the Scooter\'s ghost','👻 摩托兹比赫的鬼魂'),_t('„Buuu! W zaświatach nudno, a dziś Noc Duchów! Przyszedłem po cukierki… albo po twoją torebkę!”','„Boooo! The underworld is boring, and tonight is the Night of Ghosts! I came for sweets… or your handbag!”','“呜～！阴间好无聊，今晚是鬼魂之夜！我来要糖……或者你的手提包！”'),[
+  {label:_t('🍬 Poczęstuj go cukierkiem','🍬 Offer him a sweet','🍬 请他吃颗糖'),desc:candyN()>0?_t('Duchy też lubią słodycze','Ghosts like sweets too','鬼魂也爱吃糖'):_t('brak cukierków','no sweets','没有糖'),disabled:candyN()<=0,act:()=>{exCandyTake();hghEnd(_t('„Mmm… landrynka! Jak za życia. Dobra, Alice, wracam do zaświatów. Wesołego Halloween!” — i rozpłynął się w zielonej mgiełce.','„Mmm… a fruit drop! Just like when I was alive. Fine, Alice, I\'m heading back to the underworld. Happy Halloween!” — and he melted into a green mist.','“嗯……水果糖！就像活着的时候一样。好吧，爱丽丝，我回阴间了。万圣节快乐！”— 他化成一缕绿色的薄雾消失了。'),'sweet')}},
+  {label:_t('☕ Zaproś na herbatkę z Henrykiem','☕ Invite him for tea with Henryk','☕ 请他和亨里克喝茶'),desc:_t('Henryk opowie mu straszne historie','Henryk will tell him spooky stories','亨里克会给他讲鬼故事'),act:()=>hghEnd(_t('Henryk opowiedział o kocie, który zjadł pierogi babci. Duch Zbycha zbladł (jeszcze bardziej) i uciekł z krzykiem do zaświatów!','Henryk told the story of the cat who ate Grandma\'s pierogi. Zbych\'s ghost turned pale (even paler) and fled screaming to the underworld!','亨里克讲了猫吃掉奶奶饺子的故事。兹比赫的鬼魂吓得脸色发白（更白了），尖叫着逃回了阴间！'),'tea')},
+  {label:_t('👜 Przegoń go torebką!','👜 Chase him off with the handbag!','👜 用手提包赶走他！'),desc:_t('Torebka przechodzi przez ducha, ale robi wrażenie','The handbag goes through the ghost, but it makes an impression','手提包穿过了鬼魂，但很有气势'),act:()=>{hghEnd(_t('ŁUP! Torebka przeleciała przez ducha… ale Zbych i tak się przestraszył. „Ta babcia nawet po śmierci jest groźna!”','WHACK! The handbag flew right through the ghost… but Zbych got scared anyway. „Even after death that grandma is dangerous!”','啪！手提包从鬼魂身上穿了过去……但兹比赫还是被吓坏了。“这位奶奶就连死后也惹不起！”'),'bag')}}]);$('pClose').textContent=_t('Udaj, że go nie widzisz','Pretend you can\'t see him','假装没看见他')}
+function hghEnd(text,how){S.hghD=S.day;cntUp('halloGhost');S.cnt['hgh_'+how]=1;up('ghappy',14);if(HGH.m){const p=HGH.m.g.position;for(let i=0;i<24;i++)part('spark',p.x,p.y+1,p.z,rand(-1.5,1.5),rand(.5,2.5),rand(-1.5,1.5),1.4,['#9affd8','#ffffff','#5ad0a0'][i%3])}sfx('sparkle');toast('👻 '+text,7);save()}
+/* ---------- v146: wspólny tick, nowy dzień, osiągnięcia ---------- */
+{const _h=holSpots;holSpots=function(){let r=_h.apply(this,arguments);try{r=r.concat(stormSpots(),hkSpots(),hghSpots())}catch(e){window.__cgErr=e.stack}return r}}
+function extDay(){exS();const prev=S.day-1;try{gdDay(prev)}catch(e){window.__cgErr=e.stack}try{mailDay()}catch(e){window.__cgErr=e.stack}}
+function extTick(dt){exS();if(EXT.lastScene!==view){EXT.lastScene=view;if(view==='park')parkEnter()}
+  if(!paused){gdTick(dt);weatherTick(dt);hkTick(dt);hghTick(dt)}mailTick();sweaterTick();
+  if(!S.mailInit&&mode==='play'){S.mailInit=1;mailNew()}}
+[['gardener','🧑‍🌾',_t('Działkowiczka','Allotment gardener','园艺能手'),_t('Zbierz 10 razy plony z ogródka','Harvest your garden 10 times','从小菜园收获10次'),()=>achCnt('harvest')>=10,'home',['green','flower'],()=>achCnt('harvest')/10],
+ ['snails','🐌',_t('Pogromczyni ślimaków','Snail wrangler','蜗牛克星'),_t('Zdejmij ślimaki z grządek 10 razy','Pick snails off the beds 10 times','从菜畦上捉蜗牛10次'),()=>achCnt('snails')>=10,'home',['green','paws'],()=>achCnt('snails')/10],
+ ['mypumpkin','🎃',_t('Dynia z własnej grządki','A pumpkin from my own bed','自家菜畦的南瓜'),_t('Wyhoduj dynię w ogródku','Grow a pumpkin in the garden','在小菜园种出南瓜'),()=>achCnt('gdPumpkin')>=1,'home',['fest','apple'],null],
+ ['shoo','🦯',_t('Ręce precz od marchewek','Hands off my carrots','别碰我的胡萝卜'),_t('Przegoń Mruczka z grządki laską (G) 3 razy','Shoo Mruczek off a bed with the cane (G) 3 times','用拐杖（G）把米鲁切克赶出菜畦3次'),()=>achCnt('catShoo')>=3,'pets',['green','cat'],()=>achCnt('catShoo')/3],
+ ['letters','✉️',_t('Wierna korespondentka','Faithful pen pal','忠实的笔友'),_t('Odpisz na 10 listów i pocztówek','Reply to 10 letters and postcards','回复10封信和明信片'),()=>achCnt('replies')>=10,'home',['pink','heart'],()=>achCnt('replies')/10],
+ ['parcels','📦',_t('Paczka z niespodzianką','A surprise parcel','惊喜包裹'),_t('Otwórz 5 paczek','Open 5 parcels','打开5个包裹'),()=>achCnt('parcels')>=5,'home',['gold','gift'],()=>achCnt('parcels')/5],
+ ['billpay','🧾',_t('Rachunki zapłacone','Bills paid','账单付清'),_t('Zapłać 5 rachunków','Pay 5 bills','支付5张账单'),()=>achCnt('billsPaid')>=5,'money',['gold','coins'],()=>achCnt('billsPaid')/5],
+ ['parcelcat','🐱',_t('Kot w paczce','Cat in a box','包裹里的猫'),_t('Dostań kotka pocztą','Receive a kitten by post','通过邮寄收到一只小猫'),()=>achCnt('pkKit')>=1,'pets',['pink','cat'],null],
+ ['photo10','📸',_t('Fotografka rodzinna','Family photographer','家庭摄影师'),_t('Zrób 10 zdjęć do albumu','Take 10 photos for the album','为相册拍10张照片'),()=>achCnt('photos')>=10,'hobby',['sun','frames'],()=>achCnt('photos')/10],
+ ['allcats','😻',_t('Wszystkie koty na jednym zdjęciu','All the cats in one photo','所有猫咪同框'),_t('Złap wszystkie swoje koty (min. 2) na jednym zdjęciu','Get all your cats (at least 2) in one photo','把你所有的猫（至少2只）拍进一张照片'),()=>achCnt('allCatsPhoto')>=1,'hobby',['pink','cats3'],null],
+ ['famphoto','👨‍👩‍👦',_t('Rodzinne zdjęcie Wyspowych','The Wyspowy family photo','维斯波维全家福'),_t('Henryk, Mruczek i Kostka na jednym zdjęciu','Henryk, Mruczek and Kostka in one photo','亨里克、米鲁切克和科斯特卡同框'),()=>achCnt('famPhoto')>=1,'hobby',['gold','heart'],null],
+ ['photoplaces','🗺️',_t('Zdjęcia z podróży','Travel snaps','旅行照片'),_t('Zrób zdjęcia w 8 różnych miejscach','Take photos in 8 different places','在8个不同地方拍照'),()=>achCnt('photoPlaces')>=8,'trips',['ocean','suitcase'],()=>achCnt('photoPlaces')/8],
+ ['sweater','🧶',_t('Pierwszy sweterek','First jumper','第一件毛衣'),_t('Udziergaj sweterek dla kota w klubie seniora','Knit a jumper for a cat at the senior club','在老年俱乐部给猫织一件毛衣'),()=>achCnt('sweaters')>=1,'hobby',['pink','yarn'],null],
+ ['sweater3','🧥',_t('Kocia kolekcja mody','Cat fashion collection','猫咪时装系列'),_t('Sweterki dla 3 różnych kotów','Jumpers for 3 different cats','给3只不同的猫织毛衣'),()=>achCnt('sweaterCats')>=3,'hobby',['gold','yarn'],()=>achCnt('sweaterCats')/3],
+ ['gossip','☕',_t('Królowa plotek','Queen of gossip','八卦女王'),_t('Wypij 5 herbatek z plotkami w klubie seniora','Have tea and gossip 5 times at the senior club','在老年俱乐部喝茶聊八卦5次'),()=>achCnt('gossip')>=5,'home',['choco','hand'],()=>achCnt('gossip')/5],
+ ['rainkit','☔',_t('Kotek pod wiatą','Kitten under the shelter','凉亭下的小猫'),_t('Złap kotka-przybłędę, gdy pada deszcz','Catch the stray kitten while it\'s raining','下雨时抓到流浪小猫'),()=>achCnt('rainKit')>=1,'pets',['ocean','rainbow'],null],
+ ['snowkit','🐾',_t('Tropicielka','Tracker','追踪高手'),_t('Złap kotka, idąc po śladach łapek na śniegu','Catch the kitten by following paw prints in the snow','顺着雪地爪印抓到小猫'),()=>achCnt('snowKit')>=1,'pets',['ice','paws'],null],
+ ['stormhug','⛈️',_t('Burza nie straszna','Not afraid of storms','不怕雷暴'),_t('Przytul Mruczka w czasie burzy 3 razy','Hug Mruczek during a storm 3 times','雷暴时抱抱米鲁切克3次'),()=>achCnt('stormHug')>=3,'pets',['night','bolt'],()=>achCnt('stormHug')/3],
+ ['catpumpkin','🎃',_t('Mruczek-dynia','Mruczek the pumpkin','南瓜米鲁切克'),_t('Przebierz Mruczka za dynię na Halloween','Dress Mruczek up as a pumpkin for Halloween','万圣节把米鲁切克打扮成南瓜'),()=>achCnt('catPumpkin')>=1,'holidays',['night','cat'],null],
+ ['hkids','🍬',_t('Cukierkowa babcia','Sweetie grandma','糖果奶奶'),_t('Daj cukierki 4 przebranym dzieciom','Give sweets to 4 children in costumes','给4个变装的孩子发糖'),()=>achCnt('hkids')>=4,'holidays',['fest','candles2'],()=>achCnt('hkids')/4],
+ ['halloghost','👻',_t('Noc Duchów','Night of Ghosts','鬼魂之夜'),_t('Spotkaj ducha Zbycha w Halloween i odeślij go do zaświatów','Meet Zbych\'s ghost on Halloween and send him back to the underworld','万圣节遇到兹比赫的鬼魂并把他送回阴间'),()=>achCnt('halloGhost')>=1,'gang',['night','wizard'],null]
+].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;if(prog)ACH_PROG[id]=()=>Math.min(.99,prog())});
+
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
 function rescueGrandma(){try{anim=null;mapOpen=false;paused=false;forcing=false;fade.dir=0;fade.a=0;fade.cb=null;for(const k in keys)keys[k]=false;pressed.clear();
@@ -6764,7 +7177,7 @@ let last=performance.now();
 let loopErr=0,loopErrT=0;
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;try{
   if(anim&&(anim.type==='nap'||anim.type==='sleep')&&now-anim.real0>(anim.dur+12)*1000)wakeNow();
-  update(dt);if(!paused&&LV[view].cars)updateCars(LV[view],dt);if(!paused)updateNPCs(dt);if(!paused)try{tickTourists(dt)}catch(e){};if(!paused&&LV[view].tick)LV[view].tick(dt);nailTick();updateWeather(dt);updateUmbrella();updateCamera(dt);syncCreatures();if(!paused)updateExtras(dt);updateVM();updateGM();carTick(dt);blinkTick(dt);holTick(dt);try{jTick(dt)}catch(e){};try{bkTick(dt)}catch(e){};achTick(dt);tymTick(dt);gpTick(dt);updateEnv();renderer.render(scene,camera);drawUI();loopErr=0}catch(e){window.__cgErr=String(e&&e.stack||e);console.error(e);loopErr++;if(loopErr===30&&now-loopErrT>20000){loopErrT=now;try{toast(_t('Coś się zacięło… Kliknij „🛟 Ratunek”, a babcia wróci do sypialni.','Something got stuck… Click „🛟 Rescue” and Grandma will return to the bedroom.','好像卡住了……点击“🛟 救援”，奶奶会回到卧室。'),6)}catch(_){}}
+  update(dt);if(!paused&&LV[view].cars)updateCars(LV[view],dt);if(!paused)updateNPCs(dt);if(!paused)try{tickTourists(dt)}catch(e){};if(!paused&&LV[view].tick)LV[view].tick(dt);nailTick();updateWeather(dt);updateUmbrella();updateCamera(dt);syncCreatures();if(!paused)updateExtras(dt);updateVM();updateGM();carTick(dt);blinkTick(dt);holTick(dt);try{jTick(dt)}catch(e){};try{bkTick(dt)}catch(e){};achTick(dt);tymTick(dt);gpTick(dt);try{extTick(dt)}catch(e){window.__cgErr=e.stack}updateEnv();renderer.render(scene,camera);if(PHOTO.req)try{photoGrab()}catch(e){PHOTO.req=false;window.__cgErr=e.stack}drawUI();photoFlashDraw();loopErr=0}catch(e){window.__cgErr=String(e&&e.stack||e);console.error(e);loopErr++;if(loopErr===30&&now-loopErrT>20000){loopErrT=now;try{toast(_t('Coś się zacięło… Kliknij „🛟 Ratunek”, a babcia wróci do sypialni.','Something got stuck… Click „🛟 Rescue” and Grandma will return to the bedroom.','好像卡住了……点击“🛟 救援”，奶奶会回到卧室。'),6)}catch(_){}}
   try{drawUI()}catch(_){}}}
 
 /* ================= AUDIO: synthesised music, voices, animals & objects ================= */
