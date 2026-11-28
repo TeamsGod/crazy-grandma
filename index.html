@@ -3128,7 +3128,7 @@ function gpMenu(){const helped=S.gpHelp===S.day;openChoice(_t('👴 Dziadek Henr
   {label:_t('❤️ Zaopiekuj się dziadkiem','❤️ Look after Grandpa','❤️ 照顾爷爷'),desc:_t('Jedzenie, kąpiel, toaleta, lekarstwa','Food, bath, toilet, medicine','吃饭、洗澡、上厕所、吃药'),act:gpCare},
   {label:_t('🤝 Poproś o pomoc','🤝 Ask for help','🤝 请他帮忙'),desc:helped?_t('Dziadek już dziś pomagał — odpoczywa.','Grandpa already helped today — he\'s resting.','爷爷今天已经帮过忙了 — 他在休息。'):_t('Raz dziennie dziadek w czymś pomoże','Once a day Grandpa will help with something','爷爷每天会帮一次忙'),disabled:helped,act:gpHelp},
   {label:_t('💋 Daj buziaka','💋 Give a kiss','💋 亲一个'),desc:_t('+radość dla obojga','+joy for both','两人都 +快乐'),act:()=>{hearts(GP.x,2.1,GP.z,6);up('ghappy',8);gpUp('happy',12);sfx('pop');say(_t('Mmm! Jak za młodu, Henryku!','Mmm! Just like when we were young, Henryk!','嗯！就像年轻时一样，亨里克！'),2.6)}},
-  {label:S.gpStay?_t('🚶 Chodź ze mną, Henryku','🚶 Come with me, Henryk','🚶 跟我来，亨里克'):_t('🛋️ Zostań w domu, Henryku','🛋️ Stay home, Henryk','🛋️ 待在家里，亨里克'),desc:S.gpStay?_t('Dziadek znowu będzie chodził za babcią','Grandpa will follow Grandma again','爷爷又会跟着奶奶走了'):_t('Dziadek wróci do salonu i poczeka','Grandpa will go back to the living room and wait','爷爷会回到客厅等着'),act:()=>{S.gpStay=!S.gpStay;say(S.gpStay?_t('Henryk: „Dobrze, kochanie, poczytam gazetę.”','Henryk: „All right, darling, I\'ll read the paper.”','亨里克：“好的，亲爱的，我看会儿报纸。”'):_t('Henryk: „Idę, idę! Czekaj na mnie!”','Henryk: „Coming, coming! Wait for me!”','亨里克：“来了，来了！等等我！”'),2.6);if(!S.gpStay)gpPlace(true)}}]);$('pClose').textContent=_t('Pa, Henryku','Bye, Henryk','再见，亨里克')}
+  {label:S.gpStay?_t('🚶 Chodź ze mną, Henryku','🚶 Come with me, Henryk','🚶 跟我来，亨里克'):_t('🛋️ Zostań w domu, Henryku','🛋️ Stay home, Henryk','🛋️ 待在家里，亨里克'),desc:S.gpStay?_t('Dziadek pójdzie z babcią na miasto (w domu znowu zajmie się swoimi sprawami)','Grandpa will go out into town with Grandma (at home he\'ll get on with his own things again)','爷爷会陪奶奶去镇上（回家后又会忙自己的事）'):_t('Dziadek wróci do domu i zajmie się swoimi sprawami','Grandpa will go home and get on with his own things','爷爷会回家忙自己的事'),act:()=>{S.gpFollow=!S.gpFollow;S.gpStay=!S.gpFollow;if(!S.gpFollow){const H=gpH();if(!HOME.has(view)){H.room='living';H.x=2.6;H.z=-.4}else{H.room=view;H.x=GP.x;H.z=GP.z}H.st='idle';H.t=3;H.path=[]}say(S.gpStay?_t('Henryk: „Dobrze, kochanie, poczytam gazetę.”','Henryk: „All right, darling, I\'ll read the paper.”','亨里克：“好的，亲爱的，我看会儿报纸。”'):_t('Henryk: „Idę, idę! Czekaj na mnie!”','Henryk: „Coming, coming! Wait for me!”','亨里克：“来了，来了！等等我！”'),2.6);if(!S.gpStay)gpPlace(true)}}]);$('pClose').textContent=_t('Pa, Henryku','Bye, Henryk','再见，亨里克')}
 function gpS(){if(!S.gp)S.gp={happy:80,full:80,clean:80,need:10,sick:false};return S.gp}
 function gpUp(k,v){const g=gpS();g[k]=clamp(g[k]+v,0,100)}
 function gpStatTick(gm,dt){const g=gpS(),out=LV[S.scene]&&!LV[S.scene].indoor&&!S.gpStay;
@@ -3156,12 +3156,6 @@ function gpHelp(){if(gpS().sick)return say(_t('Henryk: „Kochanie, dziś nie da
   else{S.items.groceries=(S.items.groceries||0)+2;say(_t('Henryk: „Przyniosłem pierogi z miasta! Dwie paczki.”','Henryk: „I brought pierogi from town! Two packs.”','亨里克：“我从镇上带了饺子回来！两包。”'),3.5)}
   up('ghappy',10);hearts(GP.x,2.1,GP.z,4)}
 function gpPlace(near){const L=LV[view];if(!L)return;if(GP.g.parent!==L.g)L.g.add(GP.g);if(near){GP.x=P.x-Math.sin(P.yaw)*1.2;GP.z=P.z-Math.cos(P.yaw)*1.2}}
-function gpTick(dt){const home=view==='living',follow=!S.gpStay&&view===S.scene&&view!=='dream';const on=follow||(S.gpStay&&home);GP.g.visible=on;if(!on)return;const L=LV[view];
-  if(GP.g.parent!==L.g){L.g.add(GP.g);if(follow){const fw=view==='space'?0:2,sd=view==='space'?1.7:1;GP.x=P.x-Math.sin(P.yaw)*fw-Math.cos(P.yaw)*sd;GP.z=P.z-Math.cos(P.yaw)*fw+Math.sin(P.yaw)*sd}else{GP.x=GPHOME[0];GP.z=GPHOME[1]}}
-  let tx,tz;if(follow){const fw=view==='space'?0:2,sd=view==='space'?1.7:1;tx=P.x-Math.sin(P.yaw)*fw-Math.cos(P.yaw)*sd;tz=P.z-Math.cos(P.yaw)*fw+Math.sin(P.yaw)*sd}else{tx=GPHOME[0];tz=GPHOME[1]}
-  const dx=tx-GP.x,dz=tz-GP.z,d=Math.hypot(dx,dz);if(d>14){GP.x=tx;GP.z=tz}else if(d>.3){const v=Math.min(d*2.6,P.drive?14:gpS().sick?3:4.6);GP.x+=dx/d*v*dt;GP.z+=dz/d*v*dt;GP.g.rotation.y=Math.atan2(-dz,dx)}
-  else if(!follow)GP.g.rotation.y=-Math.PI/2;else GP.g.rotation.y=P.yaw+Math.PI/2;const mv=d>.35;GP.g.position.set(GP.x,P.drive&&follow?.6:0,GP.z);GP.legs.forEach((l,i)=>l.rotation.z=mv?Math.sin(T*8+i*Math.PI)*.4:0);GP.arms.forEach((l,i)=>l.rotation.z=mv?-Math.sin(T*8+i*Math.PI)*.3:0);
-  if(Math.random()<dt*.02&&!anim&&mode==='play')float([_t('*mruczy pod wąsem*','*mumbles into his moustache*','*对着胡子嘟囔*'),_t('Hehe!','Hehe!','嘿嘿！'),_t('Alice, poczekaj!','Alice, wait!','爱丽丝，等等我！'),_t('Ale pogoda!','What weather!','这天气！'),_t('Gdzie moje okulary?','Where are my glasses?','我的眼镜呢？')][Math.random()*5|0],GP.x,2.3,GP.z,'#e8f4ff',13)}
 function tymTick(dt){if(S.tymF&&S.tymDay!==S.day)S.tymF=0;const on=!!S.tymF&&view===S.scene&&view!=='dream';TYF.g.visible=on;if(!on)return;const L=LV[view];if(TYF.g.parent!==L.g){L.g.add(TYF.g);TYF.x=P.x+Math.sin(P.yaw)*1.1;TYF.z=P.z+Math.cos(P.yaw)*1.1}
   const tx=P.x+Math.sin(P.yaw)*1.0+Math.cos(P.yaw)*.6,tz=P.z+Math.cos(P.yaw)*1.0-Math.sin(P.yaw)*.6,dx=tx-TYF.x,dz=tz-TYF.z,d=Math.hypot(dx,dz);
   if(d>12){TYF.x=tx;TYF.z=tz}else if(d>.25){const v=Math.min(d*3,P.drive?14:5.5);TYF.x+=dx/d*v*dt;TYF.z+=dz/d*v*dt;TYF.g.rotation.y=Math.atan2(dx,dz)}
@@ -5634,7 +5628,7 @@ function hud(){
   $('hAggro').hidden=!P.aggro;tAggro.classList.toggle('on',P.aggro);
   $('obj').textContent=mode==='play'?objective():_t('Obejrzyj przelot nad Bridgestone i rozpocznij grę.','Watch the flight over Bridgestone and start the game.','观看飞越布里奇斯通的画面，然后开始游戏。');
   for(const[k]of GBARS){const v=k==='tidy'?100-S.dirt:S[k];setBar('g'+k,v,k==='need'?100-v:v)}
-  {const g0=gpS();for(const[k]of GPBARS)setBar('p'+k,g0[k],k==='need'?100-g0[k]:g0[k]);$('gpState').textContent=g0.sick?_t('· chory 🤒','· sick 🤒','· 生病了 🤒'):S.gpStay?_t('· czeka w domu','· waiting at home','· 在家等着'):_t('· idzie z babcią','· walks with Grandma','· 跟着奶奶')}
+  {const g0=gpS();for(const[k]of GPBARS)setBar('p'+k,g0[k],k==='need'?100-g0[k]:g0[k]);$('gpState').textContent=g0.sick?_t('· chory 🤒','· sick 🤒','· 生病了 🤒'):S.gpStay?gpDoing():_t('· idzie z babcią','· walks with Grandma','· 跟着奶奶')}
   $('gOutfit').textContent='· '+OUTFITS[S.outfit].name.toLowerCase();
   $('catCard').hidden=!S.hasCat;$('catEmpty').hidden=S.hasCat;
   $('cState').textContent=_t('· kot','· cat','· 猫')+' '+(S.cat.sick?_t('· 🤒 chory!','· 🤒 sick!','· 🤒 生病了！'):C.state==='nap'?_t('· drzemie w budce','· napping in the cat house','· 在猫窝里打盹'):S.catCoat?_t('· w kubraczku','· in a jacket','· 穿着小外套'):'');
@@ -7161,6 +7155,73 @@ function extTick(dt){exS();if(EXT.lastScene!==view){EXT.lastScene=view;if(view==
  ['hkids','🍬',_t('Cukierkowa babcia','Sweetie grandma','糖果奶奶'),_t('Daj cukierki 4 przebranym dzieciom','Give sweets to 4 children in costumes','给4个变装的孩子发糖'),()=>achCnt('hkids')>=4,'holidays',['fest','candles2'],()=>achCnt('hkids')/4],
  ['halloghost','👻',_t('Noc Duchów','Night of Ghosts','鬼魂之夜'),_t('Spotkaj ducha Zbycha w Halloween i odeślij go do zaświatów','Meet Zbych\'s ghost on Halloween and send him back to the underworld','万圣节遇到兹比赫的鬼魂并把他送回阴间'),()=>achCnt('halloGhost')>=1,'gang',['night','wizard'],null]
 ].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;if(prog)ACH_PROG[id]=()=>Math.min(.99,prog())});
+
+/* v147: dziadek żyje własnym życiem w domu; za babcią chodzi tylko na prośbę; nie przechodzi przez ściany */
+const GPDOOR={hall:{bed:[-3.2,-1.3],bath:[-.8,-1.3],living:[1.6,-1.3],garden:[-4.3,0]},bed:[-2.8,2.2],bath:[-1.8,1.7],living:[-2.8,2.2],garden:[0,-5.1]};
+const GPLACE={
+  read:{room:'living',x:2.6,z:-.4,ry:-Math.PI/2,dur:[25,45],txt:[_t('*szelest gazety*','*rustling newspaper*','*翻报纸的沙沙声*'),_t('Co tam w polityce…','What\'s new in politics…','政治上有什么新闻……'),_t('Hm, krzyżówka: kot na 4 litery…','Hm, crossword: a cat in 4 letters…','嗯，填字游戏：4个字母的猫……')]},
+  window:{room:'living',x:1.9,z:-1.7,ry:Math.PI/2,dur:[12,20],txt:[_t('Ładnie dziś na dworze.','It\'s nice outside today.','今天外面真好。'),_t('O, listonosz idzie!','Oh, here comes the postman!','哦，邮递员来了！')]},
+  snack:{room:'living',x:2.75,z:1.45,ry:0,dur:[6,9],txt:[_t('*chrup chrup*','*crunch crunch*','*嘎吱嘎吱*'),_t('Tylko jeden ogóreczek…','Just one little pickle…','就吃一根小黄瓜……')]},
+  sweep:{room:'hall',x:2.8,z:-.9,ry:-Math.PI/2,dur:[10,16],txt:[_t('*szur, szur*','*swish, swish*','*唰唰*'),_t('Porządek musi być!','Order must be kept!','做事要有条理！')]},
+  coat:{room:'hall',x:3.9,z:-.9,ry:0,dur:[6,10],txt:[_t('Gdzie mój kapelusz?','Where\'s my hat?','我的帽子呢？')]},
+  mirror:{room:'bath',x:-2.1,z:-.6,ry:Math.PI,dur:[8,12],txt:[_t('*czesze wąsy*','*combs his moustache*','*梳胡子*'),_t('Przystojniak!','Handsome devil!','真帅！')]},
+  toilet:{room:'bath',x:2.05,z:-1.4,sx:2.58,sz:-1.4,ry:Math.PI,dur:[7,9],txt:[_t('Zajęte!','Occupied!','有人！'),_t('*czyta gazetkę w toalecie*','*reads a magazine on the loo*','*在厕所看杂志*')]},
+  bed:{room:'bed',x:1.1,z:-1.1,ry:0,dur:[40,60],txt:[_t('Chrrr… pszszsz…','Zzzz… pfffff…','呼噜……噗……')]},
+  rock:{room:'bed',x:-2.35,z:-1.5,sx:-2.98,sz:-2.2,ry:0,dur:[15,25],txt:[_t('Ach, ten bujany fotel…','Ah, this rocking chair…','啊，这把摇椅……')]},
+  bench:{room:'garden',x:-5.8,z:1.9,sx:-5.8,sz:2.55,ry:Math.PI/2,dur:[20,35],txt:[_t('Ptaszki śpiewają…','The birds are singing…','鸟儿在唱歌……'),_t('Marchewki rosną jak szalone!','The carrots are growing like crazy!','胡萝卜长得飞快！')]},
+  water:{room:'garden',x:0,z:-1.2,ry:Math.PI/2,dur:[6,8],txt:[_t('Pij, grządko!','Drink up, little bed!','喝吧，菜畦！')]}};
+function gpH(){if(!S.gpH)S.gpH={room:'living',x:2.6,z:-.4,ry:-Math.PI/2,st:'idle',t:3,path:[],act:null,stuck:0};return S.gpH}
+const gpHr=()=>S.time/60%24;
+function gpChoose(){const H=gpH(),g=gpS(),hr=gpHr(),night=hr>=22||hr<6;
+  if(g.need>=55)return'toilet';if(g.sick||night)return'bed';if(g.full<35)return'snack';
+  const G=exS(),dry=G.beds.findIndex(d=>d.p&&d.p!=='dead'&&d.g<1&&d.w!==S.day&&G.rainD!==S.day);
+  if(dry>=0&&!wet()&&!isNight()&&Math.random()<.5){H.bed=dry;return'water'}
+  const opts=['read','read','window','sweep','coat','mirror','rock'];if(!wet()&&!isNight()&&season()!==3)opts.push('bench','bench');
+  return opts[Math.random()*opts.length|0]}
+function gpRoute(from,to){if(from===to)return[];if(from==='hall')return[{room:'hall',p:GPDOOR.hall[to],go:to}];if(to==='hall')return[{room:from,p:GPDOOR[from],go:'hall'}];
+  return[{room:from,p:GPDOOR[from],go:'hall'},{room:'hall',p:GPDOOR.hall[to],go:to}]}
+function gpPlan(act){const H=gpH(),pl=GPLACE[act];let x=pl.x,z=pl.z;if(act==='water'&&H.bed!=null){const[bx,bz]=BEDPOS[H.bed];x=bx;z=bz+(bz<0?1.15:-1.15)}
+  const pp=GPLACE[H.act];if(pp&&pp.sx!=null&&H.room===pp.room){H.x=pp.x;H.z=pp.z}H.path=gpRoute(H.room,pl.room).concat([{room:pl.room,p:[x,z]}]);H.act=act;H.st='walk';H.stuck=0}
+function gpArrive(){const H=gpH(),pl=GPLACE[H.act],g=gpS();H.st='do';H.ry=pl.ry;if(pl.sx!=null){H.x=pl.sx;H.z=pl.sz}if(H.act==='water'&&H.bed!=null)H.ry=BEDPOS[H.bed][1]<0?Math.PI/2:-Math.PI/2;H.t=rand(...pl.dur);if(H.act==='bed'&&(g.sick||gpHr()>=22||gpHr()<6))H.t=30;
+  if(view===H.room&&Math.random()<.7)float(pl.txt[Math.random()*pl.txt.length|0],H.x,2.3,H.z,'#e8f4ff',14)}
+function gpFinish(){const H=gpH(),g=gpS(),a=H.act;
+  if(a==='toilet'){g.need=0;cntUp('gpToilet');if(view==='bath')float(_t('Ulga!','Relief!','舒服了！'),H.x,2.3,H.z,'#c8f0a0',16)}
+  if(a==='snack'){g.full=Math.min(100,g.full+30);if(S.fridge){const k=Object.keys(S.fridge).find(f=>S.fridge[f]>0&&FOOD[f]&&FOOD[f].eat);if(k)S.fridge[k]--}}
+  if(a==='read'||a==='rock'||a==='bench')g.happy=Math.min(100,g.happy+8);
+  if(a==='sweep')S.dirt=Math.max(0,(S.dirt||0)-15);
+  if(a==='mirror')g.clean=Math.min(100,g.clean+5);
+  if(a==='water'&&H.bed!=null){const d=exS().beds[H.bed];if(d&&d.p){d.w=S.day;if(!S.gpWaterTip){S.gpWaterTip=1;toast(_t('🚿 Dziadek Henryk sam podlał grządkę w ogródku!','🚿 Grandpa Henryk watered a garden bed all by himself!','🚿 亨里克爷爷自己给菜园浇了水！'),4)}}H.bed=null}
+  if(a==='bed'&&(g.sick||gpHr()>=22||gpHr()<6)){H.t=20;return}
+  H.st='idle';H.t=rand(1,3)}
+function gpWalkStep(L,H,tx,tz,v,dt){const dx=tx-H.x,dz=tz-H.z,d=Math.hypot(dx,dz);if(d<.25)return true;const s=Math.min(d,v*dt),ox=H.x,oz=H.z,ok=L&&L.bounds;
+  let[nx,nz]=ok?collide(L,H.x+dx/d*s,H.z+dz/d*s):[H.x+dx/d*s,H.z+dz/d*s];
+  if(Math.hypot(nx-ox,nz-oz)<s*.3){H.stuck+=dt;const k=H.stuck%2<1?1:-1;[nx,nz]=ok?collide(L,H.x-dz/d*s*k,H.z+dx/d*s*k):[nx,nz]}else H.stuck=Math.max(0,H.stuck-dt*.5);
+  H.x=nx;H.z=nz;if(Math.hypot(nx-ox,nz-oz)>1e-4)H.ry=Math.atan2(-(nz-oz),nx-ox);if(H.stuck>3){H.x=tx;H.z=tz;H.stuck=0;return true}return false}
+function gpHomeTick(dt){const H=gpH(),g=gpS(),v=g.sick?.8:1.25;
+  if(H.st==='idle'){H.t-=dt;if(H.t<=0)gpPlan(gpChoose());return}
+  if(H.st==='do'){H.t-=dt;if(H.act==='toilet'||H.act==='bed'){}else if(g.need>=80){gpPlan('toilet');return}if(H.t<=0)gpFinish();
+    if(view===H.room&&Math.random()<dt*.04)float(GPLACE[H.act].txt[Math.random()*GPLACE[H.act].txt.length|0],H.x,2.3,H.z,'#e8f4ff',13);return}
+  if(H.st==='walk'){const w=H.path[0];if(!w){gpArrive();return}if(w.room!==H.room){H.room=w.room}
+    const L=LV[H.room];if(gpWalkStep(L,H,w.p[0],w.p[1],v,dt)){H.path.shift();if(w.go){const p0=w.go==='hall'?GPDOOR.hall[H.room]:GPDOOR[w.go];H.room=w.go;H.x=p0[0];H.z=p0[1];if(view===w.go||view===w.room)sfx('door')}}}}
+function gpPose(H){const lying=H.st==='do'&&H.act==='bed'&&(gpS().sick||gpHr()>=22||gpHr()<6),sit=H.st==='do'&&(H.act==='toilet'||H.act==='read'||H.act==='rock'||H.act==='bench');
+  if(lying){GP.g.position.set(0,.6,-1);GP.g.rotation.set(-Math.PI/2,-Math.PI/2,0);GP.legs.forEach(l=>l.rotation.z=0);GP.arms.forEach(l=>l.rotation.z=0);if(Math.random()<.02)float('Zzz',0,1.2,-2.4,'#cfe0ff',16);return}
+  GP.g.rotation.set(0,H.ry,0);GP.g.position.set(H.x,sit?-.32:0,H.z);const mv=H.st==='walk';
+  GP.legs.forEach((l,i)=>l.rotation.z=sit?1.35:mv?Math.sin(T*6+i*Math.PI)*.35:0);GP.arms.forEach((l,i)=>l.rotation.z=mv?-Math.sin(T*6+i*Math.PI)*.25:H.act==='sweep'&&H.st==='do'?Math.sin(T*5)*.5:0)}
+const GPDO={read:_t('czyta gazetę','reading the paper','在看报纸'),window:_t('patrzy przez okno','looking out of the window','看着窗外'),snack:_t('podjada z lodówki','raiding the fridge','在冰箱里找吃的'),sweep:_t('zamiata korytarz','sweeping the hallway','在扫走廊'),coat:_t('szuka kapelusza','looking for his hat','在找帽子'),mirror:_t('czesze wąsy','combing his moustache','在梳胡子'),toilet:_t('w toalecie','in the loo','在厕所'),bed:_t('śpi','sleeping','在睡觉'),rock:_t('buja się w fotelu','in the rocking chair','坐在摇椅上'),bench:_t('w ogródku na ławce','on the garden bench','在小菜园长椅上'),water:_t('podlewa grządkę','watering a bed','在浇菜畦')};
+function gpDoing(){const H=gpH(),r=SC[H.room]?SC[H.room].name:'';if(H.st==='walk'&&H.act)return L3(`· idzie: ${GPDO[H.act]}`,`· on his way: ${GPDO[H.act]}`,`· 正要去：${GPDO[H.act]}`);if(H.st==='do'&&H.act)return `· ${GPDO[H.act]}`;return L3(`· w domu (${r})`,`· at home (${r})`,`· 在家（${r}）`)}
+const GPV={last:null};
+function gpTick(dt){const H=gpH(),inHome=HOME.has(view);
+  if(GPV.last!==view){const was=GPV.last;GPV.last=view;if(S.gpFollow&&inHome&&was&&!HOME.has(was)&&view===S.scene){S.gpFollow=false;H.room=view;H.x=P.x-Math.sin(P.yaw)*1.2;H.z=P.z-Math.cos(P.yaw)*1.2;H.st='idle';H.t=4;H.path=[];
+    setTimeout(()=>say(_t('Henryk: „Ach, w domu najlepiej. Idę do swoich spraw!”','Henryk: „Ah, there\'s no place like home. I\'ll get on with my things!”','亨里克：“啊，还是家里最好。我去忙我的了！”'),3),700)}}
+  S.gpStay=!S.gpFollow;
+  if(S.gpFollow){const follow=view===S.scene&&view!=='dream';GP.g.visible=follow;if(!follow)return;const L=LV[view];GP.g.rotation.set(0,GP.g.rotation.y,0);
+    if(GP.g.parent!==L.g){L.g.add(GP.g);const fw=view==='space'?0:2,sd=view==='space'?1.7:1;GP.x=P.x-Math.sin(P.yaw)*fw-Math.cos(P.yaw)*sd;GP.z=P.z-Math.cos(P.yaw)*fw+Math.sin(P.yaw)*sd}
+    const fw=view==='space'?0:2,sd=view==='space'?1.7:1,tx=P.x-Math.sin(P.yaw)*fw-Math.cos(P.yaw)*sd,tz=P.z-Math.cos(P.yaw)*fw+Math.sin(P.yaw)*sd;
+    const dx=tx-GP.x,dz=tz-GP.z,d=Math.hypot(dx,dz);if(d>14){GP.x=tx;GP.z=tz}else if(d>.3){const v=Math.min(d*2.6,P.drive?14:gpS().sick?3:4.6);let nx=GP.x+dx/d*v*dt,nz=GP.z+dz/d*v*dt;if(L.bounds&&!P.drive&&view!=='space')[nx,nz]=collide(L,nx,nz);GP.x=nx;GP.z=nz;GP.g.rotation.y=Math.atan2(-dz,dx)}
+    else GP.g.rotation.y=P.yaw+Math.PI/2;const mv=d>.35;GP.g.position.set(GP.x,P.drive?.6:0,GP.z);GP.legs.forEach((l,i)=>l.rotation.z=mv?Math.sin(T*8+i*Math.PI)*.4:0);GP.arms.forEach((l,i)=>l.rotation.z=mv?-Math.sin(T*8+i*Math.PI)*.3:0);
+    if(Math.random()<dt*.02&&!anim&&mode==='play')float([_t('*mruczy pod wąsem*','*mumbles into his moustache*','*对着胡子嘟囔*'),_t('Hehe!','Hehe!','嘿嘿！'),_t('Alice, poczekaj!','Alice, wait!','爱丽丝，等等我！'),_t('Ale pogoda!','What weather!','这天气！')][Math.random()*4|0],GP.x,2.3,GP.z,'#e8f4ff',13);return}
+  if(!paused&&!(anim&&(anim.type==='sleep'||anim.type==='flight')))gpHomeTick(dt);
+  const on=view===H.room&&view===S.scene;GP.g.visible=on;if(!on)return;const L=LV[view];if(GP.g.parent!==L.g)L.g.add(GP.g);GP.x=H.x;GP.z=H.z;gpPose(H)}
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}

@@ -33,6 +33,7 @@
 - Stan: `exS()` tworzy domyślne `S.gd` (grządki, nasiona), `S.mail`/`S.mailArc`, `S.photos`, `S.sweat`, `S.yarn`.
 - Haki: `extTick(dt)` w pętli przed `renderer.render`, `extDay()` w `newDay()`, `photoGrab()` zaraz po renderze (zrzut kanwy WebGL).
 - Opakowane funkcje (wzorzec „zapisz stare, wywołaj w nowej”): `aqThreaten` (G w ogródku), `holSpots` (globalne punkty: burza, dzieci, duch), `strike`, `catchKitten`, `pickWeather` (prognoza z plotek).
+- Dziadek (v147): `gpH()` = stan w domu (pokój, cel, ścieżka przez korytarz `GPDOOR`), miejsca w `GPLACE`; `S.gpFollow` włącza chodzenie za babcią, wejście do domu je wyłącza. Ruch zawsze przez `collide()`.
 - Poziomy: `GDN` (ogródek, wejście z korytarza), `CLB` (klub, ulica Lipowa).
 
 ## Pułapki
