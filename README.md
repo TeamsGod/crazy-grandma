@@ -79,3 +79,4 @@ Ostatnie wersje (numeracja od v2):
 | v146 | ogródek za domem (grządki, pory roku, ślimaki, Mruczek kopie), listy i paczki w skrzynce przed domem, aparat (V) i album rodzinny Wyspowych, Klub Seniora „Jesienne Róże” (sweterki dla kotów, plotki), pogoda z konsekwencjami (wiata, ślady w śniegu, miauczenie we mgle, burza), Noc Duchów na Halloween; 21 nowych osiągnięć |
 | v147 | dziadek Henryk żyje własnym życiem w domu (gazeta, okno, lodówka, miotła, lustro, sam chodzi do toalety, śpi w nocy, ławka i podlewanie w ogródku), za babcią chodzi tylko na prośbę, nie przechodzi przez ściany |
 | v148 | cukierki Lindor: 40 unikatowych smaków do znalezienia na planszach (kilka naraz), każdy z małym bonusem, animacja jedzenia, pudełko na papierki w korytarzu, 3 osiągnięcia |
+| v149 | Lindory wielkości kasztanów leżą na ziemi, zbiera się je przechodząc obok, je się klawiszem J (menu cukierków) |

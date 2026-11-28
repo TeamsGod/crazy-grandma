@@ -7244,7 +7244,7 @@ const LTYPES=[LT('Mleczny','Milk','牛奶','#d0102a','#e8c060','#8a5a2a','joy'),
   LT('Mokka z orzechami','Mocha Hazelnut','摩卡榛子','#4a2a1a','#ffffff','#7a4a2a','seed'),LT('Guma balonowa','Bubblegum','泡泡糖','#ff9ae0','#ffffff','#ffc8f0','cat'),LT('Złoty Jubileuszowy','Golden Jubilee','金色禧年','#e8c060','#ffffff','#c89a3a','gold'),
   LT('Kocimiętkowy (tylko zapach!)','Catnip (scent only!)','猫薄荷（只有香味！）','#5ab05a','#e8c060','#8ad08a','cat'),LT('Pierogowy (eksperyment)','Pierogi (experimental)','饺子（实验款）','#f4ecd8','#3a9a3a','#e8d8b0','full'),
   LT('Tęczowy','Rainbow','彩虹','#8a5ad0','#ffd84a','#ffd84a','joy'),LT('Diamentowy Wielki Finał','Diamond Grand Finale','钻石终章','#c8e8ff','#e0e8f0','#ffffff','grand')];
-function lnS(){if(!S.lnd||!S.lnd.got)S.lnd={got:{},list:[],cd:15,id:1};return S.lnd}
+function lnS(){if(!S.lnd||!S.lnd.got)S.lnd={got:{},list:[],cd:15,id:1};if(!S.lnd.pocket)S.lnd.pocket=[];return S.lnd}
 const lnGot=()=>Object.keys(lnS().got).length;
 const LND={meshes:{},eat:null,tip:{}};
 function lnMesh(it){if(LND.meshes[it.id])return LND.meshes[it.id];const ty=LTYPES[it.t],g=new THREE.Group(),wr=mat(ty.w,{emissive:'#1a0a08'}),bd=mat(ty.b,{emissive:'#2a2000'});
@@ -7253,49 +7253,54 @@ function lnMesh(it){if(LND.meshes[it.id])return LND.meshes[it.id];const ty=LTYPE
   o.halo=sph(g,.26,mat('#ffd860',{transparent:true,opacity:.2,emissive:'#ff9a20'}),0,0,0,12);return LND.meshes[it.id]=o}
 function lnDrop(it){const o=LND.meshes[it.id];if(o){o.g.parent&&o.g.parent.remove(o.g);delete LND.meshes[it.id]}}
 function lnSpawn(){const s=lnS(),L=LV[view];if(!L||!L.bounds||LIND_NO.includes(view)||view!==S.scene||s.list.length>=LIND_ON||s.list.filter(q=>q.scene===view).length>=2)return false;
-  const left=LTYPES.map((_,i)=>i).filter(i=>!s.got[i]&&!s.list.some(q=>q.t===i));if(!left.length)return false;
+  const left=LTYPES.map((_,i)=>i).filter(i=>!s.got[i]&&!s.list.some(q=>q.t===i)&&!s.pocket.includes(i));if(!left.length)return false;
   const last=LTYPES.length-1,pool=left.length>1?left.filter(i=>i!==last):left,t=pool[Math.random()*pool.length|0],b=L.bounds;
   for(let k=0;k<25;k++){let x=rand(b.x1+.6,b.x2-.6),z=rand(b.z1+.6,b.z2-.6);[x,z]=collide(L,x,z);[x,z]=keepDry(L,x,z);if(Math.hypot(x-P.x,z-P.z)<4&&k<20)continue;
-    s.list.push({id:s.id++,t,scene:view,x,z});toast(L3(`🍫 Coś błyszczy w okolicy… to Lindor! (${lnGot()}/40 w kolekcji)`,`🍫 Something is glinting nearby… a Lindor! (${lnGot()}/40 collected)`,`🍫 附近有东西在闪……是瑞士莲！（已收集 ${lnGot()}/40）`),4);save();return true}return false}
-function lnSpots(){const s=lnS();if(LND.eat)return[];return s.list.filter(q=>q.scene===view).map(q=>{const ty=LTYPES[q.t];return sp3(q.x,q.z,L3(`🍫 Zjedz: Lindor ${ty.n}`,`🍫 Eat: Lindor ${ty.n}`,`🍫 吃掉：瑞士莲${ty.n}`),()=>lnEat(q),1.6)})}
+    s.list.push({id:s.id++,t,scene:view,x,z});toast(L3(`🍫 Coś błyszczy w okolicy… to Lindor! Leży gdzieś na ziemi. (${lnGot()}/40 w kolekcji)`,`🍫 Something is glinting nearby… a Lindor! It\'s lying somewhere on the ground. (${lnGot()}/40 collected)`,`🍫 附近有东西在闪……是瑞士莲！就掉在地上某处。（已收集 ${lnGot()}/40）`),4);save();return true}return false}
+function lnPick(q){const s=lnS(),ty=LTYPES[q.t];s.list=s.list.filter(x=>x!==q);lnDrop(q);s.pocket.push(q.t);sfx('pop');float('🍫',q.x,.8,q.z,ty.w,22);
+  toast(L3(`🍫 Lindor ${ty.n} w kieszeni! Zjesz go klawiszem J (cukierki).`,`🍫 Lindor ${ty.n} is in your pocket! Eat it with J (sweets).`,`🍫 瑞士莲${ty.n}放进口袋了！按J（糖果）吃掉它。`),4);save()}
 function lnBonus(k){const B=k==='grand'?['joy','full','clean','cat','gp']:[k];B.forEach(b=>{if(b==='joy')up('ghappy',10);if(b==='full')up('gfull',15);if(b==='clean')up('gclean',12);if(b==='cash')S.money+=3;if(b==='gold')S.money+=5;
   if(b==='speed'){pcS();S.buf.speed=Math.max(S.buf.speed||0,30)}if(b==='cat'&&S.hasCat){S.cat.happy=Math.min(100,S.cat.happy+10);(S.extra||[]).forEach(e=>e.happy=Math.min(100,(e.happy||0)+10))}
   if(b==='gp')gpUp('happy',12);if(b==='treat')S.items.treat=(S.items.treat||0)+1;if(b==='seed'){const ks=Object.keys(PLANTS),q=ks[Math.random()*ks.length|0];exS().seeds[q]=(exS().seeds[q]||0)+1}if(b==='yarn'){exS();S.yarn++}});
   if(k==='grand')S.money+=10;hud()}
-function lnEat(q){if(anim||LND.eat)return;const ty=LTYPES[q.t];LND.eat=q;
-  activity('lindoreat',4.4,{title:L3(`Lindor ${ty.n} — rozpływa się…`,`Lindor ${ty.n} — melting…`,`瑞士莲${ty.n} — 入口即化……`),joy:5,mins:5,catWatch:false,look:[q.x,1.05,q.z],
-    done:()=>{const s=lnS();s.got[q.t]=S.day;s.list=s.list.filter(x=>x!==q);lnDrop(q);s.cd=Math.min(s.cd,rand(15,35));S.cnt=S.cnt||{};S.cnt.lindor=lnGot();LND.eat=null;lnBonus(ty.bo);const bo=LBON[ty.bo];
+function lnEat(t){if(anim||LND.eat)return;const s0=lnS(),pi=s0.pocket.indexOf(t);if(pi<0)return;s0.pocket.splice(pi,1);const[fx,fz]=fwdV(),q={id:'e'+t+'_'+S.day,t,x:P.x+fx*.9,z:P.z+fz*.9},ty=LTYPES[t];LND.eat=q;
+  activity('lindoreat',4.4,{title:L3(`Lindor ${ty.n} — rozpływa się…`,`Lindor ${ty.n} — melting…`,`瑞士莲${ty.n} — 入口即化……`),joy:5,mins:5,catWatch:false,look:[q.x,1.15,q.z],
+    done:()=>{const s=lnS();s.got[q.t]=S.day;lnDrop(q);S.cnt=S.cnt||{};S.cnt.lindor=lnGot();LND.eat=null;lnBonus(ty.bo);const bo=LBON[ty.bo];
       toast(lnGot()>=40?_t('🍫👑 Wszystkie 40 smaków Lindor zebrane! Babcia jest oficjalnie czekoladową legendą Bridgestone.','🍫👑 All 40 Lindor flavours collected! Grandma is officially Bridgestone\'s chocolate legend.','🍫👑 40种瑞士莲口味全部集齐！奶奶正式成为布里奇斯通的巧克力传奇。'):L3(`🍫 Nowy smak: ${ty.n}! (${lnGot()}/40) · bonus: ${bo.e} ${bo.n}`,`🍫 New flavour: ${ty.n}! (${lnGot()}/40) · bonus: ${bo.e} ${bo.n}`,`🍫 新口味：${ty.n}！（${lnGot()}/40）· 奖励：${bo.e} ${bo.n}`),5);save()},
     after:()=>[_t('Mmmmm… rozpływa się w ustach jak pierwsza miłość!','Mmmmm… it melts in the mouth like first love!','嗯～……入口即化，像初恋一样！'),_t('Ojej, ojej… tylko jeszcze jednego!','Oh my, oh my… just one more!','哎呀哎呀……就再来一颗！'),_t('Henryk się nie dowie. Mruczek, ani słowa!','Henryk won\'t find out. Mruczek, not a word!','亨里克不会知道的。米鲁切克，一个字都别说！'),_t('Czekoladowe niebo na emeryturze!','Chocolate heaven in retirement!','退休生活的巧克力天堂！')][Math.random()*4|0]})}
-function lnIdle(o,q){o.ends.forEach((en,i)=>{en.position.set(i?.13:-.13,0,0);en.rotation.set(0,0,0);en.visible=true});o.band.visible=true;o.ball.visible=true;o.choc.visible=false;o.choc.scale.setScalar(1);o.halo.visible=true;
-  o.g.scale.setScalar(1.6);o.g.position.set(q.x,.45+Math.sin(T*2.4+q.id)*.08,q.z);o.g.rotation.set(0,T*1.2+q.id,Math.sin(T*1.7+q.id)*.2);o.halo.material.opacity=.15+Math.sin(T*4+q.id)*.07}
+function lnIdle(o,q){o.ends.forEach((en,i)=>{en.position.set(i?.13:-.13,0,0);en.rotation.set(0,0,0);en.visible=true});o.band.visible=true;o.ball.visible=true;o.choc.visible=false;o.choc.scale.setScalar(1);o.halo.visible=false;
+  o.g.scale.setScalar(.8);o.g.position.set(q.x,.1,q.z);o.g.rotation.set(0,(q.id*1.7)%6.28,0)}
 function lindorTick(dt){const s=lnS(),L=LV[view];
   if(!LND.eat&&!paused&&mode==='play'&&!anim){s.cd-=dt;if(s.cd<=0){s.cd=lnSpawn()?rand(30,60):4}}
   for(const q of s.list){const o=lnMesh(q);if(q.scene!==view){if(o.g.parent)o.g.parent.remove(o.g);continue}
     if(o.g.parent!==L.g)L.g.add(o.g);o.g.visible=true;if(q===LND.eat)continue;lnIdle(o,q);
-    if(Math.random()<dt*3)part('bubble',q.x+rand(-.25,.25),.5,q.z+rand(-.25,.25),0,rand(.4,.9),0,.8,'#ffe08a');
-    if(!LND.tip[q.id]&&Math.hypot(P.x-q.x,P.z-q.z)<5){LND.tip[q.id]=1;float('✨ Lindor! ✨',q.x,1,q.z,'#ffd860',18)}}
-  if(LND.eat&&!(anim&&anim.type==='lindoreat')&&!lnS().list.includes(LND.eat))LND.eat=null;
+    if(Math.random()<dt*.8)part('bubble',q.x+rand(-.08,.08),.2,q.z+rand(-.08,.08),0,rand(.2,.4),0,.5,'#fff4c0');
+    if(!LND.eat&&!anim&&Math.hypot(P.x-q.x,P.z-q.z)<1){lnPick(q);break}}
+  if(LND.eat&&!(anim&&anim.type==='lindoreat')){lnDrop(LND.eat);LND.eat=null}
   if(LND.eat&&anim&&anim.type==='lindoreat'){const e=LND.eat,o=lnMesh(e),u=anim.t/anim.dur,cp=camera.position;if(o.g.parent!==L.g)L.g.add(o.g);o.g.visible=true;o.halo.visible=false;
-    const dx=cp.x-e.x,dy=cp.y-1.05,dz=cp.z-e.z,dd=Math.hypot(dx,dy,dz)||1,near=Math.max(0,dd-.55);let x=e.x,y=.45,z=e.z;
-    if(u<.25)y=.45+(1.05-.45)*(u/.25);else{const k=Math.min(1,(u-.25)/.2),q2=k*k*(3-2*k);y=1.05+dy/dd*near*q2;x=e.x+dx/dd*near*q2;z=e.z+dz/dd*near*q2}
-    o.g.position.set(x,y,z);o.g.scale.setScalar(1);o.g.lookAt(cp.x,cp.y,cp.z);if(u<.45)o.g.rotateX(Math.sin(u*40)*.25);
+    const dx=cp.x-e.x,dy=cp.y-1.05,dz=cp.z-e.z,dd=Math.hypot(dx,dy,dz)||1,near=Math.max(0,dd-.4);let x=e.x,y=.8,z=e.z;
+    if(u<.25)y=.8+(1.05-.8)*(u/.25);else{const k=Math.min(1,(u-.25)/.2),q2=k*k*(3-2*k);y=1.05+dy/dd*near*q2;x=e.x+dx/dd*near*q2;z=e.z+dz/dd*near*q2}
+    o.g.position.set(x,y,z);o.g.scale.setScalar(.65);o.g.lookAt(cp.x,cp.y,cp.z);o.g.scale.setScalar(.9);if(u<.45)o.g.rotateX(Math.sin(u*40)*.25);
     const op=clamp((u-.45)/.15,0,1);o.ends.forEach((en,i)=>{const sg=i?1:-1;en.position.set(sg*(.13+op*.5),op*.15,0);en.rotation.x=op*9*sg;en.visible=op<1});o.band.visible=op<.3;
     o.ball.visible=op<.5;o.choc.visible=op>=.5;o.choc.scale.setScalar(Math.max(.01,1-clamp((u-.62)/.25,0,1)));
-    if(u<.25&&Math.random()<.4)part('bubble',e.x+rand(-.3,.3),.5,e.z+rand(-.3,.3),0,rand(.5,1),0,.6,LTYPES[e.t].b);
+    
     if(u>.8&&!e.h){e.h=1;hearts(P.x,1.7,P.z,8);sfx('munch');setTimeout(()=>sfx('sparkle'),300)}LND.melt=clamp((u-.75)/.2,0,1)*(1-clamp((u-.97)/.03,0,1));return}
   LND.melt=Math.max(0,(LND.melt||0)-dt*2)}
 function lindorDraw(){const m=LND.melt||0;if(m<=0)return;const col=LND.eat?LTYPES[LND.eat.t].w:'#d0102a',g=c.createRadialGradient(480,270,120,480,270,560);g.addColorStop(0,'rgba(255,190,210,0)');g.addColorStop(1,col);
   c.save();c.globalAlpha=.45*m;c.fillStyle=g;c.fillRect(0,0,960,540);c.globalAlpha=m;c.font=`900 ${46+m*10}px ${FD}`;c.textAlign='center';c.lineWidth=8;c.strokeStyle='#5a1a10';const tx=_t('Mmmmm~ 💕','Mmmmm~ 💕','嗯～ 💕'),ty=170+Math.sin(T*3)*6;c.strokeText(tx,480,ty);c.fillStyle='#ffe0ea';c.fillText(tx,480,ty);c.restore()}
 function lnBook(){const s=lnS(),st=$('stage'),ov=document.createElement('div');ov.style.cssText='position:absolute;inset:0;z-index:40;background:#3a1a14;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px;box-sizing:border-box;overflow:auto;color:#fff';releaseLock();paused=true;
-  ov.innerHTML=`<div style="font-weight:900;font-size:clamp(14px,2vw,20px)">${_t('🍫 Pudełko na papierki Lindor','🍫 The Lindor wrapper box','🍫 瑞士莲糖纸盒')}</div><div style="font-size:12px;opacity:.8">${L3(`zebrane smaki: ${lnGot()}/40 · na planszy teraz: ${s.list.length}`,`flavours collected: ${lnGot()}/40 · out there now: ${s.list.length}`,`已收集口味：${lnGot()}/40 · 目前地图上：${s.list.length}`)}</div><div id="lnG" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;width:100%;max-width:900px"></div><div id="lnB"></div>`;st.appendChild(ov);
+  ov.innerHTML=`<div style="font-weight:900;font-size:clamp(14px,2vw,20px)">${_t('🍫 Pudełko na papierki Lindor','🍫 The Lindor wrapper box','🍫 瑞士莲糖纸盒')}</div><div style="font-size:12px;opacity:.8">${L3(`zebrane smaki: ${lnGot()}/40 · na planszy: ${s.list.length} · w kieszeni: ${s.pocket.length} (zjedz klawiszem J)`,`flavours collected: ${lnGot()}/40 · out there: ${s.list.length} · in your pocket: ${s.pocket.length} (eat with J)`,`已收集口味：${lnGot()}/40 · 地图上：${s.list.length} · 口袋里：${s.pocket.length}（按J吃）`)}</div><div id="lnG" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;width:100%;max-width:900px"></div><div id="lnB"></div>`;st.appendChild(ov);
   const G0=ov.querySelector('#lnG');LTYPES.forEach((ty,i)=>{const got=s.got[i]!=null,d=document.createElement('div'),bo=LBON[ty.bo];d.style.cssText=`background:${got?'#5a2a20':'#2a1410'};border-radius:10px;padding:7px 5px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;font-size:11px;line-height:1.15`;
     d.innerHTML=`<div style="width:34px;height:34px;border-radius:50%;background:${got?`radial-gradient(circle at 35% 35%,#ffffff88,${ty.w} 55%)`:'#4a3028'};box-shadow:0 0 0 3px ${got?ty.b:'#3a2420'}">${got?'':'<div style="line-height:34px;font-weight:900;opacity:.6">?</div>'}</div><b>${got?ty.n:'???'}</b><span style="opacity:.75">${got?bo.e+' '+bo.n:L3(`#${i+1} — jeszcze nie`,`#${i+1} — not yet`,`#${i+1} — 还没有`)}</span>`;G0.appendChild(d)});
   const cl=document.createElement('button');cl.type='button';cl.textContent=_t('Zamknij pudełko','Close the box','合上盒子');cl.style.cssText='font:inherit;font-weight:900;border:0;border-radius:10px;padding:8px 18px;cursor:pointer;background:#ffd84a;color:#1a1a1a';cl.onclick=e=>{e.stopPropagation();ov.remove();paused=false};ov.querySelector('#lnB').appendChild(cl);DRW_BOOK=ov}
 {const b=new THREE.Group();b.position.set(.12,.8,1.76);HL.g.add(b);box(b,.36,.1,.28,'#d0102a',0,0,0);boxC(b,.38,.02,.04,'#e8c060',0,.1,0)}
 {const s0=HL.spots;HL.spots=()=>s0().concat([sp3(.15,1.25,L3(`🍫 Pudełko na papierki Lindor (${lnGot()}/40)`,`🍫 Lindor wrapper box (${lnGot()}/40)`,`🍫 瑞士莲糖纸盒（${lnGot()}/40）`),lnBook,.9)])}
 {const _pf=photoFlashDraw;photoFlashDraw=function(){_pf();try{lindorDraw()}catch(e){}}}
-{const _h=holSpots;holSpots=function(){return _h.apply(this,arguments).concat(lnSpots())}}
+{const _cm=candyMenu;candyMenu=function(){const s=lnS();if(!s.pocket.length)return _cm.apply(this,arguments);
+  const own=Object.keys(CANDY).filter(k=>S.candy&&S.candy[k]>0),cnt={};s.pocket.forEach(t=>cnt[t]=(cnt[t]||0)+1);
+  openChoice(_t('🍬 Cukierki w kieszeni','🍬 Sweets in the pocket','🍬 口袋里的糖果'),L3(`Masz ${candyN()+s.pocket.length} słodyczy (Lindory: ${s.pocket.length}). Który zjeść?`,`You have ${candyN()+s.pocket.length} sweets (Lindors: ${s.pocket.length}). Which one to eat?`,`你有 ${candyN()+s.pocket.length} 颗糖（瑞士莲：${s.pocket.length}）。吃哪颗？`),
+    Object.keys(cnt).map(t=>{const ty=LTYPES[t],bo=LBON[ty.bo],nw=s.got[t]==null;return{label:`🍫 Lindor ${ty.n}${cnt[t]>1?' × '+cnt[t]:''}${nw?' ✨':''}`,desc:L3(`${nw?'Nowy smak do kolekcji! · ':''}bonus: ${bo.e} ${bo.n}`,`${nw?'New flavour for the collection! · ':''}bonus: ${bo.e} ${bo.n}`,`${nw?'收藏新口味！· ':''}奖励：${bo.e} ${bo.n}`),act:()=>setTimeout(()=>lnEat(+t),60)}})
+    .concat(own.map(k=>({label:`${CANDY[k].e} ${CANDY[k].n} × ${S.candy[k]}`,desc:CANDY[k].d,act:()=>eatCandy(k)}))));$('pClose').textContent=_t('Schowaj','Put away','收起来')}}
 {const _et=extTick;extTick=function(dt){_et(dt);lindorTick(dt)}}
 [['lindor1','🍫',_t('Rozpływam się…','I\'m melting…','我要融化了……'),_t('Znajdź i zjedz pierwszy cukierek Lindor','Find and eat your first Lindor chocolate','找到并吃掉第一颗瑞士莲巧克力'),()=>achCnt('lindor')>=1,null],
  ['lindor20','🦷',_t('Dentysta już dzwoni','The dentist is calling','牙医打电话来了'),_t('Zbierz 20 różnych smaków Lindor','Collect 20 different Lindor flavours','收集20种不同口味的瑞士莲'),()=>achCnt('lindor')>=20,()=>achCnt('lindor')/20],

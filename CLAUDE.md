@@ -34,7 +34,7 @@
 - Haki: `extTick(dt)` w pętli przed `renderer.render`, `extDay()` w `newDay()`, `photoGrab()` zaraz po renderze (zrzut kanwy WebGL).
 - Opakowane funkcje (wzorzec „zapisz stare, wywołaj w nowej”): `aqThreaten` (G w ogródku), `holSpots` (globalne punkty: burza, dzieci, duch), `strike`, `catchKitten`, `pickWeather` (prognoza z plotek).
 - Dziadek (v147): `gpH()` = stan w domu (pokój, cel, ścieżka przez korytarz `GPDOOR`), miejsca w `GPLACE`; `S.gpFollow` włącza chodzenie za babcią, wejście do domu je wyłącza. Ruch zawsze przez `collide()`.
-- Lindory (v148): `LTYPES` (40 smaków, bonus `bo` z `LBON`), stan `lnS()` = `{got, list, cd}`; spawn w bieżącej scenie co 30–60 s, max 4 naraz; `lindorTick` doklejony do `extTick`.
+- Lindory (v148): `LTYPES` (40 smaków, bonus `bo` z `LBON`), stan `lnS()` = `{got, list, pocket, cd}`; podniesione trafiają do `pocket`, jedzenie przez opakowane `candyMenu` (J); spawn w bieżącej scenie co 30–60 s, max 4 naraz; `lindorTick` doklejony do `extTick`.
 - Poziomy: `GDN` (ogródek, wejście z korytarza), `CLB` (klub, ulica Lipowa).
 
 ## Pułapki
