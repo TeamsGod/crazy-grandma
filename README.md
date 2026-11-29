@@ -91,3 +91,4 @@ Ostatnie wersje (numeracja od v2):
 | v159 | ekran ładowania pokazuje wersję w formacie „v 1.59” (setki.dziesiątki jedności) |
 | v160 | wskazówki o grze pod paskiem postępu na ekranie ładowania (20 wskazówek, zmieniają się co 4,5 s, PL/EN/ZH) |
 | v161 | pudełko na papierki: Lindory narysowane w swoim kształcie (kula z papierkiem, sześcian, jajko, serce, mini, maxi, przezroczysty, kostka do gry z oczkami) |
+| v162 | +50 smaków Lindor (razem 110, m.in. popcornowy, miód gryczany, chałwa, kogel-mogel, ptasie mleczko, lawa wulkaniczna, motor Zbycha, tęczowy jednorożec); Lindory pojawiają się co 1–10 s (do 10 naraz, 5 w jednej scenie); osiągnięcie za 110 |

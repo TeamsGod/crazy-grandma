@@ -128,7 +128,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania) */
-window.CG_VERSION='161';
+window.CG_VERSION='162';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -141,7 +141,7 @@ window.__cgFail=function(title,text,detail){if(document.getElementById('cgFail')
   d.innerHTML='<div style="max-width:600px;text-align:center"><h2 style="font-family:Grandstander,\'Comic Sans MS\',cursive;color:#d0306a;font-size:32px;margin:0 0 12px"></h2><p style="font-size:17px;line-height:1.5;margin:0 0 14px"></p><pre style="white-space:pre-wrap;text-align:left;font-size:12px;background:#fff;border-radius:8px;padding:8px 10px;margin:0 0 16px;max-height:140px;overflow:auto"></pre><button type="button" style="font:inherit;font-weight:800;font-size:17px;border:0;border-radius:12px;padding:10px 20px;background:#ff7aa2;color:#2a0c16;cursor:pointer"></button></div>';
   d.querySelector('h2').textContent=title;d.querySelector('p').textContent=text;const pre=d.querySelector('pre');if(detail)pre.textContent=detail;else pre.remove();
   const bt=d.querySelector('button');bt.textContent=_t('Odśwież grę','Reload the game','重新加载游戏');bt.onclick=()=>location.reload();document.body.appendChild(d)};
-const t0=performance.now(),INK='#343438',PAPER='#ecebe7';const TIPS=[['Naciśnij E przy świecącej podpowiedzi, żeby coś zrobić.','Press E at a glowing hint to do something.','在发光提示旁按E进行互动。'],['Pilnuj pasków kotów: sytość, czystość, radość i zdrowie.','Keep an eye on the cats\' bars: fullness, cleanliness, joy and health.','留意猫咪的状态条：饱腹、清洁、快乐和健康。'],['Klawisz J otwiera cukierki — także znalezione Lindory!','The J key opens your sweets — found Lindors too!','按J打开糖果 — 包括捡到的瑞士莲！'],['Lindory leżą na ziemi jak kasztany. Kolekcja: pudełko w korytarzu.','Lindors lie on the ground like conkers. Collection: the box in the hallway.','瑞士莲像栗子一样躺在地上。收藏：走廊里的盒子。'],['Grządki w ogródku trzeba podlewać codziennie — chyba że pada.','Water the garden beds every day — unless it rains.','小菜园的菜畦要每天浇水 — 除非下雨。'],['Mruczek kopie w grządce? Pogroź mu laską klawiszem G!','Mruczek digging in the bed? Shake the cane at him with G!','米鲁切克在刨菜畦？按G用拐杖吓唬它！'],['Zajrzyj rano do skrzynki pocztowej przed domem.','Check the mailbox in front of the house every morning.','每天早上看看屋前的信箱。'],['Aparat od Tymka robi zdjęcia klawiszem V.','Tymek\'s camera takes photos with the V key.','蒂梅克送的相机按V拍照。'],['W klubie seniora plotki zdradzają, gdzie chowa się kotek.','At the senior club, gossip reveals where the kitten is hiding.','在老年俱乐部，八卦会透露小猫藏在哪里。'],['Pani Danusia przepowiada jutrzejszą pogodę z kolana.','Mrs Danusia forecasts tomorrow\'s weather with her knee.','达努霞太太用膝盖预测明天的天气。'],['W deszczu kotek chowa się pod wiatą w parku — łatwiej go złapać.','In the rain the kitten hides under the park shelter — easier to catch.','下雨时小猫躲在公园凉亭下 — 更容易抓到。'],['Na śniegu idź po śladach łapek, a znajdziesz kotka.','In the snow, follow the paw prints to find the kitten.','在雪地里顺着爪印就能找到小猫。'],['Dziadek Henryk ma w domu swoje sprawy. Na miasto zabierzesz go z menu.','Grandpa Henryk has his own things to do at home. Take him to town from his menu.','亨里克爷爷在家有自己的事。从他的菜单带他去镇上。'],['H albo prawy przycisk myszy — kręć się i uderzaj torebką!','H or the right mouse button — spin and swing the handbag!','H或鼠标右键 — 转圈甩手提包！'],['P otwiera mapę Bridgestone, O — osiągnięcia.','P opens the map of Bridgestone, O — achievements.','P打开布里奇斯通地图，O — 成就。'],['L zmienia język gry: polski, angielski, chiński.','L changes the language: Polish, English, Chinese.','L切换语言：波兰语、英语、中文。'],['W Halloween po 21:00 może przyjść duch Zbycha Skutera…','On Halloween after 9 pm Zbych the Scooter\'s ghost may appear…','万圣节晚上9点后，摩托兹比赫的鬼魂可能会出现……'],['Sweterek dla kota albo Kostki udziergasz w klubie seniora.','Knit a jumper for a cat or Kostka at the senior club.','在老年俱乐部可以给猫或科斯特卡织毛衣。'],['Czekoladowa Legenda Wszechświata zbiera wszystkie 60 Lindorów.','The Chocolate Legend of the Universe collects all 60 Lindors.','宇宙巧克力传奇要集齐全部60颗瑞士莲。'],['Burza? Przytul Mruczka, on się boi grzmotów.','A storm? Hug Mruczek, he\'s scared of thunder.','雷暴？抱抱米鲁切克，它怕打雷。']],TIP0=Math.random()*TIPS.length|0;
+const t0=performance.now(),INK='#343438',PAPER='#ecebe7';const TIPS=[['Naciśnij E przy świecącej podpowiedzi, żeby coś zrobić.','Press E at a glowing hint to do something.','在发光提示旁按E进行互动。'],['Pilnuj pasków kotów: sytość, czystość, radość i zdrowie.','Keep an eye on the cats\' bars: fullness, cleanliness, joy and health.','留意猫咪的状态条：饱腹、清洁、快乐和健康。'],['Klawisz J otwiera cukierki — także znalezione Lindory!','The J key opens your sweets — found Lindors too!','按J打开糖果 — 包括捡到的瑞士莲！'],['Lindory leżą na ziemi jak kasztany. Kolekcja: pudełko w korytarzu.','Lindors lie on the ground like conkers. Collection: the box in the hallway.','瑞士莲像栗子一样躺在地上。收藏：走廊里的盒子。'],['Grządki w ogródku trzeba podlewać codziennie — chyba że pada.','Water the garden beds every day — unless it rains.','小菜园的菜畦要每天浇水 — 除非下雨。'],['Mruczek kopie w grządce? Pogroź mu laską klawiszem G!','Mruczek digging in the bed? Shake the cane at him with G!','米鲁切克在刨菜畦？按G用拐杖吓唬它！'],['Zajrzyj rano do skrzynki pocztowej przed domem.','Check the mailbox in front of the house every morning.','每天早上看看屋前的信箱。'],['Aparat od Tymka robi zdjęcia klawiszem V.','Tymek\'s camera takes photos with the V key.','蒂梅克送的相机按V拍照。'],['W klubie seniora plotki zdradzają, gdzie chowa się kotek.','At the senior club, gossip reveals where the kitten is hiding.','在老年俱乐部，八卦会透露小猫藏在哪里。'],['Pani Danusia przepowiada jutrzejszą pogodę z kolana.','Mrs Danusia forecasts tomorrow\'s weather with her knee.','达努霞太太用膝盖预测明天的天气。'],['W deszczu kotek chowa się pod wiatą w parku — łatwiej go złapać.','In the rain the kitten hides under the park shelter — easier to catch.','下雨时小猫躲在公园凉亭下 — 更容易抓到。'],['Na śniegu idź po śladach łapek, a znajdziesz kotka.','In the snow, follow the paw prints to find the kitten.','在雪地里顺着爪印就能找到小猫。'],['Dziadek Henryk ma w domu swoje sprawy. Na miasto zabierzesz go z menu.','Grandpa Henryk has his own things to do at home. Take him to town from his menu.','亨里克爷爷在家有自己的事。从他的菜单带他去镇上。'],['H albo prawy przycisk myszy — kręć się i uderzaj torebką!','H or the right mouse button — spin and swing the handbag!','H或鼠标右键 — 转圈甩手提包！'],['P otwiera mapę Bridgestone, O — osiągnięcia.','P opens the map of Bridgestone, O — achievements.','P打开布里奇斯通地图，O — 成就。'],['L zmienia język gry: polski, angielski, chiński.','L changes the language: Polish, English, Chinese.','L切换语言：波兰语、英语、中文。'],['W Halloween po 21:00 może przyjść duch Zbycha Skutera…','On Halloween after 9 pm Zbych the Scooter\'s ghost may appear…','万圣节晚上9点后，摩托兹比赫的鬼魂可能会出现……'],['Sweterek dla kota albo Kostki udziergasz w klubie seniora.','Knit a jumper for a cat or Kostka at the senior club.','在老年俱乐部可以给猫或科斯特卡织毛衣。'],['Lindorów jest aż 110 smaków — od popcornowego po motor Zbycha!','There are 110 Lindor flavours — from popcorn to Zbych\'s motorbike!','瑞士莲共有110种口味 — 从爆米花到兹比赫的摩托！'],['Burza? Przytul Mruczka, on się boi grzmotów.','A storm? Hug Mruczek, he\'s scared of thunder.','雷暴？抱抱米鲁切克，它怕打雷。']],TIP0=Math.random()*TIPS.length|0;
 let p=0,doneAt=0,W=0,H=0,dpr=1,fontOk=false;
 try{document.fonts.load('900 80px Grandstander').then(()=>fontOk=true);document.fonts.load('40px "Gochi Hand"').then(()=>fontOk=true)}catch(e){}
 function rnd(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
@@ -7239,8 +7239,8 @@ function gpTick(dt){const H=gpH(),inHome=HOME.has(view);
   if(!paused&&!(anim&&(anim.type==='sleep'||anim.type==='flight')))gpHomeTick(dt);
   const on=view===H.room&&view===S.scene;GP.g.visible=on;if(!on)return;const L=LV[view];if(GP.g.parent!==L.g)L.g.add(GP.g);GP.x=H.x;GP.z=H.z;gpPose(H)}
 
-/* ---------- v148: CUKIERKI LINDOR — kolekcja 60 unikatowych smaków, kilka naraz na planszy, każdy z bonusem ---------- */
-const LIND_NO=['dream','ride','space','iss','mars','stage','reef','dolph'],LIND_ON=4;
+/* ---------- v148: CUKIERKI LINDOR — kolekcja 110 unikatowych smaków, kilka naraz na planszy, każdy z bonusem ---------- */
+const LIND_NO=['dream','ride','space','iss','mars','stage','reef','dolph'],LIND_ON=10;
 const LB_=(e,pl,en,zh)=>({e,n:_t(pl,en,zh)});
 const LBON={joy:LB_('😊','radość +10','joy +10','快乐 +10'),speed:LB_('⚡','szybkość ×1,6 przez 30 s','speed ×1.6 for 30 s','速度 ×1.6，持续30秒'),full:LB_('🍽️','sytość +15','fullness +15','饱腹 +15'),clean:LB_('🫧','czystość +12','cleanliness +12','清洁 +12'),
   cash:LB_('💰','+3 zł','+3 zł','+3 兹罗提'),cat:LB_('🐱','koty: radość +10','cats: joy +10','猫咪：快乐 +10'),gp:LB_('👴','Henryk: radość +12','Henryk: joy +12','亨里克：快乐 +12'),treat:LB_('🐟','smakołyk dla kota +1','cat treat +1','猫零食 +1'),
@@ -7270,7 +7270,58 @@ const LTYPES=[LT('Mleczny','Milk','牛奶','#d0102a','#e8c060','#8a5a2a','joy'),
   LT('Wata cukrowa','Candyfloss','棉花糖','#ffb8e0','#ffffff','#ffd8f0','cat'),LT('Matcha','Matcha','抹茶','#7aa83a','#f4f0d8','#a8c870','clean'),LT('Mango-chili','Mango Chilli','芒果辣椒','#ffa020','#e8301a','#ffc050','speed'),
   LT('Solony precel','Salted Pretzel','咸椒盐卷饼','#a8682a','#ffffff','#c8884a','full'),LT('Kocia karma (tylko dla Mruczka!)','Cat Food (Mruczek only!)','猫粮（只给米鲁切克！）','#c08a5a','#5ab05a','#8a5a3a','treat'),
   LT('Szampański Sylwestrowy','New Year\'s Champagne','新年香槟','#f0e0a0','#e8c060','#fff4c0','joy'),Object.assign(LT('Niewidzialny (przezroczysty papierek)','Invisible (see-through wrapper)','隐形（透明糖纸）','#e8f0ff','#ffffff','#8a5a2a','seed'),{sh:'ghost'}),
-  Object.assign(LT('Kostka do gry (losowy bonus!)','Dice (random bonus!)','骰子（随机奖励！）','#ffffff','#1a1a1a','#8a5a2a','luck'),{sh:'cube'})];
+  Object.assign(LT('Kostka do gry (losowy bonus!)','Dice (random bonus!)','骰子（随机奖励！）','#ffffff','#1a1a1a','#8a5a2a','luck'),{sh:'cube'}),
+  /* v162: +50 smaków (razem 110) */
+  Object.assign(LT('Popcornowy','Popcorn','爆米花','#fff4c0','#e8302a','#f8e8b0','joy'),{sh:'mini'}),
+  LT('Miód gryczany z pasieki','Buckwheat Honey from the Apiary','养蜂场荞麦蜜','#a8681a','#ffd84a','#c8882a','full'),
+  Object.assign(LT('Karmelowy popcorn','Caramel Popcorn','焦糖爆米花','#d89a3a','#ffffff','#e8b05a','joy'),{sh:'mini'}),
+  LT('Jabłko z cynamonem','Apple Cinnamon','苹果肉桂','#c8302a','#8ac040','#d8a060','gp'),
+  Object.assign(LT('Gruszkowy','Pear','梨子','#c8d050','#6a8a2a','#e8e8a0','clean'),{sh:'egg'}),
+  LT('Morelowy','Apricot','杏子','#ffa858','#ffffff','#ffc890','cat'),
+  LT('Brzoskwiniowy','Peach','桃子','#ffb890','#ff7a6a','#ffd8c0','joy'),
+  LT('Ananasowy','Pineapple','菠萝','#ffd020','#3a9a3a','#fff090','speed'),
+  LT('Kiwi','Kiwi','猕猴桃','#7aa83a','#5a3a1a','#a8d070','clean'),
+  LT('Cytrynowa beza','Lemon Meringue','柠檬蛋白霜','#fff080','#ffffff','#fffad0','clean'),
+  LT('Limonkowe mojito','Mojito Lime','莫吉托青柠','#8ae04a','#ffffff','#c8f0a0','speed'),
+  LT('Granat','Pomegranate','石榴','#a0102a','#ffd84a','#d02040','cat'),
+  Object.assign(LT('Figowy','Fig','无花果','#6a2a5a','#e8c060','#8a4a6a','gp'),{sh:'egg'}),
+  Object.assign(LT('Daktylowy','Date','椰枣','#6a3a1a','#e8c060','#8a5a2a','full'),{sh:'egg'}),
+  Object.assign(LT('Rodzynkowy','Raisin','葡萄干','#4a1a3a','#c0a0d0','#5a2a3a','treat'),{sh:'mini'}),
+  LT('Żurawinowy','Cranberry','蔓越莓','#c0103a','#ffffff','#e03a5a','cat'),
+  LT('Czarna porzeczka','Blackcurrant','黑加仑','#2a0a3a','#a060d0','#4a1a4a','clean'),
+  LT('Agrestowy','Gooseberry','醋栗','#a8c870','#ffffff','#d0e0a0','seed'),
+  LT('Rabarbarowy','Rhubarb','大黄','#e05a7a','#8ac040','#f0a0b0','seed'),
+  LT('Dyniowy z przyprawami','Pumpkin Spice','南瓜香料','#e8701a','#6a3a1a','#f0a050','gp'),
+  LT('Kasztanowy','Chestnut','栗子','#7a3a1a','#e8c060','#a0602a','yarn'),
+  LT('Orzech włoski','Walnut','核桃','#8a5a3a','#ffffff','#b08050','full'),
+  Object.assign(LT('Migdałowy','Almond','杏仁','#e8d0a8','#8a5a3a','#f0e0c0','full'),{sh:'egg'}),
+  LT('Makadamia','Macadamia','夏威夷果','#f0e4c8','#6a3a1a','#f8f0dc','cash'),
+  LT('Nugatowy z orzechami','Hazelnut Nougat','榛子牛轧糖','#c8a070','#ffffff','#e0c090','joy'),
+  Object.assign(LT('Chałwa','Halva','哈尔瓦酥糖','#d8c8a0','#8a5a2a','#e8dcc0','full'),{sh:'cube'}),
+  LT('Sezamowy','Sesame','芝麻','#e8d8b0','#1a1a1a','#f0e8c8','seed'),
+  LT('Toffi','Toffee','太妃糖','#b06020','#ffe0a0','#c88040','cash'),
+  LT('Dulce de leche','Dulce de Leche','牛奶焦糖酱','#c88a4a','#ffffff','#d8a060','joy'),
+  LT('Kakao z piankami','Hot Cocoa & Marshmallows','热可可棉花糖','#6a3a2a','#ffffff','#f4ece0','joy'),
+  Object.assign(LT('Kremówkowy','Cream Slice','奶油千层酥','#f8f0d8','#e8c060','#fff8e0','full'),{sh:'cube'}),
+  LT('Pączek z różą','Rose Doughnut','玫瑰甜甜圈','#e8a060','#ff6a9a','#ffb0c8','joy'),
+  LT('Faworkowy','Angel Wings','天使翅膀酥','#f0d8a0','#ffffff','#fff0d0','speed'),
+  Object.assign(LT('Kogel-mogel','Kogel-Mogel','蛋奶糖','#ffe070','#ffffff','#fff4b0','clean'),{sh:'egg'}),
+  LT('Jagodzianka','Blueberry Bun','蓝莓面包','#4a4ab0','#f4e8c8','#7a6ad0','full'),
+  Object.assign(LT('Bubble tea','Bubble Tea','珍珠奶茶','#c8a080','#1a1a1a','#e0c8a8','speed'),{sh:'mini'}),
+  LT('Truskawkowy shake','Strawberry Milkshake','草莓奶昔','#ffa0c0','#ffffff','#ffd0e0','cat'),
+  LT('Lody waniliowe','Vanilla Ice Cream','香草冰淇淋','#fff8e0','#8ad0ff','#fffaf0','clean'),
+  LT('Sorbet malinowy','Raspberry Sorbet','覆盆子雪葩','#ff5a8a','#ffffff','#ff90b0','clean'),
+  LT('Cola','Cola','可乐','#3a1a0a','#e8301a','#5a2a1a','speed'),
+  Object.assign(LT('Oranżada w proszku','Fizzy Orange Powder','橙味汽水粉','#ff8a1a','#ffffff','#ffb060','speed'),{sh:'mini'}),
+  Object.assign(LT('Ptasie mleczko','Bird\'s Milk','鸟奶糖','#f4f0f8','#3a5ad0','#ffffff','gp'),{sh:'cube'}),
+  Object.assign(LT('Lawa wulkaniczna (gorąca!)','Volcanic Lava (hot!)','火山熔岩（烫！）','#e8301a','#1a1a1a','#ff6a1a','speed'),{sh:'maxi'}),
+  LT('Księżycowy pył','Moon Dust','月尘','#c8c8d8','#ffffff','#e0e0f0','seed'),
+  Object.assign(LT('Akwariowy (bez rybek!)','Aquarium (no fish!)','水族箱味（没有鱼！）','#4ab8f0','#ffd84a','#8ad8ff','cat'),{sh:'ghost'}),
+  Object.assign(LT('Motor Zbycha (smak opon!)','Zbych\'s Motorbike (tyre flavour!)','兹比赫的摩托（轮胎味！）','#2a2a2a','#e8301a','#3a3a3a','speed'),{sh:'cube'}),
+  LT('Psia kosteczka Kostki','Kostka\'s Doggy Bone','科斯特卡的狗骨头','#f2e2c4','#8a5a32','#d8b890','treat'),
+  LT('Mruczkowy (rybka i kocimiętka)','Mruczek\'s Fish & Catnip','米鲁切克的鱼和猫薄荷','#ef9d48','#ffffff','#f0c080','cat'),
+  Object.assign(LT('Babcina konfitura','Grandma\'s Jam','奶奶的果酱','#8a0a3a','#f4e8c8','#c0204a','joy'),{sh:'egg'}),
+  Object.assign(LT('Tęczowy jednorożec','Rainbow Unicorn','彩虹独角兽','#ffb0f0','#8ad0ff','#fff0ff','joy'),{sh:'heart'})];
 const LN_N=LTYPES.length,LN_LAST=LTYPES.findIndex(t=>t.bo==='grand');
 function lnS(){if(!S.lnd||!S.lnd.got)S.lnd={got:{},list:[],cd:15,id:1};if(!S.lnd.pocket)S.lnd.pocket=[];return S.lnd}
 const lnGot=()=>Object.keys(lnS().got).length;
@@ -7284,7 +7335,7 @@ function lnMesh(it){if(LND.meshes[it.id])return LND.meshes[it.id];const ty=LTYPE
   o.ends=[-1,1].map(s=>{const e=new THREE.Group();e.position.x=s*.13;g.add(e);const k=cone(e,.07,.16,wr,0,0,0,8);k.rotation.z=-s*Math.PI/2;k.position.set(s*.07,0,0);const f=cone(e,.045,.07,bd,0,0,0,8);f.rotation.z=s*Math.PI/2;f.position.set(s*.15,0,0);return e});
   o.halo=sph(g,.26,mat('#ffd860',{transparent:true,opacity:.2,emissive:'#ff9a20'}),0,0,0,12);return LND.meshes[it.id]=o}
 function lnDrop(it){const o=LND.meshes[it.id];if(o){o.g.parent&&o.g.parent.remove(o.g);delete LND.meshes[it.id]}}
-function lnSpawn(){const s=lnS(),L=LV[view];if(!L||!L.bounds||LIND_NO.includes(view)||view!==S.scene||s.list.length>=LIND_ON||s.list.filter(q=>q.scene===view).length>=2)return false;
+function lnSpawn(){const s=lnS(),L=LV[view];if(!L||!L.bounds||LIND_NO.includes(view)||view!==S.scene||s.list.length>=LIND_ON||s.list.filter(q=>q.scene===view).length>=5)return false;
   const left=LTYPES.map((_,i)=>i).filter(i=>!s.got[i]&&!s.list.some(q=>q.t===i)&&!s.pocket.includes(i));if(!left.length)return false;
   const last=LN_LAST,pool=left.length>1?left.filter(i=>i!==last):left,t=pool[Math.random()*pool.length|0],b=L.bounds;
   for(let k=0;k<25;k++){let x=rand(b.x1+.6,b.x2-.6),z=rand(b.z1+.6,b.z2-.6);[x,z]=collide(L,x,z);[x,z]=keepDry(L,x,z);if(Math.hypot(x-P.x,z-P.z)<4&&k<20)continue;
@@ -7303,7 +7354,7 @@ function lnEat(t){if(anim||LND.eat)return;const s0=lnS(),pi=s0.pocket.indexOf(t)
 function lnIdle(o,q){o.ends.forEach((en,i)=>{en.position.set(i?.13:-.13,0,0);en.rotation.set(0,0,0);en.visible=true});o.band.visible=true;o.ball.visible=true;o.choc.visible=false;o.choc.scale.setScalar(1);if(LTYPES[q.t].sh==='egg')o.choc.scale.set(1,1.35,1);o.halo.visible=false;
   o.g.scale.setScalar(.8*o.sz);o.g.position.set(q.x,.1,q.z);o.g.rotation.set(0,(q.id*1.7)%6.28,0)}
 function lindorTick(dt){const s=lnS(),L=LV[view];
-  if(!LND.eat&&!paused&&mode==='play'&&!anim){s.cd-=dt;if(s.cd<=0){s.cd=lnSpawn()?rand(30,60):4}}
+  if(!LND.eat&&!paused&&mode==='play'&&!anim){s.cd-=dt;if(s.cd<=0){s.cd=lnSpawn()?rand(1,10):2}}
   for(const q of s.list){const o=lnMesh(q);if(q.scene!==view){if(o.g.parent)o.g.parent.remove(o.g);continue}
     if(o.g.parent!==L.g)L.g.add(o.g);o.g.visible=true;if(q===LND.eat)continue;lnIdle(o,q);
     if(Math.random()<dt*.8)part('bubble',q.x+rand(-.08,.08),.2,q.z+rand(-.08,.08),0,rand(.2,.4),0,.5,'#fff4c0');
@@ -7346,8 +7397,9 @@ function lnBook(){const s=lnS(),st=$('stage'),ov=document.createElement('div');o
 [['lindor1','🍫',_t('Rozpływam się…','I\'m melting…','我要融化了……'),_t('Znajdź i zjedz pierwszy cukierek Lindor','Find and eat your first Lindor chocolate','找到并吃掉第一颗瑞士莲巧克力'),()=>achCnt('lindor')>=1,null],
  ['lindor20','🦷',_t('Dentysta już dzwoni','The dentist is calling','牙医打电话来了'),_t('Zbierz 20 różnych smaków Lindor','Collect 20 different Lindor flavours','收集20种不同口味的瑞士莲'),()=>achCnt('lindor')>=20,()=>achCnt('lindor')/20],
  ['lindor40','👑',_t('Lindorowa Królowa Bridgestone','Lindor Queen of Bridgestone','布里奇斯通瑞士莲女王'),_t('Zbierz 40 różnych smaków Lindor','Collect 40 different Lindor flavours','收集40种不同口味的瑞士莲'),()=>achCnt('lindor')>=40,()=>achCnt('lindor')/40],
- ['lindor60','🌌',_t('Czekoladowa Legenda Wszechświata','Chocolate Legend of the Universe','宇宙巧克力传奇'),_t('Zbierz wszystkie 60 smaków Lindor — łącznie z sześcianem i hiper-gorzkim!','Collect all 60 Lindor flavours — the cube and the hyper-dark included!','集齐全部60种瑞士莲 — 包括立方体和超特黑！'),()=>achCnt('lindor')>=60,()=>achCnt('lindor')/60]
-].forEach(([id,e,n,d,cond,prog],i)=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]='special';ART_MAP[id]=[['red','choco','gold','space'][i],['chocobar','heart','crown','star'][i]];if(prog)ACH_PROG[id]=()=>Math.min(.99,prog())});
+ ['lindor60','🌌',_t('Czekoladowa Legenda Wszechświata','Chocolate Legend of the Universe','宇宙巧克力传奇'),_t('Zbierz 60 różnych smaków Lindor','Collect 60 different Lindor flavours','收集60种不同口味的瑞士莲'),()=>achCnt('lindor')>=60,()=>achCnt('lindor')/60],
+ ['lindor110','🍿',_t('Imperatorka Stu Dziesięciu Smaków','Empress of a Hundred and Ten Flavours','一百一十种口味女皇'),_t('Zbierz wszystkie 110 smaków Lindor — od popcornowego po motor Zbycha!','Collect all 110 Lindor flavours — from popcorn to Zbych\'s motorbike!','集齐全部110种瑞士莲 — 从爆米花到兹比赫的摩托！'),()=>achCnt('lindor')>=110,()=>achCnt('lindor')/110]
+].forEach(([id,e,n,d,cond,prog],i)=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]='special';ART_MAP[id]=[['red','choco','gold','space','fest'][i],['chocobar','heart','crown','star','rocket'][i]];if(prog)ACH_PROG[id]=()=>Math.min(.99,prog())});
 
 /* v153: sweterek dla Kostki */
 {const sw=new THREE.Group();DG.b.add(sw);DG.sw=sw;DG.swBody=box(sw,.36,.3,.31,'#d0303a',-.03,.22,0);DG.swNeck=boxC(sw,.07,.16,.3,'#ffffff',.17,.4,0);sw.visible=false}
