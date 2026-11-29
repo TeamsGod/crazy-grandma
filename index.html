@@ -127,6 +127,8 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 #cgLoadCv{width:100%;height:100%;display:block}
 </style>
 <script>
+/* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania) */
+window.CG_VERSION='157';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -195,6 +197,7 @@ function frame(now){if(!box.isConnected)return;const t=(now-t0)/1000;
   const rx=bx+Math.max(55,Math.min(bw-55,bw*p)),rr2=50;c.fillStyle='#ffd84a';c.beginPath();c.arc(rx,by,rr2,0,7);c.fill();pencil(o=>{c.arc(rx+o*.5,by,rr2,0,7)},3.2);
   c.save();c.translate(rx,by);c.rotate(t*6);pencil(o=>{for(let i=0;i<3;i++){const a=i*2.094;c.moveTo(0,0);c.lineTo(Math.cos(a)*rr2*.8,Math.sin(a)*rr2*.8)}},2.4);c.beginPath();c.arc(0,0,rr2*.9,-.6,.6);c.lineWidth=5;c.strokeStyle=INK;c.stroke();c.restore();
   c.font=hand(46);c.textAlign='center';c.fillStyle='#d0306a';c.fillText(`${Math.round(p*100)}%`,700,960);
+  {const vt=_t('wersja ','version ','版本 ')+'v'+window.CG_VERSION;c.save();c.translate(1185,535);c.rotate(-.06);c.font=hand(50);c.textAlign='center';const vw=c.measureText(vt).width+44;c.fillStyle='#ffd84a';c.beginPath();c.roundRect(-vw/2,-40,vw,62,14);c.fill();pencil(o=>{c.roundRect(-vw/2+o,-40,vw,62,14)},2.4);c.fillStyle=INK;c.fillText(vt,0,8);c.restore()}
   c.restore();
   if(p>=1&&!doneAt)doneAt=now;if(doneAt&&now-doneAt>450){box.classList.add('done');setTimeout(()=>box.remove(),650);return}
   requestAnimationFrame(frame)}

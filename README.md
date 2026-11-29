@@ -86,3 +86,4 @@ Ostatnie wersje (numeracja od v2):
 | v153 | sweterek dla Kostki: nowy wzór „W kostkę — dla Kostki!” w klubie seniora, zakładanie i zdejmowanie przy Kostce |
 | v154 | Windows/laptopy: statystyki babci, dziadka i kotów obok ekranu gry, gdy okno jest niskie (np. skalowanie 125–150%), żeby nie trzeba było przewijać; klik w grę nie przechwytuje już wskaźnika przed prośbą o ukrycie kursora |
 | v156 | klawisz F znów działa jak cios laską (w AGRO), gdy obok nie ma auta; pobieranie tapet z osiągnięć działa też przy grze otwartej z pliku index.html (zwykłe pobieranie przeglądarki) |
+| v157 | numer wersji na ekranie ładowania (`window.CG_VERSION`) |
