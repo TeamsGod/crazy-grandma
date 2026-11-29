@@ -87,3 +87,4 @@ Ostatnie wersje (numeracja od v2):
 | v154 | Windows/laptopy: statystyki babci, dziadka i kotów obok ekranu gry, gdy okno jest niskie (np. skalowanie 125–150%), żeby nie trzeba było przewijać; klik w grę nie przechwytuje już wskaźnika przed prośbą o ukrycie kursora |
 | v156 | klawisz F znów działa jak cios laską (w AGRO), gdy obok nie ma auta; pobieranie tapet z osiągnięć działa też przy grze otwartej z pliku index.html (zwykłe pobieranie przeglądarki) |
 | v157 | numer wersji na ekranie ładowania (`window.CG_VERSION`) |
+| v158 | +20 smaków Lindor (razem 60): m.in. Hiper-ekstra gorzki 100%, Mleczny Kwadrat (sześcian), Mini i Maxi, jajko, serduszko, niewidzialny, kostka do gry z losowym bonusem; osiągnięcie za 60 |
