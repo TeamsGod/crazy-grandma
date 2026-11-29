@@ -128,7 +128,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania) */
-window.CG_VERSION='160';
+window.CG_VERSION='161';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -7320,10 +7320,19 @@ function lindorTick(dt){const s=lnS(),L=LV[view];
   LND.melt=Math.max(0,(LND.melt||0)-dt*2)}
 function lindorDraw(){const m=LND.melt||0;if(m<=0)return;const col=LND.eat?LTYPES[LND.eat.t].w:'#d0102a',g=c.createRadialGradient(480,270,120,480,270,560);g.addColorStop(0,'rgba(255,190,210,0)');g.addColorStop(1,col);
   c.save();c.globalAlpha=.45*m;c.fillStyle=g;c.fillRect(0,0,960,540);c.globalAlpha=m;c.font=`900 ${46+m*10}px ${FD}`;c.textAlign='center';c.lineWidth=8;c.strokeStyle='#5a1a10';const tx=_t('Mmmmm~ 💕','Mmmmm~ 💕','嗯～ 💕'),ty=170+Math.sin(T*3)*6;c.strokeText(tx,480,ty);c.fillStyle='#ffe0ea';c.fillText(tx,480,ty);c.restore()}
+function lnIcon(ty,i){const sh=ty.sh,w=ty.w,b=ty.b,g='lg'+i,op=sh==='ghost'?.35:1,sc=sh==='mini'?.62:sh==='maxi'?1.22:1;
+  const grad=`<defs><radialGradient id="${g}" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset=".55" stop-color="${w}"/><stop offset="1" stop-color="${w}"/></radialGradient></defs>`;
+  const ends=sh==='heart'?'':`<path d="M-17 0 L-30 -11 L-27 0 L-30 11 Z" fill="${w}" stroke="${b}" stroke-width="1.5" opacity="${op}"/><path d="M17 0 L30 -11 L27 0 L30 11 Z" fill="${w}" stroke="${b}" stroke-width="1.5" opacity="${op}"/>`;
+  let body;
+  if(sh==='cube')body=`<rect x="-15" y="-15" width="30" height="30" rx="3" fill="url(#${g})" stroke="${b}" stroke-width="3"/>`+(ty.bo==='luck'?[[-7,-7],[7,7],[0,0],[7,-7],[-7,7]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#1a1a1a"/>`).join(''):'');
+  else if(sh==='egg')body=`<ellipse cx="0" cy="0" rx="14" ry="20" fill="url(#${g})" stroke="${b}" stroke-width="3"/>`;
+  else if(sh==='heart')body=`<path d="M0 17 C-24 2 -20 -18 -8 -16 C-3 -15 -1 -11 0 -8 C1 -11 3 -15 8 -16 C20 -18 24 2 0 17 Z" fill="url(#${g})" stroke="${b}" stroke-width="3" stroke-linejoin="round"/>`;
+  else body=`<circle cx="0" cy="0" r="17" fill="url(#${g})" stroke="${b}" stroke-width="3" opacity="${op}"${sh==='ghost'?' stroke-dasharray="4 3"':''}/>`;
+  return `<svg width="66" height="46" viewBox="-33 -23 66 46" aria-hidden="true">${grad}<g transform="scale(${sc})">${ends}${body}</g></svg>`}
 function lnBook(){const s=lnS(),st=$('stage'),ov=document.createElement('div');ov.style.cssText='position:absolute;inset:0;z-index:40;background:#3a1a14;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px;box-sizing:border-box;overflow:auto;color:#fff';releaseLock();paused=true;
   ov.innerHTML=`<div style="font-weight:900;font-size:clamp(14px,2vw,20px)">${_t('🍫 Pudełko na papierki Lindor','🍫 The Lindor wrapper box','🍫 瑞士莲糖纸盒')}</div><div style="font-size:12px;opacity:.8">${L3(`zebrane smaki: ${lnGot()}/${LN_N} · na planszy: ${s.list.length} · w kieszeni: ${s.pocket.length} (zjedz klawiszem J)`,`flavours collected: ${lnGot()}/${LN_N} · out there: ${s.list.length} · in your pocket: ${s.pocket.length} (eat with J)`,`已收集口味：${lnGot()}/${LN_N} · 地图上：${s.list.length} · 口袋里：${s.pocket.length}（按J吃）`)}</div><div id="lnG" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;width:100%;max-width:900px"></div><div id="lnB"></div>`;st.appendChild(ov);
   const G0=ov.querySelector('#lnG');LTYPES.forEach((ty,i)=>{const got=s.got[i]!=null,d=document.createElement('div'),bo=LBON[ty.bo];d.style.cssText=`background:${got?'#5a2a20':'#2a1410'};border-radius:10px;padding:7px 5px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;font-size:11px;line-height:1.15`;
-    d.innerHTML=`<div style="width:34px;height:34px;border-radius:50%;background:${got?`radial-gradient(circle at 35% 35%,#ffffff88,${ty.w} 55%)`:'#4a3028'};box-shadow:0 0 0 3px ${got?ty.b:'#3a2420'}">${got?'':'<div style="line-height:34px;font-weight:900;opacity:.6">?</div>'}</div><b>${got?ty.n:'???'}</b><span style="opacity:.75">${got?bo.e+' '+bo.n:L3(`#${i+1} — jeszcze nie`,`#${i+1} — not yet`,`#${i+1} — 还没有`)}</span>`;G0.appendChild(d)});
+    d.innerHTML=`${got?lnIcon(ty,i):'<div style="width:34px;height:34px;margin:6px 0;border-radius:50%;background:#4a3028;box-shadow:0 0 0 3px #3a2420;line-height:34px;font-weight:900;opacity:.6">?</div>'}<b>${got?ty.n:'???'}</b><span style="opacity:.75">${got?bo.e+' '+bo.n:L3(`#${i+1} — jeszcze nie`,`#${i+1} — not yet`,`#${i+1} — 还没有`)}</span>`;G0.appendChild(d)});
   const cl=document.createElement('button');cl.type='button';cl.textContent=_t('Zamknij pudełko','Close the box','合上盒子');cl.style.cssText='font:inherit;font-weight:900;border:0;border-radius:10px;padding:8px 18px;cursor:pointer;background:#ffd84a;color:#1a1a1a';cl.onclick=e=>{e.stopPropagation();ov.remove();paused=false};ov.querySelector('#lnB').appendChild(cl);DRW_BOOK=ov}
 {const b=new THREE.Group();b.position.set(.12,.8,1.76);HL.g.add(b);box(b,.36,.1,.28,'#d0102a',0,0,0);boxC(b,.38,.02,.04,'#e8c060',0,.1,0)}
 {const s0=HL.spots;HL.spots=()=>s0().concat([sp3(.15,1.25,L3(`🍫 Pudełko na papierki Lindor (${lnGot()}/${LN_N})`,`🍫 Lindor wrapper box (${lnGot()}/${LN_N})`,`🍫 瑞士莲糖纸盒（${lnGot()}/${LN_N}）`),lnBook,.9)])}

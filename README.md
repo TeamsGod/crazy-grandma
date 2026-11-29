@@ -90,3 +90,4 @@ Ostatnie wersje (numeracja od v2):
 | v158 | +20 smaków Lindor (razem 60): m.in. Hiper-ekstra gorzki 100%, Mleczny Kwadrat (sześcian), Mini i Maxi, jajko, serduszko, niewidzialny, kostka do gry z losowym bonusem; osiągnięcie za 60 |
 | v159 | ekran ładowania pokazuje wersję w formacie „v 1.59” (setki.dziesiątki jedności) |
 | v160 | wskazówki o grze pod paskiem postępu na ekranie ładowania (20 wskazówek, zmieniają się co 4,5 s, PL/EN/ZH) |
+| v161 | pudełko na papierki: Lindory narysowane w swoim kształcie (kula z papierkiem, sześcian, jajko, serce, mini, maxi, przezroczysty, kostka do gry z oczkami) |
