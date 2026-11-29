@@ -128,7 +128,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania) */
-window.CG_VERSION='162';
+window.CG_VERSION='163';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -7240,7 +7240,7 @@ function gpTick(dt){const H=gpH(),inHome=HOME.has(view);
   const on=view===H.room&&view===S.scene;GP.g.visible=on;if(!on)return;const L=LV[view];if(GP.g.parent!==L.g)L.g.add(GP.g);GP.x=H.x;GP.z=H.z;gpPose(H)}
 
 /* ---------- v148: CUKIERKI LINDOR — kolekcja 110 unikatowych smaków, kilka naraz na planszy, każdy z bonusem ---------- */
-const LIND_NO=['dream','ride','space','iss','mars','stage','reef','dolph'],LIND_ON=10;
+const LIND_NO=['dream','ride','space','iss','mars','stage','reef','dolph'],LIND_ON=999;
 const LB_=(e,pl,en,zh)=>({e,n:_t(pl,en,zh)});
 const LBON={joy:LB_('😊','radość +10','joy +10','快乐 +10'),speed:LB_('⚡','szybkość ×1,6 przez 30 s','speed ×1.6 for 30 s','速度 ×1.6，持续30秒'),full:LB_('🍽️','sytość +15','fullness +15','饱腹 +15'),clean:LB_('🫧','czystość +12','cleanliness +12','清洁 +12'),
   cash:LB_('💰','+3 zł','+3 zł','+3 兹罗提'),cat:LB_('🐱','koty: radość +10','cats: joy +10','猫咪：快乐 +10'),gp:LB_('👴','Henryk: radość +12','Henryk: joy +12','亨里克：快乐 +12'),treat:LB_('🐟','smakołyk dla kota +1','cat treat +1','猫零食 +1'),
@@ -7335,7 +7335,7 @@ function lnMesh(it){if(LND.meshes[it.id])return LND.meshes[it.id];const ty=LTYPE
   o.ends=[-1,1].map(s=>{const e=new THREE.Group();e.position.x=s*.13;g.add(e);const k=cone(e,.07,.16,wr,0,0,0,8);k.rotation.z=-s*Math.PI/2;k.position.set(s*.07,0,0);const f=cone(e,.045,.07,bd,0,0,0,8);f.rotation.z=s*Math.PI/2;f.position.set(s*.15,0,0);return e});
   o.halo=sph(g,.26,mat('#ffd860',{transparent:true,opacity:.2,emissive:'#ff9a20'}),0,0,0,12);return LND.meshes[it.id]=o}
 function lnDrop(it){const o=LND.meshes[it.id];if(o){o.g.parent&&o.g.parent.remove(o.g);delete LND.meshes[it.id]}}
-function lnSpawn(){const s=lnS(),L=LV[view];if(!L||!L.bounds||LIND_NO.includes(view)||view!==S.scene||s.list.length>=LIND_ON||s.list.filter(q=>q.scene===view).length>=5)return false;
+function lnSpawn(){const s=lnS(),L=LV[view];if(!L||!L.bounds||LIND_NO.includes(view)||view!==S.scene||s.list.length>=LIND_ON||s.list.filter(q=>q.scene===view).length>=25)return false;
   const left=LTYPES.map((_,i)=>i).filter(i=>!s.got[i]&&!s.list.some(q=>q.t===i)&&!s.pocket.includes(i));if(!left.length)return false;
   const last=LN_LAST,pool=left.length>1?left.filter(i=>i!==last):left,t=pool[Math.random()*pool.length|0],b=L.bounds;
   for(let k=0;k<25;k++){let x=rand(b.x1+.6,b.x2-.6),z=rand(b.z1+.6,b.z2-.6);[x,z]=collide(L,x,z);[x,z]=keepDry(L,x,z);if(Math.hypot(x-P.x,z-P.z)<4&&k<20)continue;
