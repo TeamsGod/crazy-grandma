@@ -4,7 +4,7 @@
 - Cała gra to **jeden plik `index.html`** (~6900 linii, ~1,3 MB): HTML + CSS + JS w jednym. Nie dzielimy go bez uzgodnienia i nie dodajemy kroku budowania.
 - **Każdy tekst widoczny dla gracza** przechodzi przez `_t(pl, en, zh)`: polski, angielski (UK) i chiński. Wersja US powstaje automatycznie z UK przez `_x()` (słownik zamian typu `colour→color`, `queue→line`). Nie wpisuj samego polskiego.
 - Odpowiedzi i opisy zmian dla autora: krótko, po polsku, z listą tego, co dodano.
-- **Numer wersji:** przy każdej nowej wersji podbij `window.CG_VERSION` (na początku skryptu ekranu ładowania) — ten sam numer co w commicie i w README.
+- **Numer wersji:** przy każdej nowej wersji podbij `window.CG_VERSION` (na początku skryptu ekranu ładowania) — ten sam numer co w commicie i w README (zapis liczbą, np. `'159'`; loader pokazuje go jako „v 1.59”).
 - Po każdej zmianie sprawdź konsolę przeglądarki (zero błędów) i zrób zrzut ekranu nowej funkcji.
 
 ## Technologia

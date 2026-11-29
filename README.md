@@ -88,3 +88,4 @@ Ostatnie wersje (numeracja od v2):
 | v156 | klawisz F znów działa jak cios laską (w AGRO), gdy obok nie ma auta; pobieranie tapet z osiągnięć działa też przy grze otwartej z pliku index.html (zwykłe pobieranie przeglądarki) |
 | v157 | numer wersji na ekranie ładowania (`window.CG_VERSION`) |
 | v158 | +20 smaków Lindor (razem 60): m.in. Hiper-ekstra gorzki 100%, Mleczny Kwadrat (sześcian), Mini i Maxi, jajko, serduszko, niewidzialny, kostka do gry z losowym bonusem; osiągnięcie za 60 |
+| v159 | ekran ładowania pokazuje wersję w formacie „v 1.59” (setki.dziesiątki jedności) |
