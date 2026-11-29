@@ -36,6 +36,7 @@
 - Opakowane funkcje (wzorzec „zapisz stare, wywołaj w nowej”): `aqThreaten` (G w ogródku), `holSpots` (globalne punkty: burza, dzieci, duch), `strike`, `catchKitten`, `pickWeather` (prognoza z plotek).
 - Dziadek (v147): `gpH()` = stan w domu (pokój, cel, ścieżka przez korytarz `GPDOOR`), miejsca w `GPLACE`; `S.gpFollow` włącza chodzenie za babcią, wejście do domu je wyłącza. Ruch zawsze przez `collide()`.
 - Lindory (v148, v158): `LTYPES` (120 smaków; nowe dopisuj NA KOŃCU — indeksy są kluczami w zapisie `got`; kształt `sh`: cube/mini/maxi/egg/heart/ghost, bonus `bo` z `LBON`), stan `lnS()` = `{got, list, pocket, cd}`; podniesione trafiają do `pocket`, jedzenie przez opakowane `candyMenu` (J); spawn w bieżącej scenie co 1–10 s, do 25 w jednej scenie (bez limitu łącznego); `lindorTick` doklejony do `extTick`.
+- Sny (v166): nowe sny przez `dream2(klucz, nazwa, zdanie po przebudzeniu, env, liczba kotów, build, upd)`; `upd(lt,u,fp,a,gm,D)` ustawia kamerę `a.dc`/`a.dl` (gdy `fp` — tylko `a.dl`, widok z głowy babci). Każdy sen losuje się w obu wersjach.
 - Poziomy: `GDN` (ogródek, wejście z korytarza), `CLB` (klub, ulica Lipowa).
 
 ## Pułapki
