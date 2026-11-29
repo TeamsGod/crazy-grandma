@@ -128,7 +128,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania) */
-window.CG_VERSION='166';
+window.CG_VERSION='167';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -7413,6 +7413,23 @@ function lnBook(){const s=lnS(),st=$('stage'),ov=document.createElement('div');o
  ['lindor110','🍿',_t('Imperatorka Wszystkich Smaków','Empress of All Flavours','全口味女皇'),L3(`Zbierz wszystkie ${LN_N} smaków Lindor — od popcornowego po rybny!`,`Collect all ${LN_N} Lindor flavours — from popcorn to fishy!`,`集齐全部${LN_N}种瑞士莲 — 从爆米花到鱼味！`),()=>achCnt('lindor')>=LN_N,()=>achCnt('lindor')/LN_N]
 ].forEach(([id,e,n,d,cond,prog],i)=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]='special';ART_MAP[id]=[['red','choco','gold','space','fest'][i],['chocobar','heart','crown','star','rocket'][i]];if(prog)ACH_PROG[id]=()=>Math.min(.99,prog())});
 
+/* v167: kompas Lindorów — kierunek i odległość do najbliższego; gdy w tej scenie nie ma, nazwa planszy z Lindorem */
+function lnCompass(){if(mode!=='play'||view==='dream'||(anim&&anim.type==='sleep')||!$('panel').hidden||DRW||(typeof DRW_BOOK!=='undefined'&&DRW_BOOK&&DRW_BOOK.isConnected))return;const s=lnS();if(!s.list.length)return;
+  const here=s.list.filter(q=>q.scene===view);const X=884,Y=392,R=40;c.save();
+  rr(X-62,Y-R-14,124,R*2+56,16,'rgba(42,26,80,.82)');
+  if(here.length){let best=null,bd=1e9;here.forEach(q=>{const d=Math.hypot(q.x-P.x,q.z-P.z);if(d<bd){bd=d;best=q}});
+    const dx=best.x-P.x,dz=best.z-P.z,fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),rx=Math.cos(P.yaw),rz=-Math.sin(P.yaw),ang=Math.atan2(dx*rx+dz*rz,dx*fx+dz*fz);
+    circ(X,Y,R,'#fff7e6');c.lineWidth=3;c.strokeStyle='#e8c060';c.beginPath();c.arc(X,Y,R,0,7);c.stroke();
+    c.fillStyle='#8a7a6a';c.font=`800 10px ${FB}`;c.textAlign='center';c.fillText('▲',X,Y-R+11);
+    c.translate(X,Y);c.rotate(ang);const col=LTYPES[best.t].w;c.fillStyle=col;c.strokeStyle='#3a1e2c';c.lineWidth=2;c.beginPath();c.moveTo(0,-R+8);c.lineTo(11,6);c.lineTo(0,1);c.lineTo(-11,6);c.closePath();c.fill();c.stroke();
+    c.fillStyle='#3a1e2c';c.beginPath();c.moveTo(0,R-12);c.lineTo(6,4);c.lineTo(-6,4);c.closePath();c.globalAlpha=.25;c.fill();c.globalAlpha=1;c.setTransform(1,0,0,1,0,0);
+    circ(X,Y,5,'#3a1e2c');const dm=bd<10?bd.toFixed(1):Math.round(bd);txt(`🍫 ${dm} m`,X,Y+R+16,15,'#ffe08a');
+    if(here.length>1)txt(L3(`tu: ${here.length}`,`here: ${here.length}`,`这里：${here.length}`),X,Y+R+33,11,'#e8d8f0','center',700,FB)}
+  else{const cnt={};s.list.forEach(q=>cnt[q.scene]=(cnt[q.scene]||0)+1);const sc=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0],nm=SC[sc]?SC[sc].name:sc;
+    circ(X,Y,R,'#fff7e6');txt('🗺️',X,Y+8,30,'#000');txt(_t('Lindor jest w:','A Lindor is in:','瑞士莲在：'),X,Y+R+15,11,'#e8d8f0','center',700,FB);
+    let fs=14;c.font=`800 ${fs}px ${FD}`;while(c.measureText(nm).width>118&&fs>9){fs--;c.font=`800 ${fs}px ${FD}`}txt(nm,X,Y+R+31,fs,'#ffe08a')}
+  c.restore()}
+{const _ld=lindorDraw;lindorDraw=function(){_ld();try{lnCompass()}catch(e){window.__cgErr=e.stack}}}
 /* v153: sweterek dla Kostki */
 {const sw=new THREE.Group();DG.b.add(sw);DG.sw=sw;DG.swBody=box(sw,.36,.3,.31,'#d0303a',-.03,.22,0);DG.swNeck=boxC(sw,.07,.16,.3,'#ffffff',.17,.4,0);sw.visible=false}
 function dogSwTick(){const sw=S.sweat&&S.sweat.Kostka;DG.sw.visible=!!(sw&&S.dogSw);if(DG.sw.visible){const m=swMat(sw);if(DG.swBody.material!==m){DG.swBody.material=m;DG.swNeck.material=mat(sw.c2)}}}
