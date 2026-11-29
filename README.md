@@ -94,3 +94,4 @@ Ostatnie wersje (numeracja od v2):
 | v162 | +50 smaków Lindor (razem 110, m.in. popcornowy, miód gryczany, chałwa, kogel-mogel, ptasie mleczko, lawa wulkaniczna, motor Zbycha, tęczowy jednorożec); Lindory pojawiają się co 1–10 s (do 10 naraz, 5 w jednej scenie); osiągnięcie za 110 |
 | v163 | na jednej planszy może leżeć do 25 Lindorów naraz (bez limitu łącznego) |
 | v164 | +4 smaki Lindor (razem 114): rybny (śledź w czekoladzie), gofr z bitą śmietaną, pingwinowy, tort urodzinowy; osiągnięcie za komplet liczy wszystkie smaki |
+| v165 | +6 warzywnych smaków Lindor (razem 120): marchewkowy z ogródka babci, buraczany, brokułowy, szpinakowy, słodka kukurydza, pomidorowy z bazylią |
