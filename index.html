@@ -107,6 +107,16 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 @media (hover:none),(max-width:720px){.pad{display:grid}.padnote{display:block}.keys{display:none}}
 @media (max-width:520px){.card{padding:12px 14px}.card h2{font-size:19px}.start h2{font-size:24px}.goods button{padding:6px 10px}.brand{font-size:20px}}
 @media (prefers-reduced-motion:reduce){.chip.aggro{animation:none}}
+/* laptops (e.g. Windows at 125–150% scaling): the stats panel goes beside the game so it is visible without scrolling */
+@media (min-width:900px) and (max-height:1170px) and (hover:hover){
+  .wrap{max-width:1300px;display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:12px;row-gap:12px;align-items:start}
+  .wrap>.hud{grid-column:1/-1}
+  .wrap>.stage,.wrap>.pad,.wrap>.padnote{grid-column:1}
+  .wrap>.stage{width:min(100%,calc((100vh - 170px)*16/9));justify-self:center}
+  .below{display:contents}
+  .below>.box{grid-column:1}
+  .below>.side{grid-column:2;grid-row:2/span 4}
+}
 </style>
 <div id="cgLoader" role="progressbar" aria-label="Ładowanie gry Crazy Grandma" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
   <canvas id="cgLoadCv"></canvas>
@@ -5137,7 +5147,7 @@ ui.addEventListener('pointerdown',e=>{
   if(mode==='intro'){skipIntro();return}
   if(e.pointerType==='mouse'){
     if(e.button===2){if(mode==='play'&&!anim)pressed.add('spin');e.preventDefault();return}
-    if(!locked){reqLock();drag={x:e.clientX,y:e.clientY,moved:0,id:e.pointerId};try{ui.setPointerCapture(e.pointerId)}catch(err){}}
+    if(!locked){reqLock();drag={x:e.clientX,y:e.clientY,moved:0,id:e.pointerId}}
     else pressed.add(P.aggro?'swing':'act');
   }else{drag={x:e.clientX,y:e.clientY,moved:0,id:e.pointerId};try{ui.setPointerCapture(e.pointerId)}catch(err){}}
 });
