@@ -97,3 +97,4 @@ Ostatnie wersje (numeracja od v2):
 | v165 | +6 warzywnych smaków Lindor (razem 120): marchewkowy z ogródka babci, buraczany, brokułowy, szpinakowy, słodka kukurydza, pomidorowy z bazylią |
 | v166 | 20 nowych snów, każdy w dwóch wersjach — zwykłej i „oczami babci Alice” (razem 40 nowych wariantów; teraz 32 sny = 64 warianty) |
 | v167 | kompas Lindorów w prawym dolnym rogu: strzałka i odległość do najbliższego Lindora w tej scenie; gdy tu nie ma żadnego — nazwa planszy, na której leży |
+| v168 | smaki Lindor mogą się powtarzać (60% szans na nowy smak, 40% na już zebrany); po zebraniu wszystkich nadal się pojawiają; powtórka daje bonus, ale nie zmienia kolekcji |

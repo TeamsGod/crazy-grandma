@@ -128,7 +128,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania) */
-window.CG_VERSION='167';
+window.CG_VERSION='168';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -7348,8 +7348,8 @@ function lnMesh(it){if(LND.meshes[it.id])return LND.meshes[it.id];const ty=LTYPE
   o.halo=sph(g,.26,mat('#ffd860',{transparent:true,opacity:.2,emissive:'#ff9a20'}),0,0,0,12);return LND.meshes[it.id]=o}
 function lnDrop(it){const o=LND.meshes[it.id];if(o){o.g.parent&&o.g.parent.remove(o.g);delete LND.meshes[it.id]}}
 function lnSpawn(){const s=lnS(),L=LV[view];if(!L||!L.bounds||LIND_NO.includes(view)||view!==S.scene||s.list.length>=LIND_ON||s.list.filter(q=>q.scene===view).length>=25)return false;
-  const left=LTYPES.map((_,i)=>i).filter(i=>!s.got[i]&&!s.list.some(q=>q.t===i)&&!s.pocket.includes(i));if(!left.length)return false;
-  const last=LN_LAST,pool=left.length>1?left.filter(i=>i!==last):left,t=pool[Math.random()*pool.length|0],b=L.bounds;
+  const left=LTYPES.map((_,i)=>i).filter(i=>s.got[i]==null&&!s.list.some(q=>q.t===i)&&!s.pocket.includes(i));
+  const last=LN_LAST,newP=left.length>1?left.filter(i=>i!==last):left,oldP=LTYPES.map((_,i)=>i).filter(i=>s.got[i]!=null),pool=newP.length&&(!oldP.length||Math.random()<.6)?newP:oldP.length?oldP:newP;if(!pool.length)return false;const t=pool[Math.random()*pool.length|0],b=L.bounds;
   for(let k=0;k<25;k++){let x=rand(b.x1+.6,b.x2-.6),z=rand(b.z1+.6,b.z2-.6);[x,z]=collide(L,x,z);[x,z]=keepDry(L,x,z);if(Math.hypot(x-P.x,z-P.z)<4&&k<20)continue;
     s.list.push({id:s.id++,t,scene:view,x,z});toast(L3(`🍫 Coś błyszczy w okolicy… to Lindor! Leży gdzieś na ziemi. (${lnGot()}/${LN_N} w kolekcji)`,`🍫 Something is glinting nearby… a Lindor! It\'s lying somewhere on the ground. (${lnGot()}/${LN_N} collected)`,`🍫 附近有东西在闪……是瑞士莲！就掉在地上某处。（已收集 ${lnGot()}/${LN_N}）`),4);save();return true}return false}
 function lnPick(q){const s=lnS(),ty=LTYPES[q.t];s.list=s.list.filter(x=>x!==q);lnDrop(q);s.pocket.push(q.t);sfx('pop');float('🍫',q.x,.8,q.z,ty.w,22);
@@ -7360,8 +7360,8 @@ function lnBonus(k){if(k==='luck'){const ks=['joy','speed','full','clean','cash'
   if(k==='grand')S.money+=10;hud()}
 function lnEat(t){if(anim||LND.eat)return;const s0=lnS(),pi=s0.pocket.indexOf(t);if(pi<0)return;s0.pocket.splice(pi,1);const[fx,fz]=fwdV(),q={id:'e'+t+'_'+S.day,t,x:P.x+fx*.9,z:P.z+fz*.9},ty=LTYPES[t];LND.eat=q;
   activity('lindoreat',4.4,{title:L3(`Lindor ${ty.n} — rozpływa się…`,`Lindor ${ty.n} — melting…`,`瑞士莲${ty.n} — 入口即化……`),joy:5,mins:5,catWatch:false,look:[q.x,1.15,q.z],
-    done:()=>{const s=lnS();s.got[q.t]=S.day;lnDrop(q);S.cnt=S.cnt||{};S.cnt.lindor=lnGot();LND.eat=null;lnBonus(ty.bo);const bo=LBON[ty.bo];
-      toast(lnGot()>=LN_N?L3(`🍫👑 Wszystkie ${LN_N} smaków Lindor zebrane! Babcia jest oficjalnie czekoladową legendą Bridgestone.`,`🍫👑 All ${LN_N} Lindor flavours collected! Grandma is officially Bridgestone\'s chocolate legend.`,`🍫👑 ${LN_N}种瑞士莲口味全部集齐！奶奶正式成为布里奇斯通的巧克力传奇。`):L3(`🍫 Nowy smak: ${ty.n}! (${lnGot()}/${LN_N}) · bonus: ${bo.e} ${bo.n}`,`🍫 New flavour: ${ty.n}! (${lnGot()}/${LN_N}) · bonus: ${bo.e} ${bo.n}`,`🍫 新口味：${ty.n}！（${lnGot()}/${LN_N}）· 奖励：${bo.e} ${bo.n}`),5);save()},
+    done:()=>{const s=lnS(),isNew=s.got[q.t]==null;if(isNew)s.got[q.t]=S.day;cntUp('lindorEaten');lnDrop(q);S.cnt=S.cnt||{};S.cnt.lindor=lnGot();LND.eat=null;lnBonus(ty.bo);const bo=LBON[ty.bo];
+      toast(!isNew?L3(`🍫 Znowu ${ty.n} — ten smak już jest w kolekcji (${lnGot()}/${LN_N}) · bonus: ${bo.e} ${bo.n}`,`🍫 ${ty.n} again — this flavour is already in the collection (${lnGot()}/${LN_N}) · bonus: ${bo.e} ${bo.n}`,`🍫 又是${ty.n} — 这个口味已经收藏过了（${lnGot()}/${LN_N}）· 奖励：${bo.e} ${bo.n}`):lnGot()>=LN_N?L3(`🍫👑 Wszystkie ${LN_N} smaków Lindor zebrane! Babcia jest oficjalnie czekoladową legendą Bridgestone.`,`🍫👑 All ${LN_N} Lindor flavours collected! Grandma is officially Bridgestone\'s chocolate legend.`,`🍫👑 ${LN_N}种瑞士莲口味全部集齐！奶奶正式成为布里奇斯通的巧克力传奇。`):L3(`🍫 Nowy smak: ${ty.n}! (${lnGot()}/${LN_N}) · bonus: ${bo.e} ${bo.n}`,`🍫 New flavour: ${ty.n}! (${lnGot()}/${LN_N}) · bonus: ${bo.e} ${bo.n}`,`🍫 新口味：${ty.n}！（${lnGot()}/${LN_N}）· 奖励：${bo.e} ${bo.n}`),5);save()},
     after:()=>ty.veg?[_t('Warzywa w czekoladzie? Henryk mówi, że to zdrowe!','Vegetables in chocolate? Henryk says it\'s healthy!','巧克力里有蔬菜？亨里克说这很健康！'),_t('Jedna porcja warzyw zaliczona. Pani doktor byłaby dumna!','One portion of veg done. The doctor would be proud!','吃了一份蔬菜。医生会为我骄傲的！')][Math.random()*2|0]:ty.fish?_t('Śledź w czekoladzie?! Mruczek patrzy z zazdrością… koty szaleją z radości!','Herring in chocolate?! Mruczek watches jealously… the cats go wild with joy!','巧克力鲱鱼？！米鲁切克羡慕地看着……猫咪们高兴疯了！'):ty.sour?_t('Bleee… 100% kakao! Babcia się krzywi, ale nogi same niosą!','Bleurgh… 100% cocoa! Grandma pulls a face, but her legs are racing!','呃……100%可可！奶奶皱起眉头，但腿自己跑起来了！'):ty.sh==='cube'?_t('Kwadratowy Lindor? Hm… smakuje tak samo cudownie!','A square Lindor? Hm… it tastes just as wonderful!','方形的瑞士莲？嗯……一样好吃！'):[_t('Mmmmm… rozpływa się w ustach jak pierwsza miłość!','Mmmmm… it melts in the mouth like first love!','嗯～……入口即化，像初恋一样！'),_t('Ojej, ojej… tylko jeszcze jednego!','Oh my, oh my… just one more!','哎呀哎呀……就再来一颗！'),_t('Henryk się nie dowie. Mruczek, ani słowa!','Henryk won\'t find out. Mruczek, not a word!','亨里克不会知道的。米鲁切克，一个字都别说！'),_t('Czekoladowe niebo na emeryturze!','Chocolate heaven in retirement!','退休生活的巧克力天堂！')][Math.random()*4|0]})}
 function lnIdle(o,q){o.ends.forEach((en,i)=>{en.position.set(i?.13:-.13,0,0);en.rotation.set(0,0,0);en.visible=true});o.band.visible=true;o.ball.visible=true;o.choc.visible=false;o.choc.scale.setScalar(1);if(LTYPES[q.t].sh==='egg')o.choc.scale.set(1,1.35,1);o.halo.visible=false;
   o.g.scale.setScalar(.8*o.sz);o.g.position.set(q.x,.1,q.z);o.g.rotation.set(0,(q.id*1.7)%6.28,0)}
