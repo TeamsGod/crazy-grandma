@@ -89,3 +89,4 @@ Ostatnie wersje (numeracja od v2):
 | v157 | numer wersji na ekranie ładowania (`window.CG_VERSION`) |
 | v158 | +20 smaków Lindor (razem 60): m.in. Hiper-ekstra gorzki 100%, Mleczny Kwadrat (sześcian), Mini i Maxi, jajko, serduszko, niewidzialny, kostka do gry z losowym bonusem; osiągnięcie za 60 |
 | v159 | ekran ładowania pokazuje wersję w formacie „v 1.59” (setki.dziesiątki jedności) |
+| v160 | wskazówki o grze pod paskiem postępu na ekranie ładowania (20 wskazówek, zmieniają się co 4,5 s, PL/EN/ZH) |
