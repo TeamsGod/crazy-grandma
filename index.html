@@ -128,7 +128,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania) */
-window.CG_VERSION='169';
+window.CG_VERSION='170';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -7259,7 +7259,7 @@ const LTYPES=[LT('Mleczny','Milk','牛奶','#d0102a','#e8c060','#8a5a2a','joy'),
   LT('Arbuzowy','Watermelon','西瓜','#3a9a3a','#ff5a6a','#ff5a6a','clean'),LT('Szarlotkowy','Apple Pie','苹果派','#8ac040','#e8c060','#e8c88a','full'),LT('Marcepanowy','Marzipan','杏仁糖','#f4d8a8','#ff9ac0','#f8e8c8','yarn'),
   LT('Mokka z orzechami','Mocha Hazelnut','摩卡榛子','#4a2a1a','#ffffff','#7a4a2a','seed'),LT('Guma balonowa','Bubblegum','泡泡糖','#ff9ae0','#ffffff','#ffc8f0','cat'),LT('Złoty Jubileuszowy','Golden Jubilee','金色禧年','#e8c060','#ffffff','#c89a3a','gold'),
   LT('Kocimiętkowy (tylko zapach!)','Catnip (scent only!)','猫薄荷（只有香味！）','#5ab05a','#e8c060','#8ad08a','cat'),LT('Pierogowy (eksperyment)','Pierogi (experimental)','饺子（实验款）','#f4ecd8','#3a9a3a','#e8d8b0','full'),
-  LT('Tęczowy','Rainbow','彩虹','#8a5ad0','#ffd84a','#ffd84a','joy'),LT('Diamentowy Wielki Finał','Diamond Grand Finale','钻石终章','#c8e8ff','#e0e8f0','#ffffff','grand'),
+  Object.assign(LT('Tęczowy','Rainbow','彩虹','#8a5ad0','#ffd84a','#ffd84a','joy'),{rainbow:1}),LT('Diamentowy Wielki Finał','Diamond Grand Finale','钻石终章','#c8e8ff','#e0e8f0','#ffffff','grand'),
   /* v158: +20 smaków (kształty: sh = cube / mini / maxi / egg / heart / ghost) */
   Object.assign(LT('Hiper-ekstra gorzki 100%','Hyper-Extra Dark 100%','超特黑100%','#050505','#c0c0c8','#140804','speed'),{sour:1}),Object.assign(LT('Mleczny Kwadrat (sześcian!)','Milk Square (a cube!)','牛奶方块（立方体！）','#d0102a','#e8c060','#8a5a2a','joy'),{sh:'cube'}),
   Object.assign(LT('Mini Lindorek','Mini Lindor','迷你瑞士莲','#d0102a','#e8c060','#8a5a2a','treat'),{sh:'mini'}),Object.assign(LT('Maxi Lindorzysko','Mega Lindor','超大瑞士莲','#d0102a','#e8c060','#8a5a2a','full'),{sh:'maxi'}),
@@ -7338,8 +7338,11 @@ const LN_N=LTYPES.length,LN_LAST=LTYPES.findIndex(t=>t.bo==='grand');
 function lnS(){if(!S.lnd||!S.lnd.got)S.lnd={got:{},list:[],cd:15,id:1};if(!S.lnd.pocket)S.lnd.pocket=[];return S.lnd}
 const lnGot=()=>Object.keys(lnS().got).length;
 const LND={meshes:{},eat:null,tip:{}};
+const LN_RB=['#e8303a','#ff9a2a','#ffd84a','#5ccf7a','#3a8ad0','#a060d0'];let LN_RBM=null;
+function lnRainbowMat(){if(LN_RBM)return LN_RBM;const cv=document.createElement('canvas');cv.width=128;cv.height=64;const x=cv.getContext('2d');LN_RB.forEach((c0,i)=>{x.fillStyle=c0;x.fillRect(0,i*64/6,128,64/6+1)});
+  const tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(2,1);return LN_RBM=new THREE.MeshLambertMaterial({map:tx,emissive:'#1a0a08'})}
 function lnMesh(it){if(LND.meshes[it.id])return LND.meshes[it.id];const ty=LTYPES[it.t],g=new THREE.Group();let wr=mat(ty.w,{emissive:'#1a0a08'}),bd=mat(ty.b,{emissive:'#2a2000'});
-  if(ty.sh==='ghost')wr=mat(ty.w,{transparent:true,opacity:.28,emissive:'#202830'});const cm=mat(ty.c,{emissive:'#140804'}),cube=ty.sh==='cube';
+  if(ty.sh==='ghost')wr=mat(ty.w,{transparent:true,opacity:.28,emissive:'#202830'});if(ty.rainbow)wr=lnRainbowMat();const cm=mat(ty.c,{emissive:'#140804'}),cube=ty.sh==='cube';
   const o={g,sz:ty.sh==='mini'?.6:ty.sh==='maxi'?1.7:1,ball:cube?boxC(g,.2,.2,.2,wr,0,0,0):sph(g,.12,wr,0,0,0,16),choc:cube?boxC(g,.17,.17,.17,cm,0,0,0):sph(g,.105,cm,0,0,0,14),band:new THREE.Mesh(new THREE.TorusGeometry(cube?.142:.12,.012,6,cube?4:24),bd)};
   if(ty.sh==='egg'){o.ball.scale.set(1,1.35,1);o.choc.scale.set(1,1.35,1)}if(cube)o.band.rotation.z=Math.PI/4;
   if(ty.sh==='heart'){o.ball.visible=false;const h=new THREE.Group();g.add(h);sph(h,.075,wr,0,.035,.05,12);sph(h,.075,wr,0,.035,-.05,12);const k=cone(h,.11,.15,wr,0,-.07,0,12);k.rotation.x=Math.PI;o.ball=h}
@@ -7384,8 +7387,8 @@ function lindorTick(dt){const s=lnS(),L=LV[view];
 function lindorDraw(){const m=LND.melt||0;if(m<=0)return;const col=LND.eat?LTYPES[LND.eat.t].w:'#d0102a',g=c.createRadialGradient(480,270,120,480,270,560);g.addColorStop(0,'rgba(255,190,210,0)');g.addColorStop(1,col);
   c.save();c.globalAlpha=.45*m;c.fillStyle=g;c.fillRect(0,0,960,540);c.globalAlpha=m;c.font=`900 ${46+m*10}px ${FD}`;c.textAlign='center';c.lineWidth=8;c.strokeStyle='#5a1a10';const tx=_t('Mmmmm~ 💕','Mmmmm~ 💕','嗯～ 💕'),ty=170+Math.sin(T*3)*6;c.strokeText(tx,480,ty);c.fillStyle='#ffe0ea';c.fillText(tx,480,ty);c.restore()}
 function lnIcon(ty,i){const sh=ty.sh,w=ty.w,b=ty.b,g='lg'+i,op=sh==='ghost'?.35:1,sc=sh==='mini'?.62:sh==='maxi'?1.22:1;
-  const grad=`<defs><radialGradient id="${g}" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset=".55" stop-color="${w}"/><stop offset="1" stop-color="${w}"/></radialGradient></defs>`;
-  const ends=sh==='heart'?'':`<path d="M-17 0 L-30 -11 L-27 0 L-30 11 Z" fill="${w}" stroke="${b}" stroke-width="1.5" opacity="${op}"/><path d="M17 0 L30 -11 L27 0 L30 11 Z" fill="${w}" stroke="${b}" stroke-width="1.5" opacity="${op}"/>`;
+  const grad=ty.rainbow?`<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1">${LN_RB.map((c0,j)=>`<stop offset="${j/5}" stop-color="${c0}"/>`).join('')}</linearGradient></defs>`:`<defs><radialGradient id="${g}" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset=".55" stop-color="${w}"/><stop offset="1" stop-color="${w}"/></radialGradient></defs>`;
+  const ends=sh==='heart'?'':`<path d="M-17 0 L-30 -11 L-27 0 L-30 11 Z" fill="${ty.rainbow?`url(#${g})`:w}" stroke="${b}" stroke-width="1.5" opacity="${op}"/><path d="M17 0 L30 -11 L27 0 L30 11 Z" fill="${ty.rainbow?`url(#${g})`:w}" stroke="${b}" stroke-width="1.5" opacity="${op}"/>`;
   let body;
   if(sh==='cube')body=`<rect x="-15" y="-15" width="30" height="30" rx="3" fill="url(#${g})" stroke="${b}" stroke-width="3"/>`+(ty.bo==='luck'?[[-7,-7],[7,7],[0,0],[7,-7],[-7,7]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#1a1a1a"/>`).join(''):'');
   else if(sh==='egg')body=`<ellipse cx="0" cy="0" rx="14" ry="20" fill="url(#${g})" stroke="${b}" stroke-width="3"/>`;

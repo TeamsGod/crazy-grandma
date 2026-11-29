@@ -100,3 +100,4 @@ Ostatnie wersje (numeracja od v2):
 | v167 | kompas Lindorów w prawym dolnym rogu: strzałka i odległość do najbliższego Lindora w tej scenie; gdy tu nie ma żadnego — nazwa planszy, na której leży |
 | v168 | smaki Lindor mogą się powtarzać (60% szans na nowy smak, 40% na już zebrany); po zebraniu wszystkich nadal się pojawiają; powtórka daje bonus, ale nie zmienia kolekcji |
 | v169 | nowe miejsca: sklep z balonami z helem „He” (ul. Lipowa; balony lecą za babcią, B puszcza balon, więcej balonów = wyższe skoki, hel zmienia głos), Kręglarnia „Strike” (ul. Lipowa, minigra 5 rund, bar z frytkami), mini golf w parku (minigra 3 dołki z wiatrakiem); 6 osiągnięć |
+| v170 | Tęczowy Lindor ma wielokolorowy papierek (w grze i w pudełku na papierki) |
