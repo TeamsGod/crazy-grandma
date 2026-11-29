@@ -128,7 +128,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania) */
-window.CG_VERSION='168';
+window.CG_VERSION='169';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -1499,9 +1499,9 @@ function laneHouse(L,x,w,h,col,roofC,south,o={}){const z=south?8:-8,fz=south?3.9
 // ======== ulica Lipowa (old-town lane) ========
 const LA=laneBase('lane1');
 {const g0=plane(LA.g,72,7,patMat('cobble','#c8b8a0','#9a8a78',36,3.5),35,.012,0);g0.rotation.x=-Math.PI/2}
-[[2,7,9,'#f4c8a8','#8a3a2a'],[9,8,10,'#c8e0f0','#3a5a8a',{door:13,sign:_t('ANTYKWARIAT „POD ZEGAREM”','„UNDER THE CLOCK” ANTIQUES','“钟下”古董店'),sb:'#5a3a20',sf:'#ffe8c0',sw:4.2}],[17,6,8.5,'#f8e0a0','#a84a2a',{door:20,dc:'#3a9a5a',sign:_t('APTEKA „POD ŻMIJĄ”','„UNDER THE SNAKE” PHARMACY','“蛇下”药房'),sb:'#3a9a5a',sf:'#ffffff',sw:3.8}],[23,9,11,'#e0c8f0','#5a3a7a',{door:27.5,dc:'#ff8ab0',sign:_t('SALON PIĘKNOŚCI „PERŁA”','„PEARL” BEAUTY SALON','“珍珠”美容院'),sb:'#ff8ab0',sf:'#ffffff',sw:4.4}],
+[[2,7,9,'#f4c8a8','#8a3a2a',{door:5.5,dc:'#3a8ad0',sign:_t('BALONY Z HELEM „He”','„He” HELIUM BALLOONS','“He”氦气球'),sb:'#3a8ad0',sf:'#ffffff',sw:4.2}],[9,8,10,'#c8e0f0','#3a5a8a',{door:13,sign:_t('ANTYKWARIAT „POD ZEGAREM”','„UNDER THE CLOCK” ANTIQUES','“钟下”古董店'),sb:'#5a3a20',sf:'#ffe8c0',sw:4.2}],[17,6,8.5,'#f8e0a0','#a84a2a',{door:20,dc:'#3a9a5a',sign:_t('APTEKA „POD ŻMIJĄ”','„UNDER THE SNAKE” PHARMACY','“蛇下”药房'),sb:'#3a9a5a',sf:'#ffffff',sw:3.8}],[23,9,11,'#e0c8f0','#5a3a7a',{door:27.5,dc:'#ff8ab0',sign:_t('SALON PIĘKNOŚCI „PERŁA”','„PEARL” BEAUTY SALON','“珍珠”美容院'),sb:'#ff8ab0',sf:'#ffffff',sw:4.4}],
  [40,8,9,'#f4b8c0','#7a2a3a',{door:44,sign:_t('LODZIARNIA „PINGWIN”','„PENGUIN” ICE CREAM','“企鹅”冰淇淋'),sb:'#3a8ad0',sw:4}],[48,7,10,'#d0f0d8','#2f6e5c',{door:51.5,dc:'#2a3a6a',sign:_t('LABORATORIUM „KWARK”','„QUARK” LABORATORY','“夸克”实验室'),sb:'#1a2a4a',sf:'#7af0ff',sw:4.4}],[55,9,9.5,'#ffd8a8','#9a4a2a',{door:58.5,dc:'#d8302a',sign:_t('KLOCKOWNIA „KOSTKA”','„KOSTKA” BRICK SHOP','“方块”积木店'),sb:'#f8c820',sf:'#d8302a',sw:4.4}],[64,6,8,'#c8d8f8','#3a4a8a']].forEach(([x,w,h,c0,r0,o])=>laneHouse(LA,x,w,h,c0,r0,false,o||{}));
-[[2,9,10,'#e8d0b0','#7a3a2a'],[11,7,8.5,'#b8e0d8','#2a6a5a',{door:14.5,dc:'#b0587a',sign:_t('KLUB SENIORA „JESIENNE RÓŻE”','„AUTUMN ROSES” SENIOR CLUB','“秋玫瑰”老年俱乐部'),sb:'#b0587a',sf:'#ffffff',sw:4.6}],[18,8,11,'#f8c8d8','#8a2a4a',{door:22,dc:'#d0443a',sign:_t('SZKOŁA PODSTAWOWA nr 1','PRIMARY SCHOOL No. 1','第一小学'),sb:'#d0443a',sf:'#ffffff',sw:4.8}],[26,6,9,'#f0e0a0','#9a6a2a'],[40,9,10,'#d8c8f0','#4a3a7a',{door:47,sign:_t('GALERIA · MURAL','GALLERY · MURAL','画廊 · 壁画'),sb:'#ffffff',sf:'#5a3a7a'}],[49,8,8,'#f4a9bc','#a8364f'],[57,7,10,'#c0e8f0','#2f5a8a',{door:60.5,dc:'#3a7ad0',sign:_t('„WODNISTA AKWARELKA”','„WATERY WATERCOLOUR”','“水彩”工坊'),sb:'#3a7ad0',sf:'#ffffff',sw:4}],[64,6,9,'#f8e8c0','#9a4a2a']].forEach(([x,w,h,c0,r0,o])=>laneHouse(LA,x,w,h,c0,r0,true,o||{}));
+[[2,9,10,'#e8d0b0','#7a3a2a'],[11,7,8.5,'#b8e0d8','#2a6a5a',{door:14.5,dc:'#b0587a',sign:_t('KLUB SENIORA „JESIENNE RÓŻE”','„AUTUMN ROSES” SENIOR CLUB','“秋玫瑰”老年俱乐部'),sb:'#b0587a',sf:'#ffffff',sw:4.6}],[18,8,11,'#f8c8d8','#8a2a4a',{door:22,dc:'#d0443a',sign:_t('SZKOŁA PODSTAWOWA nr 1','PRIMARY SCHOOL No. 1','第一小学'),sb:'#d0443a',sf:'#ffffff',sw:4.8}],[26,6,9,'#f0e0a0','#9a6a2a',{door:29,dc:'#e8303a',sign:_t('KRĘGLARNIA „STRIKE”','„STRIKE” BOWLING','“全中”保龄球馆'),sb:'#1a1a3a',sf:'#ffd84a',sw:4}],[40,9,10,'#d8c8f0','#4a3a7a',{door:47,sign:_t('GALERIA · MURAL','GALLERY · MURAL','画廊 · 壁画'),sb:'#ffffff',sf:'#5a3a7a'}],[49,8,8,'#f4a9bc','#a8364f'],[57,7,10,'#c0e8f0','#2f5a8a',{door:60.5,dc:'#3a7ad0',sign:_t('„WODNISTA AKWARELKA”','„WATERY WATERCOLOUR”','“水彩”工坊'),sb:'#3a7ad0',sf:'#ffffff',sw:4}],[64,6,9,'#f8e8c0','#9a4a2a']].forEach(([x,w,h,c0,r0,o])=>laneHouse(LA,x,w,h,c0,r0,true,o||{}));
 LA.cols.push({x1:0,x2:72,z1:-12,z2:-4},{x1:0,x2:72,z1:4,z2:12});
 // little square with the cat fountain
 {const sq=new THREE.Mesh(new THREE.CircleGeometry(6,40),patMat('cobble','#d8c8a8','#a89878',6,6));sq.rotation.x=-Math.PI/2;sq.position.set(35,.016,0);LA.g.add(sq);
@@ -5504,7 +5504,7 @@ function updatePlayer(dt){
   if(S.flyT>0){S.flyT-=dt;if(LV[view].indoor||view==='ride'||P.swim)S.flyT=0;
     if(!anim){const up=(keys.jump?1:0)-((keys.sneak||touchSneak)?1:0);P.vy=up*4.5;P.jy=clamp(P.jy+P.vy*dt,0,28);if(Math.random()<dt*5)part('bubble',P.x+rand(-.3,.3),P.jy+.3,P.z+rand(-.3,.3),rand(-.5,.5),-.4,rand(-.5,.5),.7)}
     if(S.flyT<=0){S.flyT=0;P.vy=0;P.glide=true;toast(_t('Moc peleryny wygasła — babcia łagodnie opada. (podwójne S — leć znowu)','The cape\'s power has run out — Grandma gently floats down. (double S — fly again)','斗篷的力量用完了 — 奶奶缓缓降落。（双击 S — 再飞）'),4);say(_t('Ojej, lądowanie! Kolana, trzymajcie się!','Oh my, landing! Knees, hold on!','天哪，着陆！膝盖，撑住！'),2.6)}}
-  else{P.vy-=12*(LV[view].grav||1)*dt;if(P.glide)P.vy=Math.max(P.vy,-2.2);P.jy+=P.vy*dt;if(P.jy<=0){if(P.vy<-3)shake=Math.max(shake,.08);P.jy=0;P.vy=0;P.glide=false}}
+  else{P.vy-=12*(LV[view].grav||1)*(typeof balGrav==='function'?balGrav():1)*dt;if(P.glide)P.vy=Math.max(P.vy,-2.2);P.jy+=P.vy*dt;if(P.jy<=0){if(P.vy<-3)shake=Math.max(shake,.08);P.jy=0;P.vy=0;P.glide=false}}
   if(anim){P.moving=false;return}
   if(P.swim){swimUpdate(dt);return}
   if(S.flyT>0)take('jump');
@@ -7605,6 +7605,153 @@ dream2('bingo',_t('Wielka wygrana w bingo','The big bingo win','宾果大奖'),_
   if(!fp){a.dc=[4,3,7];a.dl=[0,1.5,-1]}else a.dl=[0,2.5,-4]});
 {const _ds=DRM.start;DRM.start=name=>{_ds(name);const gm=DRM.gm;if(name==='underwater'){gm.helm.visible=true;DRM.cats[0].helm.visible=true}if(name==='scarf')gm.needles.visible=true;gm.g.rotation.set(0,0,0)}}
 {const _dl=dreamLine;dreamLine=function(){const k=(S.lastDream||'').split(':')[0];if(DLX[k])return DLX[k]+((S.lastDream||'').endsWith(':oczy')?_t(' Wszystko widziałam na własne oczy!',' I saw it all with my own eyes!',' 我亲眼看到了一切！'):'');return _dl.apply(this,arguments)}}
+
+/* ================= v169: SKLEP Z BALONAMI „He” · KRĘGLARNIA „STRIKE” · MINI GOLF W PARKU ================= */
+SC.balloons={indoor:1,name:_t('Balony z helem „He”','„He” Helium Balloons','“He”氦气球店')};
+SC.bowling={indoor:1,name:_t('Kręglarnia „Strike”','„Strike” Bowling Alley','“全中”保龄球馆')};
+const MG_OVL=(title,w,h)=>{const st=$('stage'),ov=document.createElement('div');ov.style.cssText='position:absolute;inset:0;z-index:40;background:rgba(20,30,40,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;font-weight:800';releaseLock();paused=true;
+  ov.innerHTML=`<div style="font-size:clamp(14px,2vw,20px)">${title}</div><canvas width="${w}" height="${h}" style="position:relative;width:min(94vw,${w}px);border-radius:14px;touch-action:none"></canvas><div class="mgHelp" style="font-size:12px;opacity:.85;text-align:center;max-width:640px"></div>`;st.appendChild(ov);return{ov,cv:ov.querySelector('canvas'),help:ov.querySelector('.mgHelp')}};
+const MG_PT=(cv,e)=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+
+/* ---------- 1. BALONY Z HELEM ---------- */
+const BLN_COL=[['#e8303a',_t('czerwony','red','红色')],['#3a8ad0',_t('niebieski','blue','蓝色')],['#ffd84a',_t('żółty','yellow','黄色')],['#5ccf7a',_t('zielony','green','绿色')],['#ff8ab0',_t('różowy','pink','粉色')],['#a060d0',_t('fioletowy','purple','紫色')],['#ff9a2a',_t('pomarańczowy','orange','橙色')]];
+const BLN_MAX=8,BLN_P=3;
+const blS=()=>{if(!S.bln)S.bln={held:[]};return S.bln};
+const BLR=shopRoom('balloons',8,6,['stripes','#e8f4ff','#d8ecff'],['checker','#ffffff','#e8eef4'],'lane1',_t('Ulica Lipowa','Linden Street','椴树街'),'#3a8ad0',_t('BALONY Z HELEM „He”','„He” HELIUM BALLOONS','“He”氦气球'),'#3a8ad0','#ffffff');
+LA.spawn.balloons=[5.5,-2.3,Math.PI];
+{const g=BLR.g;box(g,3,1,.8,'#3a8ad0',0,0,-1.9);box(g,3.1,.08,.9,'#ffffff',0,1,-1.9);
+  const tk=cyl(g,.35,.35,1.6,'#c8ccd2',2.6,0,-2.3,14);sph(g,.35,'#c8ccd2',2.6,1.6,-2.3,12);cyl(g,.08,.08,.25,'#5a5a62',2.6,1.9,-2.3,8);
+  sign(g,'He',.7,.5,'#3a8ad0','#ffffff',2.6,.9,-1.93);sign(g,_t('HEL','HELIUM','氦'),.7,.22,'#ffffff','#3a8ad0',2.6,.45,-1.93);
+  const R=srand(97);for(let i=0;i<26;i++){const c0=BLN_COL[i%BLN_COL.length][0],x=-3.4+R()*6.8,z=-2.6+R()*5,y=2.55+R()*.25;const b=sph(g,.22,mat(c0,{emissive:'#101010'}),x,y,z,12);b.scale.y=1.18;cyl(g,.004,.004,.6,'#ffffff',x,y-.85,z,3)}
+  for(let i=0;i<5;i++){const x=-1.2+i*.6;cyl(g,.004,.004,1.2,'#ffffff',x,1.05,-1.7,3);const b=sph(g,.2,mat(BLN_COL[i][0],{emissive:'#101010'}),x,2.4,-1.7,12);b.scale.y=1.18}
+  BLR.cols.push({x1:-1.6,x2:1.6,z1:-2.4,z2:-1.4},{x1:2.2,x2:3,z1:-2.7,z2:-1.9});const l2=new THREE.PointLight('#fff4e0',.5,9);l2.position.set(0,2.4,0);g.add(l2)}
+function blBuy(){const b=blS();if(b.held.length>=BLN_MAX)return say(_t('Więcej balonów już nie utrzymam… zaraz odlecę!','I can\'t hold any more balloons… I\'ll float away!','我拿不了更多气球了……我要飞走了！'),2.8);
+  openChoice(_t('🎈 Balon z helem — jaki kolor?','🎈 Helium balloon — which colour?','🎈 氦气球 — 什么颜色？'),L3(`Balon kosztuje ${BLN_P} zł. Masz w ręce: ${b.held.length}/${BLN_MAX}. Klawisz B puszcza balon w niebo. Im więcej balonów, tym wyżej babcia skacze!`,`A balloon costs ${BLN_P} zł. In your hand: ${b.held.length}/${BLN_MAX}. The B key lets a balloon fly into the sky. The more balloons, the higher Grandma jumps!`,`气球${BLN_P}兹罗提一个。手里有：${b.held.length}/${BLN_MAX}。按B把气球放飞。气球越多，奶奶跳得越高！`),
+    BLN_COL.map(([c0,n])=>({label:'🎈 '+n,desc:`${BLN_P} zł`,disabled:S.money<BLN_P,act:()=>{S.money-=BLN_P;b.held.push(c0);cntUp('balloons');sfx('pop');hud();save();say(_t('Jaki piękny! Trzymam mocno.','How lovely! I\'m holding on tight.','真漂亮！我抓紧了。'),2);setTimeout(blBuy,80)}})));$('pClose').textContent=_t('Wystarczy','That\'s enough','够了')}
+function blHelium(){const b=blS();if(!b.held.length)return say(_t('Najpierw kupię balonik…','I\'ll buy a balloon first…','先买个气球……'),2.4);b.held.pop();cntUp('helium');EXT.squeak=T+20;sfx('whee');
+  say(_t('Halo, tu Alice Wyspowa! Czemu mówię jak wiewiórka z parku?!','Hello, this is Alice Wyspowa! Why do I sound like a squirrel from the park?!','喂，我是爱丽丝·维斯波娃！我怎么说话像公园里的松鼠？！'),3.5);float('🐿️ hihihi!',P.x,2,P.z,'#ffb0e0',20);save()}
+{const _sy=say;say=function(t,...r){if(EXT.squeak>T&&typeof t==='string')t='🎈 '+t+' 🐿️';return _sy.call(this,t,...r)}}
+BLR.spots=()=>[BLR.exitSpot(),sp3(0,-1,L3(`🎈 Kup balon z helem (${BLN_P} zł)`,`🎈 Buy a helium balloon (${BLN_P} zł)`,`🎈 买一个氦气球（${BLN_P}兹罗提）`),blBuy,1.4),sp3(2.1,-1.5,_t('🐿️ Wdychaj hel z balonika (zmienia głos!)','🐿️ Breathe helium from a balloon (changes your voice!)','🐿️ 吸一口气球里的氦气（会变声！）'),blHelium,1.1)];
+{const s0=LA.spots;LA.spots=()=>s0().concat([sp3(5.5,-2.95,_t('🎈 Balony z helem „He”','🎈 „He” helium balloons','🎈 “He”氦气球店'),()=>go('balloons','lane1'),1.2)])}
+// balloons held by Grandma — follow her everywhere
+const BLF={g:new THREE.Group(),m:[],fly:[],up:new THREE.Vector3(0,1,0)};
+function blTick(dt){const b=blS(),L=LV[view];if(!L||view==='dream'){BLF.g.visible=false;return}if(BLF.g.parent!==L.g)L.g.add(BLF.g);BLF.g.visible=mode==='play';
+  while(BLF.m.length<b.held.length){const o=new THREE.Group();o.ball=sph(o,.24,'#ffffff',0,0,0,12);o.ball.scale.y=1.18;o.str=new THREE.Mesh(new THREE.CylinderGeometry(.006,.006,1,3),mat('#ffffff'));o.add(o.str);BLF.g.add(o);BLF.m.push(o)}
+  while(BLF.m.length>b.held.length){const o=BLF.m.pop();BLF.g.remove(o)}
+  const[fx,fz]=fwdV(),rx=-fz,rz=fx,hx=P.x+fx*.9+rx*.45,hz=P.z+fz*.9+rz*.45,hy=(P.y||0)+.95;
+  BLF.m.forEach((o,i)=>{o.ball.material=mat(b.held[i],{emissive:'#101010'});const a=i*2.4+T*.6,r=.18+i*.06,x=hx+Math.cos(a)*r,z=hz+Math.sin(a)*r,y=hy+1.25+i*.09+Math.sin(T*1.6+i)*.05;
+    o.position.set(x,y,z);const dv=new THREE.Vector3(hx-x,hy-y,hz-z),len=dv.length();o.str.scale.set(1,len,1);o.str.position.copy(dv).multiplyScalar(.5);o.str.quaternion.setFromUnitVectors(BLF.up,dv.normalize())});
+  for(let i=BLF.fly.length-1;i>=0;i--){const f=BLF.fly[i];f.t+=dt;f.o.position.y+=dt*2.2;f.o.position.x+=Math.sin(f.t*2)*dt*.4;if(f.t>7){f.o.parent&&f.o.parent.remove(f.o);BLF.fly.splice(i,1)}}}
+function blRelease(){const b=blS();if(!b.held.length||mode!=='play'||!$('panel').hidden)return;const c0=b.held.pop(),o=BLF.m.pop();if(o){BLF.g.remove(o);const f=new THREE.Group();const s=sph(f,.24,mat(c0,{emissive:'#101010'}),0,0,0,12);s.scale.y=1.18;cyl(f,.006,.006,1,'#ffffff',0,-1,0,3);f.position.copy(o.position);LV[view].g.add(f);BLF.fly.push({o:f,t:0})}
+  cntUp('balloonFree');up('ghappy',4);sfx('whee');say([_t('Leć, baloniku, leć!','Fly, little balloon, fly!','飞吧，小气球，飞吧！'),_t('Pozdrów ode mnie Księżyc!','Say hello to the Moon for me!','替我向月亮问好！'),_t('Do widzenia! Napisz kartkę!','Goodbye! Send a postcard!','再见！记得寄明信片！')][Math.random()*3|0],2.4);save()}
+addEventListener('keydown',e=>{if(e.code!=='KeyB'||e.repeat)return;const tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||KNIT.on)return;if(mode==='play'&&startEl.hidden)blRelease()});
+const balGrav=()=>{const n=S.bln?S.bln.held.length:0;return 1-Math.min(.7,n*.1)};
+
+/* ---------- 2. KRĘGLARNIA „STRIKE” ---------- */
+const BWL=shopRoom('bowling',14,10,['stripes','#2a2a4a','#33335a'],['wood','#d8a868','#c89858'],'lane1',_t('Ulica Lipowa','Linden Street','椴树街'),'#e8303a',_t('KRĘGLARNIA „STRIKE”','„STRIKE” BOWLING','“全中”保龄球馆'),'#1a1a3a','#ffd84a');
+LA.spawn.bowling=[29,2.3,0];
+{const g=BWL.g;[-4,0,4].forEach((x,li)=>{const ln=plane(g,1.8,7.4,patMat('wood','#f0c890','#e0b880',2,8),x,.015,-.9);ln.rotation.x=-Math.PI/2;[-1.05,1.05].forEach(dx=>{const gt=plane(g,.3,7.4,mat('#3a3a4a'),x+dx,.012,-.9);gt.rotation.x=-Math.PI/2});
+    for(let r=0;r<4;r++)for(let k=0;k<=r;k++){const px=x+(k-r/2)*.3,pz=-4.2-r*.26;cyl(g,.06,.04,.38,'#ffffff',px,0,pz,8);cyl(g,.062,.062,.05,'#e8303a',px,.24,pz,8);sph(g,.05,'#ffffff',px,.42,pz,8)}
+    sign(g,['1','2','3'][li],.5,.4,'#1a1a3a','#ffd84a',x,3,-4.95)});
+  box(g,13.8,.12,.4,'#e8303a',0,0,2.6);[[-5.6,3.6],[5.6,3.6]].forEach(([x,z])=>{box(g,1.2,.9,.8,'#3a3a6a',x,0,z);for(let i=0;i<4;i++)sph(g,.13,['#e8303a','#3a8ad0','#5ccf7a','#ffd84a'][i],x-.45+i*.3,1.03,z,10)});
+  box(g,3,1.1,.8,'#8a3a2a',-4.5,0,4.3);sign(g,_t('BAR: FRYTKI','SNACK BAR: CHIPS','小吃吧：薯条'),2.6,.4,'#ffd84a','#8a3a2a',-4.5,1.5,3.88,Math.PI);
+  BWL.cols.push({x1:-6.2,x2:6.2,z1:-5,z2:-3.6},{x1:-6.2,x2:-5,z1:3.2,z2:4},{x1:5,x2:6.2,z1:3.2,z2:4},{x1:-6,x2:-3,z1:3.9,z2:4.8});
+  [[-4,2],[0,2],[4,2]].forEach(([x,z])=>{const l=new THREE.PointLight('#fff0d0',.35,8);l.position.set(x,2.6,z-3);g.add(l)})}
+BWL.spots=()=>[BWL.exitSpot(),sp3(0,1.9,_t('🎳 Zagraj w kręgle (5 rund)','🎳 Play bowling (5 frames)','🎳 打保龄球（5局）'),bowlGame,1.6),sp3(-4.5,3.5,_t('🍟 Bar: frytki (4 zł)','🍟 Snack bar: chips (4 zł)','🍟 小吃吧：薯条（4兹罗提）'),()=>{if(S.money<4)return say(_t('Za mało pieniędzy na frytki…','Not enough money for chips…','钱不够买薯条……'),2.4);S.money-=4;up('gfull',20);sfx('munch');hud();say(_t('Chrupiące! Jak za młodu na kręglach z Henrykiem.','Crispy! Just like bowling nights with Henryk when we were young.','好脆！就像年轻时和亨里克打保龄球那会儿。'),3)},1.3)];
+{const s0=LA.spots;LA.spots=()=>s0().concat([sp3(29,2.95,_t('🎳 Kręglarnia „Strike”','🎳 „Strike” bowling alley','🎳 “全中”保龄球馆'),()=>go('bowling','lane1'),1.2)])}
+function bowlGame(){const W=640,H=420,{ov,cv,help}=MG_OVL(_t('🎳 Kręglarnia „Strike” — 5 rund','🎳 „Strike” bowling — 5 frames','🎳 “全中”保龄球 — 5局'),W,H),x=cv.getContext('2d');
+  help.textContent=_t('Spacja / klik: 1) ustaw pozycję, 2) podkręcenie, 3) siła rzutu · Esc — wyjdź','Space / click: 1) set position, 2) spin, 3) throw power · Esc — quit','空格/点击：1）定位置，2）旋转，3）力度 · Esc — 退出');
+  const LANE=18.3,HW=.53,PR=.06,BR=.11,G={frame:0,roll:0,score:0,frames:[],phase:'aim',t:0,aimX:0,spin:0,pow:0,ball:null,msg:'',msgT:0,done:0,strikes:0};
+  const rack=()=>{G.pins=[];for(let r=0;r<4;r++)for(let k=0;k<=r;k++)G.pins.push({x:(k-r/2)*.3,z:LANE+r*.26,vx:0,vz:0,down:0,gone:0,rot:0})};rack();
+  const proj=(px,pz,py=0)=>{const v=Math.min(1.05,pz/(LANE+1)),y=388-v*318,w=270-v*160;return[320+px/HW*w/2,y-py*(1-v*.55)*90,1-v*.55]};
+  const throwBall=()=>{G.ball={x:G.aimX,z:.2,vx:0,vz:6+G.pow*5,spin:G.spin};G.phase='roll';sfx('thump')};
+  const press=()=>{if(G.done)return;if(G.phase==='aim'){G.phase='spin';G.t=0}else if(G.phase==='spin'){G.phase='pow';G.t=0}else if(G.phase==='pow')throwBall()};
+  const endRoll=()=>{const fallen=G.pins.filter(p=>p.down&&!p.counted);fallen.forEach(p=>p.counted=1);const n=fallen.length,f=G.frames[G.frame]||(G.frames[G.frame]=[]);f.push(n);
+    const standing=G.pins.filter(p=>!p.down).length;let next=false;
+    if(G.roll===0&&standing===0){G.msg=_t('STRIKE! 🎳','STRIKE! 🎳','全中！🎳');G.score+=20;G.strikes++;cntUp('bowlStrike');sfx('trumpet');next=true}
+    else if(G.roll===1&&standing===0){G.msg=_t('SPARE! ✨','SPARE! ✨','补中！✨');G.score+=n+5;sfx('chime');next=true}
+    else{G.score+=n;G.msg=n?L3(`Zbite: ${n}`,`Knocked: ${n}`,`击倒：${n}`):_t('Pudło…','Missed…','没打中……');if(G.roll===1)next=true}
+    G.msgT=1.6;if(next){G.frame++;G.roll=0;rack()}else{G.roll=1;G.pins.forEach(p=>{if(p.down)p.gone=1})}G.ball=null;G.phase='aim';
+    if(G.frame>=5){G.done=1;setTimeout(fin,1500)}};
+  const fin=()=>{close();cntUp('bowlGames');S.cnt.bowlBest=Math.max(S.cnt.bowlBest||0,G.score);const prize=G.score>=60?6:G.score>=35?3:0;S.money+=prize;up('ghappy',8+Math.round(G.score/10));hud();save();
+    toast(L3(`🎳 Wynik: ${G.score} pkt (strike'ów: ${G.strikes})${prize?` · nagroda ${prize} zł`:''}`,`🎳 Score: ${G.score} pts (strikes: ${G.strikes})${prize?` · prize ${prize} zł`:''}`,`🎳 得分：${G.score}分（全中：${G.strikes}）${prize?` · 奖金${prize}兹罗提`:''}`),5)};
+  const close=()=>{ov.remove();paused=false;removeEventListener('keydown',kd,true)};
+  const kd=e=>{e.stopImmediatePropagation();e.preventDefault();if(e.repeat)return;if(e.code==='Space'||e.code==='Enter'||e.code==='KeyE')press();if(e.code==='Escape')close()};addEventListener('keydown',kd,true);cv.addEventListener('pointerdown',e=>{e.preventDefault();press()});
+  let last=performance.now();const fr=now=>{if(!ov.isConnected)return;const dt=Math.min(.033,(now-last)/1000);last=now;G.t+=dt;G.msgT-=dt;
+    if(G.phase==='aim')G.aimX=Math.sin(G.t*1.7)*.42;if(G.phase==='spin')G.spin=Math.sin(G.t*2.2);if(G.phase==='pow')G.pow=(Math.sin(G.t*2.6-Math.PI/2)+1)/2;
+    const b=G.ball;if(b){for(let k=0;k<4;k++){const h=dt/4;if(Math.abs(b.x)<HW){b.vx+=b.spin*.55*h*(b.z/LANE)}b.x+=b.vx*h;b.z+=b.vz*h;if(Math.abs(b.x)>HW+.05){b.x=Math.sign(b.x)*(HW+.08);b.vx=0;b.gut=1}
+        G.pins.forEach(p=>{if(p.gone)return;const dx=p.x-b.x,dz=p.z-b.z,d=Math.hypot(dx,dz);if(!b.gut&&d<BR+PR){const sp=Math.hypot(b.vx,b.vz)*.7;p.vx=dx/d*sp+rand(-.4,.4);p.vz=dz/d*sp;if(!p.down){p.down=1;sfx('bonk')}b.vx-=dx/d*.3;b.vz*=.96}});
+        G.pins.forEach(p=>{if(p.gone||!(p.vx||p.vz))return;p.x+=p.vx*h;p.z+=p.vz*h;p.rot+=h*8;p.vx*=Math.pow(.2,h);p.vz*=Math.pow(.2,h);G.pins.forEach(q=>{if(q===p||q.gone||q.down)return;const dx=q.x-p.x,dz=q.z-p.z,d=Math.hypot(dx,dz);const sp=Math.hypot(p.vx,p.vz);if(d<PR*2.2&&sp>.4){q.down=1;q.vx=dx/d*sp*.8+rand(-.3,.3);q.vz=dz/d*sp*.8;sfx('bonk')}});if(Math.abs(p.x)>HW+.2||p.z>LANE+1.4){p.vx=p.vz=0}});}
+      if(b.z>LANE+1.6){b.vz=0;G.wait=(G.wait||0)+dt;if(G.wait>1){G.wait=0;endRoll()}}}
+    x.clearRect(0,0,W,H);const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#1a1a3a');bg.addColorStop(1,'#3a2a4a');x.fillStyle=bg;x.fillRect(0,0,W,H);
+    const[ax,ay]=proj(-HW-.15,0),[bx,by]=proj(HW+.15,0),[cx,cy]=proj(HW+.15,LANE+1.2),[dx2,dy2]=proj(-HW-.15,LANE+1.2);x.fillStyle='#3a3a4a';x.beginPath();x.moveTo(ax,ay);x.lineTo(bx,by);x.lineTo(cx,cy);x.lineTo(dx2,dy2);x.fill();
+    const[ex,ey]=proj(-HW,0),[fx2,fy]=proj(HW,0),[gx,gy]=proj(HW,LANE+1.2),[hx,hy]=proj(-HW,LANE+1.2);const lg=x.createLinearGradient(0,ey,0,hy);lg.addColorStop(0,'#f0c890');lg.addColorStop(1,'#c89858');x.fillStyle=lg;x.beginPath();x.moveTo(ex,ey);x.lineTo(fx2,fy);x.lineTo(gx,gy);x.lineTo(hx,hy);x.fill();
+    for(let i=-3;i<=3;i++){const[ux,uy]=proj(i*.12,4.5);x.fillStyle='#8a5a2a';x.beginPath();x.moveTo(ux,uy-6);x.lineTo(ux+4,uy+4);x.lineTo(ux-4,uy+4);x.fill()}
+    const items=G.pins.filter(p=>!p.gone).map(p=>({z:p.z,draw:()=>{const[px,py,s0]=proj(p.x,p.z),s=s0*1.7;if(p.down){x.save();x.translate(px,py);x.rotate(p.rot+1.2);x.fillStyle='#ffffff';x.beginPath();x.ellipse(0,0,14*s,5*s,0,0,7);x.fill();x.fillStyle='#e8303a';x.fillRect(-2*s,-5*s,4*s,10*s);x.restore()}else{x.fillStyle='#ffffff';x.beginPath();x.ellipse(px,py-16*s,7*s,16*s,0,0,7);x.fill();x.fillStyle='#e8303a';x.fillRect(px-7*s,py-24*s,14*s,4*s);x.beginPath();x.arc(px,py-33*s,5*s,0,7);x.fillStyle='#ffffff';x.fill()}}}));
+    const bb=G.ball||{x:G.aimX,z:.2};items.push({z:bb.z,draw:()=>{const[px,py,s]=proj(bb.x,bb.z);x.fillStyle='#3a5ad0';x.beginPath();x.arc(px,py-14*s,14*s,0,7);x.fill();x.fillStyle='#1a1a3a';[[-4,-18],[3,-19],[0,-13]].forEach(([u,v])=>{x.beginPath();x.arc(px+u*s,py+v*s,2*s,0,7);x.fill()})}});
+    items.sort((a,b2)=>b2.z-a.z).forEach(it=>it.draw());
+    if(G.phase==='spin'||G.phase==='pow'){const[px,py]=proj(G.aimX,.2);x.strokeStyle='#ffd84a';x.lineWidth=3;x.beginPath();x.moveTo(px,py-30);const[tx,ty]=proj(G.aimX+G.spin*.25,LANE*.6);x.quadraticCurveTo(px,ty+60,tx,ty);x.stroke()}
+    if(G.phase==='pow'){x.fillStyle='#ffffff33';x.fillRect(560,120,24,200);x.fillStyle=G.pow>.8?'#e8303a':'#5ccf7a';x.fillRect(560,320-200*G.pow,24,200*G.pow)}
+    x.fillStyle='#fff';x.font=`800 16px ${FB}`;x.textAlign='left';x.fillText(L3(`Runda ${Math.min(5,G.frame+1)}/5 · rzut ${G.roll+1}`,`Frame ${Math.min(5,G.frame+1)}/5 · roll ${G.roll+1}`,`第${Math.min(5,G.frame+1)}/5局 · 第${G.roll+1}投`),14,26);x.textAlign='right';x.fillText(L3(`Punkty: ${G.score}`,`Score: ${G.score}`,`得分：${G.score}`),626,26);
+    x.textAlign='center';x.font=`800 14px ${FB}`;x.fillStyle='#ffd84a';x.fillText(G.phase==='aim'?_t('1/3 — pozycja: Spacja','1/3 — position: Space','1/3 — 位置：空格'):G.phase==='spin'?_t('2/3 — podkręcenie: Spacja','2/3 — spin: Space','2/3 — 旋转：空格'):G.phase==='pow'?_t('3/3 — siła: Spacja!','3/3 — power: Space!','3/3 — 力度：空格！'):'',320,410);
+    if(G.msgT>0){x.font=`900 40px ${FD}`;x.fillStyle='#ffd84a';x.strokeStyle='#1a1a3a';x.lineWidth=6;x.strokeText(G.msg,320,200);x.fillText(G.msg,320,200)}
+    if(G.done){x.font=`900 34px ${FD}`;x.fillStyle='#ffffff';x.fillText(L3(`Koniec! ${G.score} pkt`,`Finished! ${G.score} pts`,`结束！${G.score}分`),320,250)}
+    requestAnimationFrame(fr)};requestAnimationFrame(fr)}
+
+/* ---------- 3. MINI GOLF W PARKU ---------- */
+var MGF_W=null;
+{const g=new THREE.Group();g.position.set(79,0,-16);PK.g.add(g);const gr=plane(g,10,7,mat('#3aa84a'),0,.02,0);gr.rotation.x=-Math.PI/2;
+  [[0,-3.55,10.2,.15],[0,3.55,10.2,.15],[-5.05,0,.15,7.2],[5.05,0,.15,7.2]].forEach(([x,z,w,d])=>box(g,w,.25,d,'#f4f0e8',x,0,z));
+  [[-2.5,-1],[1.5,1.5],[3.5,-1.5]].forEach(([x,z],i)=>{cyl(g,.03,.03,1.3,'#ffffff',x,0,z,6);const f=plane(g,.45,.3,mat(['#e8303a','#ffd84a','#3a8ad0'][i],{side:THREE.DoubleSide}),x+.23,1.15,z);cyl(g,.09,.09,.01,'#1a1a1a',x,.025,z,12)});
+  const wm=new THREE.Group();wm.position.set(-.5,0,1.8);g.add(wm);cyl(wm,.5,.7,1.6,'#c84a3a',0,0,0,8);cone(wm,.7,.6,'#5a3a2a',0,1.6,0,8);const bl=new THREE.Group();bl.position.set(0,1.3,.55);wm.add(bl);[0,1,2,3].forEach(i=>{const p=box(bl,.12,1.1,.03,'#ffffff',0,0,0);p.position.y=0;p.geometry.translate(0,.55,0);p.rotation.z=i*Math.PI/2});MGF_W=bl;
+  sign(g,_t('MINI GOLF','MINI GOLF','迷你高尔夫'),2.4,.5,'#2a7a3a','#ffffff',0,1.3,3.7);cyl(g,.05,.05,1.1,'#6b4226',-1.1,0,3.7,6);cyl(g,.05,.05,1.1,'#6b4226',1.1,0,3.7,6);
+  PK.cols.push({x1:74,x2:84,z1:-19.7,z2:-12.3});}
+{const s0=PK.spots;PK.spots=()=>s0().concat([sp3(79,-11.6,_t('⛳ Mini golf — zagraj (3 dołki)','⛳ Mini golf — play (3 holes)','⛳ 迷你高尔夫 — 开始（3洞）'),golfGame,1.5)])}
+const GOLF=[{par:2,s:[80,210],h:[560,210],w:[[300,130,30,160]]},{par:3,s:[70,340],h:[575,80],w:[[200,20,40,250],[400,170,40,230]]},{par:3,s:[70,210],h:[570,210],w:[[300,20,40,150],[300,270,40,130]],mill:1}];
+function golfGame(){const W=640,H=420,{ov,cv,help}=MG_OVL(_t('⛳ Mini golf w parku — 3 dołki','⛳ Mini golf in the park — 3 holes','⛳ 公园迷你高尔夫 — 3洞'),W,H),x=cv.getContext('2d');
+  help.textContent=_t('Przeciągnij myszką od piłki do tyłu i puść (jak proca) · albo ←/→ celuj, przytrzymaj Spację i puść · Esc — wyjdź','Drag back from the ball with the mouse and let go (like a slingshot) · or ←/→ to aim, hold Space and let go · Esc — quit','用鼠标从球往后拖再松开（像弹弓）· 或 ←/→ 瞄准，按住空格后松开 · Esc — 退出');
+  const G={hole:0,strokes:0,total:0,card:[],ang:0,pow:0,charge:0,drag:null,msg:'',msgT:0,done:0,hio:0};let B;
+  const setHole=()=>{const h=GOLF[G.hole];B={x:h.s[0],y:h.s[1],vx:0,vy:0};G.strokes=0;G.ang=Math.atan2(h.h[1]-h.s[1],h.h[0]-h.s[0])};setHole();
+  const moving=()=>Math.hypot(B.vx,B.vy)>6;
+  const shoot=p=>{if(moving()||G.done||G.sunk)return;const sp=40+p*760;B.vx=Math.cos(G.ang)*sp;B.vy=Math.sin(G.ang)*sp;G.strokes++;sfx('click')};
+  const walls=()=>{const h=GOLF[G.hole],L=h.w.slice();if(h.mill){const y=170+Math.sin(performance.now()/450)*45;L.push([300,y-10,40,24])}L.push([0,0,W,18],[0,H-18,W,18],[0,0,18,H],[W-18,0,18,H]);return L};
+  const holeDone=()=>{const h=GOLF[G.hole];G.card.push(G.strokes);G.total+=G.strokes;if(G.strokes===1){G.hio=1;cntUp('golfHIO');G.msg=_t('HOLE IN ONE! 🏆','HOLE IN ONE! 🏆','一杆进洞！🏆');sfx('trumpet')}
+    else{const d=G.strokes-h.par;G.msg=d<0?_t('Birdie! 🐦','Birdie! 🐦','小鸟球！🐦'):d===0?_t('Par! 👍','Par! 👍','标准杆！👍'):L3(`+${d} nad par`,`+${d} over par`,`超标准杆+${d}`);sfx(d<=0?'chime':'pop')}
+    G.msgT=1.8;G.sunk=1;setTimeout(()=>{G.sunk=0;G.hole++;if(G.hole>=GOLF.length){G.done=1;setTimeout(fin,1600)}else setHole()},1700)};
+  const fin=()=>{close();const par=GOLF.reduce((a,h)=>a+h.par,0);cntUp('golfGames');if(G.total<=par)cntUp('golfPar');const prize=G.total<=par?5:G.total<=par+3?2:0;S.money+=prize;up('ghappy',10);hud();save();
+    toast(L3(`⛳ Wynik: ${G.total} uderzeń (par ${par})${prize?` · nagroda ${prize} zł`:''}`,`⛳ Score: ${G.total} strokes (par ${par})${prize?` · prize ${prize} zł`:''}`,`⛳ 成绩：${G.total}杆（标准杆${par}）${prize?` · 奖金${prize}兹罗提`:''}`),5)};
+  const close=()=>{ov.remove();paused=false;removeEventListener('keydown',kd,true);removeEventListener('keyup',ku,true)};
+  const kd=e=>{e.stopImmediatePropagation();e.preventDefault();if(e.code==='Escape')return close();if(e.code==='ArrowLeft')G.ang-=.08;if(e.code==='ArrowRight')G.ang+=.08;if(e.code==='Space'&&!e.repeat&&!moving())G.charge=1};
+  const ku=e=>{e.stopImmediatePropagation();if(e.code==='Space'&&G.charge){G.charge=0;shoot(G.pow);G.pow=0}};addEventListener('keydown',kd,true);addEventListener('keyup',ku,true);
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();if(moving()||G.done)return;G.drag=MG_PT(cv,e);cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!G.drag)return;const[px,py]=MG_PT(cv,e),dx=B.x-px,dy=B.y-py;if(Math.hypot(dx,dy)>4){G.ang=Math.atan2(dy,dx);G.pow=Math.min(1,Math.hypot(dx,dy)/170)}});
+  cv.addEventListener('pointerup',e=>{if(!G.drag)return;G.drag=null;if(G.pow>.03)shoot(G.pow);G.pow=0});
+  let last=performance.now(),tt=0;const fr=now=>{if(!ov.isConnected)return;const dt=Math.min(.033,(now-last)/1000);last=now;tt+=dt;G.msgT-=dt;if(G.charge)G.pow=(Math.sin(tt*3-Math.PI/2)+1)/2;
+    const h=GOLF[G.hole]||GOLF[GOLF.length-1],WL=walls();
+    if(!G.sunk&&!G.done)for(let k=0;k<4;k++){const st=dt/4;B.x+=B.vx*st;B.y+=B.vy*st;
+      WL.forEach(([wx,wy,ww,wh])=>{const cx=clamp(B.x,wx,wx+ww),cy=clamp(B.y,wy,wy+wh),dx=B.x-cx,dy=B.y-cy,d=Math.hypot(dx,dy);if(d<7){if(d===0){B.vx*=-1;B.vy*=-1;return}const nx=dx/d,ny=dy/d,dot=B.vx*nx+B.vy*ny;if(dot<0){B.vx-=1.8*dot*nx;B.vy-=1.8*dot*ny;sfx('tick')}B.x=cx+nx*7;B.y=cy+ny*7}});
+      const f=Math.pow(.42,st);B.vx*=f;B.vy*=f;const sp=Math.hypot(B.vx,B.vy);if(sp<6){B.vx=B.vy=0}
+      const dh=Math.hypot(B.x-h.h[0],B.y-h.h[1]);if(dh<11&&sp<430){B.x=h.h[0];B.y=h.h[1];B.vx=B.vy=0;sfx('drip');holeDone();break}else if(dh<14&&sp>=430){B.vx+=(B.x-h.h[0])*.5;B.vy+=(B.y-h.h[1])*.5}}
+    if(!G.sunk&&!G.done&&!moving()&&G.strokes>=8){G.card.push(9);G.total+=9;G.msg=_t('Limit uderzeń… następny dołek!','Stroke limit… next hole!','杆数用完了……下一洞！');G.msgT=1.6;G.sunk=1;setTimeout(()=>{G.sunk=0;G.hole++;if(G.hole>=GOLF.length){G.done=1;setTimeout(fin,1600)}else setHole()},1600)}
+    x.fillStyle='#2a8a3a';x.fillRect(0,0,W,H);x.fillStyle='#3aa84a';x.fillRect(18,18,W-36,H-36);for(let i=0;i<W;i+=40){x.fillStyle='rgba(255,255,255,.04)';x.fillRect(i,18,20,H-36)}
+    WL.forEach(([wx,wy,ww,wh],i)=>{x.fillStyle=i>=WL.length-4?'#f4f0e8':(h.mill&&i===h.w.length)?'#c84a3a':'#8a5a3a';x.fillRect(wx,wy,ww,wh)});
+    if(h.mill){x.save();x.translate(320,215);x.rotate(performance.now()/450);x.fillStyle='#ffffffaa';for(let i=0;i<4;i++){x.rotate(Math.PI/2);x.fillRect(-4,0,8,60)}x.restore()}
+    x.fillStyle='#1a1a1a';x.beginPath();x.arc(h.h[0],h.h[1],11,0,7);x.fill();x.strokeStyle='#ffffff';x.lineWidth=2;x.beginPath();x.moveTo(h.h[0],h.h[1]);x.lineTo(h.h[0],h.h[1]-46);x.stroke();x.fillStyle=['#e8303a','#ffd84a','#3a8ad0'][Math.min(G.hole,2)];x.beginPath();x.moveTo(h.h[0],h.h[1]-46);x.lineTo(h.h[0]+24,h.h[1]-39);x.lineTo(h.h[0],h.h[1]-32);x.fill();
+    if(!G.sunk||G.done===0){x.fillStyle='#00000033';x.beginPath();x.arc(B.x+2,B.y+3,7,0,7);x.fill();x.fillStyle='#ffffff';x.beginPath();x.arc(B.x,B.y,7,0,7);x.fill()}
+    if(!moving()&&!G.sunk&&!G.done){const len=40+G.pow*110;x.strokeStyle='#ffd84a';x.setLineDash([6,6]);x.lineWidth=3;x.beginPath();x.moveTo(B.x,B.y);x.lineTo(B.x+Math.cos(G.ang)*len,B.y+Math.sin(G.ang)*len);x.stroke();x.setLineDash([]);
+      x.fillStyle='#00000055';x.fillRect(W-50,110,22,200);x.fillStyle=G.pow>.8?'#e8303a':'#ffd84a';x.fillRect(W-50,310-200*G.pow,22,200*G.pow)}
+    x.fillStyle='#ffffff';x.font=`800 15px ${FB}`;x.textAlign='left';x.fillText(L3(`Dołek ${Math.min(3,G.hole+1)}/3 · par ${h.par} · uderzenia: ${G.strokes}`,`Hole ${Math.min(3,G.hole+1)}/3 · par ${h.par} · strokes: ${G.strokes}`,`第${Math.min(3,G.hole+1)}/3洞 · 标准杆${h.par} · 杆数：${G.strokes}`),26,40);x.textAlign='right';x.fillText(L3(`Razem: ${G.total}`,`Total: ${G.total}`,`总计：${G.total}`),W-60,40);
+    if(G.msgT>0){x.textAlign='center';x.font=`900 38px ${FD}`;x.fillStyle='#ffd84a';x.strokeStyle='#1a3a1a';x.lineWidth=6;x.strokeText(G.msg,W/2,H/2);x.fillText(G.msg,W/2,H/2)}
+    if(G.done){x.textAlign='center';x.font=`900 30px ${FD}`;x.fillStyle='#ffffff';x.fillText(L3(`Koniec! ${G.total} uderzeń`,`Finished! ${G.total} strokes`,`结束！共${G.total}杆`),W/2,H/2+44)}
+    requestAnimationFrame(fr)};requestAnimationFrame(fr)}
+{const _et=extTick;extTick=function(dt){_et(dt);try{blTick(dt)}catch(e){window.__cgErr=e.stack}if(MGF_W&&view==='park')MGF_W.rotation.z+=dt*1.4}}
+[['balloon5','🎈',_t('Balonowa babcia','Balloon grandma','气球奶奶'),_t('Trzymaj naraz 5 balonów z helem','Hold 5 helium balloons at once','同时拿着5个氦气球'),()=>(S.bln&&S.bln.held.length>=5)||achCnt('bal5')>=1,'hobby',['sun','rainbow'],()=>(S.bln?S.bln.held.length:0)/5],
+ ['helium','🐿️',_t('Głos wiewiórki','Squirrel voice','松鼠嗓音'),_t('Wdychaj hel z balonika','Breathe helium from a balloon','吸一口气球里的氦气'),()=>achCnt('helium')>=1,'hobby',['pink','star'],null],
+ ['bowlstrike','🎳',_t('STRIKE!','STRIKE!','全中！'),_t('Zbij wszystkie kręgle jednym rzutem','Knock down all the pins with one roll','一投击倒全部球瓶'),()=>achCnt('bowlStrike')>=1,'hobby',['night','star'],null],
+ ['bowl60','🏆',_t('Królowa kręglarni','Queen of the bowling alley','保龄球馆女王'),_t('Zdobądź co najmniej 60 punktów w kręgle','Score at least 60 points at bowling','保龄球至少得60分'),()=>achCnt('bowlBest')>=60,'hobby',['gold','crown'],()=>achCnt('bowlBest')/60],
+ ['golfhio','⛳',_t('Hole in one!','Hole in one!','一杆进洞！'),_t('Traf do dołka mini golfa jednym uderzeniem','Sink a mini golf hole in one stroke','迷你高尔夫一杆进洞'),()=>achCnt('golfHIO')>=1,'hobby',['green','star'],null],
+ ['golfpar','🏌️',_t('Mistrzyni mini golfa','Mini golf champion','迷你高尔夫冠军'),_t('Skończ 3 dołki w parze albo lepiej','Finish the 3 holes at par or better','3洞以标准杆或更好成绩完成'),()=>achCnt('golfPar')>=1,'hobby',['green','crown'],null]
+].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;if(prog)ACH_PROG[id]=()=>Math.min(.99,prog())});
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}

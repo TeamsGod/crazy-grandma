@@ -32,6 +32,7 @@ Potrzebny internet: Three.js r128 ładuje się z cdnjs, a fonty z Google Fonts.
 | C | zmiana kamery |
 | M | dźwięk |
 | L | język |
+| B | puść balon z helem |
 | V | zdjęcie (gdy babcia ma aparat) |
 | Esc | zamknij okno |
 
@@ -98,3 +99,4 @@ Ostatnie wersje (numeracja od v2):
 | v166 | 20 nowych snów, każdy w dwóch wersjach — zwykłej i „oczami babci Alice” (razem 40 nowych wariantów; teraz 32 sny = 64 warianty) |
 | v167 | kompas Lindorów w prawym dolnym rogu: strzałka i odległość do najbliższego Lindora w tej scenie; gdy tu nie ma żadnego — nazwa planszy, na której leży |
 | v168 | smaki Lindor mogą się powtarzać (60% szans na nowy smak, 40% na już zebrany); po zebraniu wszystkich nadal się pojawiają; powtórka daje bonus, ale nie zmienia kolekcji |
+| v169 | nowe miejsca: sklep z balonami z helem „He” (ul. Lipowa; balony lecą za babcią, B puszcza balon, więcej balonów = wyższe skoki, hel zmienia głos), Kręglarnia „Strike” (ul. Lipowa, minigra 5 rund, bar z frytkami), mini golf w parku (minigra 3 dołki z wiatrakiem); 6 osiągnięć |
