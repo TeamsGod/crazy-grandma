@@ -39,6 +39,7 @@
 - Sny (v166): nowe sny przez `dream2(klucz, nazwa, zdanie po przebudzeniu, env, liczba kotów, build, upd)`; `upd(lt,u,fp,a,gm,D)` ustawia kamerę `a.dc`/`a.dl` (gdy `fp` — tylko `a.dl`, widok z głowy babci). Każdy sen losuje się w obu wersjach.
 - Poziomy: `GDN` (ogródek, wejście z korytarza), `CLB` (klub, ulica Lipowa), `BLR` (balony „He”, ul. Lipowa), `BWL` (kręglarnia, ul. Lipowa); mini golf w parku (79,-16).
 - Minigry v169 (`bowlGame`, `golfGame`) to nakładki DOM z własną pętlą `requestAnimationFrame` (wzór: `MG_OVL`); balony w ręce: `S.bln.held`, `balGrav()` zmniejsza grawitację.
+- Biblioteka (v171): dane `LIB_G` (gatunki), `LIB_AUTH`, `LIB_B` (50 książek — nowe dopisuj NA KOŃCU, indeksy to klucze w `S.lib`), szablony zdań `LIB_GT`/`LIB_GG`; stan `libS()` = `{loans:[{b,day,page}],done,prog}`; strony generowane deterministycznie `libPage(b,p)`; czytnik `libRead(b)` (nakładka DOM), menu `libCatalog`/`libReturn`/`libReadMenu`; pokój `LIBR` (ul. Lipowa, drzwi x=53), fotel w salonie (1.45, 0.1).
 
 ## Pułapki
 - **Kolizje nazw globalnych.** Krótkie nazwy już istnieją. Wcześniej trzeba było zmienić `BK→BKG`, `BS→KLS`, `AQ→AQR`, `HX→HLX`, `WD→WLD`. Przed dodaniem globala zrób grep.
