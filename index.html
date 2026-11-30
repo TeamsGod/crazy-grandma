@@ -54,7 +54,9 @@ body{font-family:var(--body);font-size:15px;line-height:1.45;
 .hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
 .brand{font-family:var(--display);font-weight:900;font-size:24px;color:var(--rose);letter-spacing:.01em;line-height:1}
 .brand small{display:block;font-family:var(--body);font-weight:700;font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end}
+.dayw{display:inline-flex;flex-direction:column;align-items:center}
+.dayw small{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.04em;line-height:1;margin-bottom:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .chip{background:var(--panel);border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .chip.money{color:var(--gold)}
 .chip.aggro{background:var(--aggro);color:#fff;letter-spacing:.08em;animation:pulse .5s infinite alternate}
@@ -127,8 +129,8 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 #cgLoadCv{width:100%;height:100%;display:block}
 </style>
 <script>
-/* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania) */
-window.CG_VERSION='171';
+/* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
+window.CG_VERSION='173';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -210,7 +212,7 @@ requestAnimationFrame(frame);
   <header class="hud">
     <div class="brand">Crazy Grandma v2<small id="brandSub">Bridgestone · oczami babci Alice</small></div>
     <div class="chips">
-      <span class="chip" id="hDay">Dzień 1 · 08:00</span>
+      <span class="dayw"><small id="hVer"></small><span class="chip" id="hDay">Dzień 1 · 08:00</span></span>
       <span class="chip money" id="hMoney">30 zł</span>
       <span class="chip" id="hItems">…</span>
       <span class="chip aggro" id="hAggro" hidden>AGRO</span>
@@ -5637,6 +5639,7 @@ $('bars').innerHTML=barHTML(BARS,'c');$('dbars').innerHTML=barHTML(BARS,'d');$('
 $('bTreat').onclick=giveTreat;
 function setBar(id,v,good){const b=$('bar_'+id);b.style.width=v+'%';b.style.background=good>60?'var(--ok)':good>30?'var(--warn)':'var(--bad)';$('num_'+id).textContent=Math.round(v)}
 function hud(){
+  {const vn=+window.CG_VERSION;$('hVer').textContent=_t('wersja','version','版本')+' v '+Math.floor(vn/100)+'.'+String(vn%100).padStart(2,'0')}
   $('hDay').textContent=(LANG==='pl'?`${SEAS[season()].e} ${SEAS[season()].n} · ${WEATHER[wNow()].e} ${WEATHER[wNow()].n} · Dzień ${S.day} · ${clock()}${isGB()||isTB()?' · 🎂':''}${holNow()?' · '+holNow().e+' '+holNow().n:''}`:LANG==='zh'?`${SEAS[season()].e} ${SEAS[season()].n} · ${WEATHER[wNow()].e} ${WEATHER[wNow()].n} · 第 ${S.day} 天 · ${clock()}${isGB()||isTB()?' · 🎂':''}${holNow()?' · '+holNow().e+' '+holNow().n:''}`:_x(`${SEAS[season()].e} ${SEAS[season()].n} · ${WEATHER[wNow()].e} ${WEATHER[wNow()].n} · Day ${S.day} · ${clock()}${isGB()||isTB()?' · 🎂':''}${holNow()?' · '+holNow().e+' '+holNow().n:''}`));$('hMoney').textContent=(LANG==='pl'?`${Math.floor(S.money)} zł${S.loan?` · kredyt ${loanLeft()<0?'PO TERMINIE!':loanLeft()+' dni'}`:''}${S.bankAcct?' · 💳':''}`:LANG==='zh'?`${Math.floor(S.money)} 兹罗提${S.loan?` · 贷款 ${loanLeft()<0?'已逾期！':loanLeft()+' 天'}`:''}${S.bankAcct?' · 💳':''}`:_x(`${Math.floor(S.money)} zł${S.loan?` · loan ${loanLeft()<0?'OVERDUE!':loanLeft()+' days'}`:''}${S.bankAcct?' · 💳':''}`));
   $('hItems').textContent=(LANG==='pl'?`${S.cape?'🦸 Peleryna (SS) · ':''}🍬 ${candyN()} · Karma ${S.items.food} · Szampon ${S.items.shampoo} · Smakołyki ${S.items.treat} · Pierogi ${S.items.groceries}${S.items.nuts>0?` · 🌰 ${S.items.nuts}`:''}${S.items.dbread>0?` · 🍞 ${S.items.dbread}`:''}${S.items.grain>0?` · 🌾 ${S.items.grain}`:''}`:LANG==='zh'?`${S.cape?'🦸 斗篷 (SS) · ':''}🍬 ${candyN()} · 猫粮 ${S.items.food} · 洗发水 ${S.items.shampoo} · 零食 ${S.items.treat} · 饺子 ${S.items.groceries}${S.items.nuts>0?` · 🌰 ${S.items.nuts}`:''}${S.items.dbread>0?` · 🍞 ${S.items.dbread}`:''}${S.items.grain>0?` · 🌾 ${S.items.grain}`:''}`:_x(`${S.cape?'🦸 Cape (SS) · ':''}🍬 ${candyN()} · Food ${S.items.food} · Shampoo ${S.items.shampoo} · Treats ${S.items.treat} · Pierogi ${S.items.groceries}${S.items.nuts>0?` · 🌰 ${S.items.nuts}`:''}${S.items.dbread>0?` · 🍞 ${S.items.dbread}`:''}${S.items.grain>0?` · 🌾 ${S.items.grain}`:''}`));
   $('hAggro').hidden=!P.aggro;tAggro.classList.toggle('on',P.aggro);

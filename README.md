@@ -102,3 +102,5 @@ Ostatnie wersje (numeracja od v2):
 | v169 | nowe miejsca: sklep z balonami z helem „He” (ul. Lipowa; balony lecą za babcią, B puszcza balon, więcej balonów = wyższe skoki, hel zmienia głos), Kręglarnia „Strike” (ul. Lipowa, minigra 5 rund, bar z frytkami), mini golf w parku (minigra 3 dołki z wiatrakiem); 6 osiągnięć |
 | v170 | Tęczowy Lindor ma wielokolorowy papierek (w grze i w pudełku na papierki) |
 | v171 | Biblioteka Miejska na ulicy Lipowej: 50 książek (10 gatunków), po 60 stron; max 3 wypożyczone, zwrot w 15 dni, kara 1 zł/dzień; czytanie w fotelu w salonie lub w czytelni (okładka, ←/→ przewracają strony, zakładka); 4 osiągnięcia |
+| v172 | pojazd Szymona znów nazywa się Kukirin (PL, EN, ZH) |
+| v173 | numer wersji w HUD nad porą roku i dniem („wersja v 1.73”, PL/EN/ZH), czytany z `window.CG_VERSION` |
