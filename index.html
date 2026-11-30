@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='177';
+window.CG_VERSION='178';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -8830,6 +8830,167 @@ function nmTalkSpots(L){if(!L.talk)nmTalkReg(L);const out=[];for(const t of L.ta
 const NM_TALK_LV=['downtown',...Object.keys(LV).filter(k=>/^(nm_|mall)/.test(k))];
 NM_TALK_LV.forEach(k=>{const L=LV[k];if(!L)return;const s0=L.spots;L.spots=()=>s0().concat(nmTalkSpots(L));
   const ws=k==='downtown'?NM.walkers:L.walkers;if(ws){const t0=L.tick;L.tick=dt=>{if(t0)t0(dt);for(const w of ws){const dx=P.x-w.x,dz=P.z-w.z;if(dx*dx+dz*dz<5){w.wait=Math.max(w.wait,.4);w.o.g.rotation.y=Math.atan2(-dz,dx);w.o.legs.forEach(l=>l.rotation.z=0)}}}}});
+
+/* ================= v178: PRZYSTAŃ I MORZE — łodzie, kuter babci, sterowanie, cumowanie, wędkowanie ================= */
+const seaS=()=>{if(!S.sea)S.sea={};const o=S.sea;if(!o.fish||typeof o.fish!=='object')o.fish={};if(!o.used||typeof o.used!=='object')o.used={};return o};
+SC.sea={indoor:0,name:_t('Przystań i morze','Marina and sea','码头和大海')};
+const SEA=mkLevel('sea',false);outdoorLights(SEA,0);
+{const g=SEA.g;const w=plane(g,1400,1400,waterMat,0,-.7,300);w.rotation.x=-Math.PI/2;
+  const sh=plane(g,400,80,patMat('grass','#8fbf70','#7fb060',100,20),0,-.02,-40);sh.rotation.x=-Math.PI/2;const be=plane(g,400,6,mat('#e8d49a'),0,-.03,-1.5);be.rotation.x=-Math.PI/2;
+  const pr=plane(g,80,4,patMat('wood','#b8865a','#a8764a',40,2),0,.01,-2);pr.rotation.x=-Math.PI/2;box(g,400,.8,1,'#b8ae9a',0,-.8,.5);
+  const r=srand(61),cols=['#f4a9bc','#9fd8c0','#f6d7a8','#c8e0f0','#f8e0a0','#d8c8f0'];for(let x=-180;x<=180;x+=12){if(Math.abs(x)<30)continue;const h=6+r()*5;box(g,9,h,8,cols[r()*6|0],x,0,-16-r()*6);roof(g,9,8,2.6,['#a8364f','#3a5a8a','#9a4a2a'][r()*3|0],x,h,-18)}
+  const bh=new THREE.Group();bh.position.set(-14,0,-9);g.add(bh);box(bh,12,5,7,'#e8d8c0',0,0,0);roof(bh,12,7,2.4,'#2a5a8a',0,5,0);box(bh,4,2.6,.1,'#5a3a2a',0,0,3.55);sign(bh,_t('WYPOŻYCZALNIA ŁODZI','BOAT HIRE','游船租赁'),5,.7,'#2a5a8a','#ffffff',0,3.6,3.58);
+  box(g,3,1.1,1,'#2a5a8a',-6,0,-3.2);boxC(g,3.1,.06,1.1,'#ffffff',-6,1.13,-3.2);
+  const kz=new THREE.Group();kz.position.set(10,0,-5.5);g.add(kz);box(kz,5,3,3.5,'#c8e0f0',0,0,0);boxC(kz,5.6,.2,4,'#d0443a',0,3.1,0);box(kz,4,1,.6,'#a8764a',0,0,2);sign(kz,_t('🐟 SKUP RYB','🐟 FISH BUYER','🐟 收鱼'),3,.55,'#d0443a','#ffffff',0,2.4,1.78);
+  for(let i=0;i<5;i++)sph(kz,.14,['#8ab0c8','#c8a060','#b0b8c0'][i%3],-1.6+i*.8,1.1,2,8);
+  // pomost główny + głowica T
+  box(g,3,.3,32,'#a8764a',0,-.3,16);box(g,16,.3,3,'#a8764a',0,-.3,31);for(let z=2;z<=32;z+=3)[-1.5,1.5].forEach(x=>cyl(g,.12,.12,1.2,'#5a4a3a',x,-1.2,z,6));
+  for(let z=3;z<=30;z+=4.5)[-1.4,1.4].forEach(x=>cyl(g,.08,.1,.5,'#3a3a3a',x,0,z,8));sign(g,_t('PRZYSTAŃ BRIDGESTONE','BRIDGESTONE MARINA','布里奇斯通码头'),4,.6,'#2a5a8a','#ffffff',0,2.4,-.6,Math.PI);[-2,2].forEach(x=>cyl(g,.08,.08,2.6,'#5a4a3a',x,0,-.6,6));
+  [[-30,-3],[30,-3],[-22,-3],[22,-3]].forEach(([x,z])=>lampPost(SEA,x,z));
+  // boje toru wodnego
+  SEA.buoys=[];for(let k=0;k<6;k++)[-1,1].forEach(s0=>{const b=new THREE.Group();b.position.set(s0*10,0,45+k*25);g.add(b);cyl(b,.5,.6,1.2,s0<0?'#d0303a':'#3aa04a',0,-.6,0,10);cone(b,.4,.6,s0<0?'#d0303a':'#3aa04a',0,.6,0,8);SEA.buoys.push(b)});
+  // łowiska
+  SEA.grounds=[[40,85],[-70,150],[150,270]];SEA.grounds.forEach(([x,z])=>{for(let i=0;i<4;i++){const a=i/4*Math.PI*2,b=new THREE.Group();b.position.set(x+Math.cos(a)*14,0,z+Math.sin(a)*14);g.add(b);cyl(b,.5,.6,1,'#ffd84a',0,-.6,0,10);cyl(b,.03,.03,1.6,'#555',0,.4,0,4);const f=plane(b,.8,.5,new THREE.MeshLambertMaterial({map:canvasTex(64,40,(w,h)=>{R(0,0,w,h,'#ffd84a');txt('🐟',32,22,26,'#000')}),side:THREE.DoubleSide}),.4,1.7,0);SEA.buoys.push(b)}});
+  // Wyspa Mew
+  roundIsland(SEA,90,160,16,14,patMat('grass','#8fbf70','#7fb060',10,10));cone(g,8,5,'#7fb060',90,-.5,164,14);for(let i=0;i<5;i++){const a=i*1.3;cyl(g,.2,.25,2.4,'#7a5230',90+Math.cos(a)*9,0,160+Math.sin(a)*7,7);sph(g,1.4,'#4f8f45',90+Math.cos(a)*9,3,160+Math.sin(a)*7,9)}
+  box(g,2.4,.3,12,'#a8764a',90,-.3,140);sign(g,_t('WYSPA MEW','SEAGULL ISLAND','海鸥岛'),3,.5,'#2a5a8a','#ffffff',90,2.2,146.6,Math.PI);cyl(g,.06,.06,2.2,'#5a4a3a',90,0,146.8,6);
+  SEA.gulls=[0,1,2,3,4].map(i=>{const q=new THREE.Group();g.add(q);const b=sph(q,.25,'#ffffff',0,0,0,8);b.scale.set(1.4,.6,.7);q.w=[-1,1].map(k=>boxC(q,.3,.02,.8,'#e0e0e0',0,0,k*.4));return q});
+  // wyspa z latarnią
+  roundIsland(SEA,-120,220,9,9,mat('#9a948a'));const lh=new THREE.Group();lh.position.set(-120,0,222);g.add(lh);cyl(lh,1.6,2,12,'#f4f1ea',0,0,0,16);[3,7].forEach(y=>cyl(lh,1.75,1.85,1.6,'#d0443a',0,y,0,16));cyl(lh,1.3,1.3,1.4,'#333',0,12,0,10);
+  SEA.lamp=sph(lh,.8,bulbMat,0,12.8,0,10);cone(lh,1.8,1.6,'#d0443a',0,13.5,0,16);box(lh,1.1,2,.1,'#5a3a2a',0,0,1.85);SEA.beam=new THREE.Mesh(new THREE.ConeGeometry(2,26,10,1,true),new THREE.MeshBasicMaterial({color:'#fff8c0',transparent:true,opacity:.12,side:THREE.DoubleSide}));SEA.beam.rotation.z=Math.PI/2;SEA.beam.position.set(13,0,0);const bp=new THREE.Group();bp.position.y=12.8;bp.add(SEA.beam);lh.add(bp);SEA.beamP=bp;
+  box(g,2.4,.3,10,'#a8764a',-120,-.3,208);
+  // wrak
+  {const wr=new THREE.Group();wr.position.set(40,-.9,300);wr.rotation.set(.3,.8,.25);g.add(wr);box(wr,9,2.4,3,'#4a3a2a',0,0,0);cyl(wr,.15,.2,6,'#3a2a1a',1,1.6,0,6).rotation.z=.4;sign(g,_t('⚠️ WRAK „ŚMIAŁY”','⚠️ WRECK „DARING”','⚠️ 沉船“勇敢号”'),3.4,.5,'#1a1a1a','#ffd84a',40,3.4,292)}
+  const hz=sph(g,1,'#6a8a9a',0,-8,620,16);hz.scale.set(300,30,40)}
+SEA.bounds={x1:-260,x2:260,z1:-6,z2:390};
+const SEA_WALK=[{r:[-40,40,-4.2,-.3]},{r:[-1.4,1.4,-.5,32.3]},{r:[-7.8,7.8,29.7,32.3]},{c:[90,160,15]},{r:[89,91,133.6,146.5]},{c:[-120,220,8.3]},{r:[-121,-119,203.2,212.6]}];
+SEA.walk=(x,z)=>{let best=null,bd=1e9;for(const w of SEA_WALK){let px,pz;if(w.r){px=clamp(x,w.r[0],w.r[1]);pz=clamp(z,w.r[2],w.r[3])}else{const dx=x-w.c[0],dz=z-w.c[1],d=Math.hypot(dx,dz);if(d<=w.c[2]){px=x;pz=z}else{px=w.c[0]+dx/d*w.c[2];pz=w.c[1]+dz/d*w.c[2]}}const dd=(px-x)**2+(pz-z)**2;if(dd<bd){bd=dd;best=[px,pz]}}return best};
+SEA.spawn={street:[0,-2,Math.PI],def:[0,-2,Math.PI]};
+SEA.cols.push({x1:-7.5,x2:-4.5,z1:-3.7,z2:-2.7},{x1:7.5,x2:12.5,z1:-7.3,z2:-3.3});
+/* ---------- łodzie ---------- */
+function seaMotor(){const g=new THREE.Group();box(g,4.2,.7,1.7,'#ffffff',0,-.2,0);const b=cone(g,.85,1.4,'#ffffff',2.7,-.2,0,4);b.rotation.z=-Math.PI/2;b.position.y=.15;box(g,4.22,.15,1.72,'#3a7ad0',0,.3,0);box(g,.9,.7,1.4,mat('#bfe4ff',{transparent:true,opacity:.6}),.8,.5,0);box(g,1,.5,1.3,'#3a7ad0',-.6,.5,0);box(g,.4,.9,.5,'#2a2a2a',-2.2,-.1,0);return g}
+function seaSail(){const g=new THREE.Group();box(g,4.4,.6,1.6,'#f4f0e8',0,-.2,0);const b=cone(g,.8,1.4,'#f4f0e8',2.8,-.2,0,4);b.rotation.z=-Math.PI/2;b.position.y=.1;box(g,4.2,.06,1.4,'#c8a878',0,.4,0);cyl(g,.06,.07,6,'#c8a878',.6,.4,0,6);
+  const s0=new THREE.Shape();s0.moveTo(0,0);s0.lineTo(-2.4,0);s0.lineTo(0,5.2);s0.lineTo(0,0);const m=new THREE.Mesh(new THREE.ShapeGeometry(s0),mat('#ffffff',{side:THREE.DoubleSide}));m.position.set(.55,.9,0);g.add(m);g.sail=m;boxC(g,2.5,.06,.06,'#c8a878',-.6,.95,0);return g}
+function seaCutterA(){const g=makeCutter();[1.29,-1.29].forEach(z=>sign(g,'ALICJA · BS-1',2,.32,'#d0443a','#ffffff',.6,.15,z,z<0?Math.PI:0));return g}
+const SEA_B={kuter:{n:_t('Kuter rybacki „Alicja”','Fishing cutter „Alicja”','渔船“爱丽丝号”'),e:'🚢',mk:seaCutterA,vmax:6.5,acc:1.2,turn:.55,deck:.55,eye:.95,helm:[-2.5,0],seat:[1.6,.5],price:0,len:3.4},
+  wios:{n:_t('Łódka wiosłowa „Pliszka”','Rowing boat „Wagtail”','划艇“鹡鸰号”'),e:'🛶',mk:()=>makeBoat('#d0443a'),vmax:3,acc:.8,turn:.9,deck:.11,helm:[-1.1,0],seat:[.6,0],price:4,len:1.9},
+  motor:{n:_t('Motorówka „Mewa”','Motorboat „Seagull”','快艇“海鸥号”'),e:'🚤',mk:seaMotor,vmax:12,acc:2.6,turn:.8,deck:.2,helm:[-.6,0],seat:[.9,0],price:10,len:2.6},
+  sail:{n:_t('Żaglówka „Bryza”','Sailing boat „Breeze”','帆船“微风号”'),e:'⛵',mk:seaSail,vmax:7.5,acc:1,turn:.65,deck:.15,helm:[-1.5,0],seat:[.4,.4],price:8,len:2.7}};
+const SEA_DOCKS=[{id:'A',x:5,z:9,yaw:Math.PI,wx:1.2,wz:9,m:1},{id:'B',x:-4.5,z:9,yaw:Math.PI,wx:-1.2,wz:9,m:1},{id:'C',x:5,z:20,yaw:Math.PI,wx:1.2,wz:20,m:1},{id:'D',x:-4.5,z:20,yaw:Math.PI,wx:-1.2,wz:20,m:1},
+  {id:'E',x:3.6,z:36,yaw:Math.PI/2,wx:3.6,wz:32,m:1},{id:'F',x:94.2,z:137,yaw:0,wx:90.8,wz:137,isl:_t('Wyspa Mew','Seagull Island','海鸥岛')},{id:'G',x:-115.8,z:206,yaw:0,wx:-119.2,wz:206,isl:_t('Wyspa z latarnią','Lighthouse Island','灯塔岛')}];
+const SEA_HOME={kuter:'A',wios:'B',motor:'C',sail:'D'};
+const SBT={on:0,type:null,x:0,z:0,yaw:0,v:0,thr:0,look:0,setYaw:0,at:{},feed:0,dock:null};
+Object.entries(SEA_B).forEach(([k,b])=>{const outer=new THREE.Group(),inner=b.mk();inner.rotation.y=Math.PI/2;outer.add(inner);SEA.g.add(outer);b.g=outer;b.inner=inner});
+function seaResetBoats(){Object.keys(SEA_B).forEach(k=>{const d=SEA_DOCKS.find(q=>q.id===SEA_HOME[k]);SBT.at[k]=d.id;const b=SEA_B[k];b.g.position.set(d.x,-.3,d.z);b.g.rotation.y=d.yaw});SBT.on=0}
+seaResetBoats();
+const seaLocal=(lx,lz)=>{const fx=-Math.sin(SBT.yaw),fz=-Math.cos(SBT.yaw),rx=Math.cos(SBT.yaw),rz=-Math.sin(SBT.yaw);return[SBT.x+fx*lx+rx*lz,SBT.z+fz*lx+rz*lz]};
+SEA.gh=(x,z)=>{if(!SBT.on)return 0;const b=SEA_B[SBT.type];return Math.hypot(x-SBT.x,z-SBT.z)<b.len+.5?b.deck+.3+(Math.hypot(x-SBT.x,z-SBT.z)<.6||Math.hypot(x-P.x,z-P.z)<.05?(b.eye||0):0)+Math.sin(T*1.4)*.08:0};
+function seaBoard(type){const b=SEA_B[type],d=SEA_DOCKS.find(q=>q.id===SBT.at[type]);if(!d||SBT.on)return;Object.assign(SBT,{on:1,type,x:d.x,z:d.z,yaw:d.yaw,v:0,thr:0,look:0,dock:null});SBT.at[type]=null;seaS().used[type]=1;cntUp('boatTrips');
+  const[hx,hz]=seaLocal(b.helm[0],b.helm[1]);P.x=hx;P.z=hz;P.yaw=SBT.yaw;SBT.setYaw=P.yaw;P.pitch=0;snapCam=true;sfx('horn');
+  if(catHere()){C.state='watch';SBT.cat=1}else SBT.cat=0;
+  toast(L3(`${b.e} Kapitan Alice na pokładzie! W/S — prędkość, A/D — ster, Spacja — cumuj przy pomoście, F — łów ryby, G — karm ryby, E — menu kapitana.`,`${b.e} Captain Alice on board! W/S — speed, A/D — steer, Space — moor at a jetty, F — fish, G — feed the fish, E — captain\'s menu.`,`${b.e} 爱丽丝船长登船！W/S — 速度，A/D — 舵，空格 — 靠码头系泊，F — 钓鱼，G — 喂鱼，E — 船长菜单。`),7)}
+function seaNearDock(){if(!SBT.on)return null;let best=null,bd=10;for(const d of SEA_DOCKS){if(Object.values(SBT.at).includes(d.id))continue;const dd=Math.hypot(d.x-SBT.x,d.z-SBT.z);if(dd<bd){bd=dd;best=d}}return best}
+function seaMoor(){const d=seaNearDock();if(!d)return say(_t('Za daleko od pomostu! Podpłyń bliżej wolno.','Too far from the jetty! Come closer slowly.','离码头太远了！慢慢靠近。'),2.4);if(Math.abs(SBT.v)>2.6)return say(_t('Za szybko! Zwolnij, bo rozbijemy pomost.','Too fast! Slow down or we\'ll smash the jetty.','太快了！减速，不然要撞坏码头。'),2.4);
+  const t0={x:SBT.x,z:SBT.z,yaw:SBT.yaw},b=SEA_B[SBT.type],type=SBT.type;SBT.thr=0;SBT.v=0;startAnim('moor',1.6,()=>{SBT.on=0;SBT.at[type]=d.id;b.g.position.set(d.x,-.3,d.z);b.g.rotation.y=d.yaw;P.x=d.wx;P.z=d.wz;P.yaw=d.yaw+Math.PI;snapCam=true;sfx('thump');cntUp('moorings');if(d.isl)cntUp('islandMoor');
+    if(SBT.cat){C.state='follow';C.x=d.wx+.6;C.z=d.wz;SBT.cat=0}const s0=seaS();
+    if(d.m&&s0.rent===type){s0.rent=null;delete SBT.at[type];toast(L3(`⚓ Zacumowano! ${b.n} wraca do wypożyczalni. Dziękujemy!`,`⚓ Moored! ${b.n} goes back to the boat hire. Thank you!`,`⚓ 系泊完毕！${b.n}已归还租赁处。谢谢！`),4);seaResetBoats()}else toast(d.isl?L3(`⚓ Zacumowano przy: ${d.isl}. Możesz zejść na ląd!`,`⚓ Moored at: ${d.isl}. You can go ashore!`,`⚓ 已在${d.isl}系泊。可以上岸了！`):_t('⚓ Zacumowano przy przystani.','⚓ Moored at the marina.','⚓ 已在码头系泊。'),3.5);save()},null,
+    {path:a=>{const u=Math.min(1,a.t/1.4),e=u*u*(3-2*u);SBT.x=lerp(t0.x,d.x,e);SBT.z=lerp(t0.z,d.z,e);let dy=d.yaw-t0.yaw;while(dy>Math.PI)dy-=Math.PI*2;while(dy<-Math.PI)dy+=Math.PI*2;SBT.yaw=t0.yaw+dy*e;seaPlace();const[hx,hz]=seaLocal(b.helm[0],b.helm[1]);P.x=hx;P.z=hz}})}
+function seaPlace(){if(!SBT.on)return;const b=SEA_B[SBT.type];b.g.position.set(SBT.x,-.3+Math.sin(T*1.4)*.08,SBT.z);b.g.rotation.set(Math.sin(T*1.1)*.03*(1+Math.abs(SBT.v)*.1),SBT.yaw,Math.sin(T*.9)*.04);if(b.inner.sail)b.inner.sail.rotation.y=Math.sin(T*.5)*.15;
+  if(SBT.cat){const[cx,cz]=seaLocal(b.seat[0],b.seat[1]);C.x=cx;C.z=cz;C.ry=SBT.yaw+Math.PI/2}}
+const SEA_OBS=[{c:[90,160,19]},{c:[-120,220,11]},{c:[40,300,7]},{r:[-2.2,2.2,-1,33]},{r:[-8.6,8.6,28.9,33.1]},{r:[88.3,91.7,133,147]},{r:[-121.7,-118.3,202.5,213.5]}];
+function seaUpdate(dt){const b=SEA_B[SBT.type];
+  if(take('fwd'))SBT.thr=Math.min(3,SBT.thr+1);if(take('back'))SBT.thr=Math.max(-1,SBT.thr-1);
+  const steer=((keys.left||keys.turnL)?1:0)-((keys.right||keys.turnR)?1:0),tv=SBT.thr*b.vmax/3*(SBT.thr<0?1.5:1);SBT.v+=clamp(tv-SBT.v,-b.acc*1.6*dt,b.acc*dt);
+  SBT.yaw+=steer*b.turn*dt*clamp(Math.abs(SBT.v)/2+.25,.25,1.2)*(SBT.v<-.1?-1:1);
+  let nx=SBT.x-Math.sin(SBT.yaw)*SBT.v*dt,nz=SBT.z-Math.cos(SBT.yaw)*SBT.v*dt,hit=false;const rr=b.len*.6;
+  for(const o of SEA_OBS){if(o.c){const dx=nx-o.c[0],dz=nz-o.c[1],d=Math.hypot(dx,dz);if(d<o.c[2]+rr){nx=o.c[0]+dx/d*(o.c[2]+rr);nz=o.c[1]+dz/d*(o.c[2]+rr);hit=true}}else if(nx>o.r[0]-rr&&nx<o.r[1]+rr&&nz>o.r[2]-rr&&nz<o.r[3]+rr){nx=SBT.x;nz=SBT.z;hit=true}}
+  if(nz<3+rr){nz=3+rr;hit=true}nx=clamp(nx,-250,250);nz=Math.min(nz,380);
+  if(hit&&Math.abs(SBT.v)>1){sfx('bonk');shake=Math.max(shake,.15);say(_t('Ups! Uważaj na mieliznę, kapitanie!','Oops! Mind the shallows, captain!','哎呀！小心浅滩，船长！'),2);SBT.v*=-.3;SBT.thr=0}
+  SBT.dist=(SBT.dist||0)+Math.hypot(nx-SBT.x,nz-SBT.z);if(SBT.dist>50){S.cnt=S.cnt||{};S.cnt.seaDist=(S.cnt.seaDist||0)+Math.round(SBT.dist);SBT.dist=0}
+  SBT.x=nx;SBT.z=nz;seaPlace();
+  const dy=P.yaw-SBT.setYaw;SBT.look=clamp(SBT.look+dy,-2.6,2.6);const[hx,hz]=seaLocal(b.helm[0],b.helm[1]);P.x=hx;P.z=hz;P.yaw=SBT.yaw+SBT.look;SBT.setYaw=P.yaw;P.moving=false;P.jy=0;P.vy=0;
+  if(take('jump'))seaMoor();if(take('swing'))seaFish();
+  if(Math.abs(SBT.v)>2&&Math.random()<dt*10){const[wx,wz]=seaLocal(-b.len,0);part('bubble',wx+rand(-.4,.4),-.5,wz+rand(-.4,.4),rand(-.5,.5),rand(.3,.8),rand(-.5,.5),.8)}}
+{const up0=updatePlayer;updatePlayer=function(dt){if(SBT.on&&view==='sea'){if(anim)return;return seaUpdate(dt)}return up0(dt)}}
+addEventListener('keydown',e=>{if(!SBT.on||view!=='sea'||mode!=='play'||!$('panel').hidden||paused)return;if(e.code==='KeyG'&&!e.repeat){seaFeed();e.preventDefault();e.stopImmediatePropagation()}},true);
+/* ---------- karmienie ryb ---------- */
+SEA.school=[];for(let i=0;i<10;i++){const f=sph(SEA.g,.12,['#ff8a2a','#c8c8d0','#ffd84a'][i%3],0,-5,0,6);f.scale.set(1.8,.8,.6);SEA.school.push(f)}
+function seaFeed(){if(SBT.feed>T)return;SBT.feed=T+4;const b=SEA_B[SBT.type],[fx,fz]=seaLocal(b.len+3,0);SEA.schoolC={x:fx,z:fz,t:T};for(let i=0;i<20;i++)part('dust',fx+rand(-.8,.8),.6,fz+rand(-.8,.8),rand(-.3,.3),-.2,rand(-.3,.3),1.2,'#e8c890');sfx('splash');up('ghappy',5);cntUp('fishFed');
+  float(_t('Plum! Rybki przypłynęły!','Splash! The fish have come!','扑通！鱼儿游来了！'),fx,1.2,fz,'#8ad8ff',18);if(Math.random()<.3)say([_t('Jedzcie, maluchy! Tylko nie mówcie Mruczkowi.','Eat up, little ones! Just don\'t tell Mruczek.','吃吧，小家伙们！别告诉米鲁切克。'),_t('Ile ich! Całe przedszkole rybek.','So many! A whole fish kindergarten.','好多啊！一整个鱼幼儿园。')][Math.random()*2|0],2.6)}
+/* ---------- wędkowanie (minigra) ---------- */
+const SEA_FISH=[['sledz','🐟',_t('Śledź','Herring','鲱鱼'),30,2,15],['makrela','🐟',_t('Makrela','Mackerel','鲭鱼'),20,3,18],['dorsz','🐟',_t('Dorsz','Cod','鳕鱼'),18,4,22],['fladra','🐠',_t('Flądra','Flounder','比目鱼'),14,4,20],['losos','🍣',_t('Łosoś','Salmon','三文鱼'),6,8,28],['wegorz','🐍',_t('Węgorz','Eel','鳗鱼'),4,9,25],
+  ['but','🥾',_t('Stary kalosz','Old wellington boot','旧雨靴'),6,0,0],['list','📜',_t('Butelka z listem','Message in a bottle','漂流瓶'),2,0,0],['zlota','✨',_t('Złota rybka','Golden fish','金鱼'),1,0,0]];
+const seaFishInfo=k=>SEA_FISH.find(f=>f[0]===k);
+function seaRoll(){const gr=SEA.grounds.some(([x,z])=>Math.hypot(x-SBT.x,z-SBT.z)<22),w=SEA_FISH.map(f=>f[3]*(gr&&['losos','wegorz','zlota','dorsz'].includes(f[0])?3:1)*(gr&&f[0]==='but'?.3:1));let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<w.length;i++){r-=w[i];if(r<=0)return SEA_FISH[i]}return SEA_FISH[0]}
+function seaCatch(f){const s0=seaS(),k=f[0];cntUp('fishCaught');s0.best=s0.best||{};s0.best[k]=(s0.best[k]||0)+1;
+  if(k==='zlota'){S.money+=15;up('ghappy',30);cntUp('goldFish');sfx('sparkle');return _t('✨ ZŁOTA RYBKA! Spełniła życzenie (+15 zł) i wróciła do morza.','✨ A GOLDEN FISH! It granted a wish (+15 zł) and swam back to sea.','✨ 金鱼！它实现了一个愿望（+15 兹罗提）然后游回了大海。')}
+  if(k==='list'){S.money+=8;up('ghappy',10);return _t('📜 List w butelce: „Kto to znajdzie, niech kupi sobie lody”. W środku 8 zł!','📜 Message in a bottle: „Whoever finds this, buy yourself an ice cream”. 8 zł inside!','📜 瓶中信：“谁捡到就去买个冰淇淋吧”。里面有8兹罗提！')}
+  if(k==='but'){up('ghappy',3);return _t('🥾 Stary kalosz… Henryk szukał go od 1983 roku!','🥾 An old wellington… Henryk has been looking for it since 1983!','🥾 一只旧雨靴……亨里克从1983年就在找它！')}
+  let n=1;if(SBT.type==='kuter'&&Math.random()<.35)n=2;s0.fish[k]=(s0.fish[k]||0)+n;return L3(`${f[1]} ${f[2]}${n>1?' ×2 (sieci kutra!)':''} — do wiadra!`,`${f[1]} ${f[2]}${n>1?' ×2 (the cutter\'s nets!)':''} — into the bucket!`,`${f[1]} ${f[2]}${n>1?' ×2（渔船的网！）':''} — 放进桶里！`)}
+function seaFish(){if(!SBT.on)return;if(Math.abs(SBT.v)>.7)return say(_t('Najpierw zatrzymaj łódź (S), potem zarzucę wędkę.','Stop the boat first (S), then I\'ll cast the rod.','先停船（S），我再抛竿。'),2.4);
+  const W=560,H=380,{ov,cv,help}=MG_OVL(_t('🎣 Wędkowanie z łodzi','🎣 Fishing from the boat','🎣 船上钓鱼'),W,H),x=cv.getContext('2d');help.textContent=_t('Czekaj, aż spławik zanurkuje, wtedy szybko Spacja / klik! · Esc — koniec','Wait for the float to dip, then quickly Space / click! · Esc — finish','等浮漂下沉时快按空格/点击！· Esc — 结束');
+  const G={ph:'wait',t:0,next:rand(1.5,5),msg:_t('Cisza… ryby myślą.','Quiet… the fish are thinking.','安静……鱼在思考。'),f:null,n:0};
+  const press=()=>{if(G.ph==='bite'){const f=seaRoll();G.f=f;G.msg=seaCatch(f);G.ph='show';G.t=0;G.n++;sfx('splash')}else if(G.ph==='wait'){G.msg=_t('Za wcześnie! Ryba się wystraszyła.','Too early! The fish got scared.','太早了！鱼被吓跑了。');G.t=0;G.next=rand(2,5)}else if(G.ph==='show'||G.ph==='miss'){G.ph='wait';G.t=0;G.next=rand(1.5,5);G.f=null;G.msg=_t('Zarzucone… cierpliwości.','Cast… patience.','抛竿了……耐心点。')}};
+  const close=()=>{ov.remove();paused=false;removeEventListener('keydown',kd,true);S.time+=10*Math.max(1,G.n);hud();save()};
+  const kd=e=>{e.stopImmediatePropagation();e.preventDefault();if(e.repeat)return;if(e.code==='Space'||e.code==='Enter'||e.code==='KeyF')press();if(e.code==='Escape')close()};addEventListener('keydown',kd,true);cv.addEventListener('pointerdown',e=>{e.preventDefault();press()});
+  let last=performance.now();const fr=now=>{if(!ov.isConnected)return;const dt=Math.min(.05,(now-last)/1000);last=now;G.t+=dt;
+    if(G.ph==='wait'&&G.t>G.next){G.ph='bite';G.t=0;sfx('bubbles')}if(G.ph==='bite'&&G.t>.9){G.ph='miss';G.t=0;G.msg=_t('Uciekła! Następnym razem szybciej.','It got away! Faster next time.','跑了！下次快一点。')}
+    const sk=x.createLinearGradient(0,0,0,H);sk.addColorStop(0,'#9ad0f0');sk.addColorStop(.35,'#d8f0ff');sk.addColorStop(.36,'#3a90b8');sk.addColorStop(1,'#1a4a6a');x.fillStyle=sk;x.fillRect(0,0,W,H);
+    for(let i=0;i<8;i++){x.strokeStyle='rgba(255,255,255,.25)';x.lineWidth=2;x.beginPath();const y=160+i*26;for(let k=0;k<=W;k+=20)x.lineTo(k,y+Math.sin(k*.05+T*2+i)*3);x.stroke()}
+    const fy=200+(G.ph==='bite'?24+Math.sin(G.t*40)*4:Math.sin(T*2)*3);x.strokeStyle='#3a2a1a';x.lineWidth=3;x.beginPath();x.moveTo(60,40);x.quadraticCurveTo(200,10,300,40);x.stroke();x.lineWidth=1;x.beginPath();x.moveTo(300,40);x.lineTo(320,fy);x.stroke();
+    x.fillStyle='#d0303a';x.beginPath();x.arc(320,fy,9,Math.PI,0);x.fill();x.fillStyle='#ffffff';x.beginPath();x.arc(320,fy,9,0,Math.PI);x.fill();
+    if(G.ph==='bite'){x.fillStyle='#ffd84a';x.font='900 46px sans-serif';x.textAlign='center';x.fillText('!',320,fy-30)}
+    if(G.ph==='show'&&G.f){x.font='70px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(G.f[1],W/2,110-Math.min(1,G.t*3)*30);x.textBaseline='alphabetic'}
+    x.fillStyle='rgba(0,0,0,.45)';x.fillRect(0,H-58,W,58);x.fillStyle='#ffffff';x.font='800 15px sans-serif';x.textAlign='center';x.fillText(G.msg,W/2,H-34,W-20);x.font='700 12px sans-serif';x.fillStyle='#cfe8f4';x.fillText(G.ph==='show'||G.ph==='miss'?_t('Spacja — zarzuć jeszcze raz · Esc — koniec','Space — cast again · Esc — finish','空格 — 再抛一次 · Esc — 结束'):L3(`Połów w tej sesji: ${G.n}`,`Catch this session: ${G.n}`,`本次收获：${G.n}`),W/2,H-12);
+    requestAnimationFrame(fr)};requestAnimationFrame(fr)}
+/* ---------- ryby: karmienie Mruczka, skup ---------- */
+const seaFishList=()=>Object.entries(seaS().fish).filter(([,n])=>n>0);
+function seaFeedCat(){if(!S.hasCat||!catHere())return say(_t('Mruczka tu nie ma…','Mruczek isn\'t here…','米鲁切克不在这里……'),2);const L0=seaFishList();if(!L0.length)return say(_t('Wiadro puste. Trzeba coś złowić!','The bucket is empty. Need to catch something!','桶是空的。得钓点什么！'),2.4);
+  openChoice(_t('🐟 Rybka dla Mruczka','🐟 A fish for Mruczek','🐟 给米鲁切克的鱼'),_t('Którą rybkę dostanie kot?','Which fish does the cat get?','给猫哪条鱼？'),L0.map(([k,n])=>{const f=seaFishInfo(k);return{label:`${f[1]} ${f[2]} ×${n}`,desc:L3(`kot: sytość +${f[5]}, radość +12`,`cat: fullness +${f[5]}, joy +12`,`猫：饱腹 +${f[5]}，快乐 +12`),act:()=>{seaS().fish[k]--;upc('full',f[5]);upc('happy',12);hearts(C.x,.6,C.z,5);sfx('purr');cntUp('catFish');say([_t('Mruczek mruczy jak silnik kutra!','Mruczek purrs like a cutter engine!','米鲁切克呼噜得像渔船发动机！'),_t('Świeżutka! Mruczek zjadł z ośćmi.','So fresh! Mruczek ate it bones and all.','好新鲜！米鲁切克连骨头都吃了。')][Math.random()*2|0],2.8);save()}}}))}
+function seaSell(){const L0=seaFishList().filter(([k])=>seaFishInfo(k)[4]>0);if(!L0.length)return say(_t('Pan Edek: „Nie ma ryb, nie ma pieniędzy, pani kapitan!”','Mr Edek: „No fish, no money, Madam Captain!”','埃德克先生：“没有鱼就没有钱，船长夫人！”'),3);
+  openChoice(_t('🐟 Skup ryb pana Edka','🐟 Mr Edek\'s fish buyer','🐟 埃德克先生收鱼'),_t('„Płacę uczciwie, prosto z kutra!”','„I pay fairly, straight off the boat!”','“价格公道，直接从船上收！”'),L0.map(([k,n])=>{const f=seaFishInfo(k);return{label:`${f[1]} ${f[2]} ×${n} — ${f[4]} zł/szt.`,desc:L3(`sprzedaj wszystkie: ${f[4]*n} zł`,`sell all: ${f[4]*n} zł`,`全部卖出：${f[4]*n} 兹罗提`),act:()=>{S.money+=f[4]*n;seaS().fish[k]=0;cntUp('fishSold',n);sfx('chaching');hud();save();setTimeout(seaSell,80)}}}))}
+function seaRent(){const s0=seaS();if(s0.rent)return say(_t('Już masz wypożyczoną łódkę — czeka przy pomoście.','You already have a hired boat — it\'s waiting at the jetty.','你已经租了一条船 — 在码头等着呢。'),2.6);
+  openChoice(_t('🚤 Wypożyczalnia łodzi pana Kazika','🚤 Mr Kazik\'s boat hire','🚤 卡齐克先生的游船租赁'),_t('„Łódka do wieczora, oddać przy przystani. Kamizelka gratis!”','„Boat until evening, return it at the marina. Life jacket free!”','“船借到晚上，在码头归还。救生衣免费！”'),
+    ['wios','motor','sail'].map(k=>{const b=SEA_B[k];return{label:`${b.e} ${b.n} — ${b.price} zł`,desc:L3(`prędkość maks. ${Math.round(b.vmax*2)} węzłów · miejsce ${SEA_HOME[k]}`,`top speed ${Math.round(b.vmax*2)} knots · berth ${SEA_HOME[k]}`,`最高速度${Math.round(b.vmax*2)}节 · 泊位${SEA_HOME[k]}`),disabled:S.money<b.price,act:()=>{S.money-=b.price;hud();sfx('chaching');s0.rent=k;toast(L3(`${b.e} Wypożyczono! Łódka czeka przy pomoście (miejsce ${SEA_HOME[k]}).`,`${b.e} Hired! The boat is waiting at the jetty (berth ${SEA_HOME[k]}).`,`${b.e} 租好了！船在码头等你（泊位${SEA_HOME[k]}）。`),4)}}}))}
+/* ---------- menu kapitana i spoty ---------- */
+function seaMenu(){const b=SEA_B[SBT.type],d=seaNearDock(),opts=[];if(d)opts.push({label:_t('⚓ Zacumuj przy pomoście','⚓ Moor at the jetty','⚓ 靠码头系泊'),desc:d.isl||_t('przystań','marina','码头'),act:seaMoor});
+  opts.push({label:_t('🎣 Łów ryby','🎣 Go fishing','🎣 钓鱼'),desc:_t('łódź musi stać','the boat must be stopped','船必须停下'),act:()=>setTimeout(seaFish,60)},{label:_t('🐟 Nakarm ryby okruszkami','🐟 Feed the fish crumbs','🐟 用面包屑喂鱼'),desc:'G',act:seaFeed});
+  if(SBT.cat)opts.push({label:_t('🐈 Daj rybkę Mruczkowi','🐈 Give Mruczek a fish','🐈 给米鲁切克一条鱼'),desc:_t('z wiadra z połowem','from the catch bucket','从鱼桶里拿'),act:()=>setTimeout(seaFeedCat,60)});
+  opts.push({label:_t('📯 Zatrąb!','📯 Sound the horn!','📯 鸣笛！'),desc:_t('mewy się rozpierzchną','the gulls will scatter','海鸥会四散飞走'),act:()=>{sfx('horn');say(_t('Tuuuut! Z drogi, kaczki!','Toooot! Out of the way, ducks!','嘟嘟！鸭子们让开！'),2)}},{label:_t('🛑 Stop maszyn','🛑 All stop','🛑 全停'),desc:_t('zatrzymaj łódź','stop the boat','停船'),act:()=>{SBT.thr=0}});
+  openChoice(L3(`🧭 Kapitan Alice — ${b.n}`,`🧭 Captain Alice — ${b.n}`,`🧭 爱丽丝船长 — ${b.n}`),L3(`Połów w wiadrze: ${seaFishList().reduce((a,[,n])=>a+n,0)} ryb`,`Catch in the bucket: ${seaFishList().reduce((a,[,n])=>a+n,0)} fish`,`桶里的鱼：${seaFishList().reduce((a,[,n])=>a+n,0)}条`),opts)}
+SEA.spots=()=>{if(SBT.on)return[sp3(P.x,P.z,_t('🧭 Menu kapitana','🧭 Captain\'s menu','🧭 船长菜单'),seaMenu,3)];const s0=seaS(),out=[sp3(0,-3.4,_t('Wróć na ulicę Morską','Back to Sea Street','回到海洋街'),()=>go('street','sea'),1.6),sp3(-6,-2.2,_t('🚤 Wypożyczalnia łodzi','🚤 Boat hire','🚤 游船租赁'),seaRent,1.4),sp3(10,-2.8,_t('🐟 Skup ryb — sprzedaj połów','🐟 Fish buyer — sell your catch','🐟 收鱼 — 卖掉渔获'),seaSell,1.4)];
+  Object.entries(SEA_B).forEach(([k,b])=>{const d=SEA_DOCKS.find(q=>q.id===SBT.at[k]);if(!d)return;if(k!=='kuter'&&s0.rent!==k)return;out.push(sp3(d.wx,d.wz,k==='kuter'?L3(`🚢 Wejdź na swój kuter „Alicja”`,`🚢 Board your cutter „Alicja”`,`🚢 登上你的渔船“爱丽丝号”`):L3(`${b.e} Wsiądź: ${b.n}`,`${b.e} Board: ${b.n}`,`${b.e} 登船：${b.n}`),()=>seaBoard(k),1.4))});
+  if(catHere()&&seaFishList().length)out.push(sp3(P.x+.01,P.z,_t('🐈 Daj Mruczkowi rybkę z połowu','🐈 Give Mruczek a fish from your catch','🐈 给米鲁切克一条刚钓的鱼'),seaFeedCat,.6));
+  if(Math.hypot(P.x-90,P.z-160)<16)out.push(sp3(90,152,_t('🐦 Nakarm mewy','🐦 Feed the gulls','🐦 喂海鸥'),()=>activity('seagull',5,{title:_t('Mewy na wyspie','Gulls on the island','岛上的海鸥'),joy:10,mins:15,look:[90,3,160],after:_t('Jedna mewa ukradła mi kanapkę z ręki! Bezczelna!','A gull stole a sandwich right out of my hand! The cheek!','一只海鸥从我手里抢走了三明治！真不要脸！')}),1.6));
+  if(Math.hypot(P.x+120,P.z-220)<12)out.push(sp3(-120,219.4,_t('🗼 Wejdź na latarnię morską','🗼 Climb the lighthouse','🗼 登上灯塔'),()=>activity('seaLight',8,{title:_t('Na szczycie latarni','At the top of the lighthouse','在灯塔顶上'),joy:16,mins:30,hideVM:true,path:a=>{const u=Math.min(1,a.t/3);a.cam=[-120+Math.cos(a.t*.4)*3,1.6+u*12,222+Math.sin(a.t*.4)*3];a.look=[-120+Math.cos(a.t*.4)*40,0,222+Math.sin(a.t*.4)*40]},done:()=>cntUp('lighthouse'),after:_t('Widać stąd cały Bridgestone! I nasz dom — malutki jak pudełko zapałek.','You can see the whole of Bridgestone from here! And our house — tiny as a matchbox.','从这里能看到整个布里奇斯通！还有我们的家 — 小得像火柴盒。')}),1.4));
+  return out};
+SEA.tick=dt=>{SEA.buoys.forEach((b,i)=>{b.position.y=Math.sin(T*1.3+i)*.1;b.rotation.z=Math.sin(T+i)*.08});SEA.beamP.rotation.y=T*.8;
+  SEA.gulls.forEach((q,i)=>{const a=T*.35+i*1.25,r=10+i*2;q.position.set(90+Math.cos(a)*r,8+Math.sin(T+i),160+Math.sin(a)*r);q.rotation.y=-a;q.w.forEach((w,k)=>w.rotation.x=(k?1:-1)*Math.sin(T*7+i)*.5)});
+  const sc=SEA.schoolC;SEA.school.forEach((f,i)=>{if(!sc||T-sc.t>4){f.visible=false;return}f.visible=true;const u=(T-sc.t+i*.37)%1.2/1.2,a=i*.63+T*.5,r=.6+(i%3)*.4;f.position.set(sc.x+Math.cos(a)*r,-.6+Math.sin(u*Math.PI)*.9,sc.z+Math.sin(a)*r);f.rotation.y=-a;f.rotation.z=Math.cos(u*Math.PI)*.8})};
+{const e0=enter;enter=function(name,entry){if(name==='sea'&&S.scene!=='sea')seaResetBoats();if(S.scene==='sea'&&name!=='sea')SBT.on=0;return e0(name,entry)}}
+/* ---------- HUD łodzi ---------- */
+{const ld=lindorDraw;lindorDraw=function(){ld();try{if(!SBT.on||view!=='sea'||mode!=='play'||mapOpen||achOpen)return;const b=SEA_B[SBT.type],x0=16,y0=380;rr(x0,y0,250,142,14,'rgba(16,24,40,.82)');txt(`${b.e} ${b.n}`,x0+125,y0+18,14,'#ffd84a','center',800,FB);
+  const lv=['R','0','1','2','3'];lv.forEach((t,i)=>{const on=SBT.thr===i-1;rr(x0+14+i*30,y0+34,26,24,6,on?'#5ccf7a':'#2a3450');txt(t,x0+27+i*30,y0+47,13,'#ffffff','center',800,FB)});
+  txt(L3(`${Math.abs(SBT.v*2).toFixed(1)} węzła`,`${Math.abs(SBT.v*2).toFixed(1)} knots`,`${Math.abs(SBT.v*2).toFixed(1)} 节`),x0+200,y0+46,14,'#ffffff','center',800,FB);
+  const cx=x0+200,cy=y0+98;circ(cx,cy,26,'#e8f0f4');c.save();c.translate(cx,cy);c.rotate(SBT.yaw);poly([[0,-20],[6,0],[-6,0]],'#d0303a');poly([[0,20],[6,0],[-6,0]],'#2a3450');c.restore();txt('N',cx,cy-34,10,'#ffffff','center',800,FB);
+  const d=seaNearDock();txt(d?(Math.abs(SBT.v)<2.6?_t('⚓ Spacja — zacumuj!','⚓ Space — moor!','⚓ 空格 — 系泊！'):_t('⚓ Zwolnij, by zacumować','⚓ Slow down to moor','⚓ 减速才能系泊')):_t('W/S prędkość · A/D ster','W/S speed · A/D steer','W/S 速度 · A/D 舵'),x0+80,y0+76,11,d?'#5ccf7a':'#cfe8f4','center',800,FB);
+  txt(_t('F łów · G karm ryby · E menu','F fish · G feed fish · E menu','F 钓鱼 · G 喂鱼 · E 菜单'),x0+80,y0+96,11,'#cfe8f4','center',800,FB);txt(L3(`🐟 w wiadrze: ${seaFishList().reduce((a,[,n])=>a+n,0)}`,`🐟 in the bucket: ${seaFishList().reduce((a,[,n])=>a+n,0)}`,`🐟 桶里：${seaFishList().reduce((a,[,n])=>a+n,0)}`),x0+80,y0+118,12,'#ffffff','center',800,FB)}catch(e){}}}
+/* ---------- wejście z ulicy Morskiej i ryba w domu ---------- */
+{const g=ST.g;[11.2,13.8].forEach(x=>{box(g,.35,2.4,.35,'#5a4a3a',x,0,9.6)});boxC(g,3,.4,.2,'#2a5a8a',12.5,2.3,9.6);sign(g,_t('⚓ PRZYSTAŃ','⚓ MARINA','⚓ 码头'),2.6,.4,'#2a5a8a','#ffffff',12.5,2.3,9.48,Math.PI);
+  box(g,2.4,.25,22,'#a8764a',12.5,-.5,21.5);[[15.5,16],[9.5,22]].forEach(([x,z],i)=>{const b=i?makeBoat('#3a7ad0'):seaCutterA();b.position.set(x,-.45,z);b.rotation.y=Math.PI/2;b.scale.setScalar(i?1:.8);g.add(b)});
+  ST.spawn.sea=[12.5,7.6,0];const s0=ST.spots;ST.spots=()=>s0().concat([sp3(12.5,8.9,_t('⚓ Przystań — łodzie i kuter babci','⚓ Marina — boats and Grandma\'s cutter','⚓ 码头 — 游船和奶奶的渔船'),()=>go('sea','street'),1.4)])}
+{const s0=LR.spots;LR.spots=()=>{const n=seaFishList().reduce((a,[,k])=>a+k,0);return n&&S.hasCat?s0().concat([sp3(2.1,.9,L3(`🐟 Nakarm Mruczka złowioną rybą (${n})`,`🐟 Feed Mruczek a fish you caught (${n})`,`🐟 用钓到的鱼喂米鲁切克（${n}）`),seaFeedCat,.8)]):s0()}}
+/* ---------- osiągnięcia ---------- */
+[['sea_first','⛵',_t('Kapitan Alice','Captain Alice','爱丽丝船长'),_t('Wypłyń w morze dowolną łodzią','Sail out to sea in any boat','驾驶任意船只出海'),()=>achCnt('boatTrips')>=1,['ocean','anchor'],null],
+ ['sea_all','🚤',_t('Flota babci','Grandma\'s fleet','奶奶的船队'),_t('Popłyń każdą z 4 łodzi','Sail each of the 4 boats','驾驶全部4条船'),()=>Object.keys(seaS().used).length>=4,['ocean','anchor'],()=>Object.keys(seaS().used).length/4],
+ ['sea_isl','🏝️',_t('Odkrywczyni wysp','Island explorer','海岛探险家'),_t('Zacumuj przy wyspie','Moor at an island','在岛上系泊'),()=>achCnt('islandMoor')>=1,['ocean','suitcase'],null],
+ ['sea_miles','🧭',_t('Wilk morski','Old sea dog','老水手'),_t('Przepłyń 2000 metrów','Sail 2000 metres','航行2000米'),()=>achCnt('seaDist')>=2000,['ocean','anchor'],()=>achCnt('seaDist')/2000],
+ ['sea_fish10','🎣',_t('Rybaczka','Fisherwoman','渔妇'),_t('Złów 10 ryb','Catch 10 fish','钓到10条鱼'),()=>achCnt('fishCaught')>=10,['ocean','fish'],()=>achCnt('fishCaught')/10],
+ ['sea_gold','✨',_t('Złota rybka','The golden fish','金鱼'),_t('Złów złotą rybkę','Catch the golden fish','钓到金鱼'),()=>achCnt('goldFish')>=1,['gold','fish'],null],
+ ['sea_cat','🐈',_t('Rybka dla Mruczka','A fish for Mruczek','给米鲁切克的鱼'),_t('Nakarm Mruczka 5 złowionymi rybami','Feed Mruczek 5 fish you caught','用钓到的鱼喂米鲁切克5次'),()=>achCnt('catFish')>=5,['pink','cat'],()=>achCnt('catFish')/5],
+ ['sea_feed','🐠',_t('Przyjaciółka ryb','Friend of the fish','鱼的朋友'),_t('Nakarm ryby z łodzi 10 razy','Feed the fish from the boat 10 times','在船上喂鱼10次'),()=>achCnt('fishFed')>=10,['ocean','fish'],()=>achCnt('fishFed')/10]
+].forEach(([id,e,n,d,cond,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]='trips';ART_MAP[id]=art;if(prog)ACH_PROG[id]=()=>Math.min(.99,prog())});
+{const mf=moodFor;moodFor=function(){const m=mf();if(m==='dream'||m==='ride')return m;if(view==='sea')return dark()>.3?'night':'beach';return m}}
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
