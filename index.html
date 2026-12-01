@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='182';
+window.CG_VERSION='183';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -1982,7 +1982,7 @@ let mapC=null,MAPT=null,mapDrag=null;
 function mapZoomAt(nz,mx,my){const t=MAPT;if(!t){mapZoom=nz;return}nz=clamp(nz,1,4);const wx=(mx-t.ox)/t.k,wz=(my-t.oy)/t.k,k2=t.k0*nz;mapC={x:wx-(mx-t.MX-t.MW/2)/k2,z:wz-(my-t.MY-t.MH/2)/k2};mapZoom=nz}
 ui.addEventListener('pointerdown',e=>{if(!mapOpen)return;const[x,y]=mgPos(e);mapDrag={x,y,moved:false,c:MAPT?{x:MAPT.cx,z:MAPT.cz}:null};try{ui.setPointerCapture(e.pointerId)}catch(_){}e.stopImmediatePropagation();e.preventDefault()},true);
 ui.addEventListener('pointermove',e=>{if(!mapOpen||!mapDrag)return;const[x,y]=mgPos(e);if(Math.hypot(x-mapDrag.x,y-mapDrag.y)>5)mapDrag.moved=true;if(mapDrag.moved&&mapZoom>1&&mapDrag.c&&MAPT){mapC={x:mapDrag.c.x-(x-mapDrag.x)/MAPT.k,z:mapDrag.c.z-(y-mapDrag.y)/MAPT.k}}e.stopImmediatePropagation()},true);
-ui.addEventListener('pointerup',e=>{if(!mapOpen||!mapDrag)return;const mv=mapDrag.moved;mapDrag=null;if(!mv){mapOpen=false;paused=false}e.stopImmediatePropagation();e.preventDefault()},true);
+ui.addEventListener('pointerup',e=>{if(!mapOpen||!mapDrag)return;const mv=mapDrag.moved;mapDrag=null;if(!mv){const[ux,uy]=mgPos(e);let used=false;try{used=typeof wpClick==='function'&&wpClick(ux,uy)}catch(_){}if(!used){mapOpen=false;paused=false}}e.stopImmediatePropagation();e.preventDefault()},true);
 ui.addEventListener('wheel',e=>{if(!mapOpen)return;e.preventDefault();const[x,y]=mgPos(e);mapZoomAt(e.deltaY<0?mapZoom*1.25:mapZoom/1.25,x,y)},{passive:false});
 /* ---------- neighbours' visits ---------- */
 // kitchen: coffee machine on the counter, fridge door with a cake inside
@@ -9545,6 +9545,78 @@ CBL.tick=dt=>{tickSchools(CBL);const ta=T*.12;CBL.turtle.position.set(-8+Math.co
  ['cb_dive','🤿',_t('Nurkowanie w lagunie','Lagoon dive','泻湖潜水'),_t('Zanurkuj w lagunie na Karaibach','Dive in the Caribbean lagoon','在加勒比泻湖潜水'),()=>achCnt('cbDive')>=1,['ocean','fish'],null],
  ['cb_all','🐢',_t('Biolożka morska','Marine biologist','海洋生物学家'),_t('Odkryj wszystkie 10 zwierząt laguny','Discover all 10 lagoon animals','发现泻湖里全部10种动物'),()=>Object.keys(cbS().seen).length>=10,['ocean','star'],()=>Object.keys(cbS().seen).length/10],
  ['cb_shell','🐚',_t('Kolekcjonerka muszelek','Shell collector','贝壳收藏家'),_t('Zbierz 20 muszelek na plaży','Collect 20 shells on the beach','在海滩上捡20个贝壳'),()=>cbS().shells>=20,['ocean','heart'],()=>cbS().shells/20]
+].forEach(([id,e,n,d,cond,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]='trips';ART_MAP[id]=art;if(prog)ACH_PROG[id]=()=>Math.min(.99,prog())});
+
+/* ===== v183: PUNKTY NA MAPIE (WAYPOINTY) ===== */
+const WP_COL=['#ffd84a','#ff5a7a','#4ad8ff','#7dff8a','#c49bff','#ff9a3a','#ffffff','#3a8aff','#ff6bd8','#30e0b0'],WP_MAX=10,WPM={};
+const wpS=()=>{S.wps=Array.isArray(S.wps)?S.wps:[];return S.wps};
+let WP_TEX=null;
+function wpTex(){return WP_TEX||(WP_TEX=canvasTex(16,256,(w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.55,'rgba(255,255,255,.35)');g.addColorStop(.92,'rgba(255,255,255,.85)');g.addColorStop(1,'rgba(255,255,255,1)');c.fillStyle=g;c.fillRect(0,0,w,h)}))}
+function wpMesh(w){if(WPM[w.id])return WPM[w.id];const L=LV[w.scene];if(!L)return null;const g=new THREE.Group(),hgt=L.indoor?(L.roomH||3):45;
+  const m=new THREE.MeshBasicMaterial({color:w.col,map:wpTex(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false});
+  const b1=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,hgt,16,1,true),m);b1.position.y=hgt/2;g.add(b1);
+  const b2=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,hgt,10,1,true),m);b2.position.y=hgt/2;g.add(b2);
+  const rm=new THREE.MeshBasicMaterial({color:w.col,transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false});
+  const ring=new THREE.Mesh(new THREE.RingGeometry(.55,.85,36),rm);ring.rotation.x=-Math.PI/2;ring.position.y=.06;g.add(ring);
+  g.position.set(w.x,L.gh?L.gh(w.x,w.z):0,w.z);if(w.scene==='cb_lagoon')g.position.y=-4.5;L.g.add(g);return WPM[w.id]={g,ring,m}}
+function wpDel(w){const o=WPM[w.id];if(o){o.g.parent&&o.g.parent.remove(o.g);delete WPM[w.id]}const a=wpS(),i=a.indexOf(w);if(i>=0)a.splice(i,1)}
+function wpName(sc){return (SC[sc]&&SC[sc].name)||sc}
+/* graf przejść między poziomami: spoty z go('x',…) + wejścia spawn + linia 7 */
+let WPG=null,WPG_T=-99;
+function wpGraph(){if(WPG&&T-WPG_T<3)return WPG;WPG_T=T;const G={};const SKIP=new Set(['dream','ride','ap_cabin']);
+  for(const n in LV){if(SKIP.has(n))continue;const L=LV[n],E={};
+    for(const k in (L.spawn||{}))if(LV[k]&&k!==n&&!SKIP.has(k)){const s=L.spawn[k];E[k]={x:s[0],z:s[1]}}
+    let sp=[];try{sp=L.spots()||[]}catch(e){}
+    for(const s of sp){if(!s||!s.act)continue;let src='';try{src=s.act.toString()}catch(e){}const m=src.match(/\bgo\('([A-Za-z0-9_]+)'/);if(m&&LV[m[1]]&&m[1]!==n&&!SKIP.has(m[1]))E[m[1]]={x:s.x,z:s.z}}
+    G[n]=E}
+  if(G.street)for(const id in DEST)if(LV[id]&&G[id]){if(!G.street[id])G.street[id]={x:68,z:-1.6};if(!G[id].street)G[id].street={x:2,z:10.5}}
+  if(G.carib&&G.ap_term){G.carib.ap_term={x:-34,z:-24};G.ap_term.carib={x:14.5,z:-7.4}}
+  return WPG=G}
+function wpRoute(from,to){const G=wpGraph();if(!G[from])return null;const prev={[from]:null},q=[from];
+  while(q.length){const n=q.shift();if(n===to)break;for(const k in (G[n]||{}))if(!(k in prev)){prev[k]=n;q.push(k)}}
+  if(!(to in prev))return null;let n=to,path=[to];while(prev[n]!==from&&prev[n]!=null){n=prev[n];path.unshift(n)}const nx=path[0];return{next:nx,x:G[from][nx].x,z:G[from][nx].z,hops:path.length}}
+/* klik na mapie */
+function wpClick(mx,my){const t=MAPT,L=LV[view];if(!t||!L||!L.bounds)return false;if(mx<t.MX||mx>t.MX+t.MW||my<t.MY||my>t.MY+t.MH)return false;
+  const a=wpS(),X=x=>t.ox+x*t.k,Z=z=>t.oy+z*t.k;
+  const hit=a.find(w=>w.scene===view&&Math.hypot(X(w.x)-mx,Z(w.z)-my)<13);if(hit){wpDel(hit);sfx('pop');return true}
+  if(a.length>=WP_MAX){toast(_t('📍 Masz już 10 punktów — kliknij któryś, żeby go usunąć (X usuwa wszystkie).','📍 You already have 10 points — click one to remove it (X removes them all).','📍 已经有10个标记了——点击其中一个即可删除（X 删除全部）。'),3.5);return true}
+  let x=(mx-t.ox)/t.k,z=(my-t.oy)/t.k,label=null,bs=15;
+  try{(L.spots()||[]).forEach(s=>{if(!s||/^(Pogawędka|Chat|聊天)[:：]/.test(s.label))return;const d=Math.hypot(X(s.x)-mx,Z(s.z)-my);if(d<bs){bs=d;x=s.x;z=s.z;label=mapShort(s.label)}})}catch(e){}
+  const used=new Set(a.map(w=>w.col)),col=WP_COL.find(cl=>!used.has(cl))||WP_COL[0],no=WP_COL.indexOf(col)+1;
+  const w={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),scene:view,x:+x.toFixed(2),z:+z.toFixed(2),col,label:label||(LANG==='pl'?`Punkt ${no}`:LANG==='zh'?`标记 ${no}`:_x(`Point ${no}`)),armed:Math.hypot(P.x-x,P.z-z)>3};
+  a.push(w);S.wpA=w.id;wpMesh(w);sfx('chime');return true}
+addEventListener('keydown',e=>{if(!mapOpen||e.code!=='KeyX')return;const a=wpS();if(a.length){a.slice().forEach(wpDel);sfx('pop');toast(_t('📍 Usunięto wszystkie punkty.','📍 All points removed.','📍 已删除所有标记。'),2.5)}e.preventDefault()});
+/* rysowanie na mapie */
+{const dm=drawMap;drawMap=function(){dm();try{const t=MAPT,L=LV[view];if(!t||!L||!L.bounds)return;const X=x=>t.ox+x*t.k,Z=z=>t.oy+z*t.k,a=wpS(),pul=1+Math.sin(T*5)*.18;
+  c.save();c.beginPath();c.rect(t.MX,t.MY,t.MW,t.MH);c.clip();
+  a.forEach(w=>{let x,z,away=false;if(w.scene===view){x=w.x;z=w.z}else{const r=wpRoute(view,w.scene);if(!r)return;x=r.x;z=r.z;away=true}
+    const px=X(x),py=Z(z);c.setLineDash([6,6]);c.strokeStyle=w.col;c.globalAlpha=.7;c.lineWidth=2;c.beginPath();c.moveTo(X(P.x),Z(P.z));c.lineTo(px,py);c.stroke();c.setLineDash([]);c.globalAlpha=1;
+    if(away){c.strokeStyle=w.col;c.lineWidth=3;c.beginPath();c.arc(px,py,11*pul,0,7);c.stroke();txt('📍→',px,py-20,13,w.col,'center',900,FB)}
+    else{circ(px,py,13*pul,w.col+'55');circ(px,py,7,w.col);c.strokeStyle='#1a1f2e';c.lineWidth=2;c.beginPath();c.arc(px,py,7,0,7);c.stroke();
+      c.font=`800 12px ${FB}`;const s='📍 '+w.label,tw=c.measureText(s).width+14;rr(px-tw/2,py+12,tw,20,10,'rgba(20,26,42,.92)');txt(s,px,py+22.5,12,w.col,'center',800,FB)}});
+  c.restore();
+  const far=a.filter(w=>w.scene!==view);const hint=(LANG==='pl'?`klik — postaw 📍 · klik w 📍 — usuń · X — usuń wszystkie · ${a.length}/${WP_MAX}`:LANG==='zh'?`点击 — 放置📍 · 点击📍 — 删除 · X — 全部删除 · ${a.length}/${WP_MAX}`:_x(`click — place 📍 · click a 📍 — remove · X — remove all · ${a.length}/${WP_MAX}`));
+  c.font=`800 11px ${FB}`;const hw=c.measureText(hint).width+24,hy=t.MY+t.MH-22;rr(t.MX+t.MW-10-hw,hy-12,hw,24,12,'rgba(20,26,42,.85)');txt(hint,t.MX+t.MW-10-hw/2,hy,11,'#ffe9a8','center',800,FB);
+  far.slice(0,4).forEach((w,i)=>{const s=`📍 ${w.label} — ${wpName(w.scene)}`;c.font=`800 11px ${FB}`;const tw=c.measureText(s).width+20;rr(t.MX+t.MW-10-tw,t.MY+10+i*24,tw,20,10,'rgba(20,26,42,.88)');txt(s,t.MX+t.MW-10-tw/2,t.MY+20.5+i*24,11,w.col,'center',800,FB)})
+}catch(e){window.__cgErr=e.stack}}}
+/* świat 3D: smugi światła + dojście do punktu */
+{const _et=extTick;extTick=function(dt){_et(dt);try{const a=wpS();for(const w of a.slice()){const o=wpMesh(w);if(!o)continue;if(w.scene!==view)continue;
+    const s=1+Math.sin(T*3+w.x)*.12;o.ring.scale.set(s,s,1);o.ring.rotation.z+=dt*.8;o.m.opacity=.75+Math.sin(T*2.2+w.z)*.2;
+    const d=Math.hypot(P.x-w.x,P.z-w.z);if(!w.armed){if(d>3)w.armed=true;continue}
+    if(d<1.8&&mode==='play'&&!fade.dir){wpDel(w);sfx('chime');achBump('wpReach');say((LANG==='pl'?`Jestem na miejscu: ${w.label}!`:LANG==='zh'?`到了：${w.label}！`:_x(`I'm here: ${w.label}!`)),3);float('📍',w.x,1.6,w.z,w.col,26)}
+    else if(Math.random()<dt*3)part('spark',w.x+rand(-.5,.5),rand(.2,2),w.z+rand(-.5,.5),0,rand(.6,1.4),0,1.2,w.col)}}catch(e){window.__cgErr=e.stack}}}
+/* HUD: strzałki do punktów */
+{const ld=lindorDraw;lindorDraw=function(){ld();try{const a=wpS();if(!a.length||mode!=='play'||mapOpen||achOpen||!$('panel').hidden||view==='dream'||(anim&&(anim.type==='sleep'||anim.type==='nap'||anim.type==='cbfly'||anim.type==='ride')))return;
+  const list=a.map(w=>{if(w.scene===view)return{w,x:w.x,z:w.z,d:Math.hypot(w.x-P.x,w.z-P.z),via:null};const r=wpRoute(view,w.scene);return r?{w,x:r.x,z:r.z,d:Math.hypot(r.x-P.x,r.z-P.z)+r.hops*1000,via:r.next}:{w,x:null,d:1e9,via:null}}).sort((p,q)=>(q.w.id===S.wpA)-(p.w.id===S.wpA)||p.d-q.d);
+  const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);
+  list.slice(0,3).forEach((it,i)=>{const w=it.w,x0=944-230,y0=62+i*36;rr(x0,y0,230,30,15,'rgba(20,26,42,.86)');circ(x0+16,y0+15,11,w.col+'44');
+    if(it.x!=null){const dx=it.x-P.x,dz=it.z-P.z,an=Math.atan2(dx*(-fz)+dz*fx,dx*fx+dz*fz);c.save();c.translate(x0+16,y0+15);c.rotate(an);c.fillStyle=w.col;c.beginPath();c.moveTo(0,-9);c.lineTo(6,6);c.lineTo(0,3);c.lineTo(-6,6);c.closePath();c.fill();c.restore()}
+    else txt('?',x0+16,y0+16,13,w.col,'center',900,FB);
+    const dist=it.x!=null?Math.round(Math.hypot(it.x-P.x,it.z-P.z)):null;let s=it.via?(LANG==='pl'?`→ ${wpName(it.via)}`:LANG==='zh'?`→ ${wpName(it.via)}`:_x(`→ ${wpName(it.via)}`)):'📍 '+w.label;
+    const s2=it.via?(LANG==='pl'?`cel: ${w.label} · ${dist} m`:LANG==='zh'?`目标：${w.label} · ${dist} 米`:_x(`goal: ${w.label} · ${dist} m`)):(it.x==null?wpName(w.scene):(LANG==='zh'?`${dist} 米`:`${dist} m`));
+    c.font=`800 12px ${FB}`;while(c.measureText(s).width>190&&s.length>4)s=s.slice(0,-2).trimEnd()+'…';txt(s,x0+32,y0+10,12,w.col,'left',800,FB);txt(s2.length>34?s2.slice(0,33)+'…':s2,x0+32,y0+22,10,'#cfd6e8','left',700,FB)});
+  if(list.length>3)txt(`+${list.length-3} 📍`,944-8,62+3*36+8,11,'#cfd6e8','right',800,FB)}catch(e){window.__cgErr=e.stack}}}
+[['wp10','📍',_t('Nawigatorka','Navigator','领航员'),_t('Dojdź do 10 punktów postawionych na mapie','Reach 10 points placed on the map','到达地图上放置的10个标记'),()=>achCnt('wpReach')>=10,['sun','star'],()=>achCnt('wpReach')/10]
 ].forEach(([id,e,n,d,cond,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]='trips';ART_MAP[id]=art;if(prog)ACH_PROG[id]=()=>Math.min(.99,prog())});
 
 /* ================= rescue button ================= */

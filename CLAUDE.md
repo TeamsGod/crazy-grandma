@@ -50,6 +50,8 @@
 
 - Lotnisko i Karaiby (v181, sekcja `/* ===== v181: LOTNISKO …`): poziomy `airport` (`AIRP`, przez `destBase` + `DEST.airport`; autem: wjazd w tunel ul. Morskiej x<1.25 / zjazd x<-35 — opakowany `updatePlayer`), `ap_term` (`APT`), kabina `ap_cabin` (`APC`, lot = `apFly('carib'|'home')`, anim `cbfly`), wyspa `carib` (`CB`), hotel `cb_hotel` (`CBH`), pokój `cb_room` (`CBR`, sen `cbSleep` — północ na Karaibach też tu), laguna `cb_lagoon` (`CBL`, nurkowanie przez opakowany `swimUpdate` → `lagSwim`, powietrze `CBL.air`, zwierzęta `CB_ANI`). Stan `cbS()` = `S.cb` (`tix`, `ret`, `seen`, `shells`, `bf`). Zbiór `CB_LV` = poziomy karaibskie (bez pogody, `WARM`).
 
+- Waypointy (v183, sekcja `/* ===== v183: PUNKTY NA MAPIE …`): stan `wpS()` = `S.wps` (`{id,scene,x,z,col,label,armed}`, max `WP_MAX`=10), smugi `wpMesh` (w grupie poziomu, `WPM`), klik na mapie `wpClick` (wołany z `pointerup` mapy), trasa między scenami `wpRoute` po grafie `wpGraph()` (spawny o nazwach poziomów + spoty z `go('x'`, linia 7 i lot dopisane ręcznie — nowe przejścia bez literalnego `go('…'` dopisuj tam). HUD doklejony do `lindorDraw`, dojście w `extTick`.
+
 ## Pułapki
 - **Kolizje nazw globalnych.** Krótkie nazwy już istnieją. Wcześniej trzeba było zmienić `BK→BKG`, `BS→KLS`, `AQ→AQR`, `HX→HLX`, `WD→WLD`. Przed dodaniem globala zrób grep.
 - **Globalny CSS ustawia canvasom `position:absolute`.** Nowy canvas w DOM-ie potrzebuje `position:relative` (patrz stolik do rysowania, `#drC`).
