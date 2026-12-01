@@ -46,6 +46,8 @@
 - Pogawędki (v177): `makePerson` jest opakowany na początku sekcji v174 — każda osoba trafia do `NM_PERS` (manekiny: `noTalk:1`). `nmTalkReg(L)` nadaje imiona i tematy (`NM_TOP`, obszar z `NM_AREA`), `nmTalkSpots` dodaje „Pogawędka” do spotów poziomów `downtown`, `nm_*`, `mall*`. Osoby w scalanych poziomach muszą być w zbiorze `dyn` przed `nmMerge`.
 - Morze (v178, sekcja `/* ===== v178: PRZYSTAŃ I MORZE …`): poziom `sea` (`SEA`, chodzenie tylko po pomostach i wyspach — `SEA_WALK` w `SEA.walk`), stan łodzi `SBT` (w pamięci; `on`, `type`, `x/z/yaw/v/thr`, `at` = miejsca cumowania), łodzie `SEA_B` (model z dziobem w +x, `helm`/`seat`/`deck`/`eye`), pomosty `SEA_DOCKS`, przeszkody `SEA_OBS`. Gdy `SBT.on`, opakowany `updatePlayer` woła `seaUpdate` (sterowanie), wysokość oka/kota z `SEA.gh`. Stan zapisu `seaS()` = `S.sea` (`fish`, `used`, `rent`). HUD łodzi doklejony do `lindorDraw`.
 
+- Salon VR (v180): `mlVR(kind)` (0 rollercoaster, 1 Księżyc, 2 rafa) tworzy w nakładce `MG_OVL` osobny `THREE.WebGLRenderer` z własną sceną (sprzątany w `close()`); każda przygoda ustawia `upd(dt)` i `hudF()`, kot w hełmie z `vrCatMesh()`, tekstury z `vrTex`. Klawisz G włącza obraz stereo (`THREE.StereoCamera`).
+
 ## Pułapki
 - **Kolizje nazw globalnych.** Krótkie nazwy już istnieją. Wcześniej trzeba było zmienić `BK→BKG`, `BS→KLS`, `AQ→AQR`, `HX→HLX`, `WD→WLD`. Przed dodaniem globala zrób grep.
 - **Globalny CSS ustawia canvasom `position:absolute`.** Nowy canvas w DOM-ie potrzebuje `position:relative` (patrz stolik do rysowania, `#drC`).
