@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='181';
+window.CG_VERSION='182';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -9306,16 +9306,16 @@ const APC=mkLevel('ap_cabin',true);SC.ap_cabin={indoor:1,name:_t('Samolot Kociej
 APC.bounds={x1:-12,x2:12,z1:-.3,z2:.3};APC.spawn={def:[0,0,0]};APC.gh=(x,z)=>Math.abs(z)>.5?.42:0;
 function apFly(to){const cat=catHere(),toC=to==='carib';
   go('ap_cabin','def',()=>{P.x=0;P.z=-1.2;P.yaw=Math.PI;P.pitch=0;snapCam=true;if(cat){C.state='watch';C.x=0;C.z=-.72}if(S.dog){D.x=.55;D.z=-.1;D.moving=false}sfx('chime');
-    const lines=[[1,_t('Stewardesa: „Witamy na pokładzie Kociej Linii! Proszę zapiąć pasy.”','Flight attendant: „Welcome aboard Cat Line! Please fasten your seatbelts.”','空乘：“欢迎乘坐猫咪航空！请系好安全带。”')],[6,_t('Kapitan: „Wznosimy się na wysokość dziesięciu tysięcy metrów. Miłego lotu!”','Captain: „We\'re climbing to ten thousand metres. Enjoy the flight!”','机长：“我们正在爬升到一万米高空。祝您旅途愉快！”')],
-      [11,cat?_t('Stewardesa: „Coś do picia? A dla kotka — miseczka mleka!”','Flight attendant: „Something to drink? And for the kitty — a saucer of milk!”','空乘：“要喝点什么吗？给小猫来一碟牛奶！”'):_t('Stewardesa: „Coś do picia? Sok pomarańczowy?”','Flight attendant: „Something to drink? Orange juice?”','空乘：“要喝点什么吗？橙汁？”')],
-      [16,toC?_t('Kapitan: „Pod nami turkusowe morze. Lądujemy na Isla Gatita!”','Captain: „Turquoise sea below us. We\'re landing on Isla Gatita!”','机长：“下面是碧绿的大海。我们即将降落在小猫岛！”'):_t('Kapitan: „Widać już Wielki Most. Lądujemy w Bridgestone!”','Captain: „The Great Bridge is in sight. We\'re landing in Bridgestone!”','机长：“已经能看到大桥了。我们即将降落在布里奇斯通！”')]];
-    startAnim('cbfly',20,()=>{S.time+=180;achBump('flights');if(cat){C.state='follow';if(S.cat)upc('happy',5)}
+    const lines=[[2,_t('Stewardesa: „Witamy na pokładzie Kociej Linii! Proszę zapiąć pasy.”','Flight attendant: „Welcome aboard Cat Line! Please fasten your seatbelts.”','空乘：“欢迎乘坐猫咪航空！请系好安全带。”')],[15,_t('Kapitan: „Wznosimy się na wysokość dziesięciu tysięcy metrów. Miłego lotu!”','Captain: „We\'re climbing to ten thousand metres. Enjoy the flight!”','机长：“我们正在爬升到一万米高空。祝您旅途愉快！”')],
+      [42,cat?_t('Stewardesa: „Coś do picia? A dla kotka — miseczka mleka!”','Flight attendant: „Something to drink? And for the kitty — a saucer of milk!”','空乘：“要喝点什么吗？给小猫来一碟牛奶！”'):_t('Stewardesa: „Coś do picia? Sok pomarańczowy?”','Flight attendant: „Something to drink? Orange juice?”','空乘：“要喝点什么吗？橙汁？”')],
+      [75,_t('Kapitan: „Lekkie turbulencje — proszę zapiąć pasy. Kotki proszę trzymać mocno!”','Captain: „Some light turbulence — please fasten your seatbelts. Hold your kitties tight!”','机长：“有轻微颠簸——请系好安全带。请抱紧您的小猫！”')],[100,_t('Stewardesa: „Na ekranach zaraz bajka o kocie, który latał samolotem.”','Flight attendant: „Coming up on the screens: a cartoon about a cat who flew a plane.”','空乘：“屏幕上马上播放一部关于开飞机的猫的动画片。”')],[118,_t('Pilot do pasażerów: „Po prawej stronie widać piękne chmury w kształcie kota!”','Pilot to passengers: „On the right you can see lovely cat-shaped clouds!”','飞行员：“右边可以看到漂亮的猫形云朵！”')],[138,toC?_t('Kapitan: „Pod nami turkusowe morze. Lądujemy na Isla Gatita!”','Captain: „Turquoise sea below us. We\'re landing on Isla Gatita!”','机长：“下面是碧绿的大海。我们即将降落在小猫岛！”'):_t('Kapitan: „Widać już Wielki Most. Lądujemy w Bridgestone!”','Captain: „The Great Bridge is in sight. We\'re landing in Bridgestone!”','机长：“已经能看到大桥了。我们即将降落在布里奇斯通！”')]];
+    startAnim('cbfly',150,()=>{S.time+=180;achBump('flights');if(cat){C.state='follow';if(S.cat)upc('happy',5)}
       if(toC)go('carib','plane',()=>{toast(_t('🏝️ Witamy na Isla Gatita! Hotel „Flamingo” czeka — wszystko w cenie pakietu.','🏝️ Welcome to Isla Gatita! The „Flamingo” hotel awaits — all included in the package.','🏝️ 欢迎来到小猫岛！“火烈鸟”酒店在等着您——全部包含在套餐里。'),5);say(_t('Ale gorąco! Mruczku, jesteśmy na Karaibach!','It\'s so hot! Mruczek, we\'re in the Caribbean!','好热！米鲁切克，我们到加勒比了！'),3.5)});
       else go('ap_term','arr',()=>{toast(_t('✈️ Witamy w Bridgestone! Do domu: autobus linii 7 albo auto z parkingu.','✈️ Welcome to Bridgestone! Home: line 7 bus or the car from the car park.','✈️ 欢迎回到布里奇斯通！回家：乘7路公交或从停车场开车。'),5);say(_t('Dobrze być z powrotem… ale opalenizna zostaje!','Good to be back… but the tan stays!','回来真好……不过晒黑的皮肤还在！'),3.5)})},null,
       {cam:[0,1.12,-1.2],camRate:8,hideVM:true,look:[0,1.3,-2.4],toC,path:(a,dt)=>{const u=a.t/a.dur;APC.win.offset.x-=dt*(.05+.25*Math.sin(Math.min(1,u*1.2)*Math.PI));APC.win.offset.y=u<.15?.25-u*.8:u>.85?.13+(u-.85)*.8:.13;
-        a.cam=[Math.sin(T*7)*.006,1.12+Math.sin(T*9)*.006,-1.2];const sx=u<.4?-10+u/.4*9.4:u<.62?-.6:-.6+(u-.62)*25;APC.stew.g.position.set(sx,0,0);APC.stew.g.rotation.y=u<.62?0:0;APC.cart.position.set(sx+.75,0,0);
-        APC.stew.legs.forEach((l,i)=>l.rotation.z=(u<.4||u>.62)?Math.sin(T*7+i*Math.PI)*.4:0);a.look=u>.42&&u<.62?[-.4,1.2,0]:[.2,1.25,-2.4];
-        for(const[t0,s] of lines)if(a.t>=t0&&!a['l'+t0]){a['l'+t0]=1;say(s,4.2)}if(u>.5&&!a.drink){a.drink=1;up('gfull',8);if(catHere()||C.state==='watch')upc('full',10)}
+        const tb=a.t>75&&a.t<88?.03:.006;a.cam=[Math.sin(T*7)*tb,1.12+Math.sin(T*9)*tb,-1.2];const t=a.t,sx=t<25?-10:t<40?-10+(t-25)/15*9.4:t<60?-.6:Math.min(14,-.6+(t-60)*.75);APC.stew.g.position.set(sx,0,0);APC.stew.g.rotation.y=u<.62?0:0;APC.cart.position.set(sx+.75,0,0);
+        APC.stew.legs.forEach((l,i)=>l.rotation.z=((t>25&&t<40)||(t>60&&sx<14))?Math.sin(T*7+i*Math.PI)*.4:0);a.look=t>41&&t<60?[-.4,1.2,0]:[.2,1.25,-2.4];
+        for(const[t0,s] of lines)if(a.t>=t0&&!a['l'+t0]){a['l'+t0]=1;say(s,4.2)}if(t>45&&!a.drink){a.drink=1;up('gfull',8);if(catHere()||C.state==='watch')upc('full',10)}
         if(pressed.has('act')&&a.t<a.dur-1.5)a.t=a.dur-1.5}})})}
 
 /* ---------- KARAIBY: wyspa Isla Gatita ---------- */
