@@ -48,6 +48,8 @@
 
 - Salon VR (v180): `mlVR(kind)` (0 rollercoaster, 1 Księżyc, 2 rafa) tworzy w nakładce `MG_OVL` osobny `THREE.WebGLRenderer` z własną sceną (sprzątany w `close()`); każda przygoda ustawia `upd(dt)` i `hudF()`, kot w hełmie z `vrCatMesh()`, tekstury z `vrTex`. Klawisz G włącza obraz stereo (`THREE.StereoCamera`).
 
+- Lotnisko i Karaiby (v181, sekcja `/* ===== v181: LOTNISKO …`): poziomy `airport` (`AIRP`, przez `destBase` + `DEST.airport`; autem: wjazd w tunel ul. Morskiej x<1.25 / zjazd x<-35 — opakowany `updatePlayer`), `ap_term` (`APT`), kabina `ap_cabin` (`APC`, lot = `apFly('carib'|'home')`, anim `cbfly`), wyspa `carib` (`CB`), hotel `cb_hotel` (`CBH`), pokój `cb_room` (`CBR`, sen `cbSleep` — północ na Karaibach też tu), laguna `cb_lagoon` (`CBL`, nurkowanie przez opakowany `swimUpdate` → `lagSwim`, powietrze `CBL.air`, zwierzęta `CB_ANI`). Stan `cbS()` = `S.cb` (`tix`, `ret`, `seen`, `shells`, `bf`). Zbiór `CB_LV` = poziomy karaibskie (bez pogody, `WARM`).
+
 ## Pułapki
 - **Kolizje nazw globalnych.** Krótkie nazwy już istnieją. Wcześniej trzeba było zmienić `BK→BKG`, `BS→KLS`, `AQ→AQR`, `HX→HLX`, `WD→WLD`. Przed dodaniem globala zrób grep.
 - **Globalny CSS ustawia canvasom `position:absolute`.** Nowy canvas w DOM-ie potrzebuje `position:relative` (patrz stolik do rysowania, `#drC`).
