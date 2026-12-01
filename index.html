@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='178';
+window.CG_VERSION='179';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -4120,7 +4120,7 @@ function cakeMenu(){const pc=pcS(),own=Object.keys(PCAKE).filter(k=>pc[k]>0);
   openChoice(_t('🥧 Ciasta mocy','🥧 Power cakes','🥧 能量蛋糕'),_t('Kawałek ciasta i babcia jak nowa!','A piece of cake and Grandma is good as new!','一块蛋糕，奶奶焕然一新！'),
     own.map(k=>{const q=PCAKE[k];return{label:`${q.e} ${q.n} ×${pc[k]}`,desc:q.d,act:()=>eatPower(k)}}));$('pClose').textContent=_t('Później','Later','等会儿')}
 function eatPower(k){const q=PCAKE[k];pcS();S.pc[k]--;S.buf[k]=q.dur;sfx('munch');float(q.e,P.x+fwdV()[0],1.5,P.z+fwdV()[1],'#ffffff',30);up('gfull',8);
-  if(k==='rage'&&!SC[S.scene].indoor){P.aggro=true;shake=.2}
+  if(k==='rage'&&agroOK(S.scene)){P.aggro=true;shake=.2}
   say(k==='speed'?_t('Szarlotka! Nogi same niosą!','Apple pie! My legs are flying!','苹果派！腿自己就跑起来了！'):k==='rage'?_t('GRRR! Sernik daje kopa! Laska gotowa!','GRRR! Cheesecake power! Cane at the ready!','吼！芝士蛋糕给力！拐杖准备！'):_t('Brzuszek pełny, torebka bezpieczna!','Tummy full, handbag safe!','肚子饱饱，包包安全！'),3);save()}
 // ---------- quests ----------
 const QLOST=[{e:'👓',it:_t('okulary','glasses','眼镜'),who:_t('Pani Krysia','Mrs Krysia','克丽霞太太'),f:1},{e:'🔑',it:_t('klucze','keys','钥匙'),who:_t('Pan Bogdan','Mr Bogdan','博格丹先生')},
@@ -4138,7 +4138,7 @@ function qTitle(q){if(!q)return'';if(q.type==='lost')return(LANG==='pl'?`${q.e} 
   return _t('🏍️ Pokonaj szefa gangu — Zbycha Skutera','🏍️ Defeat the gang boss — Zbych the Scooter','🏍️ 打败帮派老大——摩托兹比赫')}
 function qDesc(q){if(q.type==='lost')return _t('Szukaj w parku: zguba błyszczy z bliska. Mruczek (G) znajdzie ją szybciej!','Search the park: it glints up close. Mruczek (G) will find it faster!','在公园里找：靠近时会闪光。米鲁切克（G）能找得更快！');
   if(q.type==='cake')return _t('Upiecz Szarlotkę Błyskawicę (jabłka, mąka, jajka) i przynieś kawałek.','Bake a Lightning Apple Pie (apples, flour, eggs) and bring a piece.','烤一个闪电苹果派（苹果、面粉、鸡蛋），带一块来。');
-  if(q.type==='thieves')return _t('Na Morskiej i w parku. Włącz AGRO (Q) i laska (F)!','On Sea Street and in the park. AGRO (Q) and the cane (F)!','在海洋街和公园。打开AGRO（Q），用拐杖（F）！');
+  if(q.type==='thieves')return _t('Na Morskiej, w parku i w „Arkadzie”. Włącz AGRO (Q) i laska (F)!','On Sea Street, in the park and in „Arkada”. AGRO (Q) and the cane (F)!','在海洋街和公园。打开AGRO（Q），用拐杖（F）！');
   if(q.type==='night')return _t('W nocy złodzieje chodzą bandami. Sernik Wściekłego AGRO bardzo pomaga!','At night thieves roam in gangs. Raging AGRO Cheesecake helps a lot!','夜里小偷成群结队。狂暴AGRO芝士蛋糕很有用！');
   return _t('Przyjeżdża nocą (20:00–5:00) na ulicę Morską, a jego baza to chałupa pod Wielkim Mostem (schodki na końcu nabrzeża w Zaułku Rybackim). Bij, gdy motor się zatnie!','He comes at night (20:00–5:00) to Sea Street, and his base is a shack under the Great Bridge (steps at the end of the quay in Fishermen\'s Lane). Hit him when the motorbike stalls!','他夜里（20:00–5:00）来海洋街，他的基地是大桥下的小屋（渔夫巷码头尽头的台阶）。摩托车熄火时打他！')}
 function qReady(q){return q.type==='lost'?!!q.got:q.type==='cake'?(pcS().speed>0):q.type==='boss'?!!q.won:q.n>=q.need}
@@ -4166,7 +4166,7 @@ function qDone(){const q=S.q;if(!q||!qReady(q))return;if(q.type==='cake')S.pc.sp
   const thx={lost:(LANG==='pl'?`${q.who}: „Moje ${q.it}! Złota z pani sąsiadka!”`:LANG==='zh'?`${q.who}：“我的${q.it}！您真是金子般的邻居！”`:_x(`${q.who}: „My ${q.it}! You're a golden neighbour!”`)),cake:(LANG==='pl'?`${q.who}: „Ta szarlotka… jak u mamy! Dziękuję!”`:LANG==='zh'?`${q.who}：“这苹果派……跟妈妈做的一样！谢谢！”`:_x(`${q.who}: „This apple pie… just like Mum's! Thank you!”`)),
     thieves:_t('Pani Halina: „Wreszcie spokój na ulicy! Proszę, to od całego warzywniaka.”','Mrs Halina: „Peace on the street at last! Here, this is from the whole greengrocer\'s.”','哈利娜太太：“街上终于太平了！给，这是全店的心意。”'),night:_t('Pan Wiesław: „Bank śpi spokojnie dzięki pani!”','Mr Wiesław: „The bank sleeps soundly thanks to you!”','维斯瓦夫先生：“多亏了您，银行睡得安稳！”'),boss:_t('Sąsiedzi wiwatują: „Niech żyje babcia Alice!”','The neighbours cheer: „Long live Grandma Alice!”','邻居们欢呼：“爱丽丝奶奶万岁！”')}[q.type];
   toast((LANG==='pl'?`🎁 Zadanie wykonane! +${q.rw} zł`:LANG==='zh'?`🎁 任务完成！+${q.rw} 兹罗提`:_x(`🎁 Task done! +${q.rw} zł`)),3.5);say(thx,4);qClear()}
-function qKO(){S.cnt=S.cnt||{};S.cnt.thiefKO=(S.cnt.thiefKO||0)+1;const q=S.q;if(!q)return;const h=S.time/60;
+function qKO(){S.cnt=S.cnt||{};S.cnt.thiefKO=(S.cnt.thiefKO||0)+1;if(ML_THF.includes(S.scene)){S.cnt.mallThief=(S.cnt.mallThief||0)+1;if(S.cnt.mallThief===1)toast(_t('👮 Ochrona „Arkady” dziękuje! Złodziejaszek wyleciał z galerii.','👮 „Arkada” security says thanks! The pickpocket has been thrown out of the mall.','👮 “拱廊”保安感谢您！小偷被赶出了商场。'),4)}const q=S.q;if(!q)return;const h=S.time/60;
   if(q.type==='thieves'||(q.type==='night'&&(h>=20||h<6))){q.n=Math.min(q.need,q.n+1);float((LANG==='pl'?`📌 ${q.n}/${q.need}`:`📌 ${q.n}/${q.need}`),P.x,2.1,P.z,'#ffd84a',20);if(q.n>=q.need)toast(_t('📌 Zadanie gotowe — wróć do tablicy ogłoszeń przy domu!','📌 Task complete — go back to the notice board by the house!','📌 任务完成——回家旁边的告示板！'),4)}}
 // notice board on Sea Street
 {const g=new THREE.Group();g.position.set(18.8,0,-3.35);ST.g.add(g);[-.7,.7].forEach(x=>box(g,.1,1.9,.1,'#6a4a2a',x,0,0));
@@ -4344,7 +4344,7 @@ function dogTick(dt){if(S.hasCat&&!S.dog&&!S.dogAv&&S.day>=2){S.dogAv=1;toast(_t
     else if(D.st==='return'&&D.stick){D.stick.position.set(D.x+Math.cos(-D.ry)*.42,.5,D.z+Math.sin(-D.ry)*.42);if(dogMove(P.x,P.z,5.5,dt)<1.3){D.stick.parent&&D.stick.parent.remove(D.stick);D.stick=null;D.st='follow';S.dog.happy=Math.min(100,S.dog.happy+15);hearts(D.x,.8,D.z,4);dogBark(_t('Hau! Jeszcze!','Woof! Again!','汪！再来！'));up('ghappy',3)}}
     else if(anim){}else if(d>.35)dogMove(tx,tz,Math.min(6.5,1.2+d*2.6),dt);else D.ry=angLerp(D.ry,P.yaw+Math.PI/2,Math.min(1,dt*3));
     if(d>14){D.x=tx;D.z=tz}
-    if(!SC[S.scene].indoor&&!anim){D.biteT-=dt;D.barkT-=dt;const g0=thieves.find(t=>t.state==='grab'&&Math.hypot(t.x-D.x,t.z-D.z)<6);
+    if(agroOK(S.scene)&&!anim){D.biteT-=dt;D.barkT-=dt;const g0=thieves.find(t=>t.state==='grab'&&Math.hypot(t.x-D.x,t.z-D.z)<6);
       if(g0&&D.biteT<=0){D.biteT=18;g0.state='flee';g0.fx=(g0.x-P.x)||1;g0.fz=(g0.z-P.z);const n=Math.hypot(g0.fx,g0.fz)||1;g0.fx/=n;g0.fz/=n;g0.say={text:_t('Aaa! Pies! Uciekam!','Aaah! A dog! I\'m off!','啊！有狗！快跑！'),t:1.8};
         D.x=g0.x-g0.fx*.6;D.z=g0.z-g0.fz*.6;dogBark(_t('WRRR! HAU!','GRRR! WOOF!','呜——汪！'));if(!S.dogBiteTip){S.dogBiteTip=1;toast(_t('🐶 Kostka obroniła babcię przed złodziejem!','🐶 Kostka protected Grandma from a thief!','🐶 科斯特卡保护奶奶赶走了小偷！'),3.5)}}
       else if(D.barkT<=0){D.barkT=6;if(thieves.some(t=>t.state!=='flee'&&Math.hypot(t.x-D.x,t.z-D.z)<10)){dogBark();thieves.forEach(t=>{if(Math.hypot(t.x-D.x,t.z-D.z)<10)t.mark=Math.max(t.mark||0,4)})}}}}
@@ -5097,7 +5097,7 @@ const WK=new THREE.Group();camera.add(WK);WK.position.set(0,-.36,-.42);
   const cn=cyl(WK,.012,.012,.55,'#6b4226',.22,-.48,-.2,6);cn.rotation.x=-.3;cn.rotation.z=.12}
 // left hand (on the walker grip, or holding the handbag in AGRO)
 const LH=new THREE.Group();camera.add(LH);{const s=new THREE.Mesh(new THREE.CylinderGeometry(.04,.052,.42,12),sleeveMat);s.rotation.x=-1.05;s.position.set(-.05,-.1,.2);LH.add(s);sph(LH,.052,'#f1c7a6',0,0,0,12);LH.bag=makeBag(LH,1.25);LH.bag.position.set(0,-.02,0)}
-function spinStart(){if(P.drive||P.swim||anim)return;if(SC[S.scene].indoor)return say(_t('W domu nie kręcę torebką — mam tu wazon po mamie!','I don\'t spin my handbag at home — there\'s Mum\'s vase here!','在家里我可不甩包——这儿有妈妈留下的花瓶！'),2.4);
+function spinStart(){if(P.drive||P.swim||anim)return;if(!agroOK(S.scene))return say(_t('W domu nie kręcę torebką — mam tu wazon po mamie!','I don\'t spin my handbag at home — there\'s Mum\'s vase here!','在家里我可不甩包——这儿有妈妈留下的花瓶！'),2.4);
   if(!P.aggro)return say(_t('Torebką kręcę tylko w trybie AGRO — najpierw Q!','I only spin my handbag in AGRO mode — press Q first!','只有在 AGRO 模式下我才甩包——先按 Q！'),2.4);
   if((P.spinCd||0)>0)return;P.spin=.75;P.spinCd=1.25;P.spinHit=false;sfx('whoosh');
   if(Math.random()<.5)say([_t('Torebka w ruch!','Handbag, go!','手提包，出击！'),_t('Kręcioła babci Alice!','Grandma Alice\'s twister!','爱丽丝奶奶旋风！'),_t('Kto podejdzie, ten oberwie!','Come closer and you\'ll get it!','谁靠近谁挨打！')][Math.random()*3|0],1.6)}
@@ -5329,7 +5329,8 @@ function enter(name,entry){S.visited=S.visited||{};S.visited[name]=1;if(P.drive&
   if(HOME.has(name)&&!HOME.has(S.scene))S.dirt=Math.min(100,S.dirt+3);
   if(name==='pool')S.ticket=false;
   S.scene=name;setView(name);const L=LV[name],s=L.spawn[entry]||L.spawn.def;P.x=s[0];P.z=s[1];P.yaw=s[2];P.pitch=0;P.swing=0;snapCam=true;
-  if(SC[name].indoor)P.aggro=false;
+  if(!agroOK(name))P.aggro=false;
+  if(ML_THF.includes(name))thiefT=Math.min(thiefT,rand(12,22));
   if(S.hasCat){if(C.state==='nap')LR.g.add(cat.g);else{C.state='follow';const[fx,fz]=fwdV();C.x=P.x+fx*1.3;C.z=P.z+fz*1.3;L.g.add(cat.g)}}
   if(name==='street'||name==='park'){thiefT=Math.max(thiefT,30);const n=name==='street'?4:3;
     for(let i=0;i<n;i++){const x=name==='street'?rand(20,118):rand(8,86),z=name==='street'?rand(-3,0.5):rand(-1.2,1.2);
@@ -5537,13 +5538,15 @@ function updatePlayer(dt){
   for(const q of (LV[S.scene].npcs||[])){const ex=P.x-q.x,ez=P.z-q.z,ed=Math.hypot(ex,ez);if(ed<.6&&ed>.001){P.x=q.x+ex/ed*.6;P.z=q.z+ez/ed*.6}}
   if(P.swing>0){P.swing-=dt;if(!P.hitDone&&P.swing<.17){P.hitDone=true;doHit()}}
   if(take('aggro')){
-    if(SC[S.scene].indoor)say(_t('W domu babcia jest oazą spokoju.','At home Grandma is an oasis of calm.','在家里奶奶是一片宁静的绿洲。'));
+    if(!agroOK(S.scene))say(_t('W domu babcia jest oazą spokoju.','At home Grandma is an oasis of calm.','在家里奶奶是一片宁静的绿洲。'));
     else{P.aggro=!P.aggro;say(P.aggro?[_t('Kto tu jest szalony?!','Who\'s crazy here?!','这里谁是疯子？！'),_t('No to się zacznie!','Here we go!','开始了！'),_t('Laska gotowa, łobuzy!','Cane ready, rascals!','拐杖准备好了，小坏蛋们！')][Math.random()*3|0]:_t('Uff… herbatka by się przydała.','Phew… a cup of tea would be nice.','呼……来杯茶就好了。'));if(P.aggro)shake=.15}
   }
-  if(take('swing')){if(P.aggro){if(P.swing<=0){P.swing=.34;P.hitDone=false}}else if(!SC[S.scene].indoor)say(_t('Laska do chodzenia… chyba że włączę AGRO (Q)!','A walking cane… unless I switch on AGRO (Q)!','走路用的拐杖……除非我打开 AGRO（Q）！'))}
+  if(take('swing')){if(P.aggro){if(P.swing<=0){P.swing=.34;P.hitDone=false}}else if(agroOK(S.scene))say(_t('Laska do chodzenia… chyba że włączę AGRO (Q)!','A walking cane… unless I switch on AGRO (Q)!','走路用的拐杖……除非我打开 AGRO（Q）！'))}
   if(take('spin'))spinStart();
   if(take('act'))act();
 }
+const agroOK=n=>!!SC[n]&&(!SC[n].indoor||/^mall/.test(n));
+const ML_THF=['mall0','mall1','mall2','mall3'];
 function doHit(){
   const[fx,fz]=fwdV();let hit=bossHit(fx,fz);const RG=S.buf&&S.buf.rage>0;
   for(const t of thieves){const dx=t.x-P.x,dz=t.z-P.z,d=Math.hypot(dx,dz);if(d>(RG?3.3:2.4)||t.state==='flee')continue;if((dx*fx+dz*fz)/Math.max(d,.01)<.5)continue;
@@ -5577,10 +5580,11 @@ function updateKitten(dt){
   if(K.vx||K.vz){moveK(K.vx*dt,K.vz*dt);K.moving=true;K.walk+=dt*8}
 }
 function updateThieves(dt){
-  if(!['street','park','city','hideout'].includes(S.scene)||anim)return;
-  const h=S.time/60,night=isNight(),L=LV[S.scene],b=L.bounds;
-  thiefT-=dt;if(S.scene!=='hideout'&&thiefT<=0&&thieves.length<(night&&!(S.gangCalm>=S.day)?3:1)){thiefT=night?rand(25,45):rand(60,100);
-    const sx=clamp(P.x+(Math.random()<.5?-1:1)*rand(16,24),b.x1,b.x2),sz=S.scene==='street'?rand(-3,7):clamp(P.z+rand(-12,12),b.z1,b.z2);
+  const mall=ML_THF.includes(S.scene);if(!(mall||['street','park','city','hideout'].includes(S.scene))||anim)return;
+  const h=S.time/60,night=isNight()&&!mall,L=LV[S.scene],b=L.bounds,hole=mall&&S.scene!=='mall0';
+  thiefT-=dt;if(S.scene!=='hideout'&&thiefT<=0&&thieves.length<(mall?2:night&&!(S.gangCalm>=S.day)?3:1)){thiefT=mall?rand(30,55):night?rand(25,45):rand(60,100);
+    let sx=clamp(P.x+(Math.random()<.5?-1:1)*rand(16,24),b.x1,b.x2),sz=S.scene==='street'?rand(-3,7):mall?clamp(P.z+rand(-8,8),-13,13):clamp(P.z+rand(-12,12),b.z1,b.z2);
+    if(mall){sx=clamp(sx,-66,66);if(hole&&Math.abs(sx)<41&&Math.abs(sz)<6)sz=sz<0?-8:8}
     const o=makeThief();L.g.add(o.g);
     thieves.push({o,x:sx,z:sz,hp:2,state:'come',t:0,hit:0,walk:0,loot:0,fx:0,fz:0,say:{text:[_t('Hehe, babcia z torebką!','Hehe, a grandma with a handbag!','嘿嘿，拿手提包的奶奶！'),_t('Dawaj portfel, babciu!','Hand over the wallet, Grandma!','把钱包交出来，奶奶！'),_t('Łatwy łup…','Easy pickings…','容易得手……')][Math.random()*3|0],t:2.2}});if(night&&thieves.length===1)nightRaid(L,sx,sz)}
   thieves=thieves.filter(t=>{
@@ -5593,7 +5597,7 @@ function updateThieves(dt){
       float(amt?(LANG==='pl'?`-${amt} zł`:LANG==='zh'?`-${amt} 兹罗提`:_x(`-${amt} zł`)):'pusto!',P.x+fwdV()[0],1.4,P.z+fwdV()[1],'#ff6767',22);t.say={text:_t('Hehe, dzięki!','Hehe, thanks!','嘿嘿，谢啦！'),t:1.4};shake=.15;
       toast(amt?(LANG==='pl'?`Złodziejaszek ukradł ${amt} zł! Goń go w trybie AGRO (Q) i odbierz laską (F).`:LANG==='zh'?`小偷偷走了 ${amt} 兹罗提！用 AGRO 模式（Q）追他，用拐杖（F）抢回来。`:_x(`A pickpocket stole ${amt} zł! Chase him in AGRO mode (Q) and get it back with the cane (F).`)):_t('Złodziejaszek nic nie znalazł w torebce!','The pickpocket found nothing in the handbag!','小偷在手提包里什么也没找到！'),4.5)}}
     else{const sp=t.state==='run'?2.9:4.5;t.x+=t.fx*sp*dt;t.z+=t.fz*sp*dt;mv=1;face=[t.fx,t.fz]}
-    t.z=clamp(t.z,b.z1-2,b.z2);
+    if(mall){t.x=clamp(t.x,-69,69);t.z=clamp(t.z,-13.4,13.4);if(hole&&Math.abs(t.x)<40.6&&Math.abs(t.z)<5.6)t.z=t.z<0?-5.6:5.6}else t.z=clamp(t.z,b.z1-2,b.z2);
     if(mv)t.walk+=dt*9;
     const o=t.o;o.g.position.set(t.x,0,t.z);o.g.rotation.y=Math.atan2(-face[1],face[0]);
     o.legs.forEach((l,i)=>l.rotation.z=mv?Math.sin(t.walk+i*Math.PI)*.6:0);
@@ -8591,6 +8595,7 @@ const ML_LV=ML_FLOORS.map(([id,n],fl)=>mlFloorBuild(id,fl,L3(`Centrum Handlowe �
   const s=ML_SHOPS[si++],L=ML_LV[0];s.fl=0;s.x=-24;s.z=3.4;L.shops.push(s);const g=L.g;box(g,4,1.1,2.2,ML_CAT[s.ci][4],-24,0,0);boxC(g,4.2,.08,2.4,'#ffffff',-24,1.14,0);cyl(g,.06,.06,1.6,'#c8c8d0',-25.9,1.1,0,6);cyl(g,.06,.06,1.6,'#c8c8d0',-22.1,1.1,0,6);box(g,4.4,.15,2.6,ML_CAT[s.ci][3],-24,2.7,0);plane(g,3.2,.6,mlSignTex(s),-24,3.2,1.32);L.cols.push({x1:-26.1,x2:-21.9,z1:-1.2,z2:1.2})}
 /* ruchome schody i winda */
 const ML_ESC_Z=2;
+const mlWcTex=ch=>new THREE.MeshBasicMaterial({map:canvasTex(64,64,(w,h)=>{R(0,0,w,h,'#ffffff');txt(ch,w/2,h/2+3,46,ch==='♀'?'#c8507a':'#2468b8','center',900)})});
 ML_LV.forEach((L,fl)=>{const g=L.g;
   if(fl<3){const r=new THREE.Group();r.position.set(50,0,ML_ESC_Z);g.add(r);const len=Math.hypot(12,ML_H),an=Math.atan2(ML_H,12);const b=boxC(r,len,.6,1.4,'#b8bcc4',0,ML_H/2,0);b.rotation.z=an;
     const st=boxC(r,len,.05,1.1,patMat('stripes','#6a6e78','#4a4e58',30,1),0,ML_H/2+.33,0);st.rotation.z=an;[-.72,.72].forEach(z=>{const gl=boxC(r,len,.9,.05,mat('#cfe8f4',{transparent:true,opacity:.4}),0,ML_H/2+.8,z);gl.rotation.z=an;const hr=boxC(r,len,.08,.1,'#2a2a2a',0,ML_H/2+1.28,z);hr.rotation.z=an});
@@ -8599,6 +8604,11 @@ ML_LV.forEach((L,fl)=>{const g=L.g;
     [-.72,.72].forEach(z=>{const gl=boxC(r,len,.9,.05,mat('#cfe8f4',{transparent:true,opacity:.4}),0,-ML_H/2+.8,z);gl.rotation.z=an});L.cols.push({x1:43.5,x2:56.2,z1:-ML_ESC_Z-.8,z2:-ML_ESC_Z+.8});
     sign(g,L3(`⬇ ${ML_FLOORS[fl-1][1]}`,`⬇ ${ML_FLOORS[fl-1][1]}`,`⬇ ${ML_FLOORS[fl-1][1]}`),3,.4,'#2a3a6a','#ffffff',57.4,2.2,-ML_ESC_Z,Math.PI/2)}
   cyl(g,1.6,1.6,ML_H,mat('#cfe8f4',{transparent:true,opacity:.3}),-60,0,0,16);cyl(g,1.7,1.7,.2,'#c8c8d0',-60,ML_H-.2,0,16);box(g,1.4,2.3,.1,'#c8ccd4',-60,0,1.62);L.circs.push({x:-60,z:0,r:1.7});sign(g,_t('🛗 WINDA','🛗 LIFT','🛗 电梯'),1.6,.4,'#2a3a6a','#ffffff',-60,2.8,1.72);
+  {const x=69.85;box(g,.3,3.2,3.6,'#e8e4dc',x,0,7.2);box(g,.3,3.2,3.6,'#e8e4dc',x,0,-7.2);box(g,.12,2.5,1.5,'#4a7ab8',x-.15,0,-.9);box(g,.12,2.5,1.5,'#c8507a',x-.15,0,.9);
+    plane(g,.6,.6,mlWcTex('♀'),x-.23,1.75,.9,-Math.PI/2);plane(g,.6,.6,mlWcTex('♂'),x-.23,1.75,-.9,-Math.PI/2);
+    sign(g,_t('🚻 TOALETY','🚻 TOILETS','🚻 厕所'),3.4,.5,'#2468b8','#ffffff',x-.2,3.1,0,-Math.PI/2);
+    box(g,.4,.9,.5,'#d8d4cc',x-.5,0,2.4);plane(g,.3,.2,mat('#ffffff'),x-.71,.75,2.4,-Math.PI/2);L.cols.push({x1:x-.75,x2:70,z1:2.1,z2:2.7});
+    WCB[L.name]={x:67.9,z:0}}
   L.spawn.escU=[58.2,-ML_ESC_Z,-Math.PI/2];L.spawn.escD=[42.2,ML_ESC_Z,Math.PI/2];L.spawn.lift=[-60,2.6,Math.PI];L.spawn.def=[0,fl?8:18,0];
   // dekoracje korytarza: ławki, rośliny, oświetlenie
   [[-50,9],[-30,-9],[25,9],[60,-9]].forEach(([x,z],i)=>{cyl(g,.6,.5,.7,'#e8e4dc',x,0,z,12);sph(g,.9,i%2?'#4f8f45':'#5fa052',x,1.4,z,10);L.circs.push({x,z,r:.7})});
@@ -8781,6 +8791,7 @@ ML_LV.forEach((L,fl)=>{const r=srand(fl*91+5),SK=['#f1c7a6','#e6b892','#c8946a',
  ['ml_escape','🔐',_t('Detektyw Alice','Detective Alice','侦探爱丽丝'),_t('Rozwiąż escape room „Zagadka Mruczka”','Solve the „Mruczek\'s Mystery” escape room','解开“米鲁切克之谜”密室'),()=>achCnt('escapes')>=1,['night','wizard'],null],
  ['ml_vr','🥽',_t('Babcia w wirtualnym świecie','Granny in virtual reality','虚拟世界里的奶奶'),_t('Spróbuj obu przygód w salonie VR','Try both adventures in the VR lounge','体验VR馆的两个冒险'),()=>achCnt('vrRides')>=2,['space','rocket'],()=>achCnt('vrRides')/2],
  ['ml_train','🚂',_t('Pasażerka ciuchci','Mini train passenger','小火车乘客'),_t('Przejedź się ciuchcią „Arkadka”','Ride the „Arkadka” mini train','坐“小拱廊”小火车'),()=>achCnt('mallTrain')>=1,['sun','suitcase'],null],
+ ['ml_guard','👮',_t('Ochrona „Arkady”','„Arkada” security','“拱廊”保安'),_t('Przegoń 5 złodziejaszków w Centrum Handlowym „Arkada”','Chase off 5 pickpockets in the „Arkada” Shopping Centre','在“拱廊”购物中心赶走5个小偷'),()=>achCnt('mallThief')>=5,['red','hero'],()=>achCnt('mallThief')/5],
  ['ml_park','🅿️',_t('Kierowca z „Arkady”','„Arkada” driver','“拱廊”司机'),_t('Opłać postój w parkomacie i umyj auto w myjni','Pay at the parking machine and use the car wash','在停车缴费机缴费并洗车'),()=>achCnt('mallParkPaid')>=1&&achCnt('carWash')>=1,['stadium','car'],null]
 ].forEach(([id,e,n,d,cond,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]='city';ART_MAP[id]=art;if(prog)ACH_PROG[id]=()=>Math.min(.99,prog())});
 {const mf=moodFor;moodFor=function(){const m=mf();if(m==='dream'||m==='ride')return m;const v=view;if(/^mall/.test(v))return MOODS.fun&&v!=='mall_escape'?'fun':'city';return m}}
