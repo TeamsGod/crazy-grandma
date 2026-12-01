@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='183';
+window.CG_VERSION='184';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -5532,7 +5532,7 @@ function updatePlayer(dt){
   P.yaw+=((keys.turnL?1:0)-(keys.turnR?1:0))*2.2*dt;
   const base=2.3*(S.zapT>0?1.6:1)*(S.sick?.55:1)*(S.outfit==='sport'?1.2:1)*(isCold()?.85:1)*(S.gfull<20?.8:1)*(S.need>85?.85:1);
   P.run=running&&keys.fwd&&!P.sneak&&!S.sick;
-  const v=(P.aggro?3.5:P.sneak?1:base)*(P.run?1.75:1)*(S.flyT>0?2.4:1)*(P.drive?(LV[S.scene]&&LV[S.scene].indoor?1.8:3.2):1)*(S.kneeDay===S.day?1.25:1)*(S.buf&&S.buf.speed>0?1.6:1),f=(keys.fwd?1:0)-(keys.back?1:0),s=(keys.right?1:0)-(keys.left?1:0);
+  const v=(P.aggro?3.5:P.sneak?1:base)*(P.run?1.75:1)*(S.flyT>0?2.4:1)*(P.drive?(LV[S.scene]&&LV[S.scene].indoor?2.2:5.6):1)*(S.kneeDay===S.day?1.25:1)*(S.buf&&S.buf.speed>0?1.6:1),f=(keys.fwd?1:0)-(keys.back?1:0),s=(keys.right?1:0)-(keys.left?1:0);
   const[fx,fz]=fwdV(),rx=Math.cos(P.yaw),rz=-Math.sin(P.yaw);let vx=fx*f+rx*s,vz=fz*f+rz*s;const n=Math.hypot(vx,vz);
   P.moving=n>0;P.mvx=P.mvz=0;if(n){vx/=n;vz/=n;P.mvx=vx*v;P.mvz=vz*v;if(S.flyT>0&&P.jy>3.2){const b=LV[S.scene].bounds;P.x=clamp(P.x+vx*v*dt,b.x1-30,b.x2+30);P.z=clamp(P.z+vz*v*dt,b.z1-30,b.z2+30)}else [P.x,P.z]=collide(LV[S.scene],P.x+vx*v*dt,P.z+vz*v*dt);P.walk+=dt*v*2.6}
   for(const q of (LV[S.scene].npcs||[])){const ex=P.x-q.x,ez=P.z-q.z,ed=Math.hypot(ex,ez);if(ed<.6&&ed>.001){P.x=q.x+ex/ed*.6;P.z=q.z+ez/ed*.6}}
