@@ -56,6 +56,8 @@
 
 - Schronisko (v188, sekcja `/* ===== v188: SCHRONISKO …`): budynek w parku (71, 19.6), spot (71, 17.2) → `shtMenu`. `shtGiveCat(i)` usuwa kota z `S.extra` (czyści modele `XC` przez `shtClearXC`) i ustawia `S.kitten`, `shtGiveDog` zeruje `S.dog` przy `S.dogAv=1`. Oddane imiona są w `S.shelterOut`; opakowane `catchKitten`/`adoptDog` wołają `shtBack` (liczniki `shelterGive`, `shelterBack`).
 
+- Wielkie Muzeum (v189, sekcja `/* ===== v189: WIELKIE MUZEUM …`): hol `mu_hall` (`MUH`, wejście z drzwi `nm_muzeum` w Nowym Mieście — opakowany `go` przekierowuje `nm_muzeum`+`downtown` → `mu_hall`), sale przez `muRoom(id,…)` (`MUE` Egipt, `MUA` zbrojownia, `MUP` malarstwo, `MUG` Grecja, `MUM` Ameryka, `MUC` Chiny, `MUI` instrumenty), dach `mu_roof` (`MUR`); stara galeria `nm_muzeum` wraca do holu. Eksponaty `muEx(lv,id,x,z,e,nazwa,opis,audioprzewodnik,{cat,paint,at,look,fx})` → `MU_EX`, oglądanie `muView`/`muZoom` (obrazy z `MU_P`), stan `muS()` = `S.mu` (`seen`, `cats`, `wings`, `guide`, `inst`, `copies`). Sale z pieczątką w `MU_WING`.
+
 ## Pułapki
 - **Kolizje nazw globalnych.** Krótkie nazwy już istnieją. Wcześniej trzeba było zmienić `BK→BKG`, `BS→KLS`, `AQ→AQR`, `HX→HLX`, `WD→WLD`. Przed dodaniem globala zrób grep.
 - **Globalny CSS ustawia canvasom `position:absolute`.** Nowy canvas w DOM-ie potrzebuje `position:relative` (patrz stolik do rysowania, `#drC`).
