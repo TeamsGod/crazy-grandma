@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='187';
+window.CG_VERSION='188';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -10099,6 +10099,54 @@ TBK.mkView();
  ['osz_flats','🔔',_t('Sąsiadka całego miasta','Neighbour to the whole town','全城好邻居'),_t('Odwiedź 30 różnych mieszkań na osiedlach','Visit 30 different flats on the estates','拜访小区里30户不同的人家'),()=>Object.keys(S.oszV||{}).length>=30,['pink','gift'],()=>Object.keys(S.oszV||{}).length/30]
 ].forEach(([id,e,n,d,cond,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]='city';ART_MAP[id]=art;if(prog)ACH_PROG[id]=()=>Math.min(.99,prog())});
 {const mf=moodFor;moodFor=function(){const m=mf();if(m==='dream'||m==='ride'||typeof MOODS==='undefined')return m;if(/^(osz|bkx)/.test(view))return dark()>.3?'night':'city';return m}}
+/* ================= v188: SCHRONISKO „ŁAPKA” W PARKU — oddanie kotka albo Kostki (wraca do parku jako przybłęda) ================= */
+// budynek na skraju parku (71, 19.6), drzwi od strony parku (−z)
+{const g=new THREE.Group();g.position.set(71,0,19.6);PK.g.add(g);
+  box(g,6,2.5,3.4,'#f2d48a',0,0,0);box(g,6.5,.22,3.9,'#b84a3a',0,2.5,0);box(g,5.6,.5,3,'#b84a3a',0,2.72,0);
+  box(g,6.04,.25,3.44,'#c8a060',0,0,0);
+  box(g,1.05,1.95,.08,'#7a4a2a',0,0,-1.72);boxC(g,.08,.08,.04,'#ffd84a',.35,1,-1.78);
+  [-2,2].forEach(x=>{box(g,1.2,.85,.06,'#bfe4f2',x,1.05,-1.71);box(g,1.3,.08,.1,'#ffffff',x,1,-1.72);box(g,.06,.85,.07,'#ffffff',x,1.05,-1.73)});
+  sign(g,_t('🐾 SCHRONISKO „ŁAPKA”','🐾 “LITTLE PAW” ANIMAL SHELTER','🐾 “小爪子”动物收容所'),3.8,.55,'#3a6a3a','#ffffff',0,2.22,-1.76,Math.PI);
+  // buda i miski obok
+  const k=new THREE.Group();k.position.set(4.6,0,-.9);g.add(k);box(k,1,.8,1,'#a8743a',0,0,0);
+  const r1=boxC(k,1.15,.06,.7,'#b84a3a',0,.98,-.25);r1.rotation.x=-.6;const r2=boxC(k,1.15,.06,.7,'#b84a3a',0,.98,.25);r2.rotation.x=.6;
+  box(k,.45,.5,.04,'#3a2a1a',0,0,-.51);
+  [[-.9,-1.6],[-.5,-1.75]].forEach(([x,z])=>{cyl(g,.16,.12,.08,'#5a8ad8',x+4.6,0,z);cyl(g,.12,.12,.03,'#c8a060',x+4.6,.06,z)});
+  PK.cols.push({x1:67.9,x2:74.1,z1:17.8,z2:21.4},{x1:75,x2:76.2,z1:18.1,z2:19.3})}
+function shtOut(){S.shelterOut=S.shelterOut||[];return S.shelterOut}
+function shtClearXC(){XC.forEach(k=>{if(k&&k.g&&k.g.parent)k.g.parent.remove(k.g)});XC.length=0}
+function shtGiveCat(i){const e=(S.extra||[])[i];if(!e)return;
+  S.extra.splice(i,1);shtClearXC();if(!shtOut().includes(e.name))shtOut().push(e.name);
+  S.kitten=true;S.strayTip=1;S.kitSpot=null;kitColour();
+  if(view==='park'){kit.g.visible=true;K.x=69.5;K.z=16.2;K.shel=0;const a=rand(-.5,.5),d=Math.hypot(-.35+a,-1);K.fx=(-.35+a)/d;K.fz=-1/d;K.state='flee';K.t=1.8;float(_t('MIAU!','MEOW!','喵！'),K.x,.7,K.z,'#fff',18)}
+  S.ghappy=Math.max(0,S.ghappy-5);sfx('door');cntUp('shelterGive');
+  toast(L3(`🏠 Ze schroniska prosto do parku! ${e.name} znów jest dzikim kotkiem — oswój go od nowa.`,`🏠 ${e.name} dashed from the shelter into the park! Tame it again (treats, sneaking).`,`🏠 ${e.name}从收容所溜进了公园！重新驯服它吧（零食、悄悄靠近）。`),6);
+  say(L3(`Pa, ${e.name}… Może jeszcze się spotkamy w parku.`,`Bye, ${e.name}… Maybe we'll meet again in the park.`,`再见，${e.name}……也许我们还会在公园见面。`),3.2);hud();save()}
+function shtGiveDog(){if(!S.dog)return;S.dog=null;S.dogAv=1;if(!shtOut().includes('Kostka'))shtOut().push('Kostka');
+  if(D.stick){D.stick.parent&&D.stick.parent.remove(D.stick);D.stick=null}
+  if(view==='park'){D.x=72.5;D.z=16.4;D.st='bounce';D.t=2.6;D.tx=58;D.tz=10}else D.st='play';
+  dogBark(_t('Hau…?','Woof…?','汪……？'));S.ghappy=Math.max(0,S.ghappy-5);sfx('door');cntUp('shelterGive');
+  toast(_t('🏠 Kostka uciekła ze schroniska do parku! Pobaw się z nią w aport i przygarnij od nowa.','🏠 Kostka ran from the shelter into the park! Play fetch with her and adopt her again.','🏠 科斯特卡从收容所跑进了公园！和它玩捡树枝，再重新收养它。'),6);
+  say(_t('Pa, Kostko… Będę cię odwiedzać w parku.','Bye, Kostka… I\'ll come and see you in the park.','再见，科斯特卡……我会去公园看你的。'),3.2);hud();save()}
+function shtConfirm(name,act){openChoice(L3(`Oddać ${name} do schroniska?`,`Give ${name} to the shelter?`,`把${name}送到收容所吗？`),_t('Zwierzak wróci do parku jako dziki i trzeba go będzie oswoić od nowa.','The pet will go back to the park as a stray and will need taming all over again.','宠物会回到公园变成流浪动物，需要重新驯服。'),
+  [{label:_t('💔 Tak, oddaję','💔 Yes, give it up','💔 是的，送走'),desc:_t('Wróci do parku jako przybłęda','Goes back to the park as a stray','回到公园当流浪动物'),act},
+   {label:_t('❤️ Nie, zostaje ze mną','❤️ No, it stays with me','❤️ 不，留在我身边'),desc:'',act:()=>say(_t('Nie oddam cię nikomu, futrzaku!','I won\'t give you to anyone, furball!','我不会把你交给任何人的，小毛球！'))}])}
+function shtMenu(){const o=[];
+  if(S.hasCat)o.push({label:'🐱 Mruczek',desc:_t('Mruczek zostaje z babcią na zawsze ♥','Mruczek stays with Grandma forever ♥','米鲁切克永远陪着奶奶 ♥'),disabled:true,act:()=>{}});
+  (S.extra||[]).forEach((e,i)=>o.push({label:L3(`🐱 Oddaj: ${e.name}`,`🐱 Give up: ${e.name}`,`🐱 送走：${e.name}`),desc:_t('Wróci do parku jako dziki kotek','Goes back to the park as a stray kitten','回到公园当流浪小猫'),act:()=>shtConfirm(e.acc||e.name,()=>shtGiveCat(S.extra.indexOf(e)))}));
+  if(S.dog)o.push({label:_t('🐶 Oddaj: Kostka','🐶 Give up: Kostka','🐶 送走：科斯特卡'),desc:_t('Wróci do parku jako bezdomny piesek','Goes back to the park as a stray dog','回到公园当流浪狗'),act:()=>shtConfirm(_t('Kostkę','Kostka','科斯特卡'),shtGiveDog)});
+  o.push({label:_t('🪙 Wrzuć 5 zł do skarbonki dla zwierzaków','🪙 Put 5 zł in the animals\' collection box','🪙 往动物募捐箱投5兹罗提'),desc:_t('Radość babci +6','Grandma\'s joy +6','奶奶快乐 +6'),disabled:S.money<5,act:()=>{S.money-=5;up('ghappy',6);sfx('chaching');hearts(71,1.4,17.6,5);say(_t('Na karmę dla piesków i kotków ze schroniska!','For food for the shelter\'s dogs and cats!','给收容所的猫狗买粮食！'));hud();save()}});
+  const n=(S.extra||[]).length+(S.dog?1:0);
+  openChoice(_t('🐾 Schronisko „Łapka”','🐾 “Little Paw” Animal Shelter','🐾 “小爪子”动物收容所'),n?_t('Pani Ola: Możesz tu oddać zwierzaka. Wróci do parku jako przybłęda — jeśli zatęsknisz, oswoisz go od nowa.','Mrs Ola: You can give up a pet here. It\'ll go back to the park as a stray — if you miss it, you can tame it again.','奥拉太太：你可以把宠物送到这里。它会回到公园当流浪动物——想它了，可以重新驯服它。'):_t('Pani Ola: Nie masz jeszcze zwierzaka, którego można by tu oddać.','Mrs Ola: You don\'t have a pet that could be given up here yet.','奥拉太太：你还没有可以送到这里的宠物。'),o)}
+{const s0=PK.spots;PK.spots=()=>s0().concat([sp3(71,17.2,_t('🐾 Schronisko „Łapka” — oddaj zwierzaka','🐾 “Little Paw” Shelter — give up a pet','🐾 “小爪子”收容所 — 送走宠物'),shtMenu,1.6)])}
+// ponowne oswojenie zwierzaka ze schroniska
+function shtBack(name){const L=shtOut(),i=L.indexOf(name);if(i<0)return;L.splice(i,1);cntUp('shelterBack');
+  setTimeout(()=>toast(L3(`🏠➡️🏡 ${name} znów jest w domu! Oswojony od nowa.`,`🏠➡️🏡 ${name} is home again! Tamed all over.`,`🏠➡️🏡 ${name}又回家了！重新驯服成功。`),4.5),4600)}
+{const _ck=catchKitten;catchKitten=function(){const before=(S.extra||[]).map(e=>e.name);_ck.apply(this,arguments);(S.extra||[]).forEach(e=>{if(!before.includes(e.name))shtBack(e.name)})}}
+{const _ad=adoptDog;adoptDog=function(){const had=!!S.dog;_ad.apply(this,arguments);if(!had&&S.dog)shtBack('Kostka')}}
+[['shelterback','🏡',_t('Wróć do mnie!','Come back to me!','回到我身边！'),_t('Oswój od nowa zwierzaka, którego oddałaś do schroniska','Tame again a pet you gave to the shelter','重新驯服一只你送到收容所的宠物'),()=>achCnt('shelterBack')>=1,['pink','paws'],()=>achCnt('shelterGive')?.5:0]
+].forEach(([id,e,n,d,cond,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]='pets';ART_MAP[id]=art;if(prog)ACH_PROG[id]=()=>Math.min(.99,prog())});
+
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
 function rescueGrandma(){try{anim=null;mapOpen=false;paused=false;forcing=false;fade.dir=0;fade.a=0;fade.cb=null;for(const k in keys)keys[k]=false;pressed.clear();
