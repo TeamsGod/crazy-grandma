@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='186';
+window.CG_VERSION='187';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -9698,12 +9698,15 @@ function bl7Block(G,x,z,w,d,ry,col,num,o={}){const g=new THREE.Group();g.positio
   boxC(g,w+.4,.5,d+.4,'#e8e4dc',0,H+.2,-d/2);box(g,3,1.8,2.4,'#d8d0c4',w/4,H+.4,-d/2);
   plane(g,1.6,1.6,new THREE.MeshLambertMaterial({map:canvasTex(128,128,(cw0,ch0)=>{circ(64,64,60,'#ffffff');circ(64,64,52,'#3a6ad0');txt(num,64,70,64,'#ffffff')}),transparent:true}),-w/2+1.4,H-1.6,.06);
   for(let f=1;f<6;f++)for(let i=0;i<cols;i++){if(i%2===0||i===dc)continue;const bx=-w/2+cw*(i+.5);if(o.skip&&o.skip(f,bx))continue;
-    boxC(g,cw*.82,.16,1.2,'#d8d0c4',bx,f*3,.6);box(g,cw*.82,.9,.06,o.rail||'#7a8a9a',bx,f*3,1.17);[-1,1].forEach(k=>box(g,.06,.9,1.2,o.rail||'#7a8a9a',bx+k*cw*.41,f*3,.6));
+    boxC(g,cw*.82,.16,1.2,'#d8d0c4',bx,f*3,.6);box(g,cw*.82,.9,.06,o.rail||'#7a8a9a',bx,f*3,1.17);if(o.simple)continue;[-1,1].forEach(k=>box(g,.06,.9,1.2,o.rail||'#7a8a9a',bx+k*cw*.41,f*3,.6));
     if((i+f)%4===1)for(let k=0;k<3;k++)sph(g,.14,['#ff5a7a','#ffd84a','#ff8ab0'][k],bx-.5+k*.5,f*3+1.05,1.12,6)}
+  if(o.ent){const e=new THREE.Group();g.add(e);box(e,2.6,2.6,.12,'#5a6a7a',0,0,.04);[-.62,.62].forEach(k=>plane(e,1.15,2.4,mat('#bfe0f0',{emissive:'#203040'}),k,1.2,.12));box(e,.06,2.4,.04,'#5a6a7a',0,0,.12);
+    boxC(e,4.4,.22,2.4,'#e8e4dc',0,3,1.2);[-2,2].forEach(k=>cyl(e,.08,.08,3,'#c8c8d0',k,0,2.2,8));sign(e,o.ent,3.6,.5,'#2a3a5a','#ffffff',0,3.45,.06);box(e,.36,.52,.1,'#3a3a44',1.6,1.1,.08)}
   return g}
-const OSD=laneBase('osiedle',70);
+const BL7_ENT=n=>LANG==='pl'?`BLOK ${n} · KLATKA A`:LANG==='zh'?`${n}号楼 · A单元`:_x(`BLOCK ${n} · ENTRANCE A`);
+const OSD=laneBase('osiedle',110);
 {const g=OSD.g,flat=(w,d,m,x,z,y=.012)=>{const p=plane(g,w,d,m,x,y,z);p.rotation.x=-Math.PI/2;return p};
-  flat(50,4,patMat('pave','#d6cfc2','#c4bcae',25,2),25,0);flat(3,9,patMat('pave','#d6cfc2','#c4bcae',2,5),30,-5.5);flat(3,12,patMat('pave','#d6cfc2','#c4bcae',2,6),30,8);
+  flat(96,4,patMat('pave','#d6cfc2','#c4bcae',48,2),48,0);flat(3,9,patMat('pave','#d6cfc2','#c4bcae',2,5),62,-5.5);flat(3,9,patMat('pave','#d6cfc2','#c4bcae',2,5),86,-5.5);flat(3,12,patMat('pave','#d6cfc2','#c4bcae',2,6),62,8);flat(3,9,patMat('pave','#d6cfc2','#c4bcae',2,5),30,-5.5);flat(3,12,patMat('pave','#d6cfc2','#c4bcae',2,6),30,8);
   flat(16.4,9.4,patMat('dots','#d86a50','#c85a40',12,7),12,7.5,.016);flat(12.4,8.4,mat('#55585e'),42,7.5,.016);
   for(let x=37;x<48;x+=2.6){const m=flat(.12,3.4,mat('#f4f4f0'),x,9.4,.02)}
   /* blok 7 (Tymka) z klatką A i dużym balkonem m. 4,5 na 2. piętrze */
@@ -9716,7 +9719,11 @@ const OSD=laneBase('osiedle',70);
     const wl=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.6,.66,28,1,true),mat('#3a8ad0',{side:THREE.DoubleSide}));wl.position.set(1.7,.33,1.95);tb.add(wl);const wt=new THREE.Mesh(new THREE.CircleGeometry(1.58,28),mat('#5ad0f0'));wt.rotation.x=-Math.PI/2;wt.position.set(1.7,.58,1.95);tb.add(wt);
     const rg=new THREE.Mesh(new THREE.TorusGeometry(.25,.09,8,16),mat('#ff5a7a'));rg.rotation.x=Math.PI/2;rg.position.set(2.2,.62,1.4);tb.add(rg);
     sign(tb,'TYMEK 🌊',1.6,.36,'#ffffff','#3a6ad0',-2,.6,3.81)}
-  bl7Block(g,30,14,30,10,Math.PI,'#d8e8f4','9',{door:1,rail:'#d0443a'});bl7Block(g,53,0,26,10,-Math.PI/2,'#e8dcf0','5',{door:1,rail:'#5ccf7a'});
+  bl7Block(g,30,14,30,10,Math.PI,'#d8e8f4','9',{door:1,rail:'#d0443a',ent:BL7_ENT('9')});bl7Block(g,62,-10,24,10,0,'#e8dcf0','5',{door:1,rail:'#5ccf7a',ent:BL7_ENT('5')});
+  bl7Block(g,62,14,24,10,Math.PI,'#f8e0c8','11',{door:1,rail:'#ff9a3a',ent:BL7_ENT('11')});bl7Block(g,86,-10,20,10,0,'#d8f0e0','13',{door:1,rail:'#8a7aff',ent:BL7_ENT('13')});
+  /* brama na wschodzie: Aleja Osiedli */
+  [-4.4,4.4].forEach(k=>box(g,.7,5,.7,'#c8b8a0',96,0,k));boxC(g,.7,1,9.5,'#c8b8a0',96,5.4,0);sign(g,_t('Aleja Osiedli →','Estates Avenue →','小区大道 →'),3.2,.5,'#d0443a','#ffffff',95.6,5.4,0,-Math.PI/2);plane(g,9,5,mat('#3a3a40'),96.4,2.5,0,-Math.PI/2);
+  [58,72,86].forEach(x=>lampPost(OSD,x,-2.6));
   OSD.cols.push({x1:16.3,x2:43.7,z1:-20,z2:-10},{x1:27.6,x2:28.4,z1:-10,z2:-7.4},{x1:31.6,x2:32.4,z1:-10,z2:-7.4});
   /* brama do Nowego Miasta */
   [-4.4,4.4].forEach(k=>box(g,.7,5,.7,'#c8b8a0',.3,0,k));boxC(g,.7,1,9.5,'#c8b8a0',.3,5.4,0);sign(g,_t('← Nowe Miasto','← New Town','← 新城'),3,.5,'#2a3a5a','#ffffff',.7,5.4,0,Math.PI/2);plane(g,9,5,mat('#3a3a40'),-.1,2.5,0,Math.PI/2);
@@ -9740,14 +9747,14 @@ const OSD=laneBase('osiedle',70);
   [[21,-2.3],[34,2.3]].forEach(([x,z])=>{cyl(g,.25,.22,.8,'#4a7a4a',x,0,z,10);OSD.circs.push({x,z,r:.3})});
   [8,22,36,46].forEach(x=>lampPost(OSD,x,-2.6));
   const tree=(x,z,s=1)=>{cyl(g,.18*s,.24*s,2.4*s,'#7a5230',x,0,z,7);sph(g,1.25*s,'#4f8f45',x,2.9*s,z,9);sph(g,.9*s,'#5fa052',x+.5*s,2.4*s,z+.3*s,8);OSD.circs.push({x,z,r:.35})};
-  [[6,-6],[13,-7],[46,-6],[24,11],[36,12.4],[46.5,12.4],[2.5,8],[2.5,-8]].forEach(([x,z])=>tree(x,z,.95));
+  [[6,-6],[13,-7],[46,-6],[24,11],[36,12.4],[46.5,12.4],[2.5,8],[2.5,-8],[76,-6],[80,9],[88,12],[92,6],[84,4]].forEach(([x,z])=>tree(x,z,.95));
   [[38.5,6,'#d0443a'],[43.7,6,'#3a6ad0'],[46.3,9.2,'#f4f4f0']].forEach(([x,z,cc])=>{const car=new THREE.Group();car.position.set(x,0,z);car.rotation.y=Math.PI/2;g.add(car);box(car,3.6,.8,1.6,cc,0,.3,0);box(car,2,.6,1.5,cc,-.2,1.1,0);plane(car,1.9,.5,mat('#bfe4ff',{emissive:'#203040'}),-.2,1.42,.76);
     [[-1.2,.8],[1.2,.8],[-1.2,-.8],[1.2,-.8]].forEach(([a,b])=>{const wh=cyl(car,.32,.32,.2,'#1a1a1a',a,0,b,10);wh.rotation.x=Math.PI/2;wh.position.y=.32});OSD.cols.push({x1:x-.9,x2:x+.9,z1:z-1.9,z2:z+1.9})});
   /* sąsiadka na ławce i dzieci na placu zabaw */
   OSD.wanda=makePerson({noTalk:1,s:.92,shirt:'#8a5aa0',skirt:'#5a3a6a',pants:'#5a3a6a',skin:'#f0caa8',hair:'#e0e0e8',hairType:'perm',old:1,glasses:1});OSD.wanda.g.position.set(24,0,-1.6);bl7Face(OSD.wanda,0,1);g.add(OSD.wanda.g);
   OSD.kid1=makePerson({noTalk:1,s:.55,shirt:'#ff8ab0',pants:'#3a5a9a',skin:'#f1c7a6',hair:'#3a2a1a',hairType:'pony'});OSD.kid1.g.position.set(7.4,0,6.9);bl7Face(OSD.kid1,-.3,-1);g.add(OSD.kid1.g);
   OSD.kid2=makePerson({noTalk:1,s:.6,shirt:'#ffd84a',pants:'#2a2a2a',skin:'#c8946a',hair:'#1a1a1a',hairType:'short'});OSD.kid2.g.position.set(18.6,0,5.5);bl7Face(OSD.kid2,-1,0);OSD.seeP.add(OSD.kid2.g);OSD.kid2.g.position.set(1.4,.1,0)}
-OSD.bounds={x1:.8,x2:48.5,z1:-9.4,z2:13.2};
+OSD.bounds={x1:.8,x2:95,z1:-9.4,z2:13.2};
 OSD.spawn={downtown:[3,0,-Math.PI/2],blk0:[30,-8.1,Math.PI],def:[3,0,-Math.PI/2]};
 OSD.tick=dt=>{const a=anim;
   if(!(a&&a.type==='oswing'))OSD.swing.forEach((s,i)=>{s.rotation.x=Math.sin(T*1.3+i*2)*.06});
@@ -9772,13 +9779,13 @@ const BL7_WANDA=[_t('Pani Wanda: „Ten Tymek z 4,5 to złote dziecko. Wczoraj p
   _t('Pani Wanda: „Winda znowu jeździ jak szalona. Pan Stefan z jedynki ją naprawił śrubokrętem i modlitwą.”','Mrs Wanda: „The lift runs like mad again. Mr Stefan from flat 1 fixed it with a screwdriver and a prayer.”','万达太太：“电梯又跑得飞快了。1号的斯特凡先生用一把螺丝刀和一段祷告修好了它。”'),
   _t('Pani Wanda: „Na naszym osiedlu każdy blok ma inny kolor. Dlatego Tęczowe!”','Mrs Wanda: „On our estate every block is a different colour. That\'s why it\'s called Rainbow!”','万达太太：“我们小区每栋楼颜色都不一样。所以叫彩虹小区！”')];
 function bl7Intercom(){sfx('doorbell');const n=bl7Night();toast(n?_t('🔔 Domofon m. 4,5: „Mamo, jest późno… Tymek już śpi. Przyjdź jutro!”','🔔 Intercom flat 4,5: „Mum, it\'s late… Tymek is already asleep. Come tomorrow!”','🔔 4,5号对讲机：“妈，太晚了……蒂梅克已经睡了。明天再来吧！”'):_t('🔔 Domofon m. 4,5: „Babcia?! Wjeżdżaj windą na drugie piętro!” *bzzz*','🔔 Intercom flat 4,5: „Grandma?! Take the lift to the second floor!” *bzzz*','🔔 4,5号对讲机：“奶奶？！坐电梯上三楼！”*嗞——*'),4.5)}
-OSD.spots=()=>{const sn=season()===3;return[sp3(1.4,0,_t('← Wróć do Nowego Miasta','← Back to New Town','← 回到新城'),()=>go('downtown','osiedle'),2),
+OSD.spots=()=>{const sn=season()===3;return bkSpots('osiedle').concat([sp3(94.6,0,_t('🏘️ Aleja Osiedli — 10 osiedli','🏘️ Estates Avenue — 10 estates','🏘️ 小区大道 — 10个小区'),()=>go('osz_ul','osiedle'),1.6),sp3(1.4,0,_t('← Wróć do Nowego Miasta','← Back to New Town','← 回到新城'),()=>go('downtown','osiedle'),2),
   sp3(30,-8.7,_t('🚪 Wejdź do bloku 7 (klatka A)','🚪 Enter block 7 (entrance A)','🚪 进入7号楼（A单元）'),()=>go('blk0','osiedle'),1.3),sp3(31.6,-9,_t('🔔 Domofon — zadzwoń do m. 4,5','🔔 Intercom — ring flat 4,5','🔔 对讲机 — 呼叫4,5号'),bl7Intercom,.9),
   sp3(11.5,4.9,sn?_t('Trampolina (zimą ślisko!)','Trampoline (slippery in winter!)','蹦床（冬天很滑！）'):_t('🤸 Poskacz na trampolinie','🤸 Jump on the trampoline','🤸 跳蹦床'),()=>sn?say(_t('Zimą trampolina jest ośnieżona. Nie ryzykuję!','The trampoline is snowy in winter. I won\'t risk it!','冬天蹦床上全是雪。我可不冒这个险！')):trampoline(),1.4),
   sp3(6.5,8.7,_t('Pohuśtaj się na huśtawce','Have a go on the swing','荡秋千'),bl7Swing,1.3),sp3(14,9.2,_t('Zjedź ze zjeżdżalni','Go down the slide','玩滑梯'),bl7Slide,1.2),sp3(17,7,_t('Pobujaj się na ważce z Kubą','Ride the seesaw with Kuba','和库巴玩跷跷板'),bl7See,1.2),
   sp3(8.6,5.2,_t('Ulep babkę z piasku','Make a sand pie','做个沙子蛋糕'),bl7Sand,1.1),sp3(24.3,4.6,_t('Wytrzep dywan na trzepaku','Beat a rug on the frame','在架子上拍地毯'),bl7Trzep,1.3),
   sp3(24,-.6,_t('Pogawędka: pani Wanda z bloku 9','Chat: Mrs Wanda from block 9','聊天：9号楼的万达太太'),()=>{toast(BL7_WANDA[(S.day+(S.time/90|0))%BL7_WANDA.length],5)},1.4),
-  sp3(18,-1.6,_t('Usiądź na ławce','Sit on the bench','坐在长椅上'),()=>activity('bench',5,{title:_t('Ławka na osiedlu','Bench on the estate','小区长椅'),joy:5,mins:20,look:[12,1,8],after:_t('Dzieci piszczą na placu zabaw, gołębie gruchają… prawdziwe osiedle!','Kids squealing on the playground, pigeons cooing… a real housing estate!','孩子们在游乐场尖叫，鸽子咕咕叫……真正的小区生活！')}),1.3)]};
+  sp3(18,-1.6,_t('Usiądź na ławce','Sit on the bench','坐在长椅上'),()=>activity('bench',5,{title:_t('Ławka na osiedlu','Bench on the estate','小区长椅'),joy:5,mins:20,look:[12,1,8],after:_t('Dzieci piszczą na placu zabaw, gołębie gruchają… prawdziwe osiedle!','Kids squealing on the playground, pigeons cooing… a real housing estate!','孩子们在游乐场尖叫，鸽子咕咕叫……真正的小区生活！')}),1.3)])};
 /* brama w Nowym Mieście (wschodni koniec ul. Słonecznej) */
 {const g=NM.g;[-4.4,4.4].forEach(k=>box(g,.7,5,.7,'#c8b8a0',192.9,0,k));boxC(g,.7,1,9.5,'#c8b8a0',192.9,5.4,0);sign(g,_t('Osiedle Tęczowe →','Rainbow Estate →','彩虹小区 →'),3.4,.5,'#d0443a','#ffffff',192.5,5.4,0,-Math.PI/2);plane(g,9,5,mat('#3a3a40'),193.3,2.5,0,-Math.PI/2);
   NM_DOORS.push({id:'osiedle',x:191.8,z:0,label:_t('🏢 Osiedle Tęczowe — blok Tymka, plac zabaw','🏢 Rainbow Estate — Tymek\'s block, playground','🏢 彩虹小区 — 蒂梅克的楼、游乐场'),act:()=>go('osiedle','downtown')});NM.spawn.osiedle=[190.2,0,Math.PI/2]}
@@ -9826,7 +9833,7 @@ function bl7Stairs(f,d){const n=f+d;if(d>0){cntUp('blkUp')}go('blk'+n,'blk'+f,()
 const BL7F={cur:'1',shown:null};
 function bl7Visit(num,f,door){if(num==='4,5')return go('gson','blk2');
   if(bl7Night())return say(_t('Jest późno, sąsiedzi już śpią. Nie będę dzwonić!','It\'s late, the neighbours are asleep. I won\'t ring!','太晚了，邻居们都睡了。我就不按门铃了！'),2.8);
-  sfx('doorbell');BL7F.cur=num;BL7F.f=f;BL7F.door=door;S.blkV=S.blkV||{};S.blkV[num]=1;const r=BL7_RES[num];
+  sfx('doorbell');BL7F.gen=null;BL7F.cur=num;BL7F.f=f;BL7F.door=door;S.blkV=S.blkV||{};S.blkV[num]=1;const r=BL7_RES[num];
   go('blkflat','blk'+f,()=>{toast((LANG==='pl'?`🚪 Mieszkanie ${num}: ${r.n} — „Dzień dobry! Proszę, proszę!”`:LANG==='zh'?`🚪 ${num}号：${r.n} — “你好！请进，请进！”`:_x(`🚪 Flat ${num}: ${r.n} — „Hello! Come in, come in!”`)),4)})}
 for(let f=0;f<6;f++){const id='blk'+f,L=mkLevel(id,true),g=L.g;SC[id]={indoor:1,name:(LANG==='pl'?'Blok 7 · klatka A · ':LANG==='zh'?'7号楼 · A单元 · ':_x('Block 7 · entrance A · '))+BL7_ORD[f]};
   room(L,10,8,3,['dots','#f6f2e6','#ece6d6'],['checker','#c8c0b0','#b4ac9c']);
@@ -9891,20 +9898,22 @@ bfT('train',g=>{box(g,2.2,.75,1.4,'#5a8a3a',2.6,0,-2.4);const tk=new THREE.Mesh(
 bfT('yoga',g=>{[[1.8,'#5ccf7a'],[2.8,'#ff8ab0'],[3.8,'#4ab8f0']].forEach(([x,cc])=>{const m=plane(g,.6,1.7,mat(cc),x,.012,-1.8);m.rotation.x=-Math.PI/2});sph(g,.35,'#8a7aff',3.9,.35,.6,12);cone(g,.15,.1,'#ffd84a',1.2,0,-3.1,8)});
 BFL.res={};Object.keys(BL7_RES).forEach(k=>{const r=BL7_RES[k],o=makePerson(Object.assign({noTalk:1,s:.95},r.p));o.g.position.set(1,0,0);bl7Face(o,0,1);o.g.visible=false;BFL.g.add(o.g);BFL.res[k]=o});
 BFL.spawn={def:[0,2.6,0]};for(let f=0;f<6;f++)BFL.spawn['blk'+f]=[0,2.6,0];
-BFL.tick=dt=>{const k=BL7F.cur,r=BL7_RES[k];if(BL7F.shown!==k){BL7F.shown=k;BFL.wallM.color.set(r.wall);Object.keys(BFL.th).forEach(t=>BFL.th[t].visible=t===r.th);Object.keys(BFL.res).forEach(q=>BFL.res[q].g.visible=q===k)}
+const bl7R=()=>BL7F.gen||BL7_RES[BL7F.cur];
+BFL.tick=dt=>{const k=BL7F.gen?BL7F.gen.key:BL7F.cur,r=bl7R();if(BL7F.shown!==k){BL7F.shown=k;BFL.wallM.color.set(r.wall);Object.keys(BFL.th).forEach(t=>BFL.th[t].visible=t===r.th);Object.keys(BFL.res).forEach(q=>BFL.res[q].g.visible=!BL7F.gen&&q===BL7F.cur);(BFL.pool||[]).forEach((o,i)=>o.g.visible=!!BL7F.gen&&i===r.pi)}
   const a=anim,act=a&&a.type==='bvisit';
   if(r.th==='bird')BFL.bird.position.y=1.62+(act?Math.abs(Math.sin(T*9))*.08:0);
   if(r.th==='aqua')BFL.fish.forEach((f0,i)=>f0.position.set(2.8+Math.sin(T*(.5+i*.15)+i)*.6,.95+i*.1,-3.1+Math.cos(T*.7+i)*.12));
   if(r.th==='train'){const an=T*(act?2.2:.4);BFL.loco.position.set(2.6+Math.cos(an)*.88,.8,-2.4+Math.sin(an)*.55);BFL.loco.rotation.y=-an-Math.PI/2}
   if(r.th==='cat'&&BFL.mg)BFL.mg.rotation.y=Math.sin(T*.6)*.4;
   if(r.th==='toys'&&BFL.twins)BFL.twins.forEach((k0,i)=>{const t=T*(act?2.5:.8)+i*Math.PI;k0.g.position.set(1.6+Math.cos(t)*.9,act?Math.abs(Math.sin(T*8+i))*.1:0,.6+Math.sin(t)*.6);k0.g.rotation.y=-t})};
-BFL.spots=()=>{const k=BL7F.cur,r=BL7_RES[k];return[sp3(0,3.1,_t('🚪 Wróć na klatkę','🚪 Back to the staircase','🚪 回到楼梯间'),()=>go('blk'+(BL7F.f||0),BL7F.door||'fA'),1.3),
+BFL.spots=()=>{const r=bl7R();return[sp3(0,3.1,_t('🚪 Wróć na klatkę','🚪 Back to the staircase','🚪 回到楼梯间'),()=>go((BL7F.gen?'bkx':'blk')+(BL7F.f||0),BL7F.door||'fA'),1.3),
   sp3(1,.9,(LANG==='pl'?`Pogawędka: ${r.n}`:LANG==='zh'?`聊天：${r.n}`:_x(`Chat: ${r.n}`)),()=>toast(r.l[(S.day+(S.time/60|0))%r.l.length],5),1.3),
   sp3(2.8,-1.6,r.a[0],()=>activity('bvisit',5,{title:r.a[0].replace(/^\S+\s/,''),joy:9,catJoy:3,mins:20,look:[2.8,1,-3],done:()=>{if(r.full)up('gfull',r.full);if(r.th==='bird')sfx('bird');if(r.th==='cat')sfx('purr')},after:r.a[1]}),1.3)]};
 /* ---------- balkon Tymka z basenem (2. piętro) ---------- */
 SC.tbalk={indoor:0,name:_t('Balkon Tymka — 2. piętro, m. 4,5','Tymek\'s balcony — 2nd floor, flat 4,5','蒂梅克的阳台 — 三层，4,5号')};
 const TBK=mkLevel('tbalk',false);outdoorLights(TBK,0);
-{const g=TBK.g,v=OSD.g.clone(true);v.position.set(-37.5,-6.15,8.1);const rm=[];v.traverse(o=>{if(o.isLight||o.name==='tymBalc')rm.push(o)});rm.forEach(o=>o.parent&&o.parent.remove(o));g.add(v);
+TBK.mkView=()=>{const v=OSD.g.clone(true);v.position.set(-37.5,-6.15,8.1);const rm=[];v.traverse(o=>{if(o.isLight||o.name==='tymBalc')rm.push(o)});rm.forEach(o=>o.parent&&o.parent.remove(o));TBK.g.add(v)};
+{const g=TBK.g;
   box(g,8,.25,3.8,'#d8d0c4',0,-.25,0);const gl=mat('#bfe8ff',{transparent:true,opacity:.35});box(g,8,1.05,.06,gl,0,0,1.87);[-1,1].forEach(k=>box(g,.06,1.05,3.8,gl,k*3.97,0,0));
   boxC(g,8.04,.07,.1,'#ffd84a',0,1.08,1.87);[-1,1].forEach(k=>boxC(g,.1,.07,3.8,'#ffd84a',k*3.97,1.08,0));[-1,1].forEach(k=>box(g,.12,2.6,3.8,'#e8e0d0',k*4.1,0,0));
   door(TBK,-2.6,-1.88,0,_t('Mieszkanie Tymka','Tymek\'s flat','蒂梅克的家'),'#bfe3f5');plane(g,1.4,1.2,mat('#bfe0f0',{emissive:'#203040'}),-.8,1.5,-1.86);
@@ -9926,6 +9935,170 @@ TBK.spots=()=>{const w=season()===3;return[sp3(-2.6,-1.4,_t('🚪 Wróć do mies
 ].forEach(([id,e,n,d,cond,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]='city';ART_MAP[id]=art;if(prog)ACH_PROG[id]=()=>Math.min(.99,prog())});
 {const mf=moodFor;moodFor=function(){const m=mf();if(m==='dream'||m==='ride'||typeof MOODS==='undefined')return m;if(view==='osiedle'||view==='tbalk'||/^blk/.test(view))return dark()>.3?'night':'city';return m}}
 setTimeout(()=>{try{Object.assign(ANIM_SND,{oswing:{ev:[[.3,'whoosh'],[2.9,'whoosh'],[5.6,'whoosh']]},oslide:{ev:[[.2,'step'],[.8,'step'],[1.3,'step']]},osee:{ev:[[.6,'squeak'],[1.9,'squeak'],[3.2,'squeak']]},otrzep:{ev:[[.4,'crack'],[1.4,'crack'],[2.4,'crack'],[3.4,'crack']]},osand:{ev:[[.5,'pop'],[3,'pop']]}})}catch(e){}},0);
+/* ================= v187: STREFA MIESZKALNA — Aleja Osiedli, 10 osiedli po 5 bloków, wspólne klatki (bkx0…bkx5) i losowi mieszkańcy ================= */
+/* kontekst bieżącego bloku: BKC = {lv, num, en (nazwa osiedla), key, col} */
+const BKC={lv:'osiedle',num:'5',en:'',key:'',col:'#e8dcf0'};const BK_ALL={};
+const bkHash=s=>{let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%2147483000;return h+1};
+/* rejestracja bloku na osiedlu: wejście na lokalnym (0,0), fasada patrzy w lokalne +z */
+function bkReg(L,lv,num,en,x,z,ry,col){const[sx,sz]=nmToW(x,z,ry,0,1.3),[px,pz]=nmToW(x,z,ry,0,1.9);const b={lv,num,en,col,key:lv+'#'+num,x:sx,z:sz};(BK_ALL[lv]=BK_ALL[lv]||[]).push(b);
+  L.spawn['bk'+num]=[px,pz,ry+Math.PI];[-2,2].forEach(k=>{const[cx,cz]=nmToW(x,z,ry,k,2.2);L.circs.push({x:cx,z:cz,r:.2})});return b}
+function bkSpots(lv){return(BK_ALL[lv]||[]).map(b=>sp3(b.x,b.z,(LANG==='pl'?`🚪 Wejdź do bloku ${b.num} (klatka A)`:LANG==='zh'?`🚪 进入${b.num}号楼（A单元）`:_x(`🚪 Enter block ${b.num} (entrance A)`)),()=>(Object.assign(BKC,b),go('bkx0',lv)),1.3))}
+const BK_ORDF=n=>LANG==='pl'?`m. ${n}`:LANG==='zh'?`${n}号`:_x(`flat ${n}`);
+const bkFl=f=>[String(f*2+1),String(f*2+2)];
+/* losowi mieszkańcy: imię, wygląd, wystrój, rozmowa i czynność zależą od osiedla, bloku i numeru */
+const BK_FN=['Anna','Barbara','Krystyna','Ewa','Magda','Teresa','Jadwiga','Agnieszka','Danuta','Grażyna','Marta','Kasia','Ola','Bożena'],BK_MN=['Jan','Andrzej','Tadeusz','Piotr','Krzysztof','Ryszard','Wojtek','Mirek','Leszek','Bogdan','Tomek','Paweł','Józef','Darek'];
+const BK_SN=[['Kowalski','Kowalska'],['Nowak','Nowak'],['Wiśniewski','Wiśniewska'],['Wójcik','Wójcik'],['Kamiński','Kamińska'],['Lewandowski','Lewandowska'],['Zieliński','Zielińska'],['Szymański','Szymańska'],['Woźniak','Woźniak'],['Dąbrowski','Dąbrowska'],['Kozłowski','Kozłowska'],['Jankowski','Jankowska'],['Mazur','Mazur'],['Krawczyk','Krawczyk']];
+const BK_TH=['tools','bird','piano','toys','bake','aqua','plants','desk','cat','train','yoga'];
+const BK_TA={tools:[_t('🔧 Pomóż przy majsterkowaniu','🔧 Help with some DIY','🔧 帮忙做手工活'),_t('Półka powieszona! Prawie prosto.','Shelf hung! Almost straight.','架子挂好了！差不多是直的。')],
+ bird:[_t('🐤 Posłuchaj śpiewu papużki','🐤 Listen to the budgie sing','🐤 听鹦鹉唱歌'),_t('Papużka powiedziała „babcia”! Albo „bałagan”.','The budgie said „granny”! Or maybe „gravy”.','鹦鹉说了“奶奶”！也可能是“乱糟糟”。')],
+ piano:[_t('🎹 Zagraj na pianinie','🎹 Play the piano','🎹 弹钢琴'),_t('Pół osiedla słuchało mojego koncertu z balkonów!','Half the estate listened to my concert from their balconies!','半个小区都在阳台上听我的音乐会！')],
+ toys:[_t('🧸 Pobaw się z dziećmi','🧸 Play with the children','🧸 和孩子们玩'),_t('Dzieciaki mówią, że jestem najfajniejszą babcią w bloku!','The kids say I\'m the coolest granny in the block!','孩子们说我是整栋楼最酷的奶奶！')],
+ bake:[_t('🥧 Spróbuj domowego ciasta','🥧 Taste the homemade cake','🥧 尝尝自制蛋糕'),_t('Pyszne! Muszę wziąć przepis… i jeszcze kawałek.','Delicious! I must get the recipe… and another slice.','好吃！我得要个食谱……再来一块。')],
+ aqua:[_t('🐟 Popatrz na rybki','🐟 Watch the fish','🐟 看鱼'),_t('Rybki pływają tak spokojnie, że prawie zasnęłam.','The fish swim so calmly I almost fell asleep.','鱼游得那么悠闲，我差点睡着了。')],
+ plants:[_t('🪴 Podlej kwiatki','🪴 Water the plants','🪴 浇花'),_t('Kwiatki podlane. Fikus mrugnął do mnie, przysięgam!','Plants watered. The ficus winked at me, I swear!','花浇好了。我发誓那棵榕树朝我眨眼了！')],
+ desk:[_t('🎮 Zagraj w grę komputerową','🎮 Play a computer game','🎮 玩电脑游戏'),_t('Babcia wygrywa! Znowu!','Grandma wins! Again!','奶奶赢了！又赢了！')],
+ cat:[_t('🐈 Pogłaszcz kota','🐈 Stroke the cat','🐈 摸摸猫'),_t('Mruczy jak mój Mruczek. Ale Mruczek i tak jest najpiękniejszy.','It purrs like my Mruczek. But Mruczek is still the most beautiful.','它像我的米鲁切克一样打呼噜。但米鲁切克还是最漂亮的。')],
+ train:[_t('🚂 Puść kolejkę','🚂 Run the model railway','🚂 开小火车'),_t('Tuu-tuu! Pociąg do Bridgestone odjeżdża!','Toot-toot! The train to Bridgestone is departing!','嘟嘟！开往布里奇斯通的火车出发了！')],
+ yoga:[_t('🧘 Poćwicz jogę','🧘 Do some yoga','🧘 做瑜伽'),_t('Pozycja drzewa! Chwiałam się jak brzoza na wietrze.','Tree pose! I wobbled like a birch in the wind.','树式！我晃得像风中的白桦树。')]};
+const BK_LINES=[e=>LANG==='pl'?`„Mieszkam na ${e} od 30 lat. Najlepsze osiedle w Bridgestone!”`:LANG==='zh'?`“我在${e}住了30年。布里奇斯通最好的小区！”`:_x(`„I\'ve lived on ${e} for 30 years. The best estate in Bridgestone!”`),
+ ()=>_t('„Winda znowu stanęła między piętrami. Dobrze, że mam kondycję!”','„The lift got stuck between floors again. Good thing I\'m fit!”','“电梯又卡在两层之间了。幸好我身体好！”'),
+ ()=>_t('„Słyszała pani, że Tymek z Tęczowego ma basen na balkonie?”','„Did you hear Tymek from Rainbow Estate has a pool on his balcony?”','“你听说彩虹小区的蒂梅克在阳台上有个泳池吗？”'),
+ ()=>_t('„Sąsiad z góry gra na perkusji o szóstej rano…”','„The neighbour upstairs plays the drums at six in the morning…”','“楼上邻居早上六点就打鼓……”'),
+ ()=>_t('„Zapraszam na herbatkę! Mam ciasteczka z cukierni „Słodka Ania”.”','„Come in for some tea! I have biscuits from the „Sweet Ania” patisserie.”','“来喝杯茶吧！我有“甜甜安妮”甜品店的饼干。”'),
+ ()=>_t('„Pani Alice? Ta z kotem? Całe osiedle o pani mówi!”','„Mrs Alice? The one with the cat? The whole estate talks about you!”','“爱丽丝太太？养猫的那位？整个小区都在谈论你！”'),
+ ()=>_t('„Najlepszy na osiedlu jest plac zabaw. I trzepak, oczywiście!”','„The best thing on the estate is the playground. And the carpet-beating frame, of course!”','“小区里最好的是游乐场。当然还有拍地毯架！”'),
+ ()=>_t('„Wnuczek ciągle przesiaduje w Arkadzie. Mówi, że to „chillowanie”.”','„My grandson is always hanging out at the Arkada. He calls it „chilling”.”','“我孙子总泡在拱廊购物中心。他说那叫“放松”。”'),
+ ()=>_t('„W piwnicy trzymam 40 słoików ogórków. Chce pani jeden?”','„I keep 40 jars of pickles in the cellar. Would you like one?”','“我地下室里有40罐腌黄瓜。你要一罐吗？”'),
+ ()=>_t('„Na zebraniu wspólnoty znowu kłócili się o kolor ławek.”','„At the residents\' meeting they argued about the colour of the benches again.”','“住户大会上大家又为长椅的颜色吵起来了。”')];
+const BK_RC={};
+function bkRes(b,num){const key=b.key+'#'+num;if(BK_RC[key])return BK_RC[key];const r0=srand(bkHash(key)),pk=a=>a[r0()*a.length|0],fem=r0()<.55,fn=pk(fem?BK_FN:BK_MN),sn=pk(BK_SN)[fem?1:0],th=pk(BK_TH);
+  const n=LANG==='pl'?`${fem?'Pani':'Pan'} ${fn} ${sn}`:LANG==='zh'?`${fn} ${sn}${fem?'太太':'先生'}`:_x(`${fem?'Mrs':'Mr'} ${fn} ${sn}`);
+  const i1=r0()*BK_LINES.length|0,i2=(i1+1+(r0()*(BK_LINES.length-1)|0))%BK_LINES.length,nm=n.split(' ').slice(LANG==='zh'?0:1,LANG==='zh'?1:2).join(' ');
+  const l=[i1,i2].map(i=>(LANG==='zh'?n+'：':nm+': ')+BK_LINES[i](b.en));
+  return BK_RC[key]={key,n,th,wall:pk(['#fbe6ee','#e8e0f4','#fff2c8','#ffe8d0','#d8eef4','#e0f4d8','#dfe4f0','#f0e8f8','#f0ead8','#fff0e0','#d8e0c8']),pi:fem?(r0()*6|0):6+(r0()*6|0),l,a:BK_TA[th],full:th==='bake'?10:0}}
+/* pula osób do mieszkań (0–5 kobiety, 6–11 mężczyźni) */
+BFL.pool=[{shirt:'#ff9ab0',skirt:'#a8364f',hair:'#c8c8d0',hairType:'perm',old:1},{shirt:'#8ac0f0',skirt:'#3a5a8a',hair:'#6a4a2a',hairType:'long'},{shirt:'#f4e04a',pants:'#3a3a44',hair:'#1a1a1a',hairType:'pony'},{shirt:'#c8b0f0',skirt:'#6a5a8a',hair:'#e8e8ee',hairType:'perm',old:1,glasses:1},{shirt:'#5ccf7a',pants:'#2a5a3a',hair:'#c86a3a',hairType:'long'},{shirt:'#ffffff',skirt:'#d0443a',hair:'#e8c060',hairType:'pony',glasses:1},
+ {shirt:'#3a5a8a',pants:'#3a3a44',hair:'#8a8a90',hairType:'short',mustache:'#8a8a90',old:1},{shirt:'#d0443a',pants:'#2a2a3a',hair:'#3a2a1a',hairType:'short'},{shirt:'#5a7a3a',pants:'#4a4a3a',hair:'#7a6a5a',hairType:'cap',cap:'#2a5a3a',beard:'#7a6a5a'},{shirt:'#f4f4f0',pants:'#2a2a2a',hair:'#bababa',hairType:'short',glasses:1,old:1},{shirt:'#ff9a3a',pants:'#3a5a8a',hair:'#1a1a1a',hairType:'short',extra:'headphones'},{shirt:'#8a5aa0',pants:'#2a2a3a',hair:'#c8a060',hairType:'hat',beard:'#c8a060'}]
+ .map((q,i)=>{const o=makePerson(Object.assign({noTalk:1,s:.95,skin:['#f1c7a6','#f0caa8','#e6b892','#c8946a'][i%4]},q));o.g.position.set(1,0,0);bl7Face(o,0,1);o.g.visible=false;BFL.g.add(o.g);return o});
+function bkVisit(num,f,door){if(bl7Night())return say(_t('Jest późno, sąsiedzi już śpią. Nie będę dzwonić!','It\'s late, the neighbours are asleep. I won\'t ring!','太晚了，邻居们都睡了。我就不按门铃了！'),2.8);
+  const r=bkRes(BKC,num);sfx('doorbell');BL7F.gen=r;BL7F.f=f;BL7F.door=door;S.oszV=S.oszV||{};S.oszV[r.key]=1;
+  go('blkflat','bkx'+f,()=>{toast((LANG==='pl'?`🚪 Blok ${BKC.num}, mieszkanie ${num}: ${r.n} — „Dzień dobry! Proszę, proszę!”`:LANG==='zh'?`🚪 ${BKC.num}号楼${num}号：${r.n} — “你好！请进，请进！”`:_x(`🚪 Block ${BKC.num}, flat ${num}: ${r.n} — „Hello! Come in, come in!”`)),4)})}
+for(let f=0;f<6;f++)BFL.spawn['bkx'+f]=[0,2.6,0];
+{const n0=SC.blkflat.name;Object.defineProperty(SC.blkflat,'name',{get:()=>BL7F.gen?(LANG==='pl'?`Blok ${BKC.num} · ${BKC.en} — u sąsiadów`:LANG==='zh'?`${BKC.num}号楼 · ${BKC.en} — 邻居家`:_x(`Block ${BKC.num} · ${BKC.en} — at the neighbours\'`)):n0,enumerable:true})}
+/* ---------- wspólne klatki schodowe bkx0…bkx5 ---------- */
+const BK_LAM=new THREE.MeshLambertMaterial({map:canvasTex(256,64,(w,h)=>{R(0,0,w,h,'#ffffff');R(0,0,w,5,'#555555');for(let i=0;i<30;i++)R((i*53)%w,8+(i*29)%50,2,2,'rgba(255,255,255,.3)')}),color:'#7aa88a'});
+const bkName=f=>(LANG==='pl'?`Blok ${BKC.num} · ${BKC.en} · `:LANG==='zh'?`${BKC.num}号楼 · ${BKC.en} · `:_x(`Block ${BKC.num} · ${BKC.en} · `))+BL7_ORD[f];
+function bkLift(f){openChoice((LANG==='pl'?`🛗 Winda — blok ${BKC.num}`:LANG==='zh'?`🛗 电梯 — ${BKC.num}号楼`:_x(`🛗 Lift — block ${BKC.num}`)),BKC.en,
+  [5,4,3,2,1,0].map(n=>({label:(n===f?'📍 ':'🛗 ')+BL7_ORD[n],desc:n===f?_t('jesteś tutaj','you are here','你在这里'):bkFl(n).map(BK_ORDF).join(' · '),disabled:n===f,act:()=>{sfx('bell');cntUp('blkLift');go('bkx'+n,'lift',()=>{toast('🛗 '+BL7_ORD[n],2.2);sfx('bell')})}})))}
+function bkStairs(f,d){const n=f+d;if(d>0)cntUp('blkUp');go('bkx'+n,'bkx'+f,()=>toast((d>0?'⬆️ ':'⬇️ ')+BL7_ORD[n],2))}
+const BK_EST=[];
+for(let f=0;f<6;f++){const id='bkx'+f,L=mkLevel(id,true),g=L.g;SC[id]={indoor:1};Object.defineProperty(SC[id],'name',{get:()=>bkName(f),enumerable:true});
+  room(L,10,8,3,['dots','#f6f2e6','#ece6d6'],['checker','#c8c0b0','#b4ac9c']);
+  [[10,0,-3.988,0],[10,0,3.988,Math.PI],[8,-4.988,0,Math.PI/2],[8,4.988,0,-Math.PI/2]].forEach(([w,x,z,ry])=>plane(g,w,1.35,BK_LAM,x,.675,z,ry));
+  if(f<5)for(let i=0;i<15;i++)box(g,1.1,.2*(i+1),.33,i%2?'#bdb4a4':'#c8c0b0',-4.4,0,1.25-i*.33);
+  else{box(g,1.1,.2,5,'#c8c0b0',-4.4,0,-1.1);sign(g,_t('DACH — ZAMKNIĘTE','ROOF — LOCKED','屋顶 — 已锁'),1,.3,'#d0443a','#ffffff',-4.97,1.7,-1.6,Math.PI/2)}
+  if(f>0){const t=canvasTex(64,256,(w,h)=>{for(let i=0;i<16;i++){const k=i/16;R(0,i*16,w,16,`rgb(${200-k*150|0},${192-k*145|0},${176-k*135|0})`);R(0,i*16,w,2,'rgba(0,0,0,.3)')}});const p=plane(g,1.05,5,new THREE.MeshBasicMaterial({map:t}),-3.25,.008,-1.1);p.rotation.x=-Math.PI/2;p.rotation.z=Math.PI}
+  else box(g,1.05,.9,5,'#b4ac9c',-3.25,0,-1.1);
+  for(let z=1.4;z>-3.7;z-=.6)cyl(g,.025,.025,.95,'#5a5a64',-2.72,0,z,6);boxC(g,.08,.06,5.2,'#8a5a3a',-2.72,.97,-1.1);cyl(g,.025,.025,.95,'#5a5a64',-3.8,0,1.4,6);boxC(g,.06,.06,5.2,'#8a5a3a',-3.8,.97,-1.1);
+  L.cols.push({x1:-5,x2:-2.62,z1:-4,z2:1.55});
+  boxC(g,2,2.6,.14,'#8a8f98',.6,1.3,-3.93);plane(g,1.5,2.2,mat('#aab4be'),.6,1.1,-3.85);
+  L.ld=[-1,1].map(k=>{const d0=boxC(g,.74,2.2,.05,'#c8ccd2',.6+k*.37,1.1,-3.8);d0.k=k;return d0});
+  plane(g,.6,.26,new THREE.MeshBasicMaterial({map:canvasTex(96,40,(w,h)=>{R(0,0,w,h,'#101014');txt(f?String(f):'P',w/2,22,26,'#ff4a3a');txt('▲▼',w-14,22,10,'#ff4a3a')})}),.6,2.82,-3.85);
+  boxC(g,.16,.3,.05,'#5a5a64',1.85,1.15,-3.95);sph(g,.04,mat('#ffd84a',{emissive:'#aa7700'}),1.85,1.15,-3.9,8);
+  sign(g,BL7_ORD[f].toUpperCase(),1.5,.42,'#2a3a5a','#ffffff',-1.6,2.3,-3.95);
+  door(L,3.4,-4,0,null,['#8a5a3a','#5a3a2a','#7a4a3a','#6a5040','#7a3a2a','#5a4a3a'][f]);door(L,5,.5,-Math.PI/2,null,['#5a3a2a','#8a5a3a','#6a5040','#7a4a3a','#5a4a3a','#7a3a2a'][f]);
+  L.pl=[[3.4,2.42,-3.92,0],[4.92,2.42,.5,-Math.PI/2]].map(([x,y,z,ry])=>{const t=canvasTex(256,64,()=>{});plane(g,1.05,.26,new THREE.MeshLambertMaterial({map:t,transparent:true}),x,y,z,ry);return t});
+  L.sb=canvasTex(512,80,()=>{});plane(g,2.3,.36,new THREE.MeshLambertMaterial({map:L.sb,transparent:true}),2.6,2.55,3.95,Math.PI);
+  if(f===0){door(L,0,4,Math.PI,_t('Wyjście na osiedle','Exit to the estate','出口去小区'),'#5a6a7a');const mb=new THREE.Group();mb.position.set(-2.6,1.1,3.93);mb.rotation.y=Math.PI;g.add(mb);box(mb,1.5,.9,.2,'#8a8f98',0,0,0);for(let r=0;r<3;r++)for(let i=0;i<4;i++)boxC(mb,.32,.24,.02,'#b8bec6',-.54+i*.36,.15+r*.28,.11)}
+  else{windowAt(L,-.8,1.7,4,Math.PI,1.4,1.1,null);cyl(g,.2,.16,.4,'#c86a3a',-2.1,0,3.6,10);sph(g,.35,'#4f8f45',-2.1,.7,3.6,9)}
+  L.spawn={lift:[.6,-2.9,Math.PI],fA:[3.4,-3,Math.PI],fB:[4,.5,Math.PI/2],blkflat:[3.4,-3,Math.PI],def:[.6,-2.9,Math.PI]};
+  if(f>0)L.spawn['bkx'+(f-1)]=[-2.1,2.4,-Math.PI/2];if(f<5)L.spawn['bkx'+(f+1)]=[-2.1,2.4,-Math.PI/2];if(f===0)L.spawn.def=[0,3.1,0];
+  L.tick=dt=>{const near=Math.hypot(P.x-.6,P.z+3.6)<2.2;L.lo=clamp((L.lo||0)+(near?dt:-dt)*1.6,0,1);L.ld.forEach(d0=>{d0.position.x=.6+d0.k*(.37+L.lo*.68)});
+    if(L.shown!==BKC.key){L.shown=BKC.key;BK_LAM.color.set(BKC.col?new THREE.Color(BKC.col).multiplyScalar(.75):'#7aa88a');
+      bkFl(f).forEach((n,i)=>{const t=L.pl[i];withCtx(t.image.getContext('2d'),()=>{c.clearRect(0,0,256,64);rr(0,0,256,64,12,'#fff7e6');txt(BK_ORDF(n),128,34,30,'#5a3a20')});t.needsUpdate=true});
+      withCtx(L.sb.image.getContext('2d'),()=>{c.clearRect(0,0,512,80);rr(0,0,512,80,16,'#2a3a5a');txt((LANG==='pl'?`BLOK ${BKC.num} · `:LANG==='zh'?`${BKC.num}号楼 · `:_x(`BLOCK ${BKC.num} · `))+BKC.en.toUpperCase(),256,42,28,'#ffffff')});L.sb.needsUpdate=true}};
+  L.spots=()=>{const[fa,fb]=bkFl(f),lab=n=>(LANG==='pl'?`🚪 Mieszkanie ${n} — ${bkRes(BKC,n).n}`:LANG==='zh'?`🚪 ${n}号 — ${bkRes(BKC,n).n}`:_x(`🚪 Flat ${n} — ${bkRes(BKC,n).n}`));
+    const o=[sp3(.6,-3.1,(LANG==='pl'?`🛗 Winda (jesteś: ${BL7_ORD[f].toLowerCase()})`:LANG==='zh'?`🛗 电梯（你在：${BL7_ORD[f]}）`:_x(`🛗 Lift (you are on: ${BL7_ORD[f].toLowerCase()})`)),()=>bkLift(f),1.2),sp3(3.4,-3.3,lab(fa),()=>bkVisit(fa,f,'fA'),1.1),sp3(4.3,.5,lab(fb),()=>bkVisit(fb,f,'fB'),1.1)];
+    if(f<5)o.push(sp3(-4.4,2.1,'⬆️ '+_t('Schodami w górę: ','Stairs up: ','走楼梯上楼：')+BL7_ORD[f+1].toLowerCase(),()=>bkStairs(f,1),1));
+    else o.push(sp3(-4.4,2.1,_t('🔒 Wyjście na dach','🔒 Roof exit','🔒 屋顶出口'),()=>say(_t('Zamknięte na kłódkę. Klucz ma gospodarz domu.','Padlocked. The caretaker has the key.','上了锁。钥匙在楼管那儿。'),2.6),1));
+    if(f>0)o.push(sp3(-3.25,2.1,'⬇️ '+_t('Schodami w dół: ','Stairs down: ','走楼梯下楼：')+BL7_ORD[f-1].toLowerCase(),()=>bkStairs(f,-1),1));
+    if(f===0)o.push(sp3(0,3.5,_t('🚪 Wyjdź na osiedle','🚪 Go out to the estate','🚪 出去到小区'),()=>go(BKC.lv,'bk'+BKC.num),1.3),
+      sp3(-2.6,3.2,_t('📬 Skrzynki na listy','📬 Mailboxes','📬 信箱'),()=>say(_t('Same ulotki: pizzeria, okna PCV i „kupię każde auto”.','Just flyers: pizzeria, PVC windows and „I\'ll buy any car”.','全是传单：披萨店、塑钢窗和“高价收车”。'),3),1));
+    return o};}
+/* ---------- Osiedle Tęczowe: bloki 9, 5, 11 i 13 też mają klatki ---------- */
+{const en=_t('Osiedle Tęczowe','Rainbow Estate','彩虹小区');[['9',30,14,Math.PI,'#d8e8f4'],['5',62,-10,0,'#e8dcf0'],['11',62,14,Math.PI,'#f8e0c8'],['13',86,-10,0,'#d8f0e0']].forEach(([n,x,z,ry,col])=>bkReg(OSD,'osiedle',n,en,x,z,ry,col))}
+OSD.spawn.osz_ul=[93.4,0,Math.PI/2];
+/* ---------- 10 nowych osiedli ---------- */
+const OSZ=[[_t('Osiedle Słoneczne','Sunny Estate','阳光小区'),['#fff0b0','#ffe0a0','#ffd8b8','#fff4d0','#ffe8c0'],'#ff9a3a'],
+ [_t('Osiedle Kasztanowe','Chestnut Estate','栗树小区'),['#e8d0b8','#f0dcc8','#dcc4a8','#f4e4d0','#e4ccb0'],'#8a5a32'],
+ [_t('Osiedle Morskie','Sea Estate','海洋小区'),['#c8e4f4','#d4ecf8','#bcdcf0','#e0f0fa','#c0e0f4'],'#2a6ad0'],
+ [_t('Osiedle Zielone','Green Estate','绿色小区'),['#d0ecc8','#dcf4d4','#c4e4bc','#e4f8dc','#c8e8c0'],'#3a8a4a'],
+ [_t('Osiedle Kwiatowe','Flower Estate','鲜花小区'),['#f8d4e4','#fce0ec','#f4c8dc','#fde8f0','#f8d0e0'],'#d04a8a'],
+ [_t('Osiedle Bursztynowe','Amber Estate','琥珀小区'),['#f8dca0','#fce4b0','#f4d090','#fde8c0','#f8d8a0'],'#c8801a'],
+ [_t('Osiedle Sosnowe','Pine Estate','松树小区'),['#d8e4d0','#e0ecd8','#ccd8c4','#e8f0e0','#d0dcc8'],'#2a5a3a'],
+ [_t('Osiedle Jaśminowe','Jasmine Estate','茉莉小区'),['#f4f4e4','#fafaf0','#ececd8','#fcfcf4','#f0f0e0'],'#8a8a3a'],
+ [_t('Osiedle Mewie','Seagull Estate','海鸥小区'),['#e4e8f0','#eceff4','#dce0ea','#f0f2f8','#e0e4ee'],'#4a6a9a'],
+ [_t('Osiedle Gwiaździste','Starry Estate','星光小区'),['#dcd4f4','#e4dcf8','#d0c8f0','#ece4fa','#d8d0f4'],'#5a3aa0']];
+const OSZ_GX=[16,42,68,94,120];
+const OSZ_LV=OSZ.map(([en,cols,acc],i)=>{const id='osz'+(i+1),L=laneBase(id,100),g=L.g;SC[id]={indoor:0,name:(LANG==='zh'?'新城 — ':_t('Nowe Miasto — ','New Town — ',''))+en};BK_EST.push(id);
+  const flat=(w,d,m,x,z,y=.012)=>{const p=plane(g,w,d,m,x,y,z);p.rotation.x=-Math.PI/2;return p},pave=patMat('pave','#d6cfc2','#c4bcae',40,2);
+  flat(78,4,pave,39,0);[22,52].forEach(x=>{flat(3,9,pave,x,-5.5);flat(3,12,pave,x,8)});flat(10,3,pave,72,2);
+  const pos=[[22,-10,0],[52,-10,0],[22,14,Math.PI],[52,14,Math.PI],[78,2,-Math.PI/2]];
+  pos.forEach(([x,z,ry],k)=>{const n=String(k+1);bl7Block(g,x,z,k===4?22:24,10,ry,cols[k],n,{door:1,rail:acc,simple:1,ent:BL7_ENT(n)});bkReg(L,id,n,en,x,z,ry,cols[k])});
+  /* brama */
+  [-4.4,4.4].forEach(k=>box(g,.7,5,.7,'#c8b8a0',.3,0,k));boxC(g,.7,1,9.5,'#c8b8a0',.3,5.4,0);sign(g,_t('← Aleja Osiedli','← Estates Avenue','← 小区大道'),3,.5,'#2a3a5a','#ffffff',.7,5.4,0,Math.PI/2);plane(g,9,5,mat('#3a3a40'),-.1,2.5,0,Math.PI/2);
+  box(g,.6,4,22,'#c8b8a0',-.3,0,-15);box(g,.6,4,22,'#c8b8a0',-.3,0,15);
+  plane(g,6,1.1,new THREE.MeshLambertMaterial({map:canvasTex(512,96,(w,h)=>{R(0,0,w,h,'#ffffff');R(0,h-12,w,12,acc);txt(en.toUpperCase(),w/2,42,38,'#2a3a5a')})}),.75,6.6,0,Math.PI/2);
+  /* plac zabaw, ławki, drzewa, parking, latarnie */
+  flat(12,7,patMat('dots','#d86a50','#c85a40',9,5),12,7.5,.016);fence(L,6,4,10.8,4);fence(L,13.2,4,18,4);fence(L,6,11,18,11);fence(L,6,4,6,11);fence(L,18,4,18,11);
+  L.cols.push({x1:5.9,x2:10.9,z1:3.9,z2:4.1},{x1:13.1,x2:18.1,z1:3.9,z2:4.1},{x1:5.9,x2:18.1,z1:10.9,z2:11.1},{x1:5.9,x2:6.1,z1:4,z2:11},{x1:17.9,x2:18.1,z1:4,z2:11});
+  [-1.4,1.4].forEach(k=>[-.45,.45].forEach(j=>{const p=cyl(g,.06,.06,2.4,acc,9+k,0,9.6+j*.5,6);p.rotation.x=j*.38}));boxC(g,3,.1,.1,acc,9,2.3,9.6);[-.6,.6].forEach(k=>{[-.2,.2].forEach(j=>boxC(g,.02,1.7,.02,'#9aa0aa',9+k+j,1.4,9.6));boxC(g,.5,.06,.22,['#ffd84a','#4ab8f0'][k<0?0:1],9+k,.55,9.6)});L.cols.push({x1:7.4,x2:10.6,z1:9.2,z2:10});
+  box(g,2.4,.3,2.4,'#c88a4a',15,0,6.4);flat(2.1,2.1,mat('#f0d890'),15,6.4,.31);L.cols.push({x1:13.8,x2:16.2,z1:5.2,z2:7.6});
+  flat(12.4,7.4,mat('#55585e'),40,7.8,.016);[['#d0443a',36.5],['#3a6ad0',40],['#f4f4f0',43.5]].forEach(([cc,x],k)=>{if((i+k)%3===2)return;const car=new THREE.Group();car.position.set(x,0,8);g.add(car);box(car,1.6,.8,3.6,cc,0,.3,0);box(car,1.5,.6,2,cc,0,1.1,-.2);[[-.8,-1.2],[.8,-1.2],[-.8,1.2],[.8,1.2]].forEach(([a,b])=>{const wh=cyl(car,.32,.32,.2,'#1a1a1a',a,0,b,10);wh.rotation.z=Math.PI/2;wh.position.y=.32});L.cols.push({x1:x-.9,x2:x+.9,z1:6.1,z2:9.9})});
+  [[30,-2.4,0],[60,-2.4,0],[28,2.4,Math.PI]].forEach(([x,z,ry])=>{const b=new THREE.Group();b.position.set(x,0,z);b.rotation.y=ry;g.add(b);box(b,1.7,.45,.5,'#8a5a3a',0,0,0);box(b,1.7,.5,.08,'#8a5a3a',0,.45,-.22);L.cols.push({x1:x-.85,x2:x+.85,z1:z-.28,z2:z+.28})});
+  [10,36,64].forEach(x=>lampPost(L,x,-2.6));
+  const tree=(x,z,s=1)=>{cyl(g,.18*s,.24*s,2.4*s,'#7a5230',x,0,z,7);sph(g,1.25*s,i%3===1?'#6a8f35':'#4f8f45',x,2.9*s,z,9);sph(g,.9*s,'#5fa052',x+.5*s,2.4*s,z+.3*s,8);L.circs.push({x,z,r:.35})};
+  [[6,-6],[38,-6],[66,-6],[3,8],[3,-8],[30,11],[68,4],[66,11.5],[70,-7]].forEach(([x,z])=>tree(x,z,.9));
+  /* atrakcja zależna od osiedla: fontanna, boisko do kosza albo ogródki */
+  const kind=i%3;if(kind===0){cyl(g,1.6,1.7,.5,'#c8c0b0',60,0,6.5,20);const w0=new THREE.Mesh(new THREE.CircleGeometry(1.5,20),mat('#5ad0f0'));w0.rotation.x=-Math.PI/2;w0.position.set(60,.45,6.5);g.add(w0);cyl(g,.15,.2,1.2,'#c8c0b0',60,.5,6.5,10);L.circs.push({x:60,z:6.5,r:1.8})}
+  else if(kind===1){flat(9,6,mat('#c86a4a'),61,7.5,.016);cyl(g,.08,.08,3,'#5a5a64',65,0,7.5,8);box(g,.08,.9,1.2,'#ffffff',64.8,2.6,7.5);const rim=new THREE.Mesh(new THREE.TorusGeometry(.23,.02,6,16),mat('#ff6a2a'));rim.rotation.x=Math.PI/2;rim.position.set(64.4,3,7.5);g.add(rim);L.circs.push({x:65,z:7.5,r:.2})}
+  else{[[56,5],[59,5],[62,5],[56,8.5],[59,8.5],[62,8.5]].forEach(([x,z],k)=>{box(g,2.4,.25,2.6,'#7a5a3a',x,0,z);for(let q=0;q<5;q++)sph(g,.18,['#ff5a7a','#ffd84a','#c49bff','#ff8ab0','#5ccf7a'][(k+q)%5],x-.9+q*.45,.38,z+(q%2?.5:-.5),6)});L.cols.push({x1:54.8,x2:63.2,z1:3.7,z2:9.8})}
+  const nb=makePerson({noTalk:1,s:.92,shirt:acc,skirt:'#3a3a4a',pants:'#3a3a4a',skin:'#f0caa8',hair:'#d8d8e0',hairType:'perm',old:1});nb.g.position.set(30,0,-1.7);bl7Face(nb,0,1);g.add(nb.g);
+  L.bounds={x1:.8,x2:76.4,z1:-9.4,z2:13.2};L.spawn.osz_ul=[3,0,-Math.PI/2];L.spawn.def=[3,0,-Math.PI/2];
+  const fx=[[_t('🪙 Wrzuć monetę do fontanny','🪙 Throw a coin into the fountain','🪙 往喷泉里扔硬币'),_t('Plusk! Życzę sobie… żeby Mruczek nie zrzucał kubków ze stołu.','Plop! I wish… that Mruczek would stop knocking mugs off the table.','扑通！我许愿……米鲁切克别再把杯子推下桌了。'),[60,4.4]],
+    [_t('🏀 Rzuć do kosza','🏀 Shoot some hoops','🏀 投篮'),_t('Kosz z połowy boiska! Chłopaki z osiedla aż zaniemówili.','A basket from half court! The estate lads were speechless.','半场投篮命中！小区的男孩们都惊呆了。'),[62.4,7.5]],
+    [_t('🌷 Powąchaj kwiaty w ogródkach','🌷 Smell the flowers in the garden plots','🌷 闻闻花园里的花'),_t('Pachnie jak u mnie w ogródku. Prawie tak ładnie!','Smells like my own garden. Almost as nice!','闻起来像我自家的花园。差不多一样香！'),[59,11]]][kind];
+  L.spots=()=>bkSpots(id).concat([sp3(1.4,0,_t('← Wróć na Aleję Osiedli','← Back to Estates Avenue','← 回到小区大道'),()=>go('osz_ul',id),2),
+    sp3(9,8.1,_t('Pohuśtaj się na huśtawce','Have a go on the swing','荡秋千'),()=>activity('oszswing',6,{title:_t('Huśtawka','Swing','秋千'),joy:9,hideVM:true,camRate:30,mins:15,path:a=>{const th=Math.sin(a.t*2.3)*Math.min(.8,.15+a.t*.18);a.cam=[8.4,2.3-Math.cos(th)*1.7+.75,9.6+Math.sin(th)*1.7];a.look=[8.4,1.2+th*2,3]},after:_t('Wiatr we włosach! Na tym osiedlu huśtawki są szybkie.','Wind in my hair! The swings on this estate are fast.','风吹着头发！这个小区的秋千真快。')}),1.3),
+    sp3(fx[2][0],fx[2][1],fx[0],()=>activity('oszfun',5,{title:fx[0].replace(/^\S+\s/,''),joy:8,mins:15,look:[60,1,7],after:fx[1]}),1.4),
+    sp3(30,-.6,(LANG==='pl'?'Pogawędka: sąsiadka z ławki':LANG==='zh'?'聊天：长椅上的邻居':_x('Chat: the neighbour on the bench')),()=>toast(BK_LINES[(S.day+i)%BK_LINES.length](en),5),1.4),
+    sp3(28,1.6,_t('Usiądź na ławce','Sit on the bench','坐在长椅上'),()=>activity('bench',5,{title:en,joy:5,mins:20,look:[22,3,14],after:_t('Spokojnie tu. Tylko gołębie i dzieci z rowerami.','It\'s peaceful here. Just pigeons and kids on bikes.','这里很安静。只有鸽子和骑自行车的孩子。')}),1.3)]);
+  return L});
+/* ---------- Aleja Osiedli (łączy Osiedle Tęczowe z 10 osiedlami) ---------- */
+SC.osz_ul={indoor:0,name:_t('Nowe Miasto — Aleja Osiedli','New Town — Estates Avenue','新城 — 小区大道')};
+const OSU=laneBase('osz_ul',100);
+{const g=OSU.g,flat=(w,d,m,x,z,y=.012)=>{const p=plane(g,w,d,m,x,y,z);p.rotation.x=-Math.PI/2;return p};flat(142,6,mat('#55585e'),70,0);[-4,4].forEach(z=>flat(142,2,patMat('pave','#d6cfc2','#c4bcae',70,1),70,z,.014));
+  for(let x=3;x<140;x+=4){const m=flat(2,.15,mat('#f0e6c8'),x,0,.02)}
+  OSZ.forEach(([en,cols,acc],i)=>{const north=i<5,x=OSZ_GX[i%5],z=north?-9:9,ry=north?0:Math.PI,G=new THREE.Group();G.position.set(x,0,z);G.rotation.y=ry;g.add(G);
+    [-3.4,3.4].forEach(k=>box(G,.6,4.6,.6,'#c8b8a0',k,0,0));boxC(G,7.4,.9,.6,'#c8b8a0',0,5,0);plane(G,6.2,4.4,mat('#3a3a40'),0,2.2,-.2);
+    plane(G,6.6,1,new THREE.MeshLambertMaterial({map:canvasTex(512,80,(w,h)=>{R(0,0,w,h,'#ffffff');R(0,h-10,w,10,acc);txt(en.toUpperCase(),w/2,36,34,'#2a3a5a')})}),0,5,.32);
+    box(G,10,13,8,cols[0],-9,0,-8);box(G,10,16,8,cols[1],9,0,-8);[[-9,13],[9,16]].forEach(([bx,h])=>plane(G,9.9,h-.1,bl7Fac(3,cols[bx<0?0:1],-1),bx,h/2,-3.97));
+    box(G,1.6,1,1.6,'#4f8f45',-5,0,.9);box(G,1.6,1,1.6,'#4f8f45',5,0,.9)});
+  [-4.4,4.4].forEach(k=>box(g,.7,5,.7,'#c8b8a0',.3,0,k));boxC(g,.7,1,9.5,'#c8b8a0',.3,5.4,0);sign(g,_t('← Osiedle Tęczowe','← Rainbow Estate','← 彩虹小区'),3,.5,'#2a3a5a','#ffffff',.7,5.4,0,Math.PI/2);plane(g,9,5,mat('#3a3a40'),-.1,2.5,0,Math.PI/2);
+  for(let x=8;x<140;x+=26){lampPost(OSU,x+5,-4.6);lampPost(OSU,x+18,4.6)}
+  box(g,1.6,2,.15,'#2a3a5a',6,0,-4.4);plane(g,1.4,1.6,new THREE.MeshLambertMaterial({map:canvasTex(160,184,(w,h)=>{R(0,0,w,h,'#fffbe8');txt(_t('OSIEDLA','ESTATES','小区'),w/2,14,14,'#2a3a5a');OSZ.forEach(([en],i)=>txt((i<5?'⬆ ':'⬇ ')+en,w/2,34+i*15,10,'#3a3a3a'))})}),6,1.1,-4.3);
+  OSU.cols.push({x1:5.1,x2:6.9,z1:-4.6,z2:-4.2})}
+OSU.bounds={x1:.8,x2:139,z1:-7.4,z2:7.4};OSU.spawn={osiedle:[3,0,-Math.PI/2],def:[3,0,-Math.PI/2]};
+OSZ.forEach((q,i)=>{const north=i<5;OSU.spawn['osz'+(i+1)]=[OSZ_GX[i%5],north?-6.4:6.4,north?Math.PI:0]});
+OSU.spots=()=>[sp3(1.4,0,_t('← Osiedle Tęczowe (blok Tymka)','← Rainbow Estate (Tymek\'s block)','← 彩虹小区（蒂梅克的楼）'),()=>go('osiedle','osz_ul'),2),
+  sp3(6,-3.4,_t('🗺️ Tablica: spis osiedli','🗺️ Board: list of estates','🗺️ 告示牌：小区列表'),()=>toast(OSZ.map(q=>q[0]).join(' · '),6),1.2)].concat(OSZ.map((q,i)=>{const north=i<5,id='osz'+(i+1);return sp3(OSZ_GX[i%5],north?-7:7,'🏘️ '+q[0],()=>go(id,'osz_ul'),1.6)}));
+for(let f=0;f<6;f++){const L=LV['bkx'+f];if(f===0)['osiedle',...BK_EST].forEach(k=>L.spawn[k]=[0,3.1,0])}
+TBK.mkView();
+/* ---------- osiągnięcia ---------- */
+[['osz_tour','🏘️',_t('Spacerowiczka po osiedlach','Estate wanderer','小区漫游者'),_t('Odwiedź wszystkie 10 osiedli przy Alei Osiedli','Visit all 10 estates on Estates Avenue','走遍小区大道上的全部10个小区'),()=>BK_EST.filter(achVis).length>=10,['sun','suitcase'],()=>BK_EST.filter(achVis).length/10],
+ ['osz_flats','🔔',_t('Sąsiadka całego miasta','Neighbour to the whole town','全城好邻居'),_t('Odwiedź 30 różnych mieszkań na osiedlach','Visit 30 different flats on the estates','拜访小区里30户不同的人家'),()=>Object.keys(S.oszV||{}).length>=30,['pink','gift'],()=>Object.keys(S.oszV||{}).length/30]
+].forEach(([id,e,n,d,cond,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]='city';ART_MAP[id]=art;if(prog)ACH_PROG[id]=()=>Math.min(.99,prog())});
+{const mf=moodFor;moodFor=function(){const m=mf();if(m==='dream'||m==='ride'||typeof MOODS==='undefined')return m;if(/^(osz|bkx)/.test(view))return dark()>.3?'night':'city';return m}}
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
 function rescueGrandma(){try{anim=null;mapOpen=false;paused=false;forcing=false;fade.dir=0;fade.a=0;fade.cb=null;for(const k in keys)keys[k]=false;pressed.clear();

@@ -52,6 +52,8 @@
 
 - Waypointy (v183, sekcja `/* ===== v183: PUNKTY NA MAPIE …`): stan `wpS()` = `S.wps` (`{id,scene,x,z,col,label,armed}`, max `WP_MAX`=10), smugi `wpMesh` (w grupie poziomu, `WPM`), klik na mapie `wpClick` (wołany z `pointerup` mapy), trasa między scenami `wpRoute` po grafie `wpGraph()` (spawny o nazwach poziomów + spoty z `go('x'`, linia 7 i lot dopisane ręcznie — nowe przejścia bez literalnego `go('…'` dopisuj tam). HUD doklejony do `lindorDraw`, dojście w `extTick`.
 
+- Osiedla (v185, v187): Osiedle Tęczowe `osiedle` (`OSD`, brama na wschodnim końcu ul. Słonecznej w Nowym Mieście) z blokiem Tymka 7 (ręcznie: klatki `blk0`…`blk5`, sąsiedzi `BL7_RES`, mieszkanie Tymka `gson` = m. 4,5 na 2. piętrze, balkon z basenem `tbalk` — widok to klon `OSD.g` robiony przez `TBK.mkView()` na końcu sekcji v187). Pozostałe bloki są generyczne: `bl7Block(G,x,z,w,d,ry,kolor,nr,{ent,simple})` rysuje bryłę, `bkReg(L,lv,nr,osiedle,x,z,ry,kolor)` rejestruje wejście w `BK_ALL[lv]`, `bkSpots(lv)` daje spoty wejść. Wszystkie te bloki dzielą klatki `bkx0`…`bkx5` (kontekst `BKC`, tabliczki rysowane w `tick`) i wnętrze mieszkań `blkflat` (`BL7F.gen` = losowy mieszkaniec z `bkRes(blok,nr)`, deterministyczny). Aleja Osiedli `osz_ul` łączy Tęczowe z 10 osiedlami `osz1`…`osz10` (`OSZ`). Stan: `S.blkV` (sąsiedzi Tymka), `S.oszV` (odwiedzone mieszkania).
+
 ## Pułapki
 - **Kolizje nazw globalnych.** Krótkie nazwy już istnieją. Wcześniej trzeba było zmienić `BK→BKG`, `BS→KLS`, `AQ→AQR`, `HX→HLX`, `WD→WLD`. Przed dodaniem globala zrób grep.
 - **Globalny CSS ustawia canvasom `position:absolute`.** Nowy canvas w DOM-ie potrzebuje `position:relative` (patrz stolik do rysowania, `#drC`).
