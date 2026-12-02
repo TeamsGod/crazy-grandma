@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='185';
+window.CG_VERSION='186';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -1977,7 +1977,7 @@ function drawMap(){const L=LV[view],b=L&&L.bounds;c.fillStyle='rgba(16,20,34,.94
   // small symbol key
   const ky=MY+MH-22;rr(MX+10,ky-12,330,24,12,'rgba(20,26,42,.85)');circ(MX+26,ky,6,'#ff5a7a');txt(_t('Babcia','Grandma','奶奶'),MX+36,ky,11,'#ffffff','left',800,FB);circ(MX+96,ky,5,'#ef9d48');txt(_t('Kot','Cat','猫'),MX+105,ky,11,'#ffffff','left',800,FB);
   circ(MX+142,ky,5,'#c49bff');txt(_t('Ludzie','People','人物'),MX+151,ky,11,'#ffffff','left',800,FB);circ(MX+204,ky,6,'#ffd84a');txt(_t('Miejsce','Place','地点'),MX+214,ky,11,'#ffffff','left',800,FB);circ(MX+270,ky,6,'#5ccf7a');txt(_t('Najbliżej','Nearest','最近'),MX+280,ky,11,'#ffffff','left',800,FB)}
-addEventListener('keydown',e=>{if(e.code==='Escape'&&anim&&(anim.type==='nap'||anim.type==='sleep')&&anim.t>1.2){wakeNow();e.preventDefault();e.stopImmediatePropagation();return}if(!mapOpen)return;if(e.code==='KeyP'||e.code==='Escape'){mapOpen=false;paused=false}if(e.key==='+'||e.key==='='||e.code==='NumpadAdd')mapZoom=Math.min(4,mapZoom*1.5);if(e.key==='-'||e.code==='NumpadSubtract')mapZoom=Math.max(1,mapZoom/1.5);e.preventDefault();e.stopImmediatePropagation()},true);
+addEventListener('keydown',e=>{if(e.code==='Escape'&&anim&&(anim.type==='nap'||anim.type==='sleep')&&anim.t>1.2){wakeNow();e.preventDefault();e.stopImmediatePropagation();return}if(!mapOpen)return;try{if(typeof wpKey==='function'&&wpKey(e)){e.preventDefault();e.stopImmediatePropagation();return}}catch(_){}if(e.code==='KeyP'||e.code==='Escape'){mapOpen=false;paused=false}if(e.key==='+'||e.key==='='||e.code==='NumpadAdd')mapZoom=Math.min(4,mapZoom*1.5);if(e.key==='-'||e.code==='NumpadSubtract')mapZoom=Math.max(1,mapZoom/1.5);e.preventDefault();e.stopImmediatePropagation()},true);
 let mapC=null,MAPT=null,mapDrag=null;
 function mapZoomAt(nz,mx,my){const t=MAPT;if(!t){mapZoom=nz;return}nz=clamp(nz,1,4);const wx=(mx-t.ox)/t.k,wz=(my-t.oy)/t.k,k2=t.k0*nz;mapC={x:wx-(mx-t.MX-t.MW/2)/k2,z:wz-(my-t.MY-t.MH/2)/k2};mapZoom=nz}
 ui.addEventListener('pointerdown',e=>{if(!mapOpen)return;const[x,y]=mgPos(e);mapDrag={x,y,moved:false,c:MAPT?{x:MAPT.cx,z:MAPT.cz}:null};try{ui.setPointerCapture(e.pointerId)}catch(_){}e.stopImmediatePropagation();e.preventDefault()},true);
@@ -9577,7 +9577,8 @@ function wpClick(mx,my){const t=MAPT,L=LV[view];if(!t||!L||!L.bounds)return fals
   const used=new Set(a.map(w=>w.col)),col=WP_COL.find(cl=>!used.has(cl))||WP_COL[0],no=WP_COL.indexOf(col)+1;
   const w={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),scene:view,x:+x.toFixed(2),z:+z.toFixed(2),col,label:label||(LANG==='pl'?`Punkt ${no}`:LANG==='zh'?`标记 ${no}`:_x(`Point ${no}`)),armed:Math.hypot(P.x-x,P.z-z)>3};
   a.push(w);S.wpA=w.id;wpMesh(w);sfx('chime');return true}
-addEventListener('keydown',e=>{if(!mapOpen||e.code!=='KeyX')return;const a=wpS();if(a.length){a.slice().forEach(wpDel);sfx('pop');toast(_t('📍 Usunięto wszystkie punkty.','📍 All points removed.','📍 已删除所有标记。'),2.5)}e.preventDefault()});
+/* klawisze mapy obsługuje wpKey (wołane z głównego nasłuchu mapy, który blokuje resztę) */
+function wpKey(e){if(e.code!=='KeyX')return false;const a=wpS();if(a.length){a.slice().forEach(wpDel);sfx('pop');toast(_t('📍 Usunięto wszystkie punkty.','📍 All points removed.','📍 已删除所有标记。'),2.5)}return true}
 /* rysowanie na mapie */
 {const dm=drawMap;drawMap=function(){dm();try{const t=MAPT,L=LV[view];if(!t||!L||!L.bounds)return;const X=x=>t.ox+x*t.k,Z=z=>t.oy+z*t.k,a=wpS(),pul=1+Math.sin(T*5)*.18;
   c.save();c.beginPath();c.rect(t.MX,t.MY,t.MW,t.MH);c.clip();
@@ -9587,7 +9588,7 @@ addEventListener('keydown',e=>{if(!mapOpen||e.code!=='KeyX')return;const a=wpS()
     else{circ(px,py,13*pul,w.col+'55');circ(px,py,7,w.col);c.strokeStyle='#1a1f2e';c.lineWidth=2;c.beginPath();c.arc(px,py,7,0,7);c.stroke();
       c.font=`800 12px ${FB}`;const s='📍 '+w.label,tw=c.measureText(s).width+14;rr(px-tw/2,py+12,tw,20,10,'rgba(20,26,42,.92)');txt(s,px,py+22.5,12,w.col,'center',800,FB)}});
   c.restore();
-  const far=a.filter(w=>w.scene!==view);const hint=(LANG==='pl'?`klik — postaw 📍 · klik w 📍 — usuń · X — usuń wszystkie · ${a.length}/${WP_MAX}`:LANG==='zh'?`点击 — 放置📍 · 点击📍 — 删除 · X — 全部删除 · ${a.length}/${WP_MAX}`:_x(`click — place 📍 · click a 📍 — remove · X — remove all · ${a.length}/${WP_MAX}`));
+  const far=a.filter(w=>w.scene!==view);const hint=(LANG==='pl'?`klik — postaw 📍 · klik w 📍 — kolor, 🚀 teleport, usuń · X — usuń wszystkie · ${a.length}/${WP_MAX}`:LANG==='zh'?`点击 — 放置📍 · 点击📍 — 颜色、🚀传送、删除 · X — 全部删除 · ${a.length}/${WP_MAX}`:_x(`click — place 📍 · click a 📍 — colour, 🚀 teleport, remove · X — remove all · ${a.length}/${WP_MAX}`));
   c.font=`800 11px ${FB}`;const hw=c.measureText(hint).width+24,hy=t.MY+t.MH-22;rr(t.MX+t.MW-10-hw,hy-12,hw,24,12,'rgba(20,26,42,.85)');txt(hint,t.MX+t.MW-10-hw/2,hy,11,'#ffe9a8','center',800,FB);
   far.slice(0,4).forEach((w,i)=>{const s=`📍 ${w.label} — ${wpName(w.scene)}`;c.font=`800 11px ${FB}`;const tw=c.measureText(s).width+20;rr(t.MX+t.MW-10-tw,t.MY+10+i*24,tw,20,10,'rgba(20,26,42,.88)');txt(s,t.MX+t.MW-10-tw/2,t.MY+20.5+i*24,11,w.col,'center',800,FB)})
 }catch(e){window.__cgErr=e.stack}}}
@@ -9610,6 +9611,70 @@ addEventListener('keydown',e=>{if(!mapOpen||e.code!=='KeyX')return;const a=wpS()
   if(list.length>3)txt(`+${list.length-3} 📍`,944-8,62+3*36+8,11,'#cfd6e8','right',800,FB)}catch(e){window.__cgErr=e.stack}}}
 [['wp10','📍',_t('Nawigatorka','Navigator','领航员'),_t('Dojdź do 10 punktów postawionych na mapie','Reach 10 points placed on the map','到达地图上放置的10个标记'),()=>achCnt('wpReach')>=10,['sun','star'],()=>achCnt('wpReach')/10]
 ].forEach(([id,e,n,d,cond,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]='trips';ART_MAP[id]=art;if(prog)ACH_PROG[id]=()=>Math.min(.99,prog())});
+
+/* ===== v186: KOLOR PUNKTU + TELEPORT ===== */
+/* S.wpCol: wybrany kolor nowych punktów (indeks w WP_COL, -1 = automatycznie); WPSEL: punkt otwarty w okienku na mapie */
+let WPSEL=null,WPUI=[];
+const wpColSel=()=>{if(typeof S.wpCol!=='number'||S.wpCol<-1||S.wpCol>=WP_COL.length)S.wpCol=-1;return S.wpCol};
+function wpRecolor(w,col){w.col=col;const o=WPM[w.id];if(o){o.g.parent&&o.g.parent.remove(o.g);delete WPM[w.id]}wpMesh(w);sfx('click')}
+function wpTeleport(w){
+  if(!w||!LV[w.scene])return;
+  if(anim||fade.dir||view==='dream'){toast(_t('🚀 Teraz nie mogę się teleportować!','🚀 I can\'t teleport right now!','🚀 现在不能传送！'),2.5);return}
+  if(w.scene!==view&&!wpRoute(view,w.scene)){toast(_t('🚀 Do tego punktu nie da się stąd teleportować.','🚀 You can\'t teleport to that point from here.','🚀 从这里无法传送到这个标记。'),3);return}
+  mapOpen=false;paused=false;WPSEL=null;for(const k in keys)keys[k]=false;
+  const land=()=>{const L=LV[w.scene];let x=w.x,z=w.z,best=1e9;
+    /* lądujemy ok. 2 m obok punktu (nie w środku smugi światła), twarzą do niego */
+    for(let i=0;i<8;i++){const an=i*Math.PI/4,tx=w.x+Math.cos(an)*2,tz=w.z+Math.sin(an)*2;let q=[tx,tz];try{if(L.bounds)q=collide(L,tx,tz)}catch(e){}const err=Math.hypot(q[0]-tx,q[1]-tz)+(Math.hypot(q[0]-w.x,q[1]-w.z)<1?5:0);if(err<best-.01){best=err;x=q[0];z=q[1]}}
+    P.x=x;P.z=z;if(Math.hypot(w.x-x,w.z-z)>.2)P.yaw=Math.atan2(-(w.x-x),-(w.z-z));P.pitch=0;w.armed=false;snapCam=true;placeCatNear();
+    S.cnt=S.cnt||{};S.cnt.wpTele=(S.cnt.wpTele||0)+1;
+    for(let i=0;i<24;i++)part('spark',x+rand(-.8,.8),rand(.1,2.2),z+rand(-.8,.8),rand(-1,1),rand(.5,2),rand(-1,1),1.2,w.col);
+    sfx('sparkle');say((LANG==='pl'?`Hokus-pokus! Jestem przy punkcie: ${w.label}!`:LANG==='zh'?`变！我到了标记：${w.label}！`:_x(`Hocus-pocus! I'm at the point: ${w.label}!`)),3)};
+  sfx('chime');
+  if(w.scene===view){fade.dir=1;fade.cb=land}else go(w.scene,'def',land)}
+{const _wc=wpClick;wpClick=function(mx,my){
+  for(let i=WPUI.length-1;i>=0;i--){const r=WPUI[i];if(mx>=r.x&&mx<=r.x+r.w&&my>=r.y&&my<=r.y+r.h){try{r.f()}catch(e){}return true}}
+  if(WPSEL){WPSEL=null;sfx('click');return true}
+  const t=MAPT,L=LV[view];
+  if(t&&L&&L.bounds){const X=x=>t.ox+x*t.k,Z=z=>t.oy+z*t.k,hit=wpS().find(w=>w.scene===view&&Math.hypot(X(w.x)-mx,Z(w.z)-my)<13);if(hit){WPSEL=hit;sfx('click');return true}}
+  const a=wpS(),n0=a.length,r=_wc(mx,my),ci=wpColSel();
+  if(a.length>n0){const w=a[a.length-1];if(ci>=0)wpRecolor(w,WP_COL[ci]);
+    if(/^(Punkt|Point|标记) \d+$/.test(w.label)){const re=/^(?:Punkt|Point|标记) (\d+)$/,usedN=new Set(a.filter(q=>q!==w).map(q=>(q.label.match(re)||[])[1]).filter(Boolean).map(Number));let no=1;while(usedN.has(no))no++;
+      w.label=LANG==='pl'?`Punkt ${no}`:LANG==='zh'?`标记 ${no}`:_x(`Point ${no}`)}}
+  return r}}
+{const _tm=toggleMap;toggleMap=function(){WPSEL=null;return _tm.apply(this,arguments)}}
+{const _wk=wpKey;wpKey=function(e){if(e.code==='KeyX')WPSEL=null;if(!WPSEL)return _wk(e);
+  if(e.code==='KeyT'||e.code==='Enter'){wpTeleport(WPSEL);return true}
+  if(e.code==='Delete'||e.code==='Backspace'){wpDel(WPSEL);WPSEL=null;sfx('pop');return true}
+  if(e.code==='Escape'){WPSEL=null;return true}
+  return _wk(e)}}
+{const dm=drawMap;drawMap=function(){dm();WPUI=[];try{const t=MAPT,L=LV[view];if(!t||!L||!L.bounds){WPSEL=null;return}
+  const a=wpS();if(WPSEL&&!a.includes(WPSEL))WPSEL=null;
+  const sw=(x,y,r,col,on)=>{circ(x,y,r+(on?3:0),on?'#ffffff':'rgba(0,0,0,0)');circ(x,y,r,col);c.strokeStyle='#1a1f2e';c.lineWidth=1.5;c.beginPath();c.arc(x,y,r,0,7);c.stroke()};
+  /* paleta koloru nowych punktów (lewy górny róg mapy) */
+  const ci=wpColSel(),px0=t.MX+10,py0=t.MY+10;c.font=`800 11px ${FB}`;const lab=_t('🎨 Kolor punktu:','🎨 Point colour:','🎨 标记颜色：'),lw=c.measureText(lab).width;
+  const bw=lw+24+(WP_COL.length+1)*22+6;rr(px0,py0,bw,28,14,'rgba(20,26,42,.9)');txt(lab,px0+12,py0+14,11,'#ffe9a8','left',800,FB);
+  let sx=px0+lw+24;
+  {const on=ci<0,cx=sx+8,cy=py0+14;if(on)circ(cx,cy,11,'#ffffff');const g=c.createConicGradient?c.createConicGradient(0,cx,cy):null;if(g){WP_COL.slice(0,6).forEach((cl,i)=>g.addColorStop(i/6,cl));g.addColorStop(1,WP_COL[0]);c.fillStyle=g;c.beginPath();c.arc(cx,cy,8,0,7);c.fill()}else circ(cx,cy,8,'#888');
+    txt('A',cx,cy+1,9,'#1a1f2e','center',900,FB);WPUI.push({x:cx-10,y:cy-11,w:20,h:22,f:()=>{S.wpCol=-1;sfx('click')}})}
+  WP_COL.forEach((cl,i)=>{const cx=sx+30+i*22,cy=py0+14;sw(cx,cy,8,cl,ci===i);WPUI.push({x:cx-10,y:cy-11,w:20,h:22,f:()=>{S.wpCol=i;sfx('click')}})});
+  /* punkty w innych scenach (prawy górny róg) — klik otwiera okienko */
+  a.filter(w=>w.scene!==view).slice(0,4).forEach((w,i)=>{const s=`📍 ${w.label} — ${wpName(w.scene)}`;c.font=`800 11px ${FB}`;const tw=c.measureText(s).width+20;const rx=t.MX+t.MW-10-tw,ry=t.MY+10+i*24;
+    if(WPSEL===w){c.strokeStyle='#ffffff';c.lineWidth=2;c.beginPath();c.rect(rx-1,ry-1,tw+2,22);c.stroke()}
+    WPUI.push({x:rx,y:ry,w:tw,h:20,f:()=>{WPSEL=WPSEL===w?null:w;sfx('click')}})});
+  /* okienko wybranego punktu */
+  const w=WPSEL;if(!w)return;let ax,ay;
+  if(w.scene===view){ax=t.ox+w.x*t.k;ay=t.oy+w.z*t.k}else{const i=a.filter(q=>q.scene!==view).indexOf(w);ax=t.MX+t.MW-120;ay=t.MY+20+i*24}
+  const PW=260,PH=112;let bx=clamp(ax-PW/2,t.MX+8,t.MX+t.MW-PW-8),by=ay+36;if(by+PH>t.MY+t.MH-34)by=ay-PH-16;by=clamp(by,t.MY+44,t.MY+t.MH-PH-34);
+  if(w.scene===view){c.strokeStyle='#ffffff';c.lineWidth=3;c.beginPath();c.arc(ax,ay,11,0,7);c.stroke()}
+  rr(bx-2,by-2,PW+4,PH+4,14,w.col);rr(bx,by,PW,PH,12,'rgba(20,26,42,.97)');
+  WPUI.push({x:bx,y:by,w:PW,h:PH,f:()=>{}});
+  let nm='📍 '+w.label+(w.scene!==view?' — '+wpName(w.scene):'');c.font=`800 13px ${FB}`;while(c.measureText(nm).width>PW-40&&nm.length>4)nm=nm.slice(0,-2).trimEnd()+'…';
+  txt(nm,bx+12,by+16,13,w.col,'left',800,FB);txt('✕',bx+PW-16,by+16,14,'#cfd6e8','center',900,FB);WPUI.push({x:bx+PW-30,y:by+2,w:28,h:28,f:()=>{WPSEL=null;sfx('click')}});
+  WP_COL.forEach((cl,i)=>{const cx=bx+22+i*24,cy=by+44;sw(cx,cy,9,cl,w.col===cl);WPUI.push({x:cx-11,y:cy-12,w:22,h:24,f:()=>wpRecolor(w,cl)})});
+  const btn=(x,wd,label,bg,f)=>{rr(x,by+66,wd,32,12,bg);txt(label,x+wd/2,by+83,13,'#ffffff','center',800,FB);WPUI.push({x,y:by+66,w:wd,h:32,f})};
+  btn(bx+10,150,_t('🚀 Teleportuj (T)','🚀 Teleport (T)','🚀 传送 (T)'),'#3a7ad0',()=>wpTeleport(w));
+  btn(bx+168,82,_t('🗑️ Usuń','🗑️ Remove','🗑️ 删除'),'#a8384a',()=>{wpDel(w);WPSEL=null;sfx('pop')})
+}catch(e){window.__cgErr=e.stack}}}
 
 /* ================= v185: OSIEDLE TĘCZOWE — blok Tymka (parter + 5 pięter), klatka, winda, sąsiedzi, balkon z basenem, plac zabaw ================= */
 SC.osiedle={indoor:0,name:_t('Nowe Miasto — Osiedle Tęczowe','New Town — Rainbow Estate','新城 — 彩虹小区')};
