@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='191';
+window.CG_VERSION='192';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -11010,6 +11010,28 @@ function alFairSpots(){if(view!=='park')return[];const d=doy(),on=d>=15&&d<=21;A
  ['alHoney','🍯',_t('Pszczelarka','Beekeeper','养蜂人'),_t('Zbierz miód z uli','Collect honey from the hives','从蜂箱采蜜'),()=>achCnt('alHoney')>=1,['sun','flower'],null,'home'],
  ['alWin','🎃',_t('Królowa dyń','Pumpkin queen','南瓜女王'),_t('Wygraj konkurs na największą dynię','Win the biggest pumpkin contest','赢得最大南瓜比赛'),()=>achCnt('alWin')>=1,['gold','crown'],null,'home']
 ].forEach(([id,e,n,d,cond,art,prog,cat])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat;ART_MAP[id]=art;if(prog)ACH_PROG[id]=()=>Math.min(.99,prog())});
+
+/* ===== v192: AUTEM PRZEZ WIELKI MOST ===== */
+for(const id in DEST)if(LV[id]&&LV[id].spawn&&!LV[id].spawn.bridgecar)LV[id].spawn.bridgecar=[-6,12.6,-Math.PI/2];
+ST.spawn.bridgecar=[64,4.2,Math.PI/2];
+{cyl(ST.g,.08,.08,2.8,'#8a96a2',66,0,8.7,6);sign(ST.g,_t('🌉 WIELKI MOST — wjazd dla aut','🌉 GREAT BRIDGE — cars this way','🌉 大桥 — 汽车由此进入'),3.6,.5,'#2a5a8a','#ffffff',66,2.6,8.66,Math.PI)}
+for(const id in DEST){const L=LV[id];if(!L||!L.g)continue;cyl(L.g,.08,.08,2.8,'#8a96a2',-6,0,15.2,6);sign(L.g,_t('🌉 WIELKI MOST ➜ autem','🌉 GREAT BRIDGE ➜ by car','🌉 大桥 ➜ 开车'),3.2,.5,'#2a5a8a','#ffffff',-6,2.6,15.16,Math.PI)}
+function carBridgeMenu(){const here=view==='street'?null:view,opts=[];
+  if(here)opts.push({label:_t('🏠 Bridgestone — ul. Morska','🏠 Bridgestone — Sea Street','🏠 布里奇斯通 — 海洋街'),desc:_t('Z powrotem do domu, pod Mruczkową budkę.','Back home, to Mruczek\'s cat house.','回家，回到米鲁切克的猫窝。'),act:()=>carRide(null)});
+  Object.entries(DEST).filter(([id])=>id!==here&&LV[id]).forEach(([id,d])=>opts.push({label:d.name,desc:d.desc,act:()=>carRide(id)}));
+  openChoice(_t('🌉 Wielki Most · autem','🌉 Great Bridge · by car','🌉 大桥 · 开车'),_t('Bez biletu — babcia sama prowadzi! Te same kierunki co linia 7, jazda trwa 40 sekund, a pupile jadą z tobą.','No ticket needed — Grandma drives herself! The same destinations as line 7, the drive takes 40 seconds and the pets come along.','不用买票——奶奶自己开车！和7路公交同样的目的地，车程40秒，宠物一起去。'),opts);
+  $('pClose').textContent=_t('Jednak zostanę','I\'ll stay after all','我还是留下吧')}
+function carRide(dest){const from=DEST[S.scene]?DEST[S.scene].name:_t('Bridgestone','Bridgestone','布里奇斯通'),toName=dest?DEST[dest].name:_t('Bridgestone','Bridgestone','布里奇斯通'),target=dest||'street';
+  go('ride','def',()=>{P.drive=true;RD.setDest(dest);RD.bus.g.visible=false;RD.cx=-60;P.x=-60;P.z=-2.1;P.yaw=-Math.PI/2;P.pitch=-.05;snapCam=true;
+    startAnim('ride',40,()=>{RD.bus.g.visible=true;RD.cx=null;go(target,'bridgecar',()=>{P.drive=true;toast(dest?(LANG==='pl'?`Dojechałaś: ${toName}!`:LANG==='zh'?`到达：${toName}！`:_x(`You\'ve arrived: ${toName}!`)):_t('Z powrotem w Bridgestone!','Back in Bridgestone!','回到布里奇斯通了！'),3.5);say(dest?DEST[dest].hello:_t('Dobrze być w domu… a auto spisało się na medal!','Good to be home… and the car did brilliantly!','回家真好……车子表现太棒了！'))})},null,
+      {cam:[-60,7.25,-1.85],camRate:40,hideVM:true,car:1,toName,label:(LANG==='pl'?`🚗 Autem · ${from} → ${toName}`:LANG==='zh'?`🚗 开车 · ${from} → ${toName}`:_x(`🚗 By car · ${from} → ${toName}`)),path:(a,dt)=>{
+        const u=Math.min(1,a.t/a.dur),s=u*u*(3-2*u),nx=lerp(-60,960,s);RD.cx=nx;P.x=nx;P.z=-2.1;P.yaw=-Math.PI/2;P.moving=true;a.cam=[nx-.1,7.25+Math.sin(T*22)*.01,-1.85];a.look=[nx+40,6.6,-2.3+Math.sin(a.t*.3)*3];
+        [[3,_t('Babcia: „Pasy zapięte, lusterka ustawione — jedziemy!”','Grandma: „Seatbelts on, mirrors set — off we go!”','奶奶：“安全带系好，后视镜调好——出发！”')],[19,_t('Babcia: „Ale widok z mostu! Mruczku, nie wychylaj się przez okno.”','Grandma: „What a view from the bridge! Mruczek, don\'t lean out of the window.”','奶奶：“桥上的风景真美！米鲁切克，别把头伸出窗外。”')],[34,(LANG==='pl'?`Babcia: „Zjazd z mostu: ${toName}!”`:LANG==='zh'?`奶奶：“下桥：${toName}！”`:_x(`Grandma: „Bridge exit: ${toName}!”`))]].forEach(([tt,m],i)=>{if(!a['m'+i]&&a.t>=tt){a['m'+i]=1;toast(m,4)}});
+        if(Math.random()<dt*.15)sfx('carhorn');if(pressed.has('act')&&a.t<a.dur-1.5)a.t=a.dur-1.5}});
+    S.cnt.ride=Math.max(0,(S.cnt.ride||1)-1);achBump('carBridge')})}
+{const _et=extTick;extTick=function(dt){_et(dt);try{if(view==='ride'&&anim&&anim.car&&RD.cx!=null){CARM.visible=true;if(CARM.parent!==RD.g)RD.g.add(CARM);CARM.position.set(RD.cx,6+Math.sin(T*30)*.012,-2.1);CARM.rotation.y=-Math.PI/2;CARM.wheels.forEach(w=>w.rotation.x+=dt*20);if(typeof DG!=='undefined'&&DG.g)DG.g.visible=false}}catch(e){window.__cgErr=e.stack}}}
+{const _h=holSpots;holSpots=function(){let r=_h.apply(this,arguments)||[];try{if(P.drive&&!anim){if(view==='street')r.push(sp3(68,4.2,_t('🌉 Wjedź autem na Wielki Most — wybierz kierunek','🌉 Drive onto the Great Bridge — choose a destination','🌉 开车上大桥 — 选择目的地'),carBridgeMenu,3.5));else if(DEST[view])r.push(sp3(-6,12.6,_t('🌉 Wielki Most — dokąd jedziemy?','🌉 Great Bridge — where to?','🌉 大桥 — 去哪儿？'),carBridgeMenu,4))}}catch(e){window.__cgErr=e.stack}return r}}
+ACH.push(['carBridge','🌉',_t('Za kółkiem przez most','At the wheel over the bridge','开车过大桥'),_t('Przejedź autem przez Wielki Most','Drive across the Great Bridge','开车穿过大桥'),()=>achCnt('carBridge')>=1]);ACH_CAT.carBridge='trips';ART_MAP.carBridge=['ocean','car'];
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
