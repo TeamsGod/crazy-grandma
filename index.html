@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='197';
+window.CG_VERSION='198';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -11301,6 +11301,481 @@ DSO.spots=()=>[DSO.exit(),sp3(0,-.8,dsS().lic?_t('🚗 Pan Zdzisław — jazdy d
   ...(dsS().lic?[sp3(1.6,-.6,_t('📜 Moje prawo jazdy babuni','📜 My granny\'s driving licence','📜 我的奶奶驾照'),()=>say(L3(`Prawo jazdy babuni, wydane w dniu ${dsS().lic}. Kategoria: B jak Babcia!`,`Granny\'s driving licence, issued on day ${dsS().lic}. Category: G for Granny!`,`奶奶驾照，第 ${dsS().lic} 天颁发。类别：奶奶级！`),3.5),1)]:[])];
 ACH.push(['dschLesson','🚗',_t('Babcia na kursie','Granny on a course','奶奶学车'),_t('Zalicz lekcję w Szkole jazdy dla babuni','Pass a lesson at Granny\'s Driving School','在奶奶驾校通过一节课'),()=>achCnt('dschLesson')>=1]);ACH_CAT.dschLesson='trips';ART_MAP.dschLesson=['ocean','car'];
 ACH.push(['dschLic','📜',_t('Prawo jazdy babuni','Granny\'s driving licence','奶奶驾照'),_t('Zdaj egzamin w Szkole jazdy dla babuni','Pass the exam at Granny\'s Driving School','通过奶奶驾校的考试'),()=>!!(S.dsch&&S.dsch.lic)]);ACH_CAT.dschLic='trips';ART_MAP.dschLic=['gold','car'];
+
+/* ===== v198: STACJA PALIW · MYJNIA · POLICJA I MANDATY · PROFIL BABCI · WESOŁE MIASTECZKO · POCIĄG NAD MORZE I W GÓRY ===== */
+// ulica Kolejowa (KLJ, poziom 'kolej'): brama na zachodnim końcu dolnej ulicy Nowego Miasta (1.4, 40); stacja „Kropelka” z myjnią, komisariat, dworzec, brama wesołego miasteczka
+function fuS(){if(S.fuel==null)S.fuel=100;if(S.carDirt==null)S.carDirt=0;S.fuelCan=S.fuelCan||0;return S}
+function polS(){const o=S.pol=S.pol||{};o.pts=o.pts||0;o.f=o.f||[];o.debt=o.debt||0;o.rev=o.rev||0;o.stops=o.stops||0;return o}
+function wmS(){const o=S.wm=S.wm||{};o.prizes=o.prizes||{};o.best=o.best||0;o.rides=o.rides||0;return o}
+function trS(){const o=S.trn=S.trn||{};o.tix=o.tix||null;o.kids=!!o.kids;o.trips=o.trips||{};return o}
+const KLJ=mkLevel('kolej',false);SC.kolej={indoor:0,name:_t('Ulica Kolejowa','Railway Street','铁路街')};outdoorLights(KLJ,0);
+KLJ.bounds={x1:-58,x2:58,z1:-21.5,z2:13};
+KLJ.spawn={downtown:[-55,2,-Math.PI/2],def:[-55,2,-Math.PI/2],wmz:[40,7.4,0],train:[20,-18.6,Math.PI]};
+const KLJ_PUMPS=[[-37,-9],[-31,-9]],KLJ_WASH={x1:-24,x2:-14,z:-10},KLJ_SHOP=[-34,-15],KLJ_POL=[-6,-12],KLJ_STN=[20,-11],KLJ_FAIR=[40,9.6];
+{const g=KLJ.g,L=KLJ;
+  const gr=plane(g,240,120,patMat('grass','#86b45e','#79a652',60,30),0,-.03,-4);gr.rotation.x=-Math.PI/2;
+  const rd=plane(g,124,8,mat('#55585e'),0,.01,0);rd.rotation.x=-Math.PI/2;for(let x=-60;x<61;x+=4)boxC(g,2,.02,.14,'#f0e6c8',x,.03,0);
+  [-5,5].forEach(z=>{const sw=plane(g,124,2,mat('#b8b2a6'),0,.02,z);sw.rotation.x=-Math.PI/2});
+  const fore=plane(g,60,16,mat('#8a8e94'),-28,.015,-12.5);fore.rotation.x=-Math.PI/2;
+  const plat=plane(g,70,5,mat('#c8c0b0'),20,.35,-19.5);plat.rotation.x=-Math.PI/2;box(g,70,.35,5,'#a8a090',20,0,-19.5);
+  // tory za peronem (poza granicą, tylko widok)
+  for(let x=-80;x<120;x+=1.2)boxC(g,.3,.12,3.2,'#6a4a32',x,.06,-24.5);[-23.8,-25.2].forEach(z=>boxC(g,200,.12,.12,'#8a8e96',20,.18,z));
+  // brama do Nowego Miasta
+  [-3.6,3.6].forEach(k=>box(g,.7,5,.7,'#c8b8a0',-58.6,0,k));boxC(g,.7,1,8,'#c8b8a0',-58.6,5.4,0);sign(g,_t('← Nowe Miasto','← New Town','← 新城'),3,.5,'#3a6ad0','#ffffff',-58.2,5.4,0,Math.PI/2);
+  sign(g,_t('ul. KOLEJOWA','RAILWAY STREET','铁路街'),3.4,.5,'#2a3a5a','#ffffff',-52,2.6,-5.9);cyl(g,.06,.06,2.6,'#5a5a64',-52,0,-5.9,6);
+  // ===== stacja paliw „Kropelka” =====
+  box(g,12,.4,7,'#f4f4f0',-34,4.4,-9);boxC(g,12.1,.5,7.1,'#e83a3a',-34,4.65,-9);[[-39.5,-11.8],[-28.5,-11.8],[-39.5,-6.2],[-28.5,-6.2]].forEach(([x,z])=>{cyl(g,.15,.15,4.4,'#e8e8ec',x,0,z,8);L.circs.push({x,z,r:.25})});
+  sign(g,_t('⛽ STACJA „KROPELKA”','⛽ „DROPLET” FILLING STATION','⛽ “小水滴”加油站'),7,.9,'#e83a3a','#ffffff',-34,5.4,-5.4);
+  KLJ_PUMPS.forEach(([x,z])=>{box(g,1.4,.25,2.4,'#c8c8cc',x,0,z);box(g,.9,1.7,.6,'#f4f4f0',x,.25,z);boxC(g,.92,.3,.62,'#e83a3a',x,1.95,z);plane(g,.6,.4,mat('#1a2a3a',{emissive:'#0a3a2a'}),x,1.5,z+.31);
+    const h=cyl(g,.04,.04,.9,'#2a2a2a',x+.48,.7,z,6);h.rotation.z=.3;L.cols.push({x1:x-.5,x2:x+.5,z1:z-.35,z2:z+.35})});
+  {const pr=canvasTex(128,256,(w,h)=>{R(0,0,w,h,'#2a2a34');c.font='900 30px sans-serif';c.textAlign='center';c.fillStyle='#ffd84a';c.fillText('Pb95',w/2,50);c.fillText('ON',w/2,140);c.fillStyle='#ffffff';c.font='900 34px sans-serif';c.fillText('0,25',w/2,92);c.fillText('0,22',w/2,182);c.font='700 16px sans-serif';c.fillText('zł / %',w/2,220)});
+    box(g,.2,4,.2,'#5a5a64',-43,0,-5.4);const m=new THREE.Mesh(new THREE.PlaneGeometry(1.3,2.6),new THREE.MeshLambertMaterial({map:pr}));m.position.set(-43,4.3,-5.28);g.add(m)}
+  // sklepik
+  box(g,7,3,4,'#f4f0e8',KLJ_SHOP[0],0,KLJ_SHOP[1]-.6);boxC(g,7.2,.4,4.2,'#e83a3a',KLJ_SHOP[0],3.1,KLJ_SHOP[1]-.6);plane(g,4.6,1.6,mat('#cfe8f5',{emissive:'#1a2a30'}),KLJ_SHOP[0]+.6,1.4,KLJ_SHOP[1]+1.41);box(g,1,2.2,.1,'#5a6a7a',KLJ_SHOP[0]-2.4,0,KLJ_SHOP[1]+1.42);
+  sign(g,_t('SKLEPIK · KAWA · HOT DOG','SHOP · COFFEE · HOT DOG','小店 · 咖啡 · 热狗'),5,.55,'#2a2a34','#ffd84a',KLJ_SHOP[0],2.6,KLJ_SHOP[1]+1.45);L.cols.push({x1:KLJ_SHOP[0]-3.5,x2:KLJ_SHOP[0]+3.5,z1:KLJ_SHOP[1]-2.6,z2:KLJ_SHOP[1]+1.4});
+  // myjnia automatyczna (tunel wzdłuż x)
+  {const{x1,x2,z}=KLJ_WASH,cx=(x1+x2)/2,len=x2-x1;[-1,1].forEach(s=>{box(g,len,3.4,.3,'#3a8ad0',cx,0,z+s*2.2);L.cols.push({x1,x2,z1:z+s*2.2-.2,z2:z+s*2.2+.2})});box(g,len,.3,4.7,'#2a6ab0',cx,3.4,z);
+    sign(g,_t('🧽 MYJNIA','🧽 CAR WASH','🧽 洗车'),3.2,.6,'#2a6ab0','#ffffff',x1-.2,3,z,-Math.PI/2);
+    KLJ.brush=[];[x1+2.5,x1+5,x1+7.5].forEach((bx,i)=>[-1,1].forEach(s=>{const b=cyl(g,.45,.45,2.6,i%2?'#ff7aa8':'#5ac8ff',bx,.3,z+s*1.55,10);KLJ.brush.push(b)}));
+    const top=cyl(g,.35,.35,3.4,'#ffd84a',x1+6,2.6,z,10);top.rotation.x=Math.PI/2;top.position.y=2.6;KLJ.brush.push(top)}
+  // ===== komisariat =====
+  {const[x,z]=KLJ_POL;box(g,10,4,5,'#e8ecf4',x,0,z-1.2);boxC(g,10.2,.4,5.2,'#2a4a8a',x,4.1,z-1.2);box(g,1.4,2.4,.1,'#2a3a5a',x,0,z+1.32);plane(g,1.6,1.2,mat('#cfe8f5'),x-3,1.8,z+1.32);plane(g,1.6,1.2,mat('#cfe8f5'),x+3,1.8,z+1.32);
+    sign(g,_t('🚓 POLICJA · KOMISARIAT','🚓 POLICE STATION','🚓 警察局'),6,.8,'#2a4a8a','#ffffff',x,3.2,z+1.4);L.cols.push({x1:x-5,x2:x+5,z1:z-3.7,z2:z+1.3});
+    KLJ.copLamp=sph(g,.18,mat('#5a9aff',{emissive:'#2a5aff'}),x+1.2,3,z+1.5,8);
+    const pc=makeCar('#f4f6fa','car');pc.g.position.set(x+7.5,0,z+.4);pc.g.rotation.y=Math.PI/2;g.add(pc.g);boxC(pc.b,3.92,.18,1.77,'#2a4a9a',0,.45,0);KLJ.pbar=[boxC(pc.b,.3,.14,.5,'#ff3030',-.25,1.58,-.3),boxC(pc.b,.3,.14,.5,'#3050ff',-.25,1.58,.3)];L.cols.push({x1:x+6.4,x2:x+8.6,z1:z-1.6,z2:z+2.4})}
+  // ===== dworzec =====
+  {const[x,z]=KLJ_STN;box(g,14,5,5,'#d8b890',x,0,z-1.6);boxC(g,14.4,.6,5.4,'#8a4a3a',x,5.3,z-1.6);box(g,3,4,3,'#d8b890',x,5,z-1.6);const roof=cone(g,2.4,2.4,'#8a4a3a',x,9,z-1.6,4);roof.rotation.y=Math.PI/4;
+    {const cl=canvasTex(128,128,(w,h)=>{c.fillStyle='#ffffff';c.beginPath();c.arc(64,64,58,0,7);c.fill();c.strokeStyle='#2a2a2a';c.lineWidth=6;c.stroke();for(let i=0;i<12;i++){const a=i/12*Math.PI*2;R(64+Math.sin(a)*48-2,64-Math.cos(a)*48-2,5,5,'#2a2a2a')}c.lineWidth=6;c.beginPath();c.moveTo(64,64);c.lineTo(64,24);c.moveTo(64,64);c.lineTo(92,70);c.stroke()});
+      const m=new THREE.Mesh(new THREE.CircleGeometry(1.1,24),new THREE.MeshLambertMaterial({map:cl}));m.position.set(x,7,z-.08);g.add(m)}
+    [-4.5,-1.5,4.5].forEach(dx=>{if(dx!==-1.5)plane(g,1.8,2.2,mat('#cfe8f5',{emissive:'#1a2a30'}),x+dx,2,z+.91)});box(g,2,3,.1,'#5a3a2a',x,0,z+.92);
+    sign(g,_t('🚆 DWORZEC BRIDGESTONE GŁÓWNY','🚆 BRIDGESTONE CENTRAL STATION','🚆 布里奇斯通中央车站'),10,.9,'#2a3a5a','#ffffff',x,4.3,z+.98);
+    L.cols.push({x1:x-7,x2:x+7,z1:z-4.1,z2:z+.9});
+    // wiata na peronie
+    for(let k=-3;k<=3;k++)cyl(g,.1,.1,3.4,'#5a5a64',x+k*5,.35,-18.4,8);boxC(g,34,.2,3,'#5a6a7a',x,3.85,-19.2);sign(g,_t('PERON 1','PLATFORM 1','1 号站台'),2.4,.5,'#2a3a5a','#ffffff',x-8,3.2,-18.3);
+    // pociąg na peronie
+    KLJ.train=trainModel();KLJ.train.position.set(x-10,.1,-24.5);g.add(KLJ.train)}
+  // ===== brama wesołego miasteczka (na południu) =====
+  {const[x,z]=KLJ_FAIR;[-3.4,3.4].forEach(k=>{cyl(g,.35,.35,6,k<0?'#ff5a7a':'#5ac8ff',x+k,0,z+1.2,10);sph(g,.6,'#ffd84a',x+k,6.4,z+1.2,12);L.circs.push({x:x+k,z:z+1.2,r:.45})});
+    const arc=new THREE.Mesh(new THREE.TorusGeometry(3.4,.3,8,24,Math.PI),mat('#ffd84a'));arc.position.set(x,5.4,z+1.2);g.add(arc);
+    sign(g,_t('🎡 WESOŁE MIASTECZKO','🎡 FUNFAIR','🎡 游乐园'),5.4,.9,'#d0306a','#ffffff',x,5.2,z+1.1,Math.PI);
+    [[-9,16,'#ff5a7a'],[9,15,'#5ac8ff'],[0,22,'#ffd84a']].forEach(([dx,dz,col])=>{cyl(g,2,2,2,'#ffffff',x+dx,0,z+dz,12);cone(g,2.4,2.2,col,x+dx,2,z+dz,12)});
+    for(let dx=-14;dx<=14;dx+=2){if(Math.abs(dx)>3)box(g,.1,1,.1,'#ffffff',x+dx,0,z+1.3)}[-1,1].forEach(s0=>boxC(g,11,.08,.08,'#ffffff',x+s0*8.5,.9,z+1.3));
+    // diabelski młyn widoczny zza bramy
+    const w=new THREE.Group();w.position.set(x+10,11,z+30);g.add(w);KLJ.farWheel=w;const rim=new THREE.Mesh(new THREE.TorusGeometry(9,.25,6,40),mat('#ffffff'));w.add(rim);
+    for(let i=0;i<8;i++){const a=i/8*Math.PI*2,s=boxC(w,.15,18,.15,'#ffffff',0,0,0);s.rotation.z=a;const gd=sph(w,.8,['#ff5a7a','#ffd84a','#5ac8ff','#5ccf7a'][i%4],Math.cos(a)*9,Math.sin(a)*9,0,8)}
+    [-1,1].forEach(s=>{const l=boxC(g,.4,12,.4,'#e8e8ec',x+10+s*3,5.5,z+30);l.rotation.z=s*.25})}
+  // drzewa, lampy, ławki
+  [[-50,9],[-40,10],[-20,9],[-8,10],[8,9],[20,10],[52,9],[-52,-10],[46,-10],[52,-14]].forEach(([x,z])=>{cyl(g,.2,.26,2.4,'#7a5230',x,0,z,7);sph(g,1.3,'#4f8f45',x,2.9,z,9);L.circs.push({x,z,r:.35})});
+  for(let x=-48;x<56;x+=16){lampPost(KLJ,x,5.6);lampPost(KLJ,x+8,-5.6)}
+  // ruch uliczny (prawostronny: +x po z=+2, −x po z=−2)
+  KLJ.cars=[];[[0,-40],[0,10],[1,-15],[1,30]].forEach(([lane,x],i)=>{const o=makeCar(['#3a7ad0','#e0b030','#6aa84f','#8a5aa8'][i],i===3?'van':'car');g.add(o.g);if(lane)o.g.rotation.y=Math.PI;KLJ.cars.push({o,lane,x,z:lane?-2:2,v:8,vmax:rand(7,10),honk:0})});
+  KLJ.carCfg={wrap:[-66,66],vis:[-63,63]}}
+function trainModel(kind){const t=new THREE.Group(),cols=kind==='sea'?['#2a6ab0','#f4f4f0']:kind==='mount'?['#2a7a4a','#f4f0e0']:['#d03a3a','#f4f4f0'];
+  for(let i=0;i<3;i++){const cx=i*7.6;box(t,7.2,2.6,2.8,cols[0],cx,.5,0);boxC(t,7.24,.5,2.84,cols[1],cx,2.3,0);boxC(t,7.2,.2,2.6,'#5a5a64',cx,3.15,0);
+    for(let k=-2;k<=2;k++)[-1.41,1.41].forEach(z=>{const wnd=plane(t,1,.8,mat('#cfe8f5',{emissive:'#1a2a3a'}),cx+k*1.3,2.25,z);if(z<0)wnd.rotation.y=Math.PI});
+    [-2.6,2.6].forEach(dx=>[-1.2,1.2].forEach(z=>{const w=cyl(t,.42,.42,.2,'#2a2a2e',cx+dx,.1,z,10);w.rotation.x=Math.PI/2;w.position.y=.5}))}
+  boxC(t,.3,1.4,2.4,'#2a2a34',-3.7,2,0);sph(t,.18,mat('#fff6c0',{emissive:'#ffe080'}),-3.75,1.2,.8,6);sph(t,.18,mat('#fff6c0',{emissive:'#ffe080'}),-3.75,1.2,-.8,6);return t}
+KLJ.tick=dt=>{if(anim&&anim.type==='carwash')KLJ.brush.forEach((b,i)=>b.rotation.y+=dt*(i%2?14:-14));const on=Math.sin(T*8)>0;KLJ.pbar[0].material=mat(on?'#ff3030':'#5a1a1a',on?{emissive:'#ff2020'}:undefined);KLJ.pbar[1].material=mat(on?'#1a2a5a':'#3050ff',on?undefined:{emissive:'#2040ff'});
+  if(KLJ.farWheel)KLJ.farWheel.rotation.z+=dt*.12};
+// brama z Nowego Miasta (zachodni koniec dolnej ulicy)
+{const g=NM.g;[36.6,43.4].forEach(k=>box(g,.7,5,.7,'#c8b8a0',2.3,0,k));boxC(g,.7,1,7.5,'#c8b8a0',2.3,5.4,40);sign(g,_t('ul. Kolejowa: ⛽ 🚓 🚆 🎡','Railway St: ⛽ 🚓 🚆 🎡','铁路街：⛽ 🚓 🚆 🎡'),4.4,.6,'#2a3a5a','#ffffff',2.75,5.4,40,Math.PI/2);plane(g,6.6,5,mat('#3a3a40'),1.95,2.5,40,Math.PI/2);
+  NM.spawn.kolej=[4.4,40,-Math.PI/2]}
+{const _s=NM.spots;NM.spots=()=>{const r=_s();r.push(sp3(2.8,40,_t('🚆 ul. Kolejowa — stacja paliw, myjnia, policja, dworzec i wesołe miasteczko','🚆 Railway Street — filling station, car wash, police, station and funfair','🚆 铁路街 — 加油站、洗车、警察局、火车站和游乐园'),()=>go('kolej','downtown'),2));return r}}
+
+/* ---------- paliwo, sklepik, myjnia ---------- */
+const FU_PRICE=.25;let FU_LOW=0;
+function fuelFill(){fuS();const need=100-S.fuel;if(need<2)return say(_t('Bak pełny po korek!','The tank is full to the brim!','油箱已经加满了！'));
+  let add=need,cost=Math.ceil(need*FU_PRICE);if(S.money<cost){add=Math.floor(S.money/FU_PRICE);cost=Math.ceil(add*FU_PRICE);if(add<4)return say(_t('Nie mam pieniędzy nawet na kilka kropel benzyny…','I can\'t afford even a few drops of petrol…','我连几滴汽油都买不起……'))}
+  const f0=S.fuel,f1=Math.min(100,f0+add),[px,pz]=KLJ_PUMPS.reduce((b,q)=>Math.hypot(q[0]-P.x,q[1]-P.z)<Math.hypot(b[0]-P.x,b[1]-P.z)?q:b);S.money-=cost;hud();sfx('chaching');
+  startAnim('refuel',4.5,()=>{S.fuel=f1;achBump('fuelFill');if(f1>=99.5)achBump('fuelFull');up('ghappy',3);save();toast(L3(`⛽ Zatankowane: ${Math.round(f1)}% baku za ${cost} zł. Kasjerka: „Szerokiej drogi, pani Alice!”`,`⛽ Filled up: ${Math.round(f1)}% of the tank for ${cost} zł. Cashier: „Safe travels, Mrs Alice!”`,`⛽ 加好油了：油箱 ${Math.round(f1)}%，花了 ${cost} 兹罗提。收银员：“一路平安，爱丽丝夫人！”`),4.5)},null,
+    {hideVM:true,title:_t('⛽ Tankowanie','⛽ Filling up','⛽ 加油'),cam:[px+3.4,2.2,pz+4.2],look:[px,1,pz],path:a=>{S.fuel=lerp(f0,f1,Math.min(1,a.t/(a.dur-.5)));if(Math.random()<.1)sfx('tick')}});
+  say(_t('Pb95 do pełna, proszę! Mruczku, nie wąchaj, to nie dla kotów.','Unleaded, fill it up please! Mruczek, don\'t sniff, it\'s not for cats.','95号汽油，加满！米鲁切克，别闻，这不是给猫的。'),3)}
+function fuelShop(){fuS();const it=(e,n,d,p,f)=>({label:`${e} ${n} · ${LANG==='zh'?p+' 兹罗提':p+' zł'}`,desc:d,disabled:S.money<p,act:()=>{S.money-=p;hud();sfx('chaching');f()}});
+  openChoice(_t('🏪 Sklepik stacji „Kropelka”','🏪 „Droplet” station shop','🏪 “小水滴”加油站小店'),L3(`W baku: ${Math.round(S.fuel)}% · kanistry w bagażniku: ${S.fuelCan}`,`In the tank: ${Math.round(S.fuel)}% · cans in the boot: ${S.fuelCan}`,`油箱：${Math.round(S.fuel)}% · 后备箱里的油桶：${S.fuelCan}`),[
+    it('🛢️',_t('Kanister benzyny','Petrol can','汽油桶'),_t('Na czarną godzinę: +25% baku, wlejesz go przy aucie, gdziekolwiek stanie.','For a rainy day: +25% of the tank, pour it in wherever the car stops.','以备不时之需：油箱 +25%，车停在哪儿都能加。'),8,()=>{S.fuelCan++;toast(_t('🛢️ Kanister schowany w bagażniku.','🛢️ The can is stowed in the boot.','🛢️ 油桶放进后备箱了。'),3)}),
+    it('🌭',_t('Hot dog z cebulką','Hot dog with onions','洋葱热狗'),_t('Sytość +25','Fullness +25','饱腹 +25'),5,()=>{up('gfull',25);up('ghappy',4);sfx('munch');say(_t('Hot dog ze stacji — smak wakacyjnych podróży!','A petrol-station hot dog — the taste of holiday road trips!','加油站的热狗——假期自驾游的味道！'),3)}),
+    it('☕',_t('Kawa z automatu','Coffee from the machine','自动售货机咖啡'),_t('Radość +6','Joy +6','快乐 +6'),3,()=>{up('ghappy',6);sfx('espresso');say(_t('Mocna jak kierowca tira. Oczy szeroko otwarte!','Strong as a lorry driver\'s. Eyes wide open!','像卡车司机喝的一样浓。眼睛睁得大大的！'),3)}),
+    it('🌲',_t('Choinka zapachowa do auta','Air freshener tree for the car','汽车香片'),_t('Auto pachnie lasem. Radość +4','The car smells of forest. Joy +4','车里有森林的味道。快乐 +4'),2,()=>{up('ghappy',4);S.carTree=1;say(_t('Leśna świeżość! Mruczek kicha z zachwytu.','Forest fresh! Mruczek sneezes with delight.','森林般清新！米鲁切克高兴得打喷嚏。'),3)})]);
+  $('pClose').textContent=_t('Nic nie kupuję','I won\'t buy anything','什么都不买')}
+function carWash(){fuS();if(S.money<10)return say(_t('Myjnia kosztuje 10 zł…','The car wash costs 10 zł…','洗车要 10 兹罗提……'));S.money-=10;hud();sfx('chaching');const{x1,x2,z}=KLJ_WASH,d0=S.carDirt;
+  P.yaw=-Math.PI/2;P.z=z;P.x=x1-2;
+  startAnim('carwash',10,()=>{S.carDirt=0;carTint();achBump('carWash');up('ghappy',8);P.x=x2+2.4;P.z=z;save();sfx('sparkle');for(let i=0;i<16;i++)part('spark',P.x+rand(-1.5,1.5),rand(.6,1.6),P.z+rand(-1,1),rand(-1,1),rand(1,2),rand(-1,1),.8,'#ffffff');
+    toast(_t('✨ Auto lśni jak nowe! Mruczek przegląda się w drzwiach.','✨ The car shines like new! Mruczek admires himself in the door.','✨ 车子亮得像新的一样！米鲁切克在车门上照镜子。'),4)},null,
+    {hideVM:true,title:_t('🧽 Myjnia automatyczna','🧽 Automatic car wash','🧽 自动洗车'),cam:[x1+5,1.25,z-.05],look:[x1+12,1.1,z],path:a=>{const u=a.t/a.dur;P.x=lerp(x1-2,x2+1.5,u);P.z=z;P.yaw=-Math.PI/2;P.moving=false;a.cam=[P.x-.2,1.25,z];a.look=[P.x+5,1+Math.sin(T*2)*.2,z+Math.sin(T*.8)*1.4];
+      S.carDirt=lerp(d0,0,Math.min(1,u*1.4));carTint();if(Math.random()<.5)part('bubble',P.x+rand(0,3),rand(.5,2.4),z+rand(-1.4,1.4),rand(-.3,.3),rand(-.2,.4),rand(-.3,.3),1.2);if(Math.random()<.03)sfx('splash')}});
+  say(_t('Szczotki! Mruczku, zamknij okno, bo będziesz kotem w pianie!','Brushes! Mruczek, shut the window or you\'ll be a foam cat!','刷子来了！米鲁切克，关上窗户，不然你会变成泡沫猫！'),3)}
+let CAR_BM=null;const CAR_DC=new THREE.Color('#7a6038');
+function carTint(){try{if(!CAR_BM){const base=mat('#7fc8b8');CAR_BM=base.clone();CARM.traverse(o=>{if(o.isMesh&&o.material===base)o.material=CAR_BM})}CAR_BM.color.set('#7fc8b8').lerp(CAR_DC,(S.carDirt||0)/100*.6)}catch(e){}}
+function fuelPour(){fuS();if(S.fuelCan<1)return;S.fuelCan--;S.fuel=Math.min(100,S.fuel+25);sfx('splash');save();toast(L3(`🛢️ Glu, glu, glu… W baku: ${Math.round(S.fuel)}%.`,`🛢️ Glug, glug, glug… In the tank: ${Math.round(S.fuel)}%.`,`🛢️ 咕嘟咕嘟……油箱：${Math.round(S.fuel)}%。`),3.5)}
+function fuelTow(){fuS();if(S.money<20)return say(_t('Pomoc drogowa kosztuje 20 zł…','Roadside assistance costs 20 zł…','道路救援要 20 兹罗提……'));S.money-=20;hud();S.fuel=Math.max(S.fuel,30);sfx('horn');achBump('fuelTow');save();
+  toast(_t('🚛 Pomoc drogowa: 30% baku. Mechanik: „Proszę patrzeć na wskaźnik, pani Alice!”','🚛 Roadside assistance: 30% of the tank. Mechanic: „Watch the gauge, Mrs Alice!”','🚛 道路救援送来了汽油：油箱 30%。修理工：“下次请注意油表，爱丽丝夫人！”'),5)}
+function fuelTick(dt){fuS();if(paused||mode!=='play')return;
+  if(P.drive&&!anim&&P.moving&&view===S.scene&&view!=='dream'){S.fuel=Math.max(0,S.fuel-dt*(P.run?.5:.3));S.carDirt=Math.min(100,S.carDirt+dt*(P.run?.3:.18));
+    if(S.fuel<15&&!FU_LOW){FU_LOW=1;sfx('beepbeep');toast(_t('⛽ Rezerwa! Zostało mało benzyny — stacja „Kropelka” jest na ul. Kolejowej (za Nowym Miastem).','⛽ Low fuel! The „Droplet” station is on Railway Street (past New Town).','⛽ 油快用完了！“小水滴”加油站在铁路街（新城后面）。'),5)}
+    if(S.fuel<=0){getOut();sfx('sigh');toast(_t('⛽ Pyr, pyr… koniec benzyny! Kanister ze stacji albo pomoc drogowa (przy aucie).','⛽ Sputter… out of petrol! A can from the station or roadside assistance (by the car).','⛽ 噗噗……熄火了。没油了！去加油站买油桶，或者在车旁叫道路救援。'),6);say(_t('No pięknie. Mruczku, dalej idziemy pieszo.','Well, lovely. Mruczek, we walk from here.','好极了。米鲁切克，我们走路吧。'),3)}}
+  if(S.fuel>20)FU_LOW=0;
+  if(view==='ride'&&anim&&anim.car){S.fuel=Math.max(1,S.fuel-dt*Math.abs(anim.v||0)*.012);S.carDirt=Math.min(100,S.carDirt+dt*.15)}
+  if(view===S.scene||view==='ride')carTint()}
+{const _gi=getIn;getIn=function(){fuS();if(S.fuel<=0)return say(_t('Bak pusty! Najpierw benzyna: kanister albo pomoc drogowa.','The tank is empty! Petrol first: a can or roadside assistance.','油箱空了！先加油：用油桶或叫道路救援。'),3);return _gi.apply(this,arguments)}}
+{const _cb=carBridgeMenu;carBridgeMenu=function(){fuS();if(S.fuel<15)return say(L3(`Na moście nie ma stacji, a w baku tylko ${Math.round(S.fuel)}%. Najpierw zatankuję!`,`There\'s no station on the bridge and only ${Math.round(S.fuel)}% in the tank. I\'ll fill up first!`,`桥上没有加油站，油箱里只有 ${Math.round(S.fuel)}%。我先去加油！`),3.5);return _cb.apply(this,arguments)}}
+
+/* ---------- policja: kontrola za szybką jazdę, fotoradar na moście, punkty karne ---------- */
+let PCH=null,PCH_CD=30,PCH_SPD=0;
+const POL_NOPE=new Set(['dsch_yard','ride','dream']);
+function polCar(){const o=makeCar('#f4f6fa','car');boxC(o.b,3.92,.18,1.77,'#2a4a9a',0,.45,0);const r=boxC(o.b,.3,.14,.5,'#ff3030',-.25,1.58,-.3),b=boxC(o.b,.3,.14,.5,'#3050ff',-.25,1.58,.3);o.lr=r;o.lb=b;
+  return o}
+function polFine(k,amt,pts,why,o2={}){const o=polS();o.f.push({d:S.day,k,a:amt,p:pts});if(o.f.length>30)o.f.shift();o.pts+=pts;achBump('polFine');
+  let paid=amt;if(S.money<amt){o.debt+=amt-S.money;paid=S.money}S.money-=paid;hud();sfx('stamp'in SFX?'stamp':'chaching');
+  toast(L3(`🧾 Mandat ${amt} zł i ${pts} pkt — ${why}${paid<amt?` · dług ${o.debt} zł (komisariat)`:''}`,`🧾 Fine ${amt} zł and ${pts} pts — ${why}${paid<amt?` · owed ${o.debt} zł (police station)`:''}`,`🧾 罚款 ${amt} 兹罗提 + ${pts} 罚分 — ${why}${paid<amt?`（到警察局缴纳：${o.debt} 兹罗提）`:''}`),o2.dur||5.5);
+  const D=dsS();if(o.pts>=24&&D.lic){D.lic=0;o.rev++;o.pts=0;achBump('polRev');setTimeout(()=>{sfx('sigh');toast(_t('🪪 24 punkty! Policja zatrzymała prawo jazdy. Zdaj egzamin jeszcze raz w Szkole jazdy.','🪪 24 points! The police took your licence. Retake the exam at the Driving School.','🪪 24 罚分！警察扣押了奶奶的驾照。要在驾校重新考试。'),7);
+    try{diaryAdd('🚓',_t('Zabrali mi prawo jazdy!','They took my licence!','他们收走了我的驾照！'),_t('Za dużo punktów karnych. Pan władza był bardzo uprzejmy, ale nieugięty. Wracam do pana Zdzisława na egzamin… tym razem jeżdżę jak żółw.','Too many penalty points. The officer was very polite, but firm. Back to Mr Zdzisław for the exam… this time I\'ll drive like a tortoise.','罚分太多了。警察很客气，但很坚决。我要回去找兹季斯瓦夫先生重新考试……这次我要像乌龟一样开车。'))}catch(e){}},o2.delay||5800)}
+  save()}
+function polStart(){const L=LV[view];if(!L||!L.g)return;const[fx,fz]=fwdV(),o=polCar();o.g.position.set(P.x-fx*16,0,P.z-fz*16);L.g.add(o.g);
+  PCH={o,t:0,still:0,sc:view,x:P.x-fx*16,z:P.z-fz*16,kmh:Math.round(2.3*5.6*1.75*3.6),siren:0};
+  toast(_t('🚓 Iiiuu-iiiuu! Megafon: „Kierująca zielonym autem, proszę się zatrzymać!” (puść gaz)','🚓 Nee-naw! Loudspeaker: „Driver of the green car, please pull over!” (let go of the gas)','🚓 呜哇呜哇！警车闪着警灯！警察用喇叭喊：“绿色汽车的司机，请靠边停车！”（松开油门）'),6);
+  say(_t('O matko, to chyba do mnie… Za szybko jechałam?','Oh my, I think that\'s for me… Was I going too fast?','天哪，好像是冲我来的……我开太快了吗？'),3)}
+function polSiren(){try{for(let i=0;i<4;i++)tone(i%2?640:880,.3,{type:'sawtooth',v:.04,lp:1500,d:i*.32})}catch(e){}}
+function polTick(dt){if(paused||mode!=='play')return;PCH_CD=Math.max(0,PCH_CD-dt);
+  if(PCH){const o=PCH.o;if(view!==PCH.sc||!P.drive){if(!P.drive&&view===PCH.sc&&!PCH.talk){polStop(false);return}polEscape();return}
+    if(PCH.talk){if(panelEl.hidden){const d=PCH.def;polEnd();if(d)polFine(...d)}return}PCH.t+=dt;if((PCH.siren-=dt)<=0){PCH.siren=1.3;polSiren()}
+    const[fx,fz]=fwdV(),tx=P.x-fx*5.5+Math.cos(P.yaw)*.4,tz=P.z-fz*5.5-Math.sin(P.yaw)*.4,dx=tx-PCH.x,dz=tz-PCH.z,d=Math.hypot(dx,dz);
+    if(d>.2){const s=Math.min(d,dt*(d>20?30:d>6?17:8));PCH.x+=dx/d*s;PCH.z+=dz/d*s;o.g.rotation.y=Math.atan2(-dz,dx);o.wheels.forEach(w=>w.rotation.z-=s/.33)}o.g.position.set(PCH.x,0,PCH.z);
+    const on=Math.sin(T*10)>0;o.lr.material=mat(on?'#ff3030':'#5a1a1a',on?{emissive:'#ff2020'}:undefined);o.lb.material=mat(on?'#1a2a5a':'#3050ff',on?undefined:{emissive:'#2040ff'});
+    if(!P.moving&&PCH.t>1.2){PCH.still+=dt;if(PCH.still>1.1)polStop(false)}else PCH.still=0;
+    if(PCH.t>15)polStop(true);return}
+  if(P.drive&&!anim&&P.run&&P.moving&&view===S.scene&&!POL_NOPE.has(view)&&LV[view]&&!LV[view].indoor){PCH_SPD+=dt;if(PCH_SPD>3&&PCH_CD<=0){PCH_SPD=0;if(Math.random()<.7)polStart();else PCH_CD=20}}else PCH_SPD=Math.max(0,PCH_SPD-dt)}
+function polEscape(){const p=PCH;PCH=null;PCH_CD=90;try{p.o.g.parent&&p.o.g.parent.remove(p.o.g)}catch(e){}setTimeout(()=>{toast(_t('📬 Policja zapisała numery auta. Mandat przyjdzie pocztą!','📬 The police took the number plate. The fine will come in the post!','📬 警察还是记下了奶奶的车牌号。罚单会寄到家里！'),4.5);polFine('escape',150,10,_t('ucieczka przed kontrolą','fleeing a traffic stop','逃避检查'),{delay:6500})},1500)}
+function polStop(esc){const p=PCH;if(!p||p.talk)return;p.talk=1;for(const k in keys)keys[k]=false;P.moving=false;const o=p.o,D=dsS(),O=polS();O.stops++;achBump('polStop');sfx('door');
+  if(esc){toast(_t('🚓 Radiowóz zajechał babci drogę! Koniec wyścigów.','🚓 The police car cut Grandma off! The race is over.','🚓 警车拦在了奶奶前面！比赛结束。'),3)}
+  const rx=Math.cos(P.yaw),rz=-Math.sin(P.yaw);try{const cop=makePerson({s:1,shirt:'#2a3a6a',pants:'#1a2240',skin:'#e6b892',hair:'#3a2a1a',hairType:'cap',cap:'#2a3a6a',noTalk:1});const cx=P.x-rx*1.6,cz=P.z-rz*1.6;cop.g.position.set(cx,0,cz);cop.g.rotation.y=Math.atan2(-rx,-rz)+Math.PI/2;LV[view].g.add(cop.g);p.cop=cop}catch(e){}
+  const base=esc?150:80,bp=esc?10:6,why=esc?_t('za szybko i bez zatrzymania się do kontroli','too fast and not stopping for the police','超速且不停车接受检查'):_t('81 km/h w terenie zabudowanym (limit 50)','81 km/h in a built-up area (limit 50)','在市区开到 81 公里/时（限速 50）');
+  p.def=[esc?'escape':'speed',D.lic?base:base+100,D.lic?bp:bp+4,why];const end=()=>{polEnd()};const opts=[];
+  if(D.lic)opts.push({label:_t('🪪 Pokaż prawo jazdy babuni','🪪 Show Granny\'s driving licence','🪪 出示奶奶驾照'),desc:L3(`Mandat ${base} zł i ${bp} pkt karnych. Policjant zapisze to w karcie kierowcy.`,`A ${base} zł fine and ${bp} penalty points. The officer will note it on the driver record.`,`罚款 ${base} 兹罗提和 ${bp} 罚分。警察会记录在驾驶档案里。`),act:()=>{say(_t('Proszę, panie władzo. Kategoria B jak Babcia.','Here you are, officer. Category G for Granny.','给您，警官。奶奶级驾照。'),2.6);polFine(esc?'escape':'speed',base,bp,why);end()}});
+  else opts.push({label:_t('🙈 Ja… nie mam prawa jazdy','🙈 I… don\'t have a driving licence','🙈 我……没有驾照'),desc:L3(`Mandat ${base+100} zł i ${bp+4} pkt — jazda bez uprawnień! Zapisz się do Szkoły jazdy dla babuni w Nowym Mieście.`,`A ${base+100} zł fine and ${bp+4} points — driving without a licence! Sign up at Granny\'s Driving School in New Town.`,`罚款 ${base+100} 兹罗提和 ${bp+4} 分——无证驾驶！去新城的奶奶驾校报名吧。`),act:()=>{achBump('polNoLic');polFine('nolic',base+100,bp+4,_t('za szybko i bez prawa jazdy','speeding without a licence','超速且无证驾驶'));setTimeout(()=>toast(_t('👮 „Szkoła jazdy dla babuni jest w Nowym Mieście. Do zobaczenia na egzaminie!”','👮 „Granny\'s Driving School is in New Town. See you at the exam!”','👮 警察：“奶奶驾校，在新城阳光街旁边。考试见！”'),5),6000);end()}});
+  opts.push({label:_t('🍪 Poczęstuj pana władzę pierniczkiem','🍪 Offer the officer a gingerbread biscuit','🍪 请警官吃姜饼'),desc:_t('Może zmięknie… a może nie. Ryzyko!','He might soften… or he might not. Risky!','也许他会心软……也许不会。有风险！'),act:()=>{if(!esc&&Math.random()<.4){achBump('polWarn');up('ghappy',6);toast(_t('👮 „Mmm, jak u mojej babci… Dobrze, tym razem tylko pouczenie. Ale proszę zdjąć nogę z gazu!”','👮 „Mmm, just like my granny\'s… All right, just a warning this time. But please ease off the gas!”','👮 “嗯，跟我奶奶做的一样……好吧，这次只是警告。但请松开油门！”'),5.5)}
+      else{toast(_t('👮 „Dziękuję, zjem na przerwie. Ale mandat i tak będzie!”','👮 „Thank you, I\'ll eat it on my break. But there\'s still a fine!”','👮 “谢谢，我休息时吃。但罚单还是要开的！”'),3.5);setTimeout(()=>polFine(esc?'escape':'speed',D.lic?base:base+100,D.lic?bp:bp+4,why),3600)}end()}});
+  opts.push({label:_t('😇 Przeproś i obiecaj poprawę','😇 Apologise and promise to do better','😇 道歉并保证改正'),desc:_t('Za pierwszym razem policjant często kończy na pouczeniu.','The first time, the officer often lets you off with a warning.','第一次的话，警察通常只是口头警告。'),act:()=>{const first=O.f.filter(f=>f.k!=='radar').length===0&&!esc;if(first){achBump('polWarn');toast(_t('👮 „Pierwszy raz? To tylko pouczenie. Proszę jeździć 50 w mieście, pani Alice.”','👮 „First time? Just a warning then. Please keep to 50 in town, Mrs Alice.”','👮 “第一次？那就口头警告。市区请开 50，爱丽丝夫人。”'),5)}
+      else{toast(_t('👮 „Słyszałem to już ostatnio, pani Alice…”','👮 „I heard that last time, Mrs Alice…”','👮 “上次我就听过了，爱丽丝夫人……”'),3.5);setTimeout(()=>polFine(esc?'escape':'speed',D.lic?base:base+100,D.lic?bp:bp+4,why),3600)}end()}});
+  openChoice(_t('🚓 Kontrola drogowa','🚓 Traffic stop','🚓 交通检查'),L3(`Sierżant Kowalczyk: „Dzień dobry, drogówka. Pani Alice, ${esc?'gonię panią od kilku ulic!':'81 km/h, a tu jest pięćdziesiątka!'} Prawo jazdy poproszę.” · Punkty karne: ${O.pts}/24`,`Sergeant Kowalczyk: „Good day, traffic police. Mrs Alice, ${esc?'I\'ve been chasing you for blocks!':'81 km/h in a 50 zone!'} Licence, please.” · Penalty points: ${O.pts}/24`,`科瓦尔奇克警长：“您好，交警。爱丽丝夫人，${esc?'我追了您好几条街！':'这里限速 50，您开到了 81！'}请出示驾照。” · 罚分：${O.pts}/24`),opts);
+  $('pClose').textContent=_t('Bez słowa przyjmij mandat','Accept the fine without a word','默默接受罚单')}
+function polEnd(){const p=PCH;PCH=null;PCH_CD=120;PCH_SPD=0;if(!p)return;setTimeout(()=>{try{p.o.g.parent&&p.o.g.parent.remove(p.o.g)}catch(e){}},2500);try{p.cop&&p.cop.g.parent&&p.cop.g.parent.remove(p.cop.g)}catch(e){}save()}
+function polDesk(){const o=polS(),D=dsS(),opts=[];
+  if(o.debt>0)opts.push({label:L3(`💳 Zapłać zaległe mandaty: ${o.debt} zł`,`💳 Pay outstanding fines: ${o.debt} zł`,`💳 缴纳未付罚款：${o.debt} 兹罗提`),desc:S.money>=o.debt?_t('Czyste konto u policji.','A clean slate with the police.','和警察两清了。'):L3(`Masz ${S.money} zł — zapłacisz, ile się da.`,`You have ${S.money} zł — you\'ll pay what you can.`,`你有 ${S.money} 兹罗提——能付多少付多少。`),disabled:S.money<1,act:()=>{const p=Math.min(S.money,o.debt);S.money-=p;o.debt-=p;hud();sfx('chaching');save();toast(o.debt?L3(`Zapłacone ${p} zł. Zostało ${o.debt} zł.`,`Paid ${p} zł. ${o.debt} zł left.`,`已付 ${p} 兹罗提。还剩 ${o.debt} 兹罗提。`):_t('✅ Wszystkie mandaty zapłacone! Dyżurny: „Dziękujemy, pani Alice.”','✅ All fines paid! Desk officer: „Thank you, Mrs Alice.”','✅ 所有罚款都付清了！值班警察：“谢谢您，爱丽丝夫人。”'),4)}});
+  opts.push({label:_t('📋 Moja karta kierowcy','📋 My driver record','📋 我的驾驶记录'),desc:L3(`Punkty karne: ${o.pts}/24 (co dzień ubywa 1) · mandatów: ${o.f.length} · kontroli: ${o.stops}`,`Penalty points: ${o.pts}/24 (1 expires each day) · fines: ${o.f.length} · stops: ${o.stops}`,`罚分：${o.pts}/24（每天减 1）· 罚单：${o.f.length} · 被拦检：${o.stops}`),act:()=>bookOpen('prof')});
+  opts.push({label:_t('🍩 Poczęstuj dyżurnego pączkiem','🍩 Give the desk officer a doughnut','🍩 请值班警察吃甜甜圈'),desc:_t('Radość +5. Policjanci kochają pączki — to nie mit!','Joy +5. Police officers love doughnuts — it\'s not a myth!','快乐 +5。警察爱吃甜甜圈——这不是传说！'),disabled:S.money<2,act:()=>{S.money-=2;hud();up('ghappy',5);sfx('munch');toast(_t('👮 „Z różą? Pani Alice, pani to wie, jak żyć!”','👮 „Rose jam? Mrs Alice, you know how to live!”','👮 “玫瑰馅的？爱丽丝夫人，您真懂生活！”'),4)}});
+  openChoice(_t('🚓 Komisariat · dyżurka','🚓 Police station · front desk','🚓 警察局 · 值班台'),D.lic?_t('Dyżurny: „W czym mogę pomóc, pani Alice? Prawo jazdy babuni widzę w systemie — gratulacje!”','Desk officer: „How can I help, Mrs Alice? I can see Granny\'s driving licence in the system — congratulations!”','值班警察：“爱丽丝夫人，有什么可以帮您？系统里能看到您的奶奶驾照——恭喜！”'):_t('Dyżurny: „W czym mogę pomóc? Bez prawa jazdy lepiej nie siadać za kierownicę… Szkoła jazdy jest w Nowym Mieście.”','Desk officer: „How can I help? Without a licence, better not get behind the wheel… The driving school is in New Town.”','值班警察：“有什么可以帮您？没有驾照最好别开车……驾校在新城。”'),opts)}
+{const _ed=extDay;extDay=function(){const r=_ed.apply(this,arguments);try{const o=polS();if(o.pts>0)o.pts--}catch(e){}return r}}
+// fotoradar na Wielkim Moście (limit 110 km/h, tylko gdy babcia kieruje sama)
+const CR_RADAR=520,CR_LIM=110;
+{const g=RD.g;[-5.2,5.2].forEach(z=>box(g,.3,6,.3,'#5a5a64',CR_RADAR,6,z));boxC(g,.3,.4,10.8,'#5a5a64',CR_RADAR,12.1,0);const cb=box(g,.6,.5,.5,'#ffd84a',CR_RADAR,11.4,2.1);
+  sign(g,'📸 110',1.4,.6,'#ffffff','#d03030',CR_RADAR-.2,12.9,2.1,-Math.PI/2);[200,700].forEach(x=>{box(g,.1,2,.1,'#5a5a64',x,6,4.9);const s=canvasTex(64,64,(w,h)=>{c.fillStyle='#ffffff';c.beginPath();c.arc(32,32,30,0,7);c.fill();c.strokeStyle='#d02020';c.lineWidth=8;c.beginPath();c.arc(32,32,26,0,7);c.stroke();c.fillStyle='#1a1a1a';c.font='900 22px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('110',32,34)});const m=new THREE.Mesh(new THREE.CircleGeometry(.6,20),new THREE.MeshLambertMaterial({map:s,side:THREE.DoubleSide}));m.position.set(x-.08,8.4,4.9);m.rotation.y=-Math.PI/2;g.add(m)})}
+{const _cp=carRidePath;carRidePath=function(a,dt){const x0=a.x;_cp(a,dt);try{a.flash=Math.max(0,(a.flash||0)-dt);
+  if(!a.auto&&x0<CR_RADAR&&a.x>=CR_RADAR&&a.v*3.6>CR_LIM+1){a.radar=Math.round(a.v*3.6);a.flash=.5;sfx('shutter');achBump('polRadar');toast(L3(`📸 BŁYSK! Fotoradar: ${a.radar} km/h przy limicie ${CR_LIM}. Uśmiech wyszedł ładnie…`,`📸 FLASH! Speed camera: ${a.radar} km/h with a limit of ${CR_LIM}. At least the smile came out nicely…`,`📸 闪光！测速相机：${a.radar} 公里/时，限速 ${CR_LIM}。至少笑容拍得很好……`),4)}
+  if(a.x>=CR_END&&a.radar&&!a.radarDone){a.radarDone=1;const v=a.radar;setTimeout(()=>polFine('radar',v-CR_LIM>30?100:50,v-CR_LIM>30?6:3,L3(`fotoradar na Wielkim Moście: ${v} km/h`,`speed camera on the Great Bridge: ${v} km/h`,`大桥测速：${v} 公里/时`)),3500)}}catch(e){window.__cgErr=e.stack}}}
+{const _h=carRideHUD;carRideHUD=function(a){_h(a);try{const W=960,H=540,kmh=Math.abs(a.v)*3.6;circ(W-224,H-80,22,'#ffffff');c.strokeStyle='#d02020';c.lineWidth=5;c.beginPath();c.arc(W-224,H-80,18,0,7);c.stroke();txt(String(CR_LIM),W-224,H-79,13,'#1a1a1a','center',900,FB);
+  if(!a.auto&&kmh>CR_LIM)txt(_t('⚠️ za szybko!','⚠️ too fast!','⚠️ 太快了！'),W-224,H-46,11,'#ff7a5a','center',900,FB);fuelGauge(20,H-90);
+  if(a.flash>0){c.fillStyle=`rgba(255,255,255,${a.flash*1.6})`;c.fillRect(0,0,W,H)}}catch(e){}}}
+function fuelGauge(x,y){fuS();const f=S.fuel/100,d=S.carDirt/100;rr(x,y,170,56,12,'rgba(26,31,46,.88)');txt(L3(`⛽ Paliwo ${Math.round(S.fuel)}%`,`⛽ Fuel ${Math.round(S.fuel)}%`,`⛽ 油量 ${Math.round(S.fuel)}%`),x+12,y+15,12,f<.15?'#ff7a5a':'#ffffff','left',900,FB);
+  rr(x+12,y+24,146,7,3,'#3d4766');rr(x+12,y+24,146*f,7,3,f<.15?(Math.sin(T*8)>0?'#ff5a3a':'#7a2a1a'):f<.35?'#ffcf5a':'#7ed08a');
+  txt(L3(`🧽 Brud ${Math.round(S.carDirt)}%`,`🧽 Dirt ${Math.round(S.carDirt)}%`,`🧽 脏污 ${Math.round(S.carDirt)}%`),x+12,y+44,11,'#aab2c8','left',800,FB);rr(x+90,y+41,68,5,2,'#3d4766');rr(x+90,y+41,68*d,5,2,'#b8946a')}
+{const ld=lindorDraw;lindorDraw=function(){ld();try{if(P.drive&&mode==='play'&&!anim&&!mapOpen)fuelGauge(20,540-150);
+  if(PCH&&!PCH.talk&&mode==='play'){const k=Math.sin(T*10)>0;rr(960/2-150,62,300,34,12,k?'rgba(200,30,40,.9)':'rgba(30,60,200,.9)');txt(_t('🚓 POLICJA — zatrzymaj się! (puść gaz)','🚓 POLICE — pull over! (let go of the gas)','🚓 警察——停车！（松开油门）'),480,79,14,'#ffffff','center',900,FB)}}catch(e){window.__cgErr=e.stack}}}
+
+/* ---------- spoty ul. Kolejowej ---------- */
+KLJ.spots=()=>{const r=[sp3(-57,0,_t('← Wróć do Nowego Miasta','← Back to New Town','← 回到新城'),()=>go('downtown','kolej'),2)];fuS();
+  KLJ_PUMPS.forEach(([x,z])=>r.push(sp3(x,z+1.7,P.drive?L3(`⛽ Zatankuj do pełna (${Math.max(0,Math.ceil((100-S.fuel)*FU_PRICE))} zł · w baku ${Math.round(S.fuel)}%)`,`⛽ Fill up (${Math.max(0,Math.ceil((100-S.fuel)*FU_PRICE))} zł · tank ${Math.round(S.fuel)}%)`,`⛽ 加满油（${Math.max(0,Math.ceil((100-S.fuel)*FU_PRICE))} 兹罗提 · 油箱 ${Math.round(S.fuel)}%）`):_t('⛽ Dystrybutor — podjedź tu autem, żeby zatankować','⛽ Fuel pump — drive the car here to fill up','⛽ 加油机——把车开到这里加油'),P.drive?fuelFill:()=>say(_t('Benzynę leje się do auta, nie do torebki. Przyjadę tu autem!','Petrol goes in the car, not the handbag. I\'ll come back by car!','汽油是加进车里的，不是加进手提包的。我开车再来！'),3),2.2)));
+  r.push(sp3(KLJ_SHOP[0]-2.4,KLJ_SHOP[1]+2.3,_t('🏪 Sklepik stacji — kanister, hot dog, kawa','🏪 Station shop — petrol can, hot dog, coffee','🏪 加油站小店——油桶、热狗、咖啡'),fuelShop,1.5));
+  r.push(sp3(KLJ_WASH.x1-1.6,KLJ_WASH.z,P.drive?L3(`🧽 Myjnia automatyczna (10 zł) · brud ${Math.round(S.carDirt)}%`,`🧽 Automatic car wash (10 zł) · dirt ${Math.round(S.carDirt)}%`,`🧽 自动洗车（10 兹罗提）· 脏污 ${Math.round(S.carDirt)}%`):_t('🧽 Myjnia — wjedź tu autem','🧽 Car wash — drive in here','🧽 洗车——把车开进来'),P.drive?carWash:()=>say(_t('Sama się w myjni nie wykąpię… choć szczotki wyglądają kusząco.','I won\'t wash myself in there… though the brushes do look tempting.','我可不会自己进去洗……虽然刷子看着挺诱人。'),3),2.2));
+  r.push(sp3(KLJ_POL[0],KLJ_POL[1]+2.4,_t('🚓 Komisariat — dyżurka (mandaty, punkty karne)','🚓 Police station — front desk (fines, penalty points)','🚓 警察局——值班台（罚款、罚分）'),polDesk,1.4));
+  r.push(sp3(KLJ_STN[0],KLJ_STN[1]+1.9,_t('🎫 Kasa biletowa — pociągi nad morze i w góry','🎫 Ticket office — trains to the seaside and the mountains','🎫 售票处——去海边和山里的火车'),trTicket,1.6));
+  {const o=trS();r.push(sp3(KLJ_STN[0]-6,-18.4,o.tix?L3(`🚆 Wsiądź do pociągu: ${TR_D[o.tix].e} ${TR_D[o.tix].n}${o.kids?' (z wnukami)':''}`,`🚆 Board the train: ${TR_D[o.tix].e} ${TR_D[o.tix].n}${o.kids?' (with the grandchildren)':''}`,`🚆 上火车：${TR_D[o.tix].e} ${TR_D[o.tix].n}${o.kids?'（带着孙子孙女）':''}`):_t('🚆 Peron 1 — najpierw kup bilet w kasie dworca','🚆 Platform 1 — buy a ticket at the station office first','🚆 1 号站台——先去车站售票处买票'),o.tix?()=>trBoard(o.tix):()=>say(_t('Bez biletu? Konduktor by mnie wysadził w polu!','Without a ticket? The conductor would put me off in a field!','没票？列车员会把我赶下车的！'),3),2)) }
+  r.push(sp3(KLJ_FAIR[0],KLJ_FAIR[1]-.8,_t('🎡 Wesołe miasteczko — karuzela, diabelski młyn, strzelnica','🎡 Funfair — carousel, Ferris wheel, shooting gallery','🎡 游乐园——旋转木马、摩天轮、射击摊'),()=>go('wmz','kolej'),2));
+  return r};
+// auto bez benzyny: kanister albo pomoc drogowa (w każdej scenie)
+{const _h=holSpots;holSpots=function(){let r=_h.apply(this,arguments)||[];try{fuS();if(!P.drive&&!anim&&S.carAt&&S.carAt.scene===S.scene&&S.fuel<100){const x=S.carAt.x+1.6,z=S.carAt.z+.8;
+  if(S.fuelCan>0)r.push(sp3(x,z,L3(`🛢️ Wlej benzynę z kanistra (+25%, masz ${S.fuelCan})`,`🛢️ Pour in petrol from a can (+25%, you have ${S.fuelCan})`,`🛢️ 用油桶加油（+25%，你有 ${S.fuelCan} 桶）`),fuelPour,1.4));
+  else if(S.fuel<=0)r.push(sp3(x,z,_t('🚛 Zadzwoń po pomoc drogową — 30% baku (20 zł)','🚛 Call roadside assistance — 30% of the tank (20 zł)','🚛 叫道路救援——油箱 30%（20 兹罗提）'),fuelTow,1.4))}}catch(e){window.__cgErr=e.stack}return r}}
+
+/* ---------- profil babci (zakładka w pamiętniku pod B) ---------- */
+BK_TABS.push(['prof','🪪',_t('Profil','Profile','档案')]);
+{const _bd=bookDraw;bookDraw=function(){_bd();try{if(DYBK&&DYBK.tab==='prof')withCtx(DYBK.x,()=>profDraw(34,56,920-68,540-84))}catch(e){window.__cgErr=e.stack}}}
+function profFace(x0,y0,s){circ(x0,y0+s*.1,s*.62,'#c8c8d0');circ(x0-s*.42,y0-s*.12,s*.3,'#d8d8e0');circ(x0+s*.42,y0-s*.12,s*.3,'#d8d8e0');circ(x0,y0-s*.42,s*.34,'#e0e0e8');circ(x0,y0+s*.12,s*.46,'#f4c8a8');
+  c.strokeStyle='#3a2a2a';c.lineWidth=2;[-1,1].forEach(k=>{c.beginPath();c.arc(x0+k*s*.18,y0+s*.08,s*.13,0,7);c.stroke()});c.beginPath();c.moveTo(x0-s*.05,y0+s*.08);c.lineTo(x0+s*.05,y0+s*.08);c.stroke();
+  c.beginPath();c.arc(x0,y0+s*.28,s*.14,.2,Math.PI-.2);c.stroke();circ(x0-s*.3,y0+s*.3,s*.07,'rgba(255,120,140,.5)');circ(x0+s*.3,y0+s*.3,s*.07,'rgba(255,120,140,.5)');R(x0-s*.62,y0+s*.58,s*1.24,s*.3,'#ff7aa8')}
+const TR_D={sea:{e:'🌊',n:_t('Sopotki nad morzem','Sopotki by the sea','海边的索波特基'),lv:'tr_sea',c:'#2a6ab0'},mount:{e:'⛰️',n:_t('Zakopiątko w górach','Zakopiątko in the mountains','山里的扎科皮翁特科'),lv:'tr_mount',c:'#2a7a4a'}};
+const WM_PR={xxl:['🐈',_t('Pluszowy Mruczek XXL','Giant plush Mruczek','超大毛绒米鲁切克')],mis:['🧸',_t('Wielki miś','Big teddy bear','大泰迪熊')],kacz:['🦆',_t('Pluszowa kaczuszka','Plush duckling','毛绒小鸭')],lizak:['🍭',_t('Lizak-spirala','Swirly lollipop','螺旋棒棒糖')]};
+function profDraw(X,Y,W,H){const D=dsS(),o=polS(),w2=W/2-6;fuS();
+  R(X,Y,w2,H,'#fbf3e0');R(X+w2+12,Y,w2,H,'#fbf3e0');R(X+w2,Y,12,H,'#5a3a2a');
+  // --- lewa strona: prawo jazdy i karta kierowcy
+  txt(_t('🪪 Prawo jazdy babuni','🪪 Granny\'s driving licence','🪪 奶奶驾照'),X+w2/2,Y+26,24,'#3a2a5a','center',400,HND);
+  const cx=X+22,cy=Y+46,cw=w2-44,ch=150,lic=!!D.lic;rr(cx,cy,cw,ch,16,lic?'#ffc8dc':'#e4dcd2');rr(cx,cy,cw,30,16,lic?'#e85a8a':'#a89888');R(cx,cy+16,cw,14,lic?'#e85a8a':'#a89888');
+  txt(_t('PRAWO JAZDY · BRIDGESTONE','DRIVING LICENCE · BRIDGESTONE','驾驶执照 · 布里奇斯通'),cx+cw/2,cy+16,13,'#ffffff','center',900,FB);
+  rr(cx+14,cy+40,86,98,10,'#f4f0ff');profFace(cx+57,cy+86,52);
+  txt('Alice Wyspowa',cx+112,cy+52,19,'#2a2a4a','left',400,HND);txt(_t('Kat. B — jak Babcia','Cat. G — for Granny','类别：奶奶级'),cx+112,cy+76,13,'#5a4a6a','left',800,FB);
+  txt(lic?L3(`Wydane: dzień ${D.lic}`,`Issued: day ${D.lic}`,`颁发：第 ${D.lic} 天`):o.rev?_t('ZATRZYMANE — zdaj egzamin ponownie','SUSPENDED — retake the exam','已扣押——请重新考试'):_t('Jeszcze nie zdane','Not passed yet','尚未通过'),cx+112,cy+98,13,lic?'#2a7a4a':'#c84a3a','left',900,FB);
+  if(!lic)txt(_t('Szkoła jazdy · Nowe Miasto','Driving School · New Town','驾校 · 新城'),cx+112,cy+118,12,'#7a6a6a','left',700,FB);
+  const allStars=DS_LES.slice(0,4).every((l,i)=>D.les[i]>=3),bx=cx+cw-38,by=cy+104;
+  if(lic){circ(bx,by,26,allStars?'#ffcf3a':'#d8d8e0');circ(bx,by,20,allStars?'#ffe27a':'#eeeef4');txt(allStars?'🏅':'🚗',bx,by+1,20,'#000','center',400,'serif');txt(allStars?_t('Wzorowa!','Model!','模范！'):_t('Odznaka','Badge','徽章'),bx,by+36,10,allStars?'#a8741a':'#7a7a8a','center',900,FB)}
+  else{c.save();c.translate(bx,by);c.rotate(-.3);c.strokeStyle='rgba(200,60,60,.6)';c.lineWidth=3;c.strokeRect(-34,-12,68,24);txt(_t('BRAK','NONE','无'),0,1,14,'rgba(200,60,60,.75)','center',900,FB);c.restore()}
+  // lekcje
+  let yy=cy+ch+20;DS_LES.forEach((l,i)=>{const st=D.les[i]||0;txt(`${l.e} ${l.n}`.slice(0,34),cx+4,yy,12,'#3a3a5a','left',800,FB);txt(st?'⭐'.repeat(st):'—',cx+cw,yy,12,st?'#c88a1a':'#a8a0a0','right',800,FB);yy+=19});
+  // punkty karne
+  yy+=8;txt(L3(`🚓 Punkty karne: ${o.pts}/24`,`🚓 Penalty points: ${o.pts}/24`,`🚓 罚分：${o.pts}/24`),cx+4,yy,14,'#2a2a4a','left',900,FB);rr(cx+4,yy+12,cw-4,9,4,'#e0d8cc');rr(cx+4,yy+12,(cw-4)*Math.min(1,o.pts/24),9,4,o.pts>=18?'#e84a3a':o.pts>=10?'#ffa83a':'#7ed08a');
+  yy+=36;const tot=o.f.reduce((a,f)=>a+f.a,0);txt(L3(`🧾 Mandaty: ${o.f.length} (razem ${tot} zł)${o.debt?` · do zapłaty ${o.debt} zł`:''}`,`🧾 Fines: ${o.f.length} (${tot} zł in total)${o.debt?` · owed ${o.debt} zł`:''}`,`🧾 罚单：${o.f.length} 张（共 ${tot} 兹罗提）${o.debt?` · 欠款 ${o.debt} 兹罗提`:''}`),cx+4,yy,12,o.debt?'#c84a3a':'#3a3a5a','left',800,FB);
+  const KN={speed:_t('za szybko w mieście','speeding in town','市区超速'),radar:_t('fotoradar na moście','bridge speed camera','大桥测速'),escape:_t('ucieczka przed policją','fleeing the police','逃避警察'),nolic:_t('bez prawa jazdy','no licence','无证驾驶')};
+  o.f.slice(-3).reverse().forEach((f,i)=>txt(L3(`dzień ${f.d}: ${KN[f.k]||f.k} — ${f.a} zł, ${f.p} pkt`,`day ${f.d}: ${KN[f.k]||f.k} — ${f.a} zł, ${f.p} pts`,`第 ${f.d} 天：${KN[f.k]||f.k} — ${f.a} 兹罗提，${f.p} 分`),cx+14,yy+18+i*16,11,'#7a6a6a','left',700,FB));
+  if(!o.f.length)txt(_t('Czysta karta — wzorowa kierowczyni!','A clean record — model driver!','记录清白——模范司机！'),cx+14,yy+18,11,'#2a7a4a','left',800,FB);
+  // --- prawa strona: auto, pociągi, wesołe miasteczko
+  const RX=X+w2+12+22,RW=w2-44;let ry=Y+26;txt(_t('🚗 Auto babci','🚗 Grandma\'s car','🚗 奶奶的车'),RX+RW/2,ry,22,'#3a2a5a','center',400,HND);ry+=26;
+  [[L3(`⛽ Paliwo: ${Math.round(S.fuel)}%`,`⛽ Fuel: ${Math.round(S.fuel)}%`,`⛽ 油量：${Math.round(S.fuel)}%`),S.fuel/100,S.fuel<15?'#e84a3a':'#7ed08a'],[L3(`🧽 Brud: ${Math.round(S.carDirt)}%`,`🧽 Dirt: ${Math.round(S.carDirt)}%`,`🧽 脏污：${Math.round(S.carDirt)}%`),S.carDirt/100,'#b8946a']].forEach(([t,v,col])=>{txt(t,RX,ry,13,'#3a3a5a','left',800,FB);rr(RX+150,ry-5,RW-150,10,5,'#e0d8cc');rr(RX+150,ry-5,(RW-150)*v,10,5,col);ry+=22});
+  txt(L3(`🛢️ Kanistry w bagażniku: ${S.fuelCan} · tankowań: ${achCnt('fuelFill')} · myjni: ${achCnt('carWash')}`,`🛢️ Cans in the boot: ${S.fuelCan} · fill-ups: ${achCnt('fuelFill')} · washes: ${achCnt('carWash')}`,`🛢️ 后备箱油桶：${S.fuelCan} · 加油：${achCnt('fuelFill')} 次 · 洗车：${achCnt('carWash')} 次`),RX,ry,11,'#7a6a6a','left',700,FB);ry+=30;
+  txt(_t('🚆 Podróże pociągiem','🚆 Train journeys','🚆 火车旅行'),RX+RW/2,ry,22,'#3a2a5a','center',400,HND);ry+=20;const tO=trS();
+  Object.entries(TR_D).forEach(([id,d],i)=>{const sx=RX+RW/4+i*RW/2,sy=ry+48,n=tO.trips[id]||0;c.save();c.translate(sx,sy);c.rotate(i?.1:-.08);
+    if(n){c.strokeStyle=d.c;c.lineWidth=4;c.beginPath();c.arc(0,0,42,0,7);c.stroke();c.lineWidth=1.5;c.beginPath();c.arc(0,0,35,0,7);c.stroke();txt(d.e,0,-10,26,'#000','center',400,'serif');txt(L3(`× ${n}`,`× ${n}`,`× ${n}`),0,18,13,d.c,'center',900,FB)}
+    else{c.setLineDash([5,5]);c.strokeStyle='#c8b898';c.lineWidth=3;c.beginPath();c.arc(0,0,40,0,7);c.stroke();c.setLineDash([]);txt(d.e,0,-4,24,'rgba(0,0,0,.25)','center',400,'serif')}c.restore();txt(d.n,sx,sy+56,11,'#5a4a6a','center',800,FB)});
+  ry+=124;if(achCnt('trKids'))txt(L3(`👧👦👦 Wyjazdy z wnukami: ${achCnt('trKids')}`,`👧👦👦 Trips with the grandchildren: ${achCnt('trKids')}`,`👧👦👦 带孙子孙女出游：${achCnt('trKids')} 次`),RX+RW/2,ry-6,12,'#5a4a6a','center',800,FB);
+  ry+=18;txt(_t('🎡 Nagrody z wesołego miasteczka','🎡 Funfair prizes','🎡 游乐园奖品'),RX+RW/2,ry,20,'#3a2a5a','center',400,HND);ry+=30;const wm=wmS();
+  Object.entries(WM_PR).forEach(([id,[e,n]],i)=>{const px=RX+RW/8+i*RW/4,k=wm.prizes[id]||0;circ(px,ry+6,24,k?'#fff0c8':'#efe8dc');txt(e,px,ry+7,24,k?'#000':'rgba(0,0,0,.18)','center',400,'serif');txt(k?`× ${k}`:'—',px,ry+42,12,'#5a4a6a','center',900,FB)});
+  txt(L3(`🎯 Rekord strzelnicy: ${wm.best} pkt · przejażdżek: ${wm.rides}`,`🎯 Shooting record: ${wm.best} pts · rides: ${wm.rides}`,`🎯 射击纪录：${wm.best} 分 · 乘坐：${wm.rides} 次`),RX+RW/2,ry+66,12,'#7a6a6a','center',800,FB)}
+
+/* ---------- WESOŁE MIASTECZKO (poziom 'wmz', wejście z ul. Kolejowej) ---------- */
+const WMZ=mkLevel('wmz',false);SC.wmz={indoor:0,name:_t('Wesołe miasteczko','Funfair','游乐园')};outdoorLights(WMZ,0);
+WMZ.bounds={x1:-30,x2:30,z1:-30,z2:12};WMZ.spawn={kolej:[0,9.6,0],def:[0,9.6,0]};
+const WM_CAR=[-14,-8],WM_WH=[12,-21],WM_WHY=11.2,WM_WHR=8.5,WM_SH=[20,2],WM_COT=[-6,4];
+{const g=WMZ.g,L=WMZ;const gr=plane(g,200,160,patMat('grass','#86b45e','#79a652',50,40),0,-.03,-10);gr.rotation.x=-Math.PI/2;
+  [[0,-9,6,42],[0,0,56,5]].forEach(([x,z,w,d])=>{const p=plane(g,w,d,mat('#d8c8a8'),x,.01,z);p.rotation.x=-Math.PI/2});
+  for(let x=-30;x<=30;x+=2){[-30.5,12.5].forEach(z=>{if(z>0&&Math.abs(x)<3)return;box(g,.12,1.1,.12,'#ffffff',x,0,z)})}[-30.5,12.5].forEach(z=>{boxC(g,61,.08,.08,'#ffffff',0,1,z);boxC(g,61,.08,.08,'#ffffff',0,.6,z)});
+  for(let z=-30;z<=12;z+=2)[-30.5,30.5].forEach(x=>box(g,.12,1.1,.12,'#ffffff',x,0,z));
+  // girlandy żarówek
+  WMZ.bulbs=[];for(let x=-26;x<=26;x+=13){cyl(g,.08,.08,5,'#5a5a64',x,0,7,6);if(x<26)for(let k=1;k<13;k++){const b=sph(g,.1,mat(['#ffd84a','#ff7aa8','#5ac8ff','#7aff8a'][k%4],{emissive:['#ffb000','#ff3a7a','#2a9aff','#2aff5a'][k%4]}),x+k,5-Math.sin(k/13*Math.PI)*.8,7,6);WMZ.bulbs.push(b)}}
+  // --- karuzela z konikami
+  {const[x,z]=WM_CAR;cyl(g,4.4,4.4,.35,'#ffd84a',x,0,z,24);const G=new THREE.Group();G.position.set(x,0,z);g.add(G);WMZ.carG=G;cyl(G,4.1,4.1,.12,'#ff7aa8',0,.35,0,24);cyl(G,.35,.35,4.6,'#ffe8a0',0,.4,0,12);
+    const roof=cone(G,4.8,1.8,'#ff5a7a',0,4.6,0,16);const r2=cone(G,4.85,.4,'#ffffff',0,4.4,0,16);sph(G,.35,'#ffd84a',0,6.6,0,10);
+    WMZ.horses=[];for(let i=0;i<8;i++){const a=i/8*Math.PI*2,hx=Math.cos(a)*3,hz=Math.sin(a)*3;cyl(G,.05,.05,4.2,'#ffd84a',hx,.4,hz,6);
+      const h=new THREE.Group();h.position.set(hx,1.2,hz);h.rotation.y=-a;G.add(h);const col=['#ffffff','#f4c890','#c8a0ff','#9ad8ff'][i%4];
+      box(h,.32,.42,1,col,0,0,0);box(h,.26,.5,.3,col,0,.32,.55).rotation.x=-.5;box(h,.27,.25,.4,col,0,.65,.75);box(h,.06,.4,.3,['#ff5a7a','#ffd84a','#5ac8ff'][i%3],0,.45,.35);
+      [[-.12,-.38],[.12,-.38],[-.12,.38],[.12,.38]].forEach(([lx,lz])=>box(h,.08,.45,.08,col,lx,-.42,lz));box(h,.34,.08,.36,'#d0306a',0,.42,-.05);WMZ.horses.push(h)}
+    L.circs.push({x,z,r:4.5});sign(g,_t('🎠 KARUZELA · 5 zł','🎠 CAROUSEL · 5 zł','🎠 旋转木马 · 5 兹罗提'),3.6,.6,'#d0306a','#ffffff',x,2.2,z+4.75)}
+  // --- diabelski młyn
+  {const[x,z]=WM_WH;box(g,6,.5,4,'#8a8e96',x,0,z);[-1.4,1.4].forEach(dz=>[-1,1].forEach(s=>{const l=boxC(g,.35,WM_WHY*1.12,.35,'#e8e8ec',x+s*2.6,WM_WHY/2,z+dz);l.rotation.z=s*.24}));
+    const W0=new THREE.Group();W0.position.set(x,WM_WHY,z);g.add(W0);WMZ.wh=W0;[-.9,.9].forEach(dz=>{const rim=new THREE.Mesh(new THREE.TorusGeometry(WM_WHR,.18,6,48),mat('#ffffff'));rim.position.z=dz;W0.add(rim)});
+    for(let i=0;i<16;i++){const s=boxC(W0,.1,WM_WHR*2,.1,'#f4f4f4',0,0,(i%2?.9:-.9));s.rotation.z=i/16*Math.PI}cyl(W0,.5,.5,2.4,'#ffd84a',0,-1.2,0,12).rotation.x=Math.PI/2;
+    WMZ.wb=[];for(let i=0;i<24;i++){const a=i/24*Math.PI*2;WMZ.wb.push(sph(W0,.12,mat(['#ffd84a','#ff7aa8','#5ac8ff'][i%3],{emissive:['#ffb000','#ff3a7a','#2a9aff'][i%3]}),Math.cos(a)*WM_WHR,Math.sin(a)*WM_WHR,1.05,6))}
+    WMZ.gond=[];for(let i=0;i<8;i++){const q=new THREE.Group();g.add(q);const col=['#ff5a7a','#ffd84a','#5ac8ff','#5ccf7a'][i%4];box(q,.06,.9,.06,'#5a5a64',0,-.9,0);boxC(q,1.5,.1,1.3,col,0,-2.45,0);[-.72,.72].forEach(dx=>{boxC(q,.08,.45,1.3,col,dx,-2.2,0);[-.6,.6].forEach(dz=>boxC(q,.06,1.5,.06,'#ffffff',dx,-1.7,dz))});boxC(q,1.5,.55,.08,col,0,-2.15,-.62);boxC(q,1.5,.4,.08,col,0,-2.2,.62);boxC(q,1.6,.12,1.4,'#ffffff',0,-.92,0);WMZ.gond.push(q)}
+    L.cols.push({x1:x-3.2,x2:x+3.2,z1:z-2.2,z2:z+2.2});sign(g,_t('🎡 DIABELSKI MŁYN · 8 zł','🎡 FERRIS WHEEL · 8 zł','🎡 摩天轮 · 8 兹罗提'),3.8,.6,'#2a6ab0','#ffffff',x,1.6,z+2.3)}
+  // --- strzelnica
+  {const[x,z]=WM_SH;box(g,3,2.6,6,'#8a5a32',x+1.6,0,z);box(g,1,1,6,'#c89060',x-.1,0,z);const aw=canvasTex(64,32,(w,h)=>{for(let i=0;i<8;i++)R(i*8,0,8,h,i%2?'#ffffff':'#d03a3a')});const a=new THREE.Mesh(new THREE.PlaneGeometry(6.2,1.6),new THREE.MeshLambertMaterial({map:aw,side:THREE.DoubleSide}));a.position.set(x-.4,3.1,z);a.rotation.set(0,Math.PI/2,0);a.rotation.x=0;a.rotateX(-.5);g.add(a);
+    [-2.8,2.8].forEach(dz=>box(g,.15,3.4,.15,'#5a3a2a',x-.4,0,z+dz));sign(g,_t('🎯 STRZELNICA · 5 zł','🎯 SHOOTING GALLERY · 5 zł','🎯 射击摊 · 5 兹罗提'),4.6,.7,'#d03a3a','#ffffff',x-.45,3.7,z,-Math.PI/2);
+    WMZ.ducks=[];for(let i=0;i<6;i++){const d=sph(g,.16,'#ffd84a',x+.1,1.5,z-2.5+i,8);sph(d,.08,'#ff8a3a',-.15,0,0,6);WMZ.ducks.push(d)}
+    [[0,'#a86a3a'],[1,'#ff7aa8'],[2,'#a86a3a'],[3,'#f0a048']].forEach(([i,col])=>{const b=sph(g,.28,col,x+.25,2.25,z-1.8+i*1.2,10);sph(g,.12,col,x+.2,2.5,z-1.95+i*1.2,6);sph(g,.12,col,x+.2,2.5,z-1.65+i*1.2,6)});
+    L.cols.push({x1:x-.6,x2:x+3.2,z1:z-3,z2:z+3});const ow=nmPerson({shirt:'#d03a3a',pants:'#2a2a36',skin:'#e6b892',hair:'#2a2a2a',hairType:'hat',mustache:'#2a2a2a',noTalk:1},x+1.1,z+1.6,Math.PI,g)}
+  // --- wata cukrowa
+  {const[x,z]=WM_COT;box(g,1.6,1,1,'#ffffff',x,0,z);box(g,1.7,.1,1.1,'#ff7aa8',x,1,z);[-.5,0,.5].forEach(dx=>{cyl(g,.02,.02,.4,'#f4e8d0',x+dx,1.1,z,4);sph(g,.22,'#ffb0d8',x+dx,1.6,z,8)});cyl(g,.04,.04,2,'#d0d0d8',x+.8,0,z,6);sph(g,.6,'#ff7aa8',x+.8,2.4,z,8);
+    sign(g,_t('🍭 WATA CUKROWA','🍭 CANDYFLOSS','🍭 棉花糖'),2.4,.45,'#ff7aa8','#ffffff',x,2.1,z+.55);L.cols.push({x1:x-.8,x2:x+.8,z1:z-.5,z2:z+.5});nmPerson({shirt:'#ff7aa8',pants:'#2a2a36',skin:'#f1c7a6',hair:'#e8c060',hairType:'long',skirt:'#ff7aa8',noTalk:1},x,z-1,0,g)}
+  // widok w stronę miasta (z diabelskiego młyna): dworzec z pociągiem, Nowe Miasto, morze na horyzoncie
+  {const far=plane(g,900,500,mat('#86b45e'),0,-.06,250);far.rotation.x=-Math.PI/2;const sea=plane(g,1200,300,waterMat,0,-.05,420);sea.rotation.x=-Math.PI/2;
+    box(g,14,5,5,'#d8b890',-8,0,48);boxC(g,14.4,.6,5.4,'#8a4a3a',-8,5.3,48);box(g,3,4,3,'#d8b890',-8,5,48);const rf=cone(g,2.4,2.4,'#8a4a3a',-8,9,48,4);rf.rotation.y=Math.PI/4;
+    for(let x=-80;x<80;x+=1.2)boxC(g,.3,.12,3.2,'#6a4a32',x,.06,40);const tr=trainModel();tr.position.set(-30+0,.1,40);g.add(tr);WMZ.ftrain=tr;
+    const rr0=srand(41);for(let i=0;i<22;i++){const x=-110+i*10+rr0()*4,h=8+rr0()*26;box(g,7+rr0()*3,h,7,['#e8d8c8','#c8d8e8','#f0c8a8','#d8e8c8','#e8c8d8'][i%5],x,0,120+rr0()*30)}
+    sign(g,_t('🚆 DWORZEC','🚆 STATION','🚆 火车站'),4,.7,'#2a3a5a','#ffffff',-8,4.3,45.4,Math.PI)}
+  // goście
+  [[-2,-14,.5,{shirt:'#3a8ad0',pants:'#2a2a3a',skin:'#c89a72',hair:'#1a1a1a'}],[6,-4,-1,{shirt:'#ffcf3a',pants:'#3a3a5a',skin:'#f1c7a6',hair:'#a86a3a',hairType:'pony',skirt:'#ffcf3a'}],[-20,2,2,{shirt:'#5ccf7a',pants:'#2a2a3a',skin:'#e6b892',hair:'#dddddd',hairType:'bald',old:1}]].forEach(([x,z,ry,o])=>{nmPerson(Object.assign({noTalk:1},o),x,z,ry,g);WMZ.circs.push({x,z,r:.4})})}
+WMZ.whA=0;WMZ.carA=0;
+function wmGondPos(i){const a=WMZ.whA+i/8*Math.PI*2-Math.PI/2;return[WM_WH[0]+Math.cos(a)*WM_WHR,WM_WHY+Math.sin(a)*WM_WHR,WM_WH[1]]}
+function wmHorsePos(i,da=0,r=3){const a=WMZ.carA+da,ph=i/8*Math.PI*2,lx=Math.cos(ph)*r,lz=Math.sin(ph)*r;return[WM_CAR[0]+lx*Math.cos(a)+lz*Math.sin(a),WM_CAR[1]-lx*Math.sin(a)+lz*Math.cos(a)]}
+WMZ.tick=dt=>{const rc=anim&&anim.type==='wmcar',rw=anim&&anim.type==='wmwheel';WMZ.carA+=dt*(rc?.9:.25);WMZ.carG.rotation.y=WMZ.carA;WMZ.horses.forEach((h,i)=>h.position.y=1.25+Math.sin(T*(rc?3:1.5)+i*1.3)*.3);
+  WMZ.whA+=dt*(rw?.24:.06);WMZ.wh.rotation.z=WMZ.whA;WMZ.gond.forEach((q,i)=>{const[x,y,z]=wmGondPos(i);q.position.set(x,y,z);q.rotation.z=Math.sin(T*1.2+i)*.05});
+  WMZ.ducks.forEach((d,i)=>{d.position.z=WM_SH[1]-2.8+((T*.8+i)%6)});if(WMZ.ftrain)WMZ.ftrain.position.x=((T*6)%160)-80;const k=dark()>.2?1:.4;WMZ.bulbs.forEach((b,i)=>b.visible=k>.5||Math.sin(T*3+i)>-.2)};
+function wmPay(p){if(S.money<p){say(L3(`Brakuje mi pieniędzy — to kosztuje ${p} zł.`,`I don\'t have enough money — it costs ${p} zł.`,`我的钱不够——要 ${p} 兹罗提。`),3);return false}S.money-=p;hud();sfx('chaching');return true}
+function wmKidsLine(){if(!(S.gk&&S.gk.met))return'';return[_t(' Ola: „Babciu, jeszcze raz!”',' Ola: „Grandma, again!”',' 奥拉：“奶奶，再来一次！”'),_t(' Staś: „Najlepszy dzień w życiu!”',' Staś: „Best day ever!”',' 斯塔希：“这是我最开心的一天！”'),_t(' Tymek: „Babcia, ty się bałaś?”',' Tymek: „Grandma, were you scared?”',' 蒂梅克：“奶奶，你害怕了吗？”')][S.day%3]}
+function wmCarousel(){if(!wmPay(5))return;const hi=(Math.random()*8)|0;sfx('jingle');
+  startAnim('wmcar',16,()=>{wmS().rides++;achBump('wmRide');up('ghappy',12);save();say(_t('Hihi! Kręci mi się w głowie jak po trzech nalewkach!','Hee hee! My head is spinning like after three cordials!','嘻嘻！我头晕得像喝了三杯果酒！')+wmKidsLine(),4)},null,
+    {hideVM:true,title:_t('🎠 Karuzela z konikami','🎠 The horse carousel','🎠 旋转木马'),path:a=>{const[x,z]=wmHorsePos(hi),[lx,lz]=wmHorsePos(hi,.55,3.6),y=WMZ.horses[hi].position.y+1.2;a.cam=[x,y,z];a.look=[lx,y-.2,lz];if(Math.random()<.01)sfx('whee')}});
+  say(_t('Wsiadam na konika! Wio, Siwku!','Climbing onto a horse! Giddy-up!','骑上小马！驾！'),2.6)}
+function wmWheel(){if(!wmPay(8))return;const i0=0;WMZ.whA=0;sfx('chime');
+  startAnim('wmwheel',26,()=>{wmS().rides++;achBump('wmFerris');up('ghappy',16);save();say(_t('Cały świat z góry! Widziałam dach naszego domu… chyba.','The whole world from above! I saw our roof… I think.','从上面看整个世界！我看到我们家的屋顶了……大概吧。')+wmKidsLine(),4)},null,
+    {hideVM:true,title:_t('🎡 Diabelski młyn','🎡 The Ferris wheel','🎡 摩天轮'),path:a=>{const[x,y,z]=wmGondPos(i0);a.cam=[x,y-1.75,z+.25];a.look=[x+Math.sin(a.t*.25)*14,y-2.6-Math.max(0,y-8)*.25,z+24];
+      if(!a.top&&y>WM_WHY+WM_WHR-.6){a.top=1;sfx('whee');toast(_t('🎡 Na samym szczycie! Widać dworzec, Nowe Miasto i morze!','🎡 Right at the top! You can see the station, New Town and the sea!','🎡 到顶了！能看到火车站、新城和大海！'),4)}}});
+  say(_t('Trzymam się mocno barierki…','I\'m holding the rail tight…','我紧紧抓着栏杆……'),2.6)}
+function wmCandy(){if(!wmPay(4))return;up('gfull',8);up('ghappy',8);sfx('munch');achBump('wmCandy');say(_t('Różowa chmurka na patyku! Klei się do okularów…','A pink cloud on a stick! It sticks to my glasses…','棍子上的粉色云朵！粘到眼镜上了……'),3)}
+WMZ.spots=()=>[sp3(0,11.4,_t('← Wyjście na ul. Kolejową','← Exit to Railway Street','← 出口去铁路街'),()=>go('kolej','wmz'),2),
+  sp3(WM_CAR[0],WM_CAR[1]+5.2,_t('🎠 Przejażdżka na karuzeli (5 zł)','🎠 Ride the carousel (5 zł)','🎠 坐旋转木马（5 兹罗提）'),wmCarousel,1.6),
+  sp3(WM_WH[0],WM_WH[1]+3,_t('🎡 Diabelski młyn (8 zł)','🎡 The Ferris wheel (8 zł)','🎡 摩天轮（8 兹罗提）'),wmWheel,1.8),
+  sp3(WM_SH[0]-1.6,WM_SH[1],L3(`🎯 Strzelnica — 10 strzałów o nagrody (5 zł) · rekord ${wmS().best}`,`🎯 Shooting gallery — 10 shots for prizes (5 zł) · record ${wmS().best}`,`🎯 射击摊——10 发赢奖品（5 兹罗提）· 纪录 ${wmS().best}`),wmShoot,1.6),
+  sp3(WM_COT[0],WM_COT[1]+1.4,_t('🍭 Wata cukrowa (4 zł)','🍭 Candyfloss (4 zł)','🍭 棉花糖（4 兹罗提）'),wmCandy,1.4)];
+/* strzelnica: nakładka z własną pętlą (wzór: MG_OVL) */
+function wmShoot(){if(!wmPay(5))return;const W=800,H=450,{ov,cv,help}=MG_OVL(_t('🎯 Strzelnica — trafiaj kaczki! Złota = 2 pkt','🎯 Shooting gallery — hit the ducks! Gold = 2 pts','🎯 射击摊——打鸭子！金鸭 = 2 分'),W,H),x=cv.getContext('2d');
+  help.textContent=_t('Celuj myszką, klik — strzał · 10 śrutów, 30 sekund · Esc — wyjdź','Aim with the mouse, click — shoot · 10 pellets, 30 seconds · Esc — quit','用鼠标瞄准，点击射击 · 10 发子弹，30 秒 · Esc — 退出');
+  const G={shots:10,sc:0,t:30,ducks:[],fx:[],mx:W/2,my:H/2,end:0,recoil:0};
+  [[150,90,1],[250,130,-1],[350,190,1]].forEach(([y,sp,dir],row)=>{for(let i=0;i<5;i++)G.ducks.push({row,y,sp:sp*dir,x:i*180+row*60,down:0,gold:Math.random()<.18})});
+  const close=()=>{ov.remove();paused=false;removeEventListener('keydown',kd,true)};
+  const fin=()=>{if(!ov.isConnected)return;close();const o=wmS(),s=G.sc;o.best=Math.max(o.best,s);achBump('wmShoot');if(s>=10)achBump('wmSniper');
+    const pr=s>=12?'xxl':s>=9?'mis':s>=6?'kacz':s>=3?'lizak':null;up('ghappy',4+s);
+    if(pr){o.prizes[pr]=(o.prizes[pr]||0)+1;achBump('wmPrize');sfx(pr==='xxl'?'trumpet':'sparkle');toast(L3(`🎯 ${s} pkt! Nagroda: ${WM_PR[pr][0]} ${WM_PR[pr][1]}`,`🎯 ${s} pts! Prize: ${WM_PR[pr][0]} ${WM_PR[pr][1]}`,`🎯 ${s} 分！奖品：${WM_PR[pr][0]} ${WM_PR[pr][1]}`),5);
+      if(pr==='xxl'&&o.prizes.xxl===1)try{diaryAdd('🐈',_t('Pluszowy Mruczek XXL!','Giant plush Mruczek!','超大毛绒米鲁切克！'),L3(`Na strzelnicy w wesołym miasteczku trafiłam ${s} punktów i wygrałam wielkiego pluszowego kota. Prawdziwy Mruczek patrzy na niego podejrzliwie.`,`At the funfair shooting gallery I scored ${s} points and won a huge plush cat. The real Mruczek eyes it suspiciously.`,`我在游乐园射击摊打了 ${s} 分，赢了一只超大毛绒猫。真正的米鲁切克怀疑地盯着它。`))}catch(e){}}
+    else toast(L3(`🎯 ${s} pkt… Właściciel: „Okulary zaparowały? Następnym razem się uda!”`,`🎯 ${s} pts… Owner: „Glasses steamed up? Better luck next time!”`,`🎯 ${s} 分……老板：“眼镜起雾了？下次一定行！”`),4);hud();save()};
+  const kd=e=>{e.stopImmediatePropagation();e.preventDefault();if(e.code==='Escape')close()};addEventListener('keydown',kd,true);
+  cv.addEventListener('pointermove',e=>{[G.mx,G.my]=MG_PT(cv,e)});
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();if(G.end||G.shots<=0)return;[G.mx,G.my]=MG_PT(cv,e);G.shots--;G.recoil=.15;sfx('crack');let hit=null;
+    for(const d of G.ducks){if(d.down)continue;if(Math.hypot(d.x-G.mx,d.y-G.my)<30){hit=d;break}}
+    if(hit){hit.down=.001;const p=hit.gold?2:1;G.sc+=p;sfx(hit.gold?'chime':'pop');G.fx.push({x:hit.x,y:hit.y-30,t:1,s:hit.gold?'+2 ⭐':'+1'})}else G.fx.push({x:G.mx,y:G.my,t:.6,s:'✦'});
+    if(G.shots<=0){G.end=1;setTimeout(fin,1200)}});
+  let last=performance.now();const fr=now=>{if(!ov.isConnected)return;const dt=Math.min(.033,(now-last)/1000);last=now;if(!G.end){G.t-=dt;if(G.t<=0){G.t=0;G.end=1;setTimeout(fin,900)}}G.recoil=Math.max(0,G.recoil-dt);
+    G.ducks.forEach(d=>{d.x+=d.sp*dt;if(d.sp>0&&d.x>W+60){d.x-=W+120+Math.random()*40;d.down=0;d.gold=Math.random()<.18}if(d.sp<0&&d.x<-60){d.x+=W+120+Math.random()*40;d.down=0;d.gold=Math.random()<.18}if(d.down&&d.down<1)d.down=Math.min(1,d.down+dt*4)});
+    withCtx(x,()=>{R(0,0,W,H,'#3a1a2a');for(let i=0;i<20;i++)R(i*40,0,40,46,i%2?'#ffffff':'#d03a3a');R(0,46,W,8,'#8a5a32');
+      [120,220,320].forEach((y,i)=>{R(0,y+40,W,16,'#8a5a32');R(0,y+40,W,3,'#c89060')});
+      G.ducks.forEach(d=>{const k=1-d.down;if(k<=.02)return;x.save();x.translate(d.x,d.y+26);x.scale(1,k);x.translate(0,-26);const col=d.gold?'#ffcf3a':'#ffe27a';
+        circ(0,0,22,d.gold?'#e8a81a':'#e8c040');circ(0,0,19,col);circ(15,-18,12,col);R(22,-20,12,6,'#ff8a3a');circ(17,-21,2.5,'#1a1a1a');R(-4,22,8,14,'#8a8a90');if(d.gold)txt('⭐',0,2,14,'#000','center',400,'serif');x.restore()});
+      R(0,H-60,W,60,'#5a3a2a');R(0,H-60,W,6,'#8a5a32');
+      for(let i=0;i<10;i++)circ(30+i*22,H-30,7,i<G.shots?'#ffd84a':'#3a2a2a');txt(L3(`Wynik: ${G.sc}`,`Score: ${G.sc}`,`得分：${G.sc}`),W/2,H-30,22,'#ffffff','center',900,FB);txt(`⏱ ${Math.ceil(G.t)} s`,W-30,H-30,20,G.t<8?'#ff7a5a':'#ffffff','right',900,FB);
+      txt(_t('🐈 12+ · 🧸 9+ · 🦆 6+ · 🍭 3+','🐈 12+ · 🧸 9+ · 🦆 6+ · 🍭 3+','🐈 12+ · 🧸 9+ · 🦆 6+ · 🍭 3+'),W-30,24,14,'#2a2a34','right',900,FB);
+      G.fx=G.fx.filter(f=>(f.t-=dt)>0);G.fx.forEach(f=>{x.globalAlpha=Math.min(1,f.t*2);txt(f.s,f.x,f.y-(1-f.t)*20,f.s==='✦'?20:22,f.s==='✦'?'#ffffff':'#7aff8a','center',900,FB);x.globalAlpha=1});
+      const ry=G.recoil*40;x.strokeStyle='#ff3a3a';x.lineWidth=3;x.beginPath();x.arc(G.mx,G.my-ry,18,0,7);x.moveTo(G.mx-28,G.my-ry);x.lineTo(G.mx+28,G.my-ry);x.moveTo(G.mx,G.my-28-ry);x.lineTo(G.mx,G.my+28-ry);x.stroke()});
+    requestAnimationFrame(fr)};requestAnimationFrame(fr)}
+
+/* ---------- POCIĄG: kasa, wagon (poziom 'tr_ride'), Sopotki nad morzem ('tr_sea'), Zakopiątko w górach ('tr_mount') ---------- */
+const TR_LV=new Set(['tr_sea','tr_mount']);TR_LV.forEach(v=>TRIP_LV.add(v));
+function trTicket(){const o=trS(),h=S.time/60;if(h<6||h>=21)return say(_t('Kasa czynna od 6:00 do 21:00. Ostatni pociąg już odjechał…','The ticket office is open from 6:00 to 21:00. The last train has gone…','售票处 6:00 到 21:00 营业。末班车已经开走了……'),3.5);
+  const gk=!!(S.gk&&S.gk.met),opts=[];
+  Object.entries(TR_D).forEach(([id,d])=>{const desc=id==='sea'?_t('Plaża, molo, latarnia morska, gofry i muszelki. Bilet w obie strony.','Beach, pier, lighthouse, waffles and seashells. Return ticket.','海滩、栈桥、灯塔、华夫饼和贝壳。往返票。'):_t('Szlak na Kocią Kopę, owieczki, oscypki i herbata w schronisku. Bilet w obie strony.','The trail up Cat\'s Peak, sheep, smoked cheese and tea at the mountain hut. Return ticket.','猫峰步道、小羊、烟熏奶酪和山屋里的茶。往返票。');
+    if(!gk)opts.push({label:L3(`${d.e} ${d.n} — sama · 20 zł`,`${d.e} ${d.n} — on my own · 20 zł`,`${d.e} ${d.n} — 自己去 · 20 兹罗提`),desc,disabled:S.money<20,act:()=>trBuy(id,false,20)});
+    opts.push({label:L3(`${d.e} ${d.n} — z wnukami 👧👦👦 · 35 zł`,`${d.e} ${d.n} — with the grandchildren 👧👦👦 · 35 zł`,`${d.e} ${d.n} — 带孙子孙女 👧👦👦 · 35 兹罗提`),desc:gk?_t('Ola, Staś i Tymek już są z tobą — jadą na bilecie ulgowym.','Ola, Staś and Tymek are already with you — they travel on child tickets.','奥拉、斯塔希和蒂梅克已经跟着你了——他们买儿童票。'):_t('Ola, Staś i Tymek czekają na peronie z plecakami! Bilety ulgowe dla dzieci.','Ola, Staś and Tymek are waiting on the platform with their backpacks! Child tickets.','奥拉、斯塔希和蒂梅克背着书包在站台上等着！儿童票。'),disabled:S.money<35,act:()=>trBuy(id,true,35)})});
+  openChoice(_t('🎫 Kasa biletowa · Dworzec Bridgestone Główny','🎫 Ticket office · Bridgestone Central','🎫 售票处 · 布里奇斯通中央车站'),o.tix?L3(`Masz już bilet: ${TR_D[o.tix].e} ${TR_D[o.tix].n}. Kupić inny?`,`You already have a ticket: ${TR_D[o.tix].e} ${TR_D[o.tix].n}. Buy a different one?`,`你已经有票了：${TR_D[o.tix].e} ${TR_D[o.tix].n}。要换一张吗？`):_t('Kasjerka: „Dokąd jedziemy, pani Alice? Pociągi odjeżdżają z peronu 1.”','Cashier: „Where are we off to, Mrs Alice? Trains leave from platform 1.”','售票员：“爱丽丝夫人，去哪儿？火车从 1 号站台出发。”'),opts)}
+function trBuy(id,kids,p){const o=trS();S.money-=p;hud();sfx('chaching');o.tix=id;o.kids=kids;save();toast(L3(`🎫 Bilet: ${TR_D[id].e} ${TR_D[id].n}${kids?' + 3 ulgowe':''}. Pociąg czeka na peronie 1, za dworcem!`,`🎫 Ticket: ${TR_D[id].e} ${TR_D[id].n}${kids?' + 3 child':''}. The train waits at platform 1, behind the station!`,`🎫 车票：${TR_D[id].e} ${TR_D[id].n}${kids?' + 3 张儿童票':''}。火车在 1 号站台等着——在车站大楼后面！`),5)}
+// wagon: okna po stronie +z, za oknem przewijany krajobraz
+const TRW=mkLevel('tr_ride',true);SC.tr_ride={indoor:1,name:_t('W pociągu','On the train','在火车上')};
+TRW.bounds={x1:-6,x2:6,z1:-1,z2:1};TRW.spawn={def:[0,0,0]};
+{const g=TRW.g;TRW.hemi=new THREE.HemisphereLight('#fff6e8','#6a5a4a',.95);g.add(TRW.hemi);TRW.lamp=new THREE.PointLight('#fff0d0',.4,20);TRW.lamp.position.set(0,2.3,0);g.add(TRW.lamp);const fl=plane(g,14,3.2,mat('#6a6a72'),0,0,0);fl.rotation.x=-Math.PI/2;const ce=plane(g,14,3.2,mat('#e8e4dc'),0,2.6,0);ce.rotation.x=Math.PI/2;
+  box(g,14,2.6,.1,'#d8c8a8',0,0,-1.6);[-7,7].forEach(x=>box(g,.1,2.6,3.2,'#c8b898',x,0,0));
+  for(let x=-6;x<=6;x+=3){box(g,1.9,.55,2.6,'#d8c8a8',x,0,1.6+0);}
+  // ściana z oknami (z=+1.6)
+  box(g,14,.95,.1,'#d8c8a8',0,0,1.6);box(g,14,.6,.1,'#d8c8a8',0,2,1.6);for(let x=-7;x<=7;x+=2.8)box(g,.5,1.05,.1,'#d8c8a8',x,.95,1.6);
+  for(let x=-5.6;x<6;x+=2.8){[-.85,.85].forEach(dx=>{box(g,.9,.45,.9,'#2a5a8a',x+dx,0,.6);box(g,.9,.8,.15,'#2a5a8a',x+dx*1.5,.45,.6)});box(g,.6,.05,.5,'#a88a6a',x,.75,1.3)}
+  TRW.sky=plane(g,300,60,mat('#9fd0f0'),0,20,40);const mk=kind=>{const t=canvasTex(1024,256,(w,h)=>{const sea=kind==='sea',mo=kind==='mount';const gr=c.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#8fcaf0');gr.addColorStop(1,'#e8f4ff');c.fillStyle=gr;c.fillRect(0,0,w,h);
+      if(mo){for(let i=0;i<9;i++){const x=i*128-30,hh=100+((i*37)%60);c.fillStyle='#7a8aa0';c.beginPath();c.moveTo(x,170);c.lineTo(x+90,170-hh);c.lineTo(x+180,170);c.fill();c.fillStyle='#ffffff';c.beginPath();c.moveTo(x+62,170-hh+28);c.lineTo(x+90,170-hh);c.lineTo(x+118,170-hh+28);c.fill()}}
+      if(sea){R(0,140,w,40,'#3a90c8');for(let i=0;i<30;i++)R((i*97)%w,148+(i*13)%26,30,2,'rgba(255,255,255,.6)');R(0,178,w,20,'#f0e0b0')}
+      c.fillStyle=mo?'#5a8a4a':'#7ab05a';c.fillRect(0,sea?196:170,w,h);for(let i=0;i<40;i++){const x=(i*61)%w,y=(sea?205:182)+(i*17)%50;c.fillStyle=mo?'#2f5a3a':'#3f7a3a';c.beginPath();c.moveTo(x,y-26);c.lineTo(x-9,y);c.lineTo(x+9,y);c.fill()}
+      if(!sea&&!mo){for(let i=0;i<12;i++)R((i*89)%w,190+(i*23)%40,20,14,['#d84a3a','#f4f0e0','#e8c060'][i%3])}});t.wrapS=THREE.RepeatWrapping;t.repeat.set(1.5,1);t.needsUpdate=true;return t};
+  TRW.tex={sea:mk('sea'),mount:mk('mount'),home:mk('home')};TRW.view=new THREE.Mesh(new THREE.PlaneGeometry(90,22),new THREE.MeshBasicMaterial({map:TRW.tex.sea}));TRW.view.position.set(0,1,26);TRW.view.rotation.y=Math.PI;g.add(TRW.view);
+  TRW.poles=[];for(let i=0;i<6;i++){const p=box(g,.15,4,.15,'#5a4a3a',-15+i*6,-1,5);TRW.poles.push(p)}}
+TRW.spots=()=>[];
+function trBoard(id){const o=trS(),h=S.time/60;if(id!=='home'&&(h<6||h>=21))return say(_t('Pociągi jeżdżą od 6:00 do 21:00.','Trains run from 6:00 to 21:00.','火车 6:00 到 21:00 运行。'),3);
+  if(P.drive){P.drive=false;S.carAt={scene:S.scene,x:P.x,z:P.z,ry:P.yaw}}const toHome=id==='home',dest=toHome?null:TR_D[id],from=S.scene;
+  if(!toHome){o.tix=null}const kids=o.kids&&!(S.gk&&S.gk.met);
+  go('tr_ride','def',()=>{P.x=0;P.z=0;P.yaw=Math.PI;snapCam=true;TRW.view.material.map=TRW.tex[toHome?'home':id];TRW.view.material.needsUpdate=true;
+    if(kids)GKM.forEach((k,i)=>{TRW.g.add(k.p.g);k.p.g.visible=true;sitPose(k.p,.25);k.p.g.position.set(1+i*.8,.25,.9);k.p.g.rotation.y=Math.PI/2});
+    sfx('choo');
+    startAnim('trride',18,()=>{if(kids)GKM.forEach(k=>{k.p.g.visible=false;k.p.legs.forEach(l=>l.rotation.z=0);k.p.g.position.y=0});
+      if(toHome){go('kolej','train',()=>{trHomeArrive()})}else go(dest.lv,'train',()=>trArrive(id))},null,
+      {hideVM:true,trk:kids,title:toHome?_t('🚆 Pociąg do Bridgestone','🚆 Train to Bridgestone','🚆 开往布里奇斯通的火车'):L3(`🚆 Pociąg: ${dest.e} ${dest.n}`,`🚆 Train: ${dest.e} ${dest.n}`,`🚆 火车：${dest.e} ${dest.n}`),cam:[-.4,1.35,-.7],look:[1.5,1.15,6],path:(a,dt)=>{const t=TRW.view.material.map;t.offset.x+=dt*.05;TRW.poles.forEach(p=>{p.position.x+=dt*24;if(p.position.x>18)p.position.x-=36});
+        a.cam=[-.4+Math.sin(T*9)*.006,1.35+Math.sin(T*13)*.008,-.7];
+        [[.06,_t('Konduktor: „Bileciki do kontroli!” *dziurk-dziurk*','Conductor: „Tickets, please!” *punch-punch*','列车员：“请出示车票！”*咔嚓咔嚓*')],[.45,toHome?_t('Babcia: „Za oknem już widać nasze miasto…”','Grandma: „I can see our town through the window…”','奶奶：“窗外已经能看到我们的城市了……”'):id==='sea'?_t('Babcia: „Czuć już morze! Mewy lecą za pociągiem!”','Grandma: „I can smell the sea! Gulls are following the train!”','奶奶：“已经闻到大海的味道了！海鸥在追火车！”'):_t('Babcia: „Góry! Prawdziwe, ze śniegiem na czubkach!”','Grandma: „Mountains! Real ones, with snow on top!”','奶奶：“山！真正的山，山顶还有雪！”')],[.62,kids?[_t('Ola: „Babciu, daleko jeszcze?”','Ola: „Grandma, are we nearly there?”','奥拉：“奶奶，还有多远？”'),_t('Staś: „Mogę kanapkę z jajkiem?”','Staś: „Can I have an egg sandwich?”','斯塔希：“我能吃鸡蛋三明治吗？”'),_t('Tymek: „Liczę krowy! Już czterdzieści dwie!”','Tymek: „I\'m counting cows! Forty-two already!”','蒂梅克：“我在数奶牛！已经四十二头了！”')][S.day%3]:''],[.9,toHome?_t('🚆 Stacja Bridgestone Główny!','🚆 Bridgestone Central!','🚆 布里奇斯通中央车站！'):L3(`🚆 Stacja ${dest.n}!`,`🚆 Station: ${dest.n}!`,`🚆 到站：${dest.n}！`)]].forEach(([u,m],i)=>{if(m&&!a['m'+i]&&a.t/a.dur>=u){a['m'+i]=1;toast(m,3.5);if(i===3)sfx('choo')}})}});
+    if(kids)achBump('trKidsRide')})}
+function trArrive(id){const o=trS();o.trips[id]=(o.trips[id]||0)+1;o.at=id;achBump(id==='sea'?'trSea':'trMount');if(o.kids||(S.gk&&S.gk.met))achBump('trKids');
+  if(id==='sea'){toast(_t('🌊 Witaj w Sopotkach! Plaża na wprost, molo po prawej, gofry przy deptaku.','🌊 Welcome to Sopotki! Beach ahead, pier on the right, waffles on the promenade.','🌊 欢迎来到索波特基！正前方是海滩，右边是栈桥。返程火车在站台等着。'),5);say(_t('Morze! Mruczku, tylko nie łap mew.','The sea! Mruczek, don\'t chase the gulls.','大海！米鲁切克，别去抓海鸥。'),3);sfx('gull')}
+  else{toast(_t('⛰️ Witaj w Zakopiątku! Szlak na Kocią Kopę startuje przy drogowskazie za łąką.','⛰️ Welcome to Zakopiątko! The trail up Cat\'s Peak starts at the signpost past the meadow.','⛰️ 欢迎来到扎科皮翁特科！猫峰步道从山屋后面开始。返程火车在站台等着。'),5);say(_t('Jakie powietrze! Aż mi się kolana odmłodziły.','What fresh air! My knees feel younger already.','空气真好！我的膝盖都年轻了。'),3);sfx('baa')}
+  if(o.trips[id]===1)try{diaryAdd(TR_D[id].e,L3(`Pociągiem: ${TR_D[id].n}`,`By train: ${TR_D[id].n}`,`坐火车：${TR_D[id].n}`),id==='sea'?(o.kids?_t('Pojechaliśmy z Olą, Stasiem i Tymkiem nad morze! W pociągu zjedli wszystkie kanapki, zanim minęliśmy pierwszą stację.','We took Ola, Staś and Tymek to the seaside! They ate all the sandwiches before the first stop.','我带着奥拉、斯塔希和蒂梅克去了海边！还没到第一站，他们就把三明治全吃光了。'):_t('Pociągiem nad morze! Szum fal, mewy i gofry z bitą śmietaną. Jak za młodu.','To the seaside by train! The sound of waves, gulls and waffles with whipped cream. Like when I was young.','坐火车去海边！海浪声、海鸥和奶油华夫饼。就像年轻时一样。')):(o.kids?_t('Zabrałam wnuki w góry! Tymek chciał zjeść oscypka całego, a Ola liczyła owce, aż zasnęła.','I took the grandchildren to the mountains! Tymek wanted a whole smoked cheese, and Ola counted sheep until she fell asleep.','我带孙子孙女去了山里！蒂梅克想吃一整块烟熏奶酪，奥拉数羊数到睡着了。'):_t('Pociągiem w góry! Owieczki, oscypki i widok, od którego zakręciło mi się w głowie.','To the mountains by train! Sheep, smoked cheese and a view that made my head spin.','坐火车去山里！小羊、烟熏奶酪，还有让我头晕的美景。')))}catch(e){}
+  save()}
+function trHomeArrive(){const o=trS(),k=o.kids;o.kids=false;o.at=null;save();toast(k&&!(S.gk&&S.gk.met)?_t('🚆 Bridgestone! Rodzice odebrali wnuki z peronu: „Mamo, dzięki za wycieczkę!”','🚆 Bridgestone! The parents collected the grandchildren from the platform: „Mum, thanks for the trip!”','🚆 布里奇斯通！父母在站台接走了孙子孙女：“妈，谢谢你带他们出去玩！”'):_t('🚆 Z powrotem w Bridgestone! Najlepiej podróżuje się pociągiem.','🚆 Back in Bridgestone! Trains are the best way to travel.','🚆 回到布里奇斯通了！坐火车旅行最好了。'),5)}
+function trBack(){const h=S.time/60;if(h<6||h>=21)return say(_t('Ostatni pociąg odjechał o 21:00. Prześpię się w pensjonacie.','The last train left at 21:00. I\'ll sleep at the guesthouse.','末班车 21:00 已经开走了。我在旅馆睡一晚。'),3.5);
+  openChoice(_t('🚆 Pociąg powrotny','🚆 Return train','🚆 返程火车'),_t('Bilet powrotny masz w kieszeni. Wracamy do Bridgestone?','The return ticket is in your pocket. Back to Bridgestone?','返程票在口袋里。回布里奇斯通吗？'),[{label:_t('🚆 Wsiadam — do domu','🚆 All aboard — home','🚆 上车——回家'),act:()=>trBoard('home')}])}
+function trKidsTick(dt){const o=S.trn;if(view==='tr_ride'){if(anim&&anim.trk)GKM.forEach(k=>k.p.g.visible=true);return}if(!o||!o.kids||(S.gk&&S.gk.met)||!TR_LV.has(view)||paused)return;const L=LV[view];
+  GKM.forEach((k,i)=>{const pg=k.p.g;if(pg.parent!==L.g){L.g.add(pg);k.x=P.x+(i-1)*.8;k.z=P.z+1}pg.visible=true;
+    const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),sd=[-1,1,0][i],fw=i===2?-1.1:.9,tx=P.x+fx*fw+sd*Math.cos(P.yaw)*1.1,tz=P.z+fz*fw-sd*Math.sin(P.yaw)*1.1,dx=tx-k.x,dz=tz-k.z,d=Math.hypot(dx,dz);let mv=false;
+    if(d>.25&&!anim){const s=Math.min(d,2.8*dt*(d>4?1.6:1));[k.x,k.z]=collide(L,k.x+dx/d*s,k.z+dz/d*s);pg.rotation.y=Math.atan2(-dx,-dz)+Math.PI/2;mv=true}if(d>12){k.x=tx;k.z=tz}
+    pg.position.set(k.x,0,k.z);k.p.legs.forEach((l,j)=>l.rotation.z=mv?Math.sin(T*12+j*Math.PI+k.ph)*.6:0);k.p.arms.forEach((a,j)=>a.rotation.z=mv?Math.sin(T*12+j*Math.PI+k.ph)*.5:(anim?Math.sin(T*6+i)*.8:0))})}
+function trKidsSay(){const o=S.trn;if(!(o&&o.kids)&&!(S.gk&&S.gk.met))return'';up('ghappy',4);return' '+[_t('Ola: „Babciu, jesteś najfajniejsza!”','Ola: „Grandma, you\'re the coolest!”','奥拉：“奶奶，你最棒了！”'),_t('Staś: „Zrobimy jeszcze raz?”','Staś: „Can we do it again?”','斯塔希：“我们能再来一次吗？”'),_t('Tymek: „Opowiem wszystko mamie!”','Tymek: „I\'ll tell Mum everything!”','蒂梅克：“我要全都告诉妈妈！”')][(S.time/37|0)%3]}
+function trStation(L,x,z,kind){const g=L.g;box(g,10,.35,3.4,'#a8a090',x,0,z);box(g,6,3.2,3,kind==='sea'?'#f4f0e8':'#8a5a32',x,0,z-3.8);boxC(g,6.4,.4,3.4,kind==='sea'?'#2a6ab0':'#5a3a22',x,3.3,z-3.8);
+  sign(g,kind==='sea'?_t('SOPOTKI','SOPOTKI','索波特基'):_t('ZAKOPIĄTKO','ZAKOPIĄTKO','扎科皮翁特科'),4,.6,'#2a3a5a','#ffffff',x,2.6,z-2.25);L.cols.push({x1:x-3,x2:x+3,z1:z-5.3,z2:z-2.3});
+  for(let k=-60;k<60;k+=1.2)boxC(g,.3,.12,3.2,'#6a4a32',x+k,.06,z-7.5);[-6.8,-8.2].forEach(dz=>boxC(g,120,.12,.12,'#8a8e96',x,.18,z+dz));const t=trainModel(kind);t.position.set(x-12,.1,z-7.5);g.add(t);L.train=t}
+// ----- Sopotki nad morzem
+const SOP=mkLevel('tr_sea',false);SC.tr_sea={indoor:0,name:_t('Sopotki nad morzem','Sopotki by the sea','海边的索波特基')};outdoorLights(SOP,0);
+SOP.bounds={x1:-40,x2:40,z1:-14,z2:13};SOP.spawn={train:[-30,-10.6,Math.PI],def:[-30,-10.6,Math.PI]};SOP.inn=[-12,-11.6];
+{const g=SOP.g,L=SOP;const sea=plane(g,600,400,mat('#2a78b0'),0,-.25,210);sea.rotation.x=-Math.PI/2;const sand=plane(g,200,26,mat('#d4b070'),0,-.02,2);sand.rotation.x=-Math.PI/2;const wet=plane(g,200,4,mat('#b8985a'),0,-.015,13.5);wet.rotation.x=-Math.PI/2;
+  const prom=plane(g,200,8,mat('#a89a88'),0,-.01,-14);prom.rotation.x=-Math.PI/2;const back=plane(g,300,60,mat('#7ab05a'),0,-.04,-48);back.rotation.x=-Math.PI/2;
+  trStation(L,-30,-10,'sea');
+  // molo
+  box(g,3,.5,60,'#a8885a',20,0,40);for(let z=12;z<70;z+=4)[-1.4,1.4].forEach(dx=>cyl(g,.12,.12,1.6,'#6a5a3a',20+dx,-1,z,6));for(let z=12;z<70;z+=2)[-1.45,1.45].forEach(dx=>box(g,.08,.8,.08,'#ffffff',20+dx,.5,z));
+  sign(g,_t('MOLO','PIER','栈桥'),2,.5,'#2a6ab0','#ffffff',20,2.4,11.2);[-1.3,1.3].forEach(dx=>box(g,.15,2.6,.15,'#ffffff',20+dx,0,11.2));
+  // latarnia
+  {const x=34,z=-6;for(let i=0;i<6;i++)cyl(g,1.3-i*.12,1.4-i*.12,1.6,i%2?'#ffffff':'#d03a3a',x,i*1.6,z,16);cyl(g,.8,.8,1.2,'#cfe8f5',x,9.6,z,12);SOP.beam=sph(g,.45,mat('#fff6c0',{emissive:'#ffe080'}),x,10.2,z,10);cone(g,1,1,'#d03a3a',x,10.8,z,12);L.circs.push({x,z,r:1.6})}
+  // leżaki i parasole
+  [[-20,4],[-14,6],[-6,3],[2,6],[8,3]].forEach(([x,z],i)=>{const col=['#ff5a7a','#ffd84a','#5ac8ff','#5ccf7a','#c8a0ff'][i];cyl(g,.05,.05,2.4,'#ffffff',x,0,z,6);const u=cone(g,1.4,.6,col,x,2.2,z,12);
+    const ch=box(g,.7,.12,1.6,col,x+1.3,.3,z+.3);ch.rotation.x=-.3;L.circs.push({x,z,r:.25})});
+  // budki: gofry, lody
+  [[-20,-8,'#f4c860',_t('🧇 GOFRY','🧇 WAFFLES','🧇 华夫饼')],[-4,-8,'#7ad0f0',_t('🍦 LODY','🍦 ICE CREAM','🍦 冰淇淋')]].forEach(([x,z,col,t])=>{box(g,3,2.4,2,'#ffffff',x,0,z-1);boxC(g,3.4,.3,2.6,col,x,2.6,z-.8);sign(g,t,2.6,.5,col,'#2a2a2a',x,2,z+.02);L.cols.push({x1:x-1.5,x2:x+1.5,z1:z-2,z2:z})});
+  // pensjonat „Mewka”
+  {const[x,z]=SOP.inn;box(g,8,4,4,'#f4e8d8',x,0,z-2.4);const r=box(g,8.4,.4,4.4,'#2a6ab0',x,4,z-2.4);sign(g,_t('🛏️ PENSJONAT „MEWKA”','🛏️ „SEAGULL” GUESTHOUSE','🛏️ “海鸥”旅馆'),5,.6,'#2a6ab0','#ffffff',x,3.2,z-.35);box(g,1.2,2.2,.1,'#5a3a2a',x,0,z-.38);L.cols.push({x1:x-4,x2:x+4,z1:z-4.4,z2:z-.4})}
+  SOP.gulls=[];for(let i=0;i<5;i++){const m=new THREE.Group();g.add(m);sph(m,.15,'#ffffff',0,0,0,6);[-1,1].forEach(s=>{const w=boxC(m,.5,.03,.18,'#e8e8ec',s*.3,0,0);w.rotation.z=s*.3});SOP.gulls.push(m)}
+  SOP.shellM=[];for(let i=0;i<6;i++){const m=sph(g,.13,['#ffe8d8','#ffc8b0','#f0d8ff'][i%3],0,.06,0,8);m.scale.set(1,.4,1);m.visible=false;SOP.shellM.push(m)}
+  SOP.castle=new THREE.Group();SOP.castle.position.set(-10,0,8);g.add(SOP.castle);SOP.castle.visible=false;cyl(SOP.castle,.8,1,.7,'#e8d098',0,0,0,10);[[-.6,-.6],[.6,-.6],[-.6,.6],[.6,.6]].forEach(([x,z])=>{cyl(SOP.castle,.25,.3,1.1,'#e8d098',x,0,z,8);cone(SOP.castle,.3,.4,'#e8d098',x,1.1,z,8)});cone(SOP.castle,.12,.4,'#ff5a7a',0,1.2,0,4)}
+SOP.shells=[];SOP.onDay=-1;
+SOP.tick=dt=>{if(SOP.onDay!==S.day){SOP.onDay=S.day;const r=srand(S.day*13+5);SOP.shells=SOP.shellM.map(()=>[-34+r()*60,5+r()*7])}SOP.shellM.forEach((m,i)=>{const s=SOP.shells[i];m.visible=!!s;if(s)m.position.set(s[0],.06,s[1])});
+  SOP.gulls.forEach((m,i)=>{const a=T*.3+i*1.3;m.position.set(Math.cos(a)*(20+i*4),8+Math.sin(T+i)*1.2,10+Math.sin(a)*12);m.rotation.y=-a;m.children.slice(1).forEach((w,j)=>w.rotation.z=(j?1:-1)*(.3+Math.sin(T*6+i)*.4))});
+  if(Math.random()<dt*.05)sfx('gull');if(dark()>.3)SOP.beam.material.emissiveIntensity=1+Math.sin(T*2)*.8;SOP.castle.visible=S.trn&&S.trn.castle===S.day};
+function sopShell(i){SOP.shells[i]=null;const o=trS();o.shells=(o.shells||0)+1;achBump('trShell');sfx('pop');up('ghappy',3);float(_t('🐚 muszelka!','🐚 seashell!','🐚 贝壳！'),P.x,1.4,P.z,'#ffe8d8',18);
+  toast(L3(`🐚 Muszelka do kolekcji! Razem: ${o.shells}`,`🐚 A seashell for the collection! Total: ${o.shells}`,`🐚 收藏了一个贝壳！总共：${o.shells}`),3)}
+SOP.spots=()=>{const r=[sp3(-30,-8.6,_t('🚆 Pociąg powrotny do Bridgestone','🚆 Return train to Bridgestone','🚆 回布里奇斯通的火车'),trBack,1.8),
+  sp3(SOP.inn[0],SOP.inn[1]+1,_t('🛏️ Pensjonat „Mewka” — prześpij noc','🛏️ „Seagull” guesthouse — sleep the night','🛏️ “海鸥”旅馆——过夜'),()=>{const h=S.time/60;if(h>=20||h<5)tripSleep(false);else say(_t('Za wcześnie na spanie — słońce jeszcze świeci!','Too early for bed — the sun is still shining!','睡觉太早了——太阳还照着呢！'),3)},1.4),
+  sp3(-20,-7.4,_t('🧇 Gofry z bitą śmietaną (4 zł)','🧇 Waffles with whipped cream (4 zł)','🧇 奶油华夫饼（4 兹罗提）'),()=>{if(!wmPay(4))return;up('gfull',18);up('ghappy',6);sfx('munch');say(_t('Gofr z bitą śmietaną i truskawkami! Wąsy z kremu gratis.','A waffle with cream and strawberries! A cream moustache for free.','奶油草莓华夫饼！还送一撮奶油胡子。')+trKidsSay(),3.5)},1.4),
+  sp3(-4,-7.4,_t('🍦 Lody włoskie (3 zł)','🍦 Soft-serve ice cream (3 zł)','🍦 软冰淇淋（3 兹罗提）'),()=>{if(!wmPay(3))return;up('gfull',6);up('ghappy',8);sfx('munch');say(_t('Waniliowo-czekoladowe, z posypką! Szybko, zanim się roztopią.','Vanilla and chocolate swirl with sprinkles! Quick, before it melts.','香草巧克力双拼，还有彩糖！快吃，别化了。')+trKidsSay(),3.5)},1.4),
+  sp3(-10,6.6,_t('🏰 Zbuduj zamek z piasku','🏰 Build a sandcastle','🏰 堆沙堡'),()=>activity('castle',8,{title:_t('Zamek z piasku','A sandcastle','沙堡'),joy:12,catJoy:4,mins:40,look:[-10,.3,8],done:()=>{trS().castle=S.day;achBump('trCastle')},after:()=>_t('Cztery wieże i fosa! Mewa już się wprowadziła.','Four towers and a moat! A gull has already moved in.','四座塔楼和一条护城河！一只海鸥已经住进去了。')+trKidsSay()}),1.6),
+  sp3(-2,12,_t('🌊 Wykąp się w morzu','🌊 Have a swim in the sea','🌊 在海里游泳'),()=>activity('trswim',8,{title:_t('Kąpiel w Bałtyku','A dip in the Baltic','在波罗的海游泳'),joy:14,mins:30,hideVM:true,cam:[-2,.5,16],look:[-2,.4,40],done:()=>{achBump('trSwim');sfx('splash')},after:()=>(season()===3?_t('Brrr! Zimą to już sport ekstremalny, ale jestem morsem!','Brrr! In winter it\'s an extreme sport, but I\'m a polar-bear swimmer!','冷！冬天这是极限运动，但我是冬泳达人！'):_t('Fale łaskoczą! Woda cieplutka jak w wannie… prawie.','The waves tickle! The water is warm as a bath… almost.','海浪挠痒痒！水暖得像浴缸……差不多吧。'))+trKidsSay()}),2),
+  sp3(20,10.2,_t('🚶 Spacer po molo aż do końca','🚶 Walk to the end of the pier','🚶 沿着栈桥走到尽头'),()=>activity('trpier',14,{title:_t('Spacer po molo','A walk along the pier','栈桥漫步'),joy:12,catJoy:4,mins:40,hideVM:true,path:a=>{const u=a.t/a.dur,zz=u<.6?lerp(11,66,u/.6):66;a.cam=[20,1.9,zz];a.look=u<.6?[20,1.7,zz+10]:[20+Math.sin((u-.6)*6)*30,1.5,zz+20]},done:()=>achBump('trPier'),after:()=>_t('Na końcu molo tylko morze, mewy i wiatr w loczkach.','At the end of the pier just the sea, the gulls and the wind in my curls.','栈桥尽头只有大海、海鸥和吹乱我卷发的风。')+trKidsSay()}),1.8),
+  sp3(-14,5,_t('🏖️ Poleż na leżaku','🏖️ Lie on a deckchair','🏖️ 躺在沙滩椅上'),()=>activity('sunbathe',8,{title:_t('Leżak nad morzem','A deckchair by the sea','海边的沙滩椅'),joy:10,mins:60,look:[-14,1,30],after:_t('Szum fal… prawie zasnęłam. Henryk by chrapał na całą plażę.','The sound of the waves… I nearly dozed off. Henryk would snore across the whole beach.','海浪声……我差点睡着了。亨里克会打呼噜打得整个海滩都听见。')}),1.4)];
+  SOP.shells.forEach((s,i)=>{if(s)r.push(sp3(s[0],s[1],_t('🐚 Podnieś muszelkę','🐚 Pick up the seashell','🐚 捡起贝壳'),()=>sopShell(i),.9))});return r};
+// ----- Zakopiątko w górach
+const ZAK=mkLevel('tr_mount',false);SC.tr_mount={indoor:0,name:_t('Zakopiątko w górach','Zakopiątko in the mountains','山里的扎科皮翁特科')};outdoorLights(ZAK,0);
+ZAK.bounds={x1:-40,x2:40,z1:-14,z2:16};ZAK.spawn={train:[-30,-10.6,Math.PI],def:[-30,-10.6,Math.PI]};ZAK.inn=[10,-11.6];
+{const g=ZAK.g,L=ZAK;const gr=plane(g,400,300,patMat('grass','#6a9a4a','#5f8e42',80,60),0,-.03,0);gr.rotation.x=-Math.PI/2;
+  trStation(L,-30,-10,'mount');
+  const mt=(x,z,r,h,snow)=>{cone(g,r,h,'#7a8494',x,0,z,7);if(snow)cone(g,r*.36,h*.36,'#ffffff',x,h*.64,z,7)};
+  [[-60,60,30,46,1],[0,80,40,64,1],[60,58,30,40,1],[-100,30,30,36,0],[100,30,34,44,1],[30,110,40,80,1]].forEach(a=>mt(...a));ZAK.peak=[0,64,80];
+  {const c0=new THREE.Group();c0.position.set(0,64,80);g.add(c0);box(c0,.3,4,.3,'#5a3a22',0,0,0);boxC(c0,2,.3,.3,'#5a3a22',0,3,0)}
+  const r=srand(77);for(let i=0;i<60;i++){const x=-60+r()*120,z=18+r()*40;if(Math.abs(x)<6)continue;cyl(g,.15,.2,1,'#5a3a22',x,0,z,5);cone(g,1.2,3,'#2f5a3a',x,1,z,7);cone(g,.9,2.2,'#3a6a44',x,2.6,z,7)}
+  for(let i=0;i<16;i++){const x=-38+r()*76,z=-30-r()*20;cone(g,1.2,3.4,'#2f5a3a',x,0,z,7)}
+  // schronisko / karczma „Pod Smrekiem”
+  {const[x,z]=ZAK.inn;box(g,10,3.6,5,'#8a5a32',x,0,z-2.6);for(let y=.4;y<3.6;y+=.45)boxC(g,10.1,.08,5.1,'#6a4226',x,y,z-2.6);const rf=new THREE.Mesh(new THREE.CylinderGeometry(.01,4.6,3,4,1),mat('#4a3a2a'));rf.rotation.y=Math.PI/4;rf.scale.set(1.6,1,.8);rf.position.set(x,5.1,z-2.6);g.add(rf);
+    sign(g,_t('🏔️ SCHRONISKO „POD SMREKIEM”','🏔️ „UNDER THE SPRUCE” MOUNTAIN HUT','🏔️ “云杉下”山屋'),6,.7,'#5a3a22','#ffe9a8',x,3,z-.05);box(g,1.3,2.3,.1,'#3a2a1a',x,0,z-.06);L.cols.push({x1:x-5,x2:x+5,z1:z-5.1,z2:z-.1})}
+  // budka z oscypkami
+  {const x=-10,z=-6;box(g,2.6,1,1.4,'#8a5a32',x,0,z);boxC(g,3,.15,1.8,'#c8a070',x,2.3,z);[-1.2,1.2].forEach(dx=>cyl(g,.06,.06,2.3,'#6a4226',x+dx,0,z-.6,5));for(let i=0;i<5;i++){const o=cyl(g,.12,.12,.3,'#e8c070',x-.8+i*.4,1.05,z,8);o.rotation.z=Math.PI/2}
+    sign(g,_t('🧀 OSCYPKI','🧀 SMOKED CHEESE','🧀 烟熏奶酪'),2.2,.45,'#5a3a22','#ffe9a8',x,2.6,z+.92);L.cols.push({x1:x-1.3,x2:x+1.3,z1:z-.7,z2:z+.7});nmPerson({shirt:'#ffffff',pants:'#2a2a2a',skin:'#e6b892',hair:'#5a4a3a',hairType:'hat',mustache:'#5a4a3a',noTalk:1},x,z-1.4,0,g)}
+  // owieczki na hali
+  ZAK.sheep=[];for(let i=0;i<7;i++){const m=new THREE.Group();g.add(m);const x=14+(i%4)*3.4,z=4+(i>>2)*3.6;m.position.set(x,0,z);sph(m,.55,'#f4f4f0',0,.7,0,8).scale.set(1.3,1,1);sph(m,.25,'#2a2a2a',.7,.85,0,6);[[-.35,-.25],[.35,-.25],[-.35,.25],[.35,.25]].forEach(([lx,lz])=>box(m,.1,.45,.1,'#2a2a2a',lx,0,lz));ZAK.sheep.push({m,x,z,ph:i})}
+  for(let x=10;x<30;x+=2){box(g,.12,1,.12,'#8a6a4a',x,0,1.6);box(g,.12,1,.12,'#8a6a4a',x,0,12.4)}[1.6,12.4].forEach(z=>boxC(g,20,.08,.08,'#8a6a4a',20,.8,z));
+  // drogowskaz na szlak
+  box(g,.15,2.4,.15,'#6a4226',-2,0,12);boxC(g,2.2,.4,.08,'#d03a3a',-1,2.1,12);sign(g,_t('🥾 Kocia Kopa · 1 h','🥾 Cat\'s Peak · 1 h','🥾 猫峰 · 1 小时'),2.2,.38,'#ffffff','#d03a3a',-1,2.1,12.06);
+  // wóz drabiniasty z koniem
+  {const x=-18,z=6;box(g,3,.5,1.6,'#a8743a',x,.5,z);[-1,1].forEach(s=>boxC(g,3,.5,.08,'#8a5a2a',x,1.2,z+s*.8));[[-1,-.85],[1,-.85],[-1,.85],[1,.85]].forEach(([dx,dz])=>{const w=cyl(g,.45,.45,.1,'#5a3a22',x+dx,.45,z+dz,10);w.rotation.x=Math.PI/2});
+    const h=new THREE.Group();h.position.set(x+2.6,0,z);g.add(h);box(h,1.6,.7,.6,'#6a4226',0,.9,0);box(h,.5,.7,.4,'#6a4226',.9,1.4,0).rotation.z=-.5;[[-.6,-.2],[.6,-.2],[-.6,.2],[.6,.2]].forEach(([lx,lz])=>box(h,.15,.9,.15,'#5a3a1a',lx,0,lz));L.cols.push({x1:x-1.6,x2:x+3.6,z1:z-1,z2:z+1})}}
+ZAK.tick=dt=>{ZAK.sheep.forEach(s=>{s.m.position.x=s.x+Math.sin(T*.2+s.ph)*.8;s.m.rotation.y=Math.sin(T*.2+s.ph)>0?0:Math.PI;s.m.children[1].position.y=.85+Math.sin(T*2+s.ph)*.08});if(Math.random()<dt*.03)sfx('baa')};
+ZAK.spots=()=>[sp3(-30,-8.6,_t('🚆 Pociąg powrotny do Bridgestone','🚆 Return train to Bridgestone','🚆 回布里奇斯通的火车'),trBack,1.8),
+  sp3(ZAK.inn[0]-2.4,ZAK.inn[1]+1,_t('🛏️ Schronisko — prześpij noc','🛏️ Mountain hut — sleep the night','🛏️ 山屋——过夜'),()=>{const h=S.time/60;if(h>=20||h<5)tripSleep(false);else say(_t('Za wcześnie na spanie — góry czekają!','Too early to sleep — the mountains are waiting!','睡觉太早了——群山在等着呢！'),3)},1.3),
+  sp3(ZAK.inn[0]+2.4,ZAK.inn[1]+1,_t('🍵 Herbata z sokiem malinowym w schronisku (3 zł)','🍵 Tea with raspberry syrup at the hut (3 zł)','🍵 山屋里的覆盆子糖浆茶（3 兹罗提）'),()=>{if(S.money<3)return say(_t('Herbata kosztuje 3 zł.','The tea costs 3 zł.','茶要 3 兹罗提。'));activity('trtea',6,{cost:3,title:_t('Herbata w schronisku','Tea at the mountain hut','山屋里喝茶'),joy:10,mins:30,look:[0,20,80],done:()=>up('gfull',6),after:()=>_t('Gorąca, słodka, z widokiem na szczyty. Lepsza niż w kawiarni!','Hot, sweet and with a view of the peaks. Better than any café!','又热又甜，还能看到山峰。比咖啡馆的还好！')+trKidsSay()})},1.3),
+  sp3(-10,-4.4,_t('🧀 Oscypek z żurawiną z grilla (4 zł)','🧀 Grilled smoked cheese with cranberry (4 zł)','🧀 烤烟熏奶酪配蔓越莓（4 兹罗提）'),()=>{if(!wmPay(4))return;up('gfull',16);up('ghappy',6);sfx('munch');achBump('trOscypek');say(_t('Ciągnie się jak guma do żucia i pachnie dymem. Pycha!','Stretchy like chewing gum and smells of smoke. Yummy!','像口香糖一样有嚼劲，还有烟熏味。好吃！')+trKidsSay(),3.5)},1.4),
+  sp3(20,0,_t('🐑 Pogłaszcz owieczki na hali','🐑 Pet the sheep in the meadow','🐑 摸摸草地上的小羊'),()=>activity('trsheep',6,{title:_t('Owieczki na hali','Sheep in the meadow','草地上的小羊'),joy:10,catJoy:3,mins:20,look:[20,.6,6],done:()=>{sfx('baa');achBump('trSheep')},after:()=>_t('Mięciutkie jak moja włóczka! Jedna zjadła mi kawałek chusteczki.','Soft as my knitting wool! One of them ate a bit of my hanky.','软得像我的毛线！有一只吃了我一角手帕。')+trKidsSay()}),1.8),
+  sp3(-1,13,_t('🥾 Wejdź szlakiem na Kocią Kopę (ok. 1,5 h)','🥾 Hike the trail up Cat\'s Peak (about 1.5 h)','🥾 沿步道登上猫峰（约 1.5 小时）'),()=>{if(S.time/60>=18)return say(_t('Za późno na szlak — w górach szybko robi się ciemno.','Too late for the trail — it gets dark quickly in the mountains.','太晚了，不能上山——山里天黑得很快。'),3);
+    activity('trhike',18,{title:_t('Szlak na Kocią Kopę','The trail to Cat\'s Peak','猫峰步道'),joy:22,catJoy:4,mins:90,hideVM:true,path:a=>{const u=a.t/a.dur,e=u<.75?u/.75:1,x=Math.sin(e*7)*4*(1-e),y=lerp(1.6,66,e),z=lerp(13,77,e);a.cam=[x,y,z];a.look=u<.75?[x*.5,y+6,z+14]:[Math.sin((u-.75)*8)*60,40,-40];if(!a.top&&u>=.75){a.top=1;sfx('trumpet');toast(_t('⛰️ Szczyt Kociej Kopy! Widać wszystkie doliny… i dym z kominów schroniska.','⛰️ The top of Cat\'s Peak! You can see every valley… and smoke from the hut\'s chimney.','⛰️ 猫峰顶！所有山谷都看得见……还有山屋烟囱冒出的烟。'),5)}},
+      done:()=>{achBump('trHike');up('gfull',-10);if(achCnt('trHike')===1)try{diaryAdd('⛰️',_t('Na szczycie Kociej Kopy!','At the top of Cat\'s Peak!','登上猫峰！'),_t('Weszłam na Kocią Kopę! Kolana protestowały, ale widok był wart każdego kroku. Na szczycie zjadłam kanapkę z widokiem na trzy doliny.','I climbed Cat\'s Peak! My knees protested, but the view was worth every step. At the top I ate a sandwich overlooking three valleys.','我登上了猫峰！膝盖在抗议，但风景值得每一步。在山顶我边看三个山谷边吃了三明治。'))}catch(e){}},after:()=>_t('Zeszłam na dół jak kozica! No… jak bardzo zmęczona kozica.','I came down like a chamois! Well… a very tired chamois.','我像羚羊一样下山了！嗯……一只很累的羚羊。')+trKidsSay()})},1.6),
+  sp3(-18,8,season()===3?_t('🛷 Kulig z koniem (6 zł)','🛷 Horse-drawn sleigh ride (6 zł)','🛷 马拉雪橇（6 兹罗提）'):_t('🐴 Przejażdżka wozem drabiniastym (6 zł)','🐴 Ride on the hay wagon (6 zł)','🐴 坐干草马车（6 兹罗提）'),()=>{if(S.money<6)return say(_t('Przejażdżka kosztuje 6 zł.','The ride costs 6 zł.','乘坐要 6 兹罗提。'));
+    activity('trcart',12,{cost:6,title:season()===3?_t('Kulig','Sleigh ride','雪橇'):_t('Wóz drabiniasty','The hay wagon','干草马车'),joy:14,catJoy:5,mins:45,hideVM:true,path:a=>{const u=a.t/a.dur,an=u*Math.PI*1.6;a.cam=[-18+Math.sin(an)*14,2.2+Math.sin(T*10)*.04,6+(1-Math.cos(an))*7];a.look=[-18+Math.sin(an+.4)*20,2,6+(1-Math.cos(an+.4))*10];if(Math.random()<.02)sfx('clop')},done:()=>achBump('trCart'),after:()=>(season()===3?_t('Dzwoneczki, śnieg i pochodnie! Jak z bajki.','Sleigh bells, snow and torches! Like a fairy tale.','雪橇铃、白雪和火把！像童话一样。'):_t('Gazda śpiewał przyśpiewki, a koń sam znał drogę!','The farmer sang folk songs and the horse knew the way by itself!','农夫唱着山歌，马儿自己认得路！'))+trKidsSay()})},1.6)];
+/* ---------- haki: tick, osiągnięcia ---------- */
+{const _et=extTick;extTick=function(dt){_et(dt);for(const f of [fuelTick,polTick,trKidsTick])try{f(dt)}catch(e){window.__cgErr=e.stack}}}
+[['fuelFull','⛽',_t('Do pełna!','Fill her up!','加满！'),_t('Zatankuj auto do pełna na stacji „Kropelka”','Fill the car up at the „Droplet” station','在“小水滴”加油站把车加满'),()=>achCnt('fuelFull')>=1,'trips',['sun','car']],
+ ['carWash','🧽',_t('Lśniące auto','A sparkling car','闪亮的汽车'),_t('Umyj auto w myjni automatycznej','Wash the car at the automatic car wash','在自动洗车机洗车'),()=>achCnt('carWash')>=1,'trips',['ocean','car']],
+ ['polStop','🚓',_t('Kontrola drogowa','Traffic stop','交通检查'),_t('Zatrzymaj się do kontroli policji','Get pulled over by the police','被警察拦下检查'),()=>achCnt('polStop')>=1,'special',['night','car']],
+ ['polWarn','😇',_t('Tylko pouczenie','Just a warning','只是警告'),_t('Wyjdź z kontroli drogowej bez mandatu','Get through a traffic stop without a fine','接受交通检查却没被罚款'),()=>achCnt('polWarn')>=1,'special',['pink','heart']],
+ ['polRadar','📸',_t('Uśmiech do fotoradaru','Smile for the speed camera','对测速相机微笑'),_t('Daj się złapać fotoradarowi na Wielkim Moście','Get caught by the speed camera on the Great Bridge','在大桥上被测速相机拍到'),()=>achCnt('polRadar')>=1,'special',['night','star']],
+ ['wmRide','🎠',_t('Wio, koniku!','Giddy-up!','驾，小马！'),_t('Przejedź się na karuzeli w wesołym miasteczku','Ride the carousel at the funfair','在游乐园坐旋转木马'),()=>achCnt('wmRide')>=1,'hobby',['fest','fun']],
+ ['wmFerris','🎡',_t('Na szczycie młyna','Top of the wheel','摩天轮之巅'),_t('Przejedź się diabelskim młynem','Ride the Ferris wheel','坐摩天轮'),()=>achCnt('wmFerris')>=1,'hobby',['fest','balloons']],
+ ['wmSniper','🎯',_t('Babcia snajperka','Sharpshooter Granny','神枪手奶奶'),_t('Zdobądź 10 punktów na strzelnicy','Score 10 points at the shooting gallery','在射击摊得 10 分'),()=>(S.wm&&S.wm.best||0)>=10,'hobby',['red','medal'],()=>(S.wm&&S.wm.best||0)/10],
+ ['wmPrizes','🧸',_t('Półka z pluszakami','A shelf of plushies','毛绒玩具架'),_t('Wygraj 5 nagród na strzelnicy','Win 5 prizes at the shooting gallery','在射击摊赢 5 个奖品'),()=>achCnt('wmPrize')>=5,'hobby',['pink','gift'],()=>achCnt('wmPrize')/5],
+ ['trSea','🌊',_t('Pociągiem nad morze','By train to the sea','坐火车去海边'),_t('Pojedź pociągiem do Sopotek','Take the train to Sopotki','坐火车去索波特基'),()=>achCnt('trSea')>=1,'trips',['ocean','train']],
+ ['trMount','⛰️',_t('Pociągiem w góry','By train to the mountains','坐火车去山里'),_t('Pojedź pociągiem do Zakopiątka','Take the train to Zakopiątko','坐火车去扎科皮翁特科'),()=>achCnt('trMount')>=1,'trips',['green','train']],
+ ['trKids','👧',_t('Wakacje z wnukami','Holidays with the grandchildren','和孙子孙女度假'),_t('Zabierz wnuki pociągiem nad morze i w góry','Take the grandchildren by train to the sea and the mountains','带孙子孙女坐火车去海边和山里'),()=>achCnt('trKids')>=2,'trips',['sun','kid'],()=>achCnt('trKids')/2],
+ ['trHike','🥾',_t('Zdobywczyni Kociej Kopy','Conqueror of Cat\'s Peak','猫峰征服者'),_t('Wejdź szlakiem na szczyt Kociej Kopy','Hike up to the top of Cat\'s Peak','沿步道登上猫峰顶'),()=>achCnt('trHike')>=1,'trips',['green','medal2']],
+ ['trShells','🐚',_t('Kolekcja muszelek','Seashell collection','贝壳收藏'),_t('Zbierz 10 muszelek na plaży w Sopotkach','Collect 10 seashells on the beach at Sopotki','在索波特基海滩收集 10 个贝壳'),()=>achCnt('trShell')>=10,'trips',['ocean','anchor'],()=>achCnt('trShell')/10]
+].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;if(prog)ACH_PROG[id]=()=>Math.min(.99,prog())});
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
