@@ -62,6 +62,7 @@
 
 - Most autem (v192): `carBridgeMenu()` (spot przy jeździe autem: ul. Morska (68, 4.2), w miejscach z `DEST` (-6, 12.6)), `carRide(dest)` używa poziomu `ride` z animacją typu `ride` i `anim.car` (autobus ukryty, `CARM` ustawiany w opakowanym `extTick`), przyjazd na spawn `bridgecar`.
 - Most v194: po kierunku `carModeMenu(dest)` → `carRide(dest, manual)`; jazda w `carRidePath` (stan w `anim`: `x`, `z`, `v`, `auto`, `bumps`; koniec, gdy `x>=CR_END`, a `dur` to tylko 9999), HUD `carRideHUD`. Autopilot (`a.auto`) jedzie wg profilu prędkości, E pomija; w trybie ręcznym E włącza autopilota, a strzałki/WASD go wyłączają. Auta z naprzeciwka (`RD.cars2`) mają teraz `z`, `hit`, `honk` i zjeżdżają do barierki, gdy babcia wjedzie na ich pas.
+- Ruch prawostronny (v195): jadąc w +x, prawa strona to +z (w −x: −z). W `ST`/`CT`/`NM` pas `lane:0` (jazda w +x) ma większe `z`, `lane:1` mniejsze; na moście babcia i autobus jadą po z=+2.1, `RD.cars2` po z=-2.1. Nowe pojazdy ustawiaj tak samo.
 
 ## Pułapki
 - **Kolizje nazw globalnych.** Krótkie nazwy już istnieją. Wcześniej trzeba było zmienić `BK→BKG`, `BS→KLS`, `AQ→AQR`, `HX→HLX`, `WD→WLD`. Przed dodaniem globala zrób grep.
