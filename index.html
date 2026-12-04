@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='193';
+window.CG_VERSION='194';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -997,7 +997,7 @@ RD.cars2=[0,1,2,3,4].map(i=>{const o=makeCar(['#d0443a','#3a7ad0','#e0b030','#6a
 RD.boats=[0,1,2,3].map(i=>{const b=new THREE.Group();b.position.set(i*260-100,0,(i%2?1:-1)*(60+i*25));RD.g.add(b);box(b,4,.7,1.4,'#ffffff',0,-.6,0);cyl(b,.06,.06,4.4,'#7a5a3a',0,0,0,6);
   const s=new THREE.Shape();s.moveTo(0,0);s.lineTo(2.4,0);s.lineTo(0,4);s.lineTo(0,0);const m=new THREE.Mesh(new THREE.ShapeGeometry(s),mat(['#fff8ee','#ff7a9a','#ffcf5a','#7ec8e8'][i],{side:THREE.DoubleSide}));m.position.set(.08,.3,0);b.add(m);return b});
 RD.bus=makeBus(true);RD.g.add(RD.bus.g);RD.bus.g.position.set(-60,6,-2.1);
-RD.tick=dt=>{const bx=RD.bx;RD.cars2.forEach(c2=>{c2.x-=c2.v*dt;if(c2.x<bx-140)c2.x=bx+260+Math.random()*120;c2.o.g.position.set(c2.x,6,2.1);c2.o.wheels.forEach(w=>w.rotation.z-=c2.v*dt/.33)});
+RD.tick=dt=>{const bx=RD.bx;RD.cars2.forEach(c2=>{c2.x-=c2.v*dt;if(c2.x<bx-140){c2.x=bx+260+Math.random()*120;c2.z=2.1;c2.hit=0;c2.honk=0}c2.o.g.position.set(c2.x,6,c2.z||2.1);c2.o.wheels.forEach(w=>w.rotation.z-=c2.v*dt/.33)});
   RD.boats.forEach((b,i)=>{b.position.x+=dt*(2+i*.6);if(b.position.x>1200)b.position.x=-250});
   if(RD.bus.driver)RD.bus.driver.head.rotation.y=Math.sin(T*.4)*.15};
 function startRide(dest){
@@ -6155,7 +6155,7 @@ function drawUI(){
   if(anim){const a=anim,t=a.t;
     if(a.title){c.font=`800 18px ${FD}`;const w=c.measureText(a.title).width+40;rr(W/2-w/2,64,w,36,18,'rgba(26,31,46,.85)');txt(a.title,W/2,82.5,18,'#ffcf5a')}
     if(a.type==='busWait'){const al=Math.sin(Math.min(1,t/a.dur)*Math.PI);c.fillStyle=`rgba(8,10,28,${al*.85})`;c.fillRect(0,0,W,H);c.globalAlpha=al;txt(_t('Czekanie na autobus linii 7…','Waiting for the line 7 bus…','等7路公交车……'),W/2,H/2,28,'#ffcf5a');c.globalAlpha=1}
-    if(a.type==='ride'){const u=Math.min(1,t/a.dur);rr(W/2-240,60,480,58,14,'rgba(26,31,46,.88)');txt(a.label,W/2,79,16,'#fff7e6','center',800,FB);
+    if(a.type==='ride'&&a.car)carRideHUD(a);else if(a.type==='ride'){const u=Math.min(1,t/a.dur);rr(W/2-240,60,480,58,14,'rgba(26,31,46,.88)');txt(a.label,W/2,79,16,'#fff7e6','center',800,FB);
       rr(W/2-210,96,400,10,5,'#3d4766');rr(W/2-210,96,400*u,10,5,'#ffcf5a');circ(W/2-210+400*u,101,8,'#ffcf5a');txt(`${Math.max(0,Math.ceil(a.dur-t))} s`,W/2+200,101,13,'#aab2c8','left',800,FB);
       txt(_t('E — pomiń podróż · mysz lub przeciąganie — rozglądaj się','E — skip the journey · mouse or drag — look around','E — 跳过旅程 · 鼠标或拖动 — 环顾四周'),W/2,H-14,12,'rgba(255,255,255,.8)','center',700,FB)}
     if(a.type==='snorkel'&&t>.6){const g2=c.createLinearGradient(0,0,0,H);g2.addColorStop(0,'rgba(60,200,230,.12)');g2.addColorStop(1,'rgba(10,60,120,.32)');c.fillStyle=g2;c.fillRect(0,0,W,H);
@@ -11017,21 +11017,57 @@ ST.spawn.bridgecar=[64,4.2,Math.PI/2];
 {cyl(ST.g,.08,.08,2.8,'#8a96a2',66,0,8.7,6);sign(ST.g,_t('🌉 WIELKI MOST — wjazd dla aut','🌉 GREAT BRIDGE — cars this way','🌉 大桥 — 汽车由此进入'),3.6,.5,'#2a5a8a','#ffffff',66,2.6,8.66,Math.PI)}
 for(const id in DEST){const L=LV[id];if(!L||!L.g)continue;cyl(L.g,.08,.08,2.8,'#8a96a2',-6,0,15.2,6);sign(L.g,_t('🌉 WIELKI MOST ➜ autem','🌉 GREAT BRIDGE ➜ by car','🌉 大桥 ➜ 开车'),3.2,.5,'#2a5a8a','#ffffff',-6,2.6,15.16,Math.PI)}
 function carBridgeMenu(){const here=view==='street'?null:view,opts=[];
-  if(here)opts.push({label:_t('🏠 Bridgestone — ul. Morska','🏠 Bridgestone — Sea Street','🏠 布里奇斯通 — 海洋街'),desc:_t('Z powrotem do domu, pod Mruczkową budkę.','Back home, to Mruczek\'s cat house.','回家，回到米鲁切克的猫窝。'),act:()=>carRide(null)});
-  Object.entries(DEST).filter(([id])=>id!==here&&LV[id]).forEach(([id,d])=>opts.push({label:d.name,desc:d.desc,act:()=>carRide(id)}));
-  openChoice(_t('🌉 Wielki Most · autem','🌉 Great Bridge · by car','🌉 大桥 · 开车'),_t('Bez biletu — babcia sama prowadzi! Te same kierunki co linia 7, jazda trwa 40 sekund, a pupile jadą z tobą.','No ticket needed — Grandma drives herself! The same destinations as line 7, the drive takes 40 seconds and the pets come along.','不用买票——奶奶自己开车！和7路公交同样的目的地，车程40秒，宠物一起去。'),opts);
+  if(here)opts.push({label:_t('🏠 Bridgestone — ul. Morska','🏠 Bridgestone — Sea Street','🏠 布里奇斯通 — 海洋街'),desc:_t('Z powrotem do domu, pod Mruczkową budkę.','Back home, to Mruczek\'s cat house.','回家，回到米鲁切克的猫窝。'),act:()=>carModeMenu(null)});
+  Object.entries(DEST).filter(([id])=>id!==here&&LV[id]).forEach(([id,d])=>opts.push({label:d.name,desc:d.desc,act:()=>carModeMenu(id)}));
+  openChoice(_t('🌉 Wielki Most · autem','🌉 Great Bridge · by car','🌉 大桥 · 开车'),_t('Bez biletu — babcia sama prowadzi! Te same kierunki co linia 7, a pupile jadą z tobą. Po wyborze kierunku: kierujesz sama albo włączasz autopilota.','No ticket needed — Grandma drives herself! The same destinations as line 7 and the pets come along. After choosing: drive yourself or switch on the autopilot.','不用买票——奶奶自己开车！和7路公交同样的目的地，宠物一起去。选好目的地后：自己开，或者打开自动驾驶。'),opts);
   $('pClose').textContent=_t('Jednak zostanę','I\'ll stay after all','我还是留下吧')}
-function carRide(dest){const from=DEST[S.scene]?DEST[S.scene].name:_t('Bridgestone','Bridgestone','布里奇斯通'),toName=dest?DEST[dest].name:_t('Bridgestone','Bridgestone','布里奇斯通'),target=dest||'street';
-  go('ride','def',()=>{P.drive=true;RD.setDest(dest);RD.bus.g.visible=false;RD.cx=-60;P.x=-60;P.z=-2.1;P.yaw=-Math.PI/2;P.pitch=-.05;snapCam=true;
-    startAnim('ride',40,()=>{RD.bus.g.visible=true;RD.cx=null;go(target,'bridgecar',()=>{P.drive=true;toast(dest?(LANG==='pl'?`Dojechałaś: ${toName}!`:LANG==='zh'?`到达：${toName}！`:_x(`You\'ve arrived: ${toName}!`)):_t('Z powrotem w Bridgestone!','Back in Bridgestone!','回到布里奇斯通了！'),3.5);say(dest?DEST[dest].hello:_t('Dobrze być w domu… a auto spisało się na medal!','Good to be home… and the car did brilliantly!','回家真好……车子表现太棒了！'))})},null,
-      {cam:[-60,7.25,-1.85],camRate:40,hideVM:true,car:1,toName,label:(LANG==='pl'?`🚗 Autem · ${from} → ${toName}`:LANG==='zh'?`🚗 开车 · ${from} → ${toName}`:_x(`🚗 By car · ${from} → ${toName}`)),path:(a,dt)=>{
-        const u=Math.min(1,a.t/a.dur),s=u*u*(3-2*u),nx=lerp(-60,960,s);RD.cx=nx;P.x=nx;P.z=-2.1;P.yaw=-Math.PI/2;P.moving=true;a.cam=[nx-.1,7.25+Math.sin(T*22)*.01,-1.85];a.look=[nx+40,6.6,-2.3+Math.sin(a.t*.3)*3];
-        [[3,_t('Babcia: „Pasy zapięte, lusterka ustawione — jedziemy!”','Grandma: „Seatbelts on, mirrors set — off we go!”','奶奶：“安全带系好，后视镜调好——出发！”')],[19,_t('Babcia: „Ale widok z mostu! Mruczku, nie wychylaj się przez okno.”','Grandma: „What a view from the bridge! Mruczek, don\'t lean out of the window.”','奶奶：“桥上的风景真美！米鲁切克，别把头伸出窗外。”')],[34,(LANG==='pl'?`Babcia: „Zjazd z mostu: ${toName}!”`:LANG==='zh'?`奶奶：“下桥：${toName}！”`:_x(`Grandma: „Bridge exit: ${toName}!”`))]].forEach(([tt,m],i)=>{if(!a['m'+i]&&a.t>=tt){a['m'+i]=1;toast(m,4)}});
-        if(Math.random()<dt*.15)sfx('carhorn');if(pressed.has('act')&&a.t<a.dur-1.5)a.t=a.dur-1.5}});
-    S.cnt.ride=Math.max(0,(S.cnt.ride||1)-1);achBump('carBridge')})}
-{const _et=extTick;extTick=function(dt){_et(dt);try{if(view==='ride'&&anim&&anim.car&&RD.cx!=null){CARM.visible=true;if(CARM.parent!==RD.g)RD.g.add(CARM);CARM.position.set(RD.cx,6+Math.sin(T*30)*.012,-2.1);CARM.rotation.y=-Math.PI/2;CARM.wheels.forEach(w=>w.rotation.x+=dt*20);if(typeof DG!=='undefined'&&DG.g)DG.g.visible=false}}catch(e){window.__cgErr=e.stack}}}
+/* v194: na moście babcia kieruje sama albo włącza autopilota (E/Akcja przełącza, strzałki przejmują kierownicę) */
+function carModeMenu(dest){const toName=dest?DEST[dest].name:_t('Bridgestone','Bridgestone','布里奇斯通');
+  openChoice((LANG==='pl'?`🌉 ${toName} · kto prowadzi?`:LANG==='zh'?`🌉 ${toName} · 谁来开车？`:_x(`🌉 ${toName} · who's driving?`)),_t('Na moście w każdej chwili możesz się przełączyć: E (lub Akcja) włącza autopilota, a strzałki albo WASD przejmują kierownicę.','You can switch any time on the bridge: E (or Action) turns on the autopilot, and the arrows or WASD take back the wheel.','在桥上随时可以切换：E（或“动作”）打开自动驾驶，方向键或 WASD 重新接管方向盘。'),[
+    {label:_t('🧓 Kieruję sama','🧓 I\'ll drive myself','🧓 我自己开'),desc:_t('W / ▲ — gaz, S / ▼ — hamulec, A D / ◀ ▶ — kierownica. Uważaj na auta z naprzeciwka!','W / ▲ — accelerate, S / ▼ — brake, A D / ◀ ▶ — steer. Watch out for oncoming cars!','W / ▲ — 油门，S / ▼ — 刹车，A D / ◀ ▶ — 方向。小心对面来车！'),act:()=>carRide(dest,true)},
+    {label:_t('🤖 Autopilot','🤖 Autopilot','🤖 自动驾驶'),desc:_t('Auto jedzie samo (ok. 40 s), a babcia podziwia widoki. E — pomiń jazdę.','The car drives itself (about 40 s) while Grandma enjoys the view. E — skip the drive.','车子自己开（约40秒），奶奶欣赏风景。E — 跳过。'),act:()=>carRide(dest,false)}]);
+  $('pClose').textContent=_t('Jednak zostanę','I\'ll stay after all','我还是留下吧')}
+const CR_END=960,CR_VMAX=36,CR_AUTO=30;
+function carRide(dest,manual){const from=DEST[S.scene]?DEST[S.scene].name:_t('Bridgestone','Bridgestone','布里奇斯通'),toName=dest?DEST[dest].name:_t('Bridgestone','Bridgestone','布里奇斯通'),target=dest||'street';
+  go('ride','def',()=>{P.drive=true;RD.setDest(dest);RD.bus.g.visible=false;RD.cx=-60;RD.cz=-2.1;RD.bx=-60;P.x=-60;P.z=-2.1;P.yaw=-Math.PI/2;P.pitch=-.05;snapCam=true;
+    RD.cars2.forEach((c2,i)=>{c2.x=80+i*90;c2.z=2.1;c2.hit=0;c2.honk=0});
+    startAnim('ride',9999,()=>{RD.bus.g.visible=true;RD.cx=null;RD.cz=null;RD.bx=-60;go(target,'bridgecar',()=>{P.drive=true;toast(dest?(LANG==='pl'?`Dojechałaś: ${toName}!`:LANG==='zh'?`到达：${toName}！`:_x(`You\'ve arrived: ${toName}!`)):_t('Z powrotem w Bridgestone!','Back in Bridgestone!','回到布里奇斯通了！'),3.5);say(dest?DEST[dest].hello:_t('Dobrze być w domu… a auto spisało się na medal!','Good to be home… and the car did brilliantly!','回家真好……车子表现太棒了！'))})},null,
+      {cam:[-60,7.25,-1.85],camRate:40,hideVM:true,car:1,toName,x:-60,z:-2.1,v:0,auto:!manual,bumps:0,label:(LANG==='pl'?`🚗 Autem · ${from} → ${toName}`:LANG==='zh'?`🚗 开车 · ${from} → ${toName}`:_x(`🚗 By car · ${from} → ${toName}`)),path:carRidePath});
+    toast(manual?_t('Babcia: „Pasy zapięte, lusterka ustawione — prowadzę sama!”','Grandma: „Seatbelts on, mirrors set — I\'m driving!”','奶奶：“安全带系好，后视镜调好——我自己开！”'):_t('Babcia: „Autopilot włączony. Mruczku, podziwiamy widoki!”','Grandma: „Autopilot on. Mruczek, let\'s enjoy the view!”','奶奶：“自动驾驶已打开。米鲁切克，我们看风景吧！”'),4);
+    if(manual)achBump('carSelf');S.cnt.ride=Math.max(0,(S.cnt.ride||1)-1);achBump('carBridge')})}
+function carRidePath(a,dt){dt=Math.min(dt,.1);const left=CR_END-a.x;
+  const steer=((keys.right||keys.turnR)?1:0)-((keys.left||keys.turnL)?1:0),gas=keys.fwd?1:0,brake=keys.back?1:0;
+  if(a.auto){if(pressed.has('fwd')||pressed.has('back')||pressed.has('left')||pressed.has('right')||pressed.has('turnL')||pressed.has('turnR')){a.auto=false;sfx('tick');toast(_t('🧓 Babcia przejmuje kierownicę!','🧓 Grandma takes the wheel!','🧓 奶奶接管方向盘！'),2.5)}
+    else if(pressed.has('act')){if(left>60){a.x=CR_END-60;a.v=Math.min(a.v,14)}}}
+  else if(pressed.has('act')){a.auto=true;sfx('beepbeep');toast(_t('🤖 Autopilot włączony — babcia odpoczywa.','🤖 Autopilot on — Grandma takes a rest.','🤖 自动驾驶已打开——奶奶休息一下。'),2.5)}
+  let vz=0;
+  if(a.auto){const vt=Math.min(CR_AUTO,Math.sqrt(2*4*Math.max(0,left))+3);a.v+=clamp(vt-a.v,-6*dt,4*dt);vz=clamp((-2.1-a.z)*1.5,-3,3)}
+  else{if(gas)a.v+=9*dt;else if(brake)a.v-=(a.v>0?16:3)*dt;else a.v-=Math.sign(a.v)*Math.min(Math.abs(a.v),1.5*dt);a.v=clamp(a.v,-4,CR_VMAX);
+    vz=steer*Math.min(4.5,Math.abs(a.v)*.3)}
+  a.z+=vz*dt;
+  if(Math.abs(a.z)>4.3){a.z=clamp(a.z,-4.3,4.3);if(Math.abs(a.v)>8){a.v*=1-1.5*dt;shake=Math.max(shake,.12);if(Math.random()<dt*20)part('spark',a.x+1.6,6.3,a.z>0?4.9:-4.9,rand(-2,0),rand(.5,1.5),0,.4);if(!a.rail){a.rail=1;sfx('grind');toast(_t('Babcia: „Ojej, barierka! Trzymaj się środka pasa…”','Grandma: „Oops, the railing! Keep to the middle of the lane…”','奶奶：“哎呀，护栏！保持在车道中间……”'),2.5)}}}else a.rail=0;
+  a.x+=a.v*dt;if(a.x<-80){a.x=-80;a.v=Math.max(0,a.v)}
+  RD.bx=a.x;RD.cars2.forEach(c2=>{const dx=c2.x-a.x,cz=c2.z||2.1;
+    if(a.z>.2&&dx>4&&dx<70&&!c2.hit){if(!c2.honk){c2.honk=1;sfx('carhorn')}c2.z=Math.min(4.25,cz+dt*3.5)}else if(cz>2.1&&dx<-6)c2.z=Math.max(2.1,cz-dt*1.5);
+    if(!c2.hit&&Math.abs(dx)<4&&Math.abs(a.z-(c2.z||2.1))<1.75){c2.hit=1;a.bumps++;a.v=-3;a.z=Math.min(a.z,(c2.z||2.1)-1.8);shake=.5;sfx('boing');sfx('carhorn');
+      part('spark',a.x+2,6.5,(a.z+(c2.z||2.1))/2,0,1.2,0,.6);toast([_t('Babcia: „Bęc! Przepraszam bardzo! Nic się nie stało?”','Grandma: „Bump! I\'m so sorry! Is everyone all right?”','奶奶：“砰！真对不起！没事吧？”'),_t('Kierowca z naprzeciwka: „Proszę jechać swoim pasem, pani Alice!”','Oncoming driver: „Please keep to your lane, Mrs Alice!”','对面司机：“爱丽丝夫人，请走自己的车道！”'),_t('Babcia: „Ups! Mruczek, nie patrz — to się nie liczy!”','Grandma: „Oops! Mruczek, don\'t look — that one doesn\'t count!”','奶奶：“哎呀！米鲁切克，别看——这次不算！”')][a.bumps%3],3.5)}});
+  RD.cx=a.x;RD.cz=a.z;P.x=a.x;P.z=a.z;P.yaw=-Math.PI/2;P.moving=Math.abs(a.v)>.3;P.run=a.v>28;
+  a.ry=Math.atan2(-Math.max(Math.abs(a.v),2),-(a.v<0?-vz:vz));
+  a.cam=[a.x-.1,7.25+Math.sin(T*22)*.01*Math.min(1,Math.abs(a.v)/8),a.z+.25];a.look=[a.x+40,6.6,a.z-.2+vz*2.5+(a.auto?Math.sin(a.t*.3)*3:0)];
+  const u=(a.x+60)/(CR_END+60);[[.05,_t('Babcia: „Ale widok z mostu! Mruczku, nie wychylaj się przez okno.”','Grandma: „What a view from the bridge! Mruczek, don\'t lean out of the window.”','奶奶：“桥上的风景真美！米鲁切克，别把头伸出窗外。”')],[.5,_t('Babcia: „Połowa mostu! Najdłuższy most na całym morzu.”','Grandma: „Halfway across! The longest bridge on the whole sea.”','奶奶：“桥已经过了一半！这是整片海上最长的桥。”')],[.9,(LANG==='pl'?`Babcia: „Zjazd z mostu: ${a.toName}!”`:LANG==='zh'?`奶奶：“下桥：${a.toName}！”`:_x(`Grandma: „Bridge exit: ${a.toName}!”`))]].forEach(([uu,m],i)=>{if(!a['m'+i]&&u>=uu){a['m'+i]=1;toast(m,4)}});
+  if(a.v>30&&!a.fast&&!a.auto){a.fast=1;toast(_t('Babcia: „Gaz do dechy! Za moich czasów tak się nie jeździło…”','Grandma: „Pedal to the metal! We didn\'t drive like this in my day…”','奶奶：“油门踩到底！我年轻时可不这么开……”'),3)}
+  if(a.x>=CR_END){if(!a.auto&&!a.bumps)achBump('carClean');a.t=a.dur}}
+function carRideHUD(a){const W=960,H=540,u=clamp((a.x+60)/(CR_END+60),0,1),kmh=Math.round(Math.abs(a.v)*3.6);
+  rr(W/2-240,60,480,58,14,'rgba(26,31,46,.88)');txt(a.label,W/2,79,16,'#fff7e6','center',800,FB);
+  rr(W/2-210,96,400,10,5,'#3d4766');rr(W/2-210,96,400*u,10,5,'#ffcf5a');circ(W/2-210+400*u,101,8,'#ffcf5a');txt(`${Math.max(0,Math.round(CR_END-a.x))} m`,W/2+200,101,13,'#aab2c8','left',800,FB);
+  rr(W-190,H-118,170,78,14,'rgba(26,31,46,.88)');txt(a.auto?_t('🤖 AUTOPILOT','🤖 AUTOPILOT','🤖 自动驾驶'):_t('🧓 BABCIA PROWADZI','🧓 GRANDMA DRIVING','🧓 奶奶驾驶'),W-105,H-100,12,a.auto?'#7ec8e8':'#ffcf5a','center',900,FB);
+  txt(`${kmh}`,W-118,H-68,30,'#ffffff','right',900,FD);txt(a.v<-.3?_t('km/h ⟲','km/h ⟲','公里/时 ⟲'):_t('km/h','km/h','公里/时'),W-112,H-64,13,'#aab2c8','left',800,FB);
+  rr(W-176,H-50,142,6,3,'#3d4766');rr(W-176,H-50,142*clamp(Math.abs(a.v)/CR_VMAX,0,1),6,3,!a.auto&&a.v>30?'#ff7a5a':'#7ed08a');
+  txt(a.auto?_t('E — pomiń jazdę · strzałki / WASD — przejmij kierownicę','E — skip the drive · arrows / WASD — take the wheel','E — 跳过 · 方向键 / WASD — 接管方向盘'):_t('W ▲ gaz · S ▼ hamulec · A D ◀ ▶ skręt · E — autopilot · H — klakson','W ▲ gas · S ▼ brake · A D ◀ ▶ steer · E — autopilot · H — horn','W ▲ 油门 · S ▼ 刹车 · A D ◀ ▶ 转向 · E — 自动驾驶 · H — 喇叭'),W/2,H-14,12,'rgba(255,255,255,.85)','center',700,FB)}
+{const _et=extTick;extTick=function(dt){_et(dt);try{if(view==='ride'&&anim&&anim.car&&RD.cx!=null){CARM.visible=true;if(CARM.parent!==RD.g)RD.g.add(CARM);CARM.position.set(RD.cx,6+Math.sin(T*30)*.012*Math.min(1,(anim.v||0)/6),RD.cz??-2.1);CARM.rotation.y=anim.ry??-Math.PI/2;CARM.wheels.forEach(w=>w.rotation.x+=dt*(anim.v||0)/.33);if(typeof DG!=='undefined'&&DG.g)DG.g.visible=false}}catch(e){window.__cgErr=e.stack}}}
 {const _h=holSpots;holSpots=function(){let r=_h.apply(this,arguments)||[];try{if(P.drive&&!anim){if(view==='street')r.push(sp3(68,4.2,_t('🌉 Wjedź autem na Wielki Most — wybierz kierunek','🌉 Drive onto the Great Bridge — choose a destination','🌉 开车上大桥 — 选择目的地'),carBridgeMenu,3.5));else if(DEST[view])r.push(sp3(-6,12.6,_t('🌉 Wielki Most — dokąd jedziemy?','🌉 Great Bridge — where to?','🌉 大桥 — 去哪儿？'),carBridgeMenu,4))}}catch(e){window.__cgErr=e.stack}return r}}
 ACH.push(['carBridge','🌉',_t('Za kółkiem przez most','At the wheel over the bridge','开车过大桥'),_t('Przejedź autem przez Wielki Most','Drive across the Great Bridge','开车穿过大桥'),()=>achCnt('carBridge')>=1]);ACH_CAT.carBridge='trips';ART_MAP.carBridge=['ocean','car'];
+ACH.push(['carClean','🧓',_t('Wzorowa kierowczyni','Model driver','模范司机'),_t('Przejedź Wielki Most, kierując sama, bez żadnej stłuczki','Cross the Great Bridge driving yourself, without a single bump','自己开车穿过大桥，一次都没碰撞'),()=>achCnt('carClean')>=1]);ACH_CAT.carClean='trips';ART_MAP.carClean=['ocean','car'];
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
