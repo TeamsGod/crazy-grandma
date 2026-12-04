@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='196';
+window.CG_VERSION='197';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -872,7 +872,7 @@ box(PK.g,.5,3,.5,'#2a2a30',0,0,-2.2);box(PK.g,.5,3,.5,'#2a2a30',0,0,2.2);boxC(PK
 PK.bounds={x1:.8,x2:90,z1:-24,z2:22};
 PK.spawn={street:[2.4,0,-Math.PI/2],def:[2.4,0,-Math.PI/2]};
 PK.tick=dt=>{if(wadeAt(P.x,P.z)&&P.moving&&Math.random()<dt*10)part('bubble',P.x+rand(-.4,.4),.42,P.z+rand(-.4,.4),rand(-.5,.5),rand(.6,1.2),rand(-.5,.5),.6)};
-PK.spots=()=>{const inP=wadeAt(P.x,P.z)>0,L=[sp3(1.3,0,_t('Na ulicę','To the street','去街上'),()=>go('street','park'),2),sp3(22,15.8,_t('📋 Tablica: Tymek się przeprowadził!','📋 Notice: Tymek has moved!','📋 告示：蒂梅克搬家了！'),()=>say(_t('Tymek mieszka teraz w bloku na Osiedlu Tęczowym w Nowym Mieście: blok 7, 2. piętro, mieszkanie 4,5!','Tymek now lives in a block of flats on Rainbow Estate in New Town: block 7, 2nd floor, flat 4,5!','蒂梅克现在住在新城彩虹小区的公寓楼里：7号楼，三层，4,5号！'),4.5),1.6),sp3(40,-1.9,_t('Usiądź na ławce','Sit on the bench','坐在长椅上'),bench,1.4),
+PK.spots=()=>{const inP=wadeAt(P.x,P.z)>0,L=[sp3(1.3,0,_t('Na ulicę','To the street','去街上'),()=>go('street','park'),2),sp3(40,-1.9,_t('Usiądź na ławce','Sit on the bench','坐在长椅上'),bench,1.4),
   inP?sp3(P.x,P.z,S.items.dbread>0?(LANG==='pl'?`🦆 Nakarm kaczki chlebem (kromki: ${S.items.dbread})`:LANG==='zh'?`🦆 用面包喂鸭子（剩 ${S.items.dbread} 片）`:_x(`🦆 Feed the ducks some bread (slices: ${S.items.dbread})`)):_t('🦆 Kaczki (kup chleb w piekarni „Pączek”)','🦆 Ducks (buy bread at the „Doughnut” bakery)','🦆 鸭子（去“甜甜圈”面包店买面包）'),pondDucks,9):sp3(60,-2.6,_t('Wejdź do stawu (brodzenie)','Step into the pond (wading)','走进池塘（蹚水）'),pondWade,1.6),inP?null:sp3(60,-2.6,'',()=>{},0)].filter(x=>x&&x.label);if(S.kitten)L.push(sp3(K.x,K.z,_t('Złap kotka!','Catch the kitten!','抓住小猫！'),catchKitten,1.5));return L.concat(npcSpots(PK))};
 
 /* ---------- POOL (open-air, heated) ---------- */
@@ -1303,6 +1303,19 @@ const YEAR=28,SEAS=[{n:_t('Wiosna','Spring','春'),e:'🌸'},{n:_t('Lato','Summe
 const doy=()=>((S.day-1)%YEAR)+1,season=()=>(doy()-1)/7|0,isGB=()=>doy()===GBDAY,isTB=()=>doy()===TBDAY;
 const ageOn=(base,bd)=>base+(S.day>=bd?Math.floor((S.day-bd)/YEAR)+1:0),tymekAge=()=>ageOn(8,TBDAY),aliceAge=()=>ageOn(73,GBDAY);
 const daysTo=bd=>((bd-doy())%YEAR+YEAR)%YEAR;
+// v197: numer roku (rok = 28 dni, nowy rok zaczyna się po Sylwestrze) i urodziny rodziny
+const yearN=()=>Math.floor((S.day-1)/YEAR)+1;
+const plLat=n=>n===1?'rok':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'lata':'lat';
+const FAM_BD=[
+ {id:'henryk',d:9,base:76,col:'#7ec8e8',who:_t('dziadek Henryk','Grandpa Henryk','亨里克爷爷'),bd:_t('urodziny dziadka Henryka','Grandpa Henryk\'s birthday','亨里克爷爷的生日'),sign:_t('STO LAT, DZIADKU HENRYKU!','HAPPY BIRTHDAY, GRANDPA HENRYK!','亨里克爷爷，生日快乐！'),
+  wish:_t('Henryk: „Ile świeczek! Dobrze, że Mruczek pomógł dmuchać.”','Henryk: „So many candles! Good thing Mruczek helped me blow.”','亨里克：“这么多蜡烛！幸好米鲁切克帮我吹。”'),gift:_t('Henryk: „Nowy kapelusz i krzyżówki na cały rok! Alice, ty zawsze wiesz, czego mi trzeba!”','Henryk: „A new hat and crosswords for the whole year! Alice, you always know what I need!”','亨里克：“新帽子和一整年的填字游戏！爱丽丝，你总知道我需要什么！”')},
+ {id:'kasia',d:15,base:38,col:'#ff4fb0',who:_t('Crazy Mum (Kasia)','Crazy Mum (Kasia)','疯狂妈妈（卡霞）'),bd:_t('urodziny Crazy Mum — Kasi','Crazy Mum Kasia\'s birthday','疯狂妈妈卡霞的生日'),sign:_t('STO LAT, CRAZY MUM!','HAPPY BIRTHDAY, CRAZY MUM!','疯狂妈妈，生日快乐！'),
+  wish:_t('Kasia: „Mamo, ten tort jest różowy jak moje wrotki! Kocham!”','Kasia: „Mum, this cake is as pink as my roller skates! Love it!”','卡霞：“妈，这蛋糕和我的轮滑鞋一样粉！太爱了！”'),gift:_t('Kasia: „Świecące słuchawki z kocimi uszami?! MAMO, jesteś najlepsza!”','Kasia: „Light-up headphones with cat ears?! MUM, you\'re the best!”','卡霞：“会发光的猫耳耳机？！妈，你是最棒的！”')},
+ {id:'ola',d:13,base:9,col:'#ffcf3a',who:_t('wnuczka Ola','granddaughter Ola','孙女奥拉'),bd:_t('urodziny Oli','Ola\'s birthday','奥拉的生日'),sign:_t('STO LAT, OLU!','HAPPY BIRTHDAY, OLA!','奥拉，生日快乐！'),
+  wish:_t('Ola: „Babciu, pomyślałam życzenie… ale nie powiem, bo się nie spełni!”','Ola: „Grandma, I made a wish… but I won\'t tell, or it won\'t come true!”','奥拉：“奶奶，我许了个愿……但我不说，不然就不灵了！”'),gift:_t('Ola: „Farby i sztaluga! Namaluję Mruczka w koronie!”','Ola: „Paints and an easel! I\'ll paint Mruczek wearing a crown!”','奥拉：“颜料和画架！我要画戴王冠的米鲁切克！”')},
+ {id:'stas',d:6,base:6,col:'#4ab8f0',who:_t('wnuczek Staś','grandson Stas','孙子斯塔希'),bd:_t('urodziny Stasia','Stas\'s birthday','斯塔希的生日'),sign:_t('STO LAT, STASIU!','HAPPY BIRTHDAY, STAS!','斯塔希，生日快乐！'),
+  wish:_t('Staś: „Jeszcze raz! Zapalmy świeczki jeszcze raz!”','Stas: „Again! Let\'s light the candles again!”','斯塔希：“再来一次！再点一次蜡烛！”'),gift:_t('Staś: „Dinozaur! Prawdziwy! No… plastikowy, ale RYCZY!”','Stas: „A dinosaur! A real one! Well… plastic, but it ROARS!”','斯塔希：“恐龙！真的！嗯……塑料的，但会吼叫！”')}];
+const fbToday=()=>FAM_BD.find(b=>b.d===doy())||null,fbAge=b=>ageOn(b.base,b.d);
 const WXF={t:6,flash:0};
 const BOLT=new THREE.Group();scene.add(BOLT);BOLT.visible=false;const boltMat=new THREE.MeshBasicMaterial({color:'#f4f8ff',fog:false}),boltGlow=new THREE.MeshBasicMaterial({color:'#9ab8ff',transparent:true,opacity:.35,fog:false,depthWrite:false});
 BOLT.light=new THREE.PointLight('#cfe0ff',0,160,1.2);scene.add(BOLT.light);
@@ -1330,6 +1343,7 @@ function calEvents(){const q=[];const sn=SEAS[season()];q.push((LANG==='pl'?`${W
   if(daysTo(TBDAY)===1)q.push(_t('🎁 Jutro urodziny crazy wnuczka Tymka! Kup prezent w Sklepie u Zenka.','🎁 Tomorrow is crazy grandson Tymek\'s birthday! Buy a present at Zenek\'s Shop.','🎁 明天是疯狂孙子蒂梅克的生日！去泽内克小店买份礼物吧。'));
   {const h=holNow();if(h)q.push((LANG==='pl'?`${h.e} ${h.n}! ${h.msg} (Świętuj w salonie)`:LANG==='zh'?`${h.e} ${h.n}！${h.msg}（在客厅庆祝）`:_x(`${h.e} ${h.n}! ${h.msg} (Celebrate in the living room)`)));jCal(q);try{crCal(q)}catch(e){};const nx=HOLS.find(x=>holTo(x)===1);if(nx)q.push((LANG==='pl'?`📅 Jutro: ${nx.e} ${nx.n}!`:LANG==='zh'?`📅 明天：${nx.e} ${nx.n}！`:_x(`📅 Tomorrow: ${nx.e} ${nx.n}!`)))}
   if(isTB())q.push((LANG==='pl'?`🎈 Dziś urodziny Tymka — kończy ${tymekAge()} lat! Weź prezent i jedź do jego bloku w Nowym Mieście (Osiedle Tęczowe, m. 4,5).`:LANG==='zh'?`🎈 今天是蒂梅克的生日 — 他 ${tymekAge()} 岁了！带上礼物去新城他住的公寓楼吧（彩虹小区，4,5号）。`:_x(`🎈 Today is Tymek\'s birthday — he turns ${tymekAge()}! Take a present and go to his block of flats in New Town (Rainbow Estate, flat 4,5).`)));
+  try{fbCal(q)}catch(e){window.__cgErr=e.stack}
   q.forEach((m,i)=>setTimeout(()=>toast(m,5.5),i*6000))}
 // ---- seasonal look ----
 const FOLIAGE=['#4f8f45','#5fa052','#468a3e','#4a8a3a','#3a8a3a','#3a7a3a','#3a8a4a','#5a8a3a','#6a9a46','#4f9a45'];
@@ -2040,10 +2054,6 @@ function tymekGift(){if(S.gbGift===S.day)return say(_t('Najlepszy wnuczek na św
   done:()=>{S.gbGift=S.day;S.money+=20;toast(_t('Tymek: „Wszystkiego najlepszego, babciu! Narysowałem ci laurkę… i dołożyłem 20 zł z mojej skarbonki!”','Tymek: „Happy birthday, Grandma! I drew you a card… and added 20 zł from my piggy bank!”','蒂梅克：“生日快乐，奶奶！我给你画了一张贺卡……还从我的存钱罐里拿了20兹罗提！”'),5.5);float(_t('+20 zł','+20 zł','+20 兹罗提'),1.05,1.2,1,'#ffcf5a',24)},
   after:_t('Laurka z Mruczkiem w koronie! Powieszę ją na lodówce.','A card with Mruczek wearing a crown! I\'ll hang it on the fridge.','一张画着戴王冠的米鲁切克的贺卡！我要把它贴在冰箱上。')})}
 
-/* ---------- v185: Tymek przeprowadził się do bloku w Nowym Mieście — w parku została tablica ---------- */
-{const g=new THREE.Group();g.position.set(22,0,17);PK.g.add(g);[-.9,.9].forEach(x=>cyl(g,.06,.06,1.9,'#6b4226',x,0,0,8));box(g,2.2,1.2,.1,'#8a5a32',0,.9,0);
-  plane(g,2,1.05,new THREE.MeshLambertMaterial({map:canvasTex(512,272,(w,h)=>{R(0,0,w,h,'#fff8e6');txt(_t('TYMEK SIĘ PRZEPROWADZIŁ!','TYMEK HAS MOVED!','蒂梅克搬家了！'),w/2,50,34,'#d0443a');txt(_t('Nowe Miasto · Osiedle Tęczowe','New Town · Rainbow Estate','新城 · 彩虹小区'),w/2,120,30,'#3a6ad0');txt(_t('blok 7, 2. piętro, m. 4,5','block 7, 2nd floor, flat 4,5','7号楼，三层，4,5号'),w/2,180,30,'#3a3a3a');txt('🏙️ → 🏢',w/2,238,34,'#000')})}),0,1.5,-.06,Math.PI)}
-PK.cols.push({x1:20.9,x2:23.1,z1:16.8,z2:17.2});
 PK.bounds.z2=24;
 PK.tramp=new THREE.Group();
 {const g=PK.tramp,R0=1.5,H=.9,steel=mat('#9aa0aa');
@@ -2972,20 +2982,28 @@ function bkPlate(ox,oy,s,n){const tw=BKG.TW*s/2,th=BKG.TH*s/2,P=(X,Z)=>[ox+(X-Z)
   c.fillStyle='#25783a';c.beginPath();[P(0,n),P(n,n),[P(n,n)[0],P(n,n)[1]+8*s],[P(0,n)[0],P(0,n)[1]+8*s]].forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.fill();
   for(let x=0;x<n;x++)for(let z=0;z<n;z++){const[sx,sy]=P(x+.5,z+.5);c.fillStyle='#24753a';c.beginPath();c.ellipse(sx,sy+1,tw*.36,th*.36,0,0,7);c.fill();c.fillStyle='#3aa04e';c.beginPath();c.ellipse(sx,sy-2*s,tw*.36,th*.36,0,0,7);c.fill()}}
 // ---- state & shop ----
-function bkS(){S.bricks=S.bricks||{own:[],built:[]};return S.bricks}
+function bkS(){S.bricks=S.bricks||{own:[],built:[]};const B=S.bricks;B.free=B.free||[];B.ever=B.ever||B.built.slice();return B}
 function bkSet(id){return BSETS.find(q=>q.id===id)}
 function brickShop(){const B=bkS();openChoice(_t('🧱 Klockownia „Kostka”','🧱 „Kostka” Brick Shop','🧱 “方块”积木店'),_t('Pan Klocek: „Małe zestawy, wielka frajda! Złoży je pani w domu, w salonie przy stoliku do klocków.”','Mr Klocek: „Small sets, big fun! You can build them at home, at the brick table in the living room.”','克洛采克先生：“小套装，大乐趣！您可以回家在客厅的积木桌上拼。”'),
   BSETS.map(q=>{const own=B.own.includes(q.id),built=B.built.includes(q.id);return{label:(LANG==='pl'?`${q.e} ${q.n} — ${q.p} zł`:LANG==='zh'?`${q.e} ${q.n} — ${q.p} 兹罗提`:_x(`${q.e} ${q.n} — ${q.p} zł`)),
     desc:built?_t('✅ Już złożony — stoi w salonie','✅ Already built — it\'s in the living room','✅ 已拼好 — 摆在客厅里'):own?_t('📦 Kupiony — czeka na złożenie w salonie','📦 Bought — waiting to be built in the living room','📦 已购买 — 等着在客厅拼'):(LANG==='pl'?`${q.b.length} klocków · `:LANG==='zh'?`${q.b.length} 块积木 · `:_x(`${q.b.length} bricks · `))+q.d,disabled:own||built||S.money<q.p,
     act:()=>{S.money-=q.p;hud();sfx('chaching');B.own.push(q.id);float(`+1 ${q.e}`,P.x,1.7,P.z,'#ffffff',18);toast((LANG==='pl'?`📦 Kupiono „${q.n}”! Złożysz go w domu przy stoliku do klocków w salonie.`:LANG==='zh'?`📦 买了“${q.n}”！回家在客厅的积木桌上拼吧。`:_x(`📦 Bought „${q.n}”! Build it at home at the brick table in the living room.`)),4);save()}}}));$('pClose').textContent=_t('Dziękuję, to wszystko','Thank you, that\'s all','谢谢，就这些')}
-function brickTable(){const B=bkS(),todo=B.own.filter(id=>!B.built.includes(id));
-  if(!todo.length)return say(B.built.length?(LANG==='pl'?`Złożone zestawy: ${B.built.length}. Nowe kupię w Klockowni na ulicy Lipowej!`:LANG==='zh'?`已拼好的套装：${B.built.length}。新的去椴树街的积木店买！`:_x(`Sets built: ${B.built.length}. I'll buy new ones at the brick shop on Linden Street!`)):_t('Nie mam żadnych klocków… Klockownia jest na ulicy Lipowej!','I have no bricks… The brick shop is on Linden Street!','我没有积木……积木店在椴树街！'),3);
-  openChoice(_t('🧱 Stolik do klocków','🧱 Brick table','🧱 积木桌'),_t('Który zestaw składamy? Instrukcja krok po kroku jest w pudełku.','Which set shall we build? The step-by-step instructions are in the box.','拼哪一套？盒子里有分步说明书。'),
-    todo.map(id=>{const q=bkSet(id);return{label:`${q.e} ${q.n}`,desc:(LANG==='pl'?`${q.b.length} klocków`:LANG==='zh'?`${q.b.length} 块积木`:_x(`${q.b.length} bricks`)),act:()=>startBricks(id)}}))}
+function brickTable(){const B=bkS(),todo=B.own.filter(id=>!B.built.includes(id)),nb=B.built.length+B.free.length;
+  if(!todo.length&&!nb)return say(_t('Nie mam żadnych klocków… Klockownia jest na ulicy Lipowej!','I have no bricks… The brick shop is on Linden Street!','我没有积木……积木店在椴树街！'),3);
+  const opts=[];
+  if(todo.length)opts.push({label:L3(`📘 Złóż zestaw wg instrukcji (${todo.length})`,`📘 Build a set from the instructions (${todo.length})`,`📘 按说明书拼套装（${todo.length}）`),desc:_t('Nowe i rozmontowane zestawy z pudełek','New and taken-apart sets from their boxes','盒子里的新套装和拆开的套装'),act:()=>bkPickMenu(todo,id=>startBricks(id),'📘')});
+  if(todo.length)opts.push({label:_t('🎨 Buduj bez instrukcji','🎨 Build without instructions','🎨 不看说明书自由搭建'),desc:_t('Wysyp klocki z pudełek i zbuduj, co tylko chcesz!','Tip the bricks out of the boxes and build whatever you like!','把积木倒出来，想搭什么就搭什么！'),act:bkFreeMenu});
+  if(nb)opts.push({label:L3(`➕ Rozbuduj model (${nb})`,`➕ Extend a model (${nb})`,`➕ 扩建模型（${nb}）`),desc:todo.length?_t('Dołóż klocki z pudełek albo przestaw je po swojemu','Add bricks from the boxes or rearrange them your way','加上盒子里的积木，或者按自己的想法重新摆'):_t('Przestaw klocki po swojemu (więcej klocków dadzą rozmontowane zestawy)','Rearrange the bricks your way (taken-apart sets give you more bricks)','按自己的想法重新摆（拆开的套装能提供更多积木）'),act:()=>bkModelMenu(m=>bkFreeStart(m),'➕')});
+  if(nb)opts.push({label:L3(`🔧 Rozmontuj model (${nb})`,`🔧 Take a model apart (${nb})`,`🔧 拆开模型（${nb}）`),desc:_t('Klocki wrócą do pudełka — potem złożysz go od nowa albo zbudujesz coś swojego','The bricks go back in the box — then rebuild it or make something of your own','积木放回盒子——之后可以重新拼，或者搭自己的作品'),act:()=>bkModelMenu(m=>bkApart(m),'🔧')});
+  openChoice(_t('🧱 Stolik do klocków','🧱 Brick table','🧱 积木桌'),(LANG==='pl'?`W pudełkach: ${todo.length} · złożone modele: ${nb}`:LANG==='zh'?`盒子里：${todo.length} · 已拼好的模型：${nb}`:_x(`In boxes: ${todo.length} · built models: ${nb}`)),opts)}
+function bkPickMenu(ids,f,e){openChoice(_t('🧱 Pudełka z klockami','🧱 Brick boxes','🧱 积木盒'),_t('Który zestaw?','Which set?','哪一套？'),ids.map(id=>{const q=bkSet(id);return{label:`${e} ${q.e} ${q.n}`,desc:(LANG==='pl'?`${q.b.length} klocków`:LANG==='zh'?`${q.b.length} 块积木`:_x(`${q.b.length} bricks`))+(bkS().ever.includes(id)?_t(' · rozmontowany — złożysz go od nowa',' · taken apart — build it again',' · 已拆开——重新拼'):''),act:()=>f(id)}}))}
+function bkModelMenu(f,e){const B=bkS();openChoice(_t('🧱 Modele na stoliku','🧱 Models on the table','🧱 桌上的模型'),_t('Który model?','Which model?','哪个模型？'),
+  B.built.map(id=>{const q=bkSet(id);return{label:`${e} ${q.e} ${q.n}`,desc:(LANG==='pl'?`zestaw z Klockowni · ${q.b.length} klocków`:LANG==='zh'?`积木店套装 · ${q.b.length} 块`:_x(`set from the brick shop · ${q.b.length} bricks`)),act:()=>f({base:id})}}).concat(
+  B.free.map(m=>({label:`${e} 🎨 ${m.n}`,desc:(LANG==='pl'?`twoja budowla · ${m.b.length} klocków`:LANG==='zh'?`你的作品 · ${m.b.length} 块`:_x(`your own build · ${m.b.length} bricks`)),act:()=>f({free:m.id})}))))}
 // ---- minigame ----
 const BM={};
-function bkPieces(){const m={};BM.set.b.forEach((b,i)=>{if(BM.done[i])return;const w=Math.min(b[3],b[4]),d=Math.max(b[3],b[4]),k=w+'x'+d+b[5];(m[k]=m[k]||{w,d,col:b[5],n:0}).n++});return Object.entries(m).map(([k,v])=>Object.assign({k},v))}
-function startBricks(id){closePanel&&closePanel();releaseLock();const q=bkSet(id);Object.assign(BM,{id,set:q,done:q.b.map(()=>false),placed:[],sel:null,rot:false,hx:-1,hz:-1,hy:0,mist:0,hint:0,t0:performance.now(),shake:0,fin:false,msg:'',msgT:0});
+function bkPieces(){const m={};if(BM.free){BM.pool.forEach(p=>{const k=p[0]+'x'+p[1]+p[2];(m[k]=m[k]||{w:p[0],d:p[1],col:p[2],n:0}).n++});return Object.entries(m).map(([k,v])=>Object.assign({k},v)).sort((a,b)=>a.col<b.col?-1:a.col>b.col?1:a.w*a.d-b.w*b.d)}BM.set.b.forEach((b,i)=>{if(BM.done[i])return;const w=Math.min(b[3],b[4]),d=Math.max(b[3],b[4]),k=w+'x'+d+b[5];(m[k]=m[k]||{w,d,col:b[5],n:0}).n++});return Object.entries(m).map(([k,v])=>Object.assign({k},v))}
+function startBricks(id){closePanel&&closePanel();releaseLock();const q=bkSet(id);Object.assign(BM,{free:false,rm:false,id,set:q,done:q.b.map(()=>false),placed:[],sel:null,rot:false,hx:-1,hz:-1,hy:0,mist:0,hint:0,t0:performance.now(),shake:0,fin:false,msg:'',msgT:0});
   BM.view=0;BM.turnT=0;startAnim('bricks',999,null,null,{hideVM:true,cam:[2.3,1.75,1.3],look:[2.3,.6,2.6]});sfx('click');
   toast(_t('Wybierz klocek z pudełka (po prawej), najedź na płytkę i kliknij, by go położyć. R — obrót klocka, Q/E lub kółko myszy — obrót modelu, H — podpowiedź, Esc — przerwij.','Pick a brick from the box (right), hover over the baseplate and click to place it. R — rotate brick, Q/E or mouse wheel — turn model, H — hint, Esc — stop.','从右边盒子里选一块积木，移到底板上点击放置。R — 旋转积木，Q/E 或鼠标滚轮 — 转动模型，H — 提示，Esc — 停止。'),7)}
 function bkNext(){return BM.set.b.findIndex((b,i)=>!BM.done[i])}
@@ -2997,14 +3015,14 @@ function bkTurn(k){BM.view=((BM.view||0)+k+4)%4;BM.turnT=.25;BM.turnD=k;sfx('cli
 function bkPick(mx,my){const c0=bkCur();if(!c0)return null;const v=BM.view||0,cu={w:v%2?c0.d:c0.w,d:v%2?c0.w:c0.d},pl=bkV(BM.placed);const{ox,oy,s}=BKO,tw=BKG.TW*s/2,th=BKG.TH*s/2,bh=BKG.BH*s;
   for(let Y=8;Y>=0;Y--){const a=(mx-ox)/tw,b=(my-oy+Y*bh)/th,X=(a+b)/2,Z=(b-a)/2;let gx=Math.round(X-cu.w/2),gz=Math.round(Z-cu.d/2);
     if(X<-.5||Z<-.5||X>BKG.N+.5||Z>BKG.N+.5)continue;gx=Math.max(0,Math.min(BKG.N-cu.w,gx));gz=Math.max(0,Math.min(BKG.N-cu.d,gz));const h=bkH(pl,gx,gz,cu.w,cu.d);if(h===Y||Y===0){const m=bkRot([gx,gz,h,cu.w,cu.d],4-v);return{x:m[0],z:m[1],y:h,vx:gx,vz:gz,vw:cu.w,vd:cu.d}}}return null}
-function bkPlace(){const cu=bkCur(),pk=BM.pk;if(!cu||!pk)return;const i=BM.set.b.findIndex((b,j)=>!BM.done[j]&&b[0]===pk.x&&b[1]===pk.z&&b[2]===pk.y&&b[3]===cu.w&&b[4]===cu.d&&b[5]===cu.col);
+function bkPlace(){if(BM.free)return bkFreeClick();const cu=bkCur(),pk=BM.pk;if(!cu||!pk)return;const i=BM.set.b.findIndex((b,j)=>!BM.done[j]&&b[0]===pk.x&&b[1]===pk.z&&b[2]===pk.y&&b[3]===cu.w&&b[4]===cu.d&&b[5]===cu.col);
   if(i<0){BM.mist++;BM.shake=.35;sfx('bonk');BM.msg=_t('Hmm, tu nie pasuje — zerknij do instrukcji!','Hmm, it doesn\'t fit here — check the instructions!','嗯，这里不对 — 看看说明书！');BM.msgT=2;return}
   BM.done[i]=true;BM.placed.push(BM.set.b[i]);sfx('pop');BM.hint=0;const left=bkPieces();if(!left.find(p=>p.k===BM.sel.k))BM.sel=null;
   if(bkNext()<0)bkFinish();else{BM.msg=_t('Klik! Pasuje idealnie.','Click! A perfect fit.','咔哒！完美契合。');BM.msgT=1.2}}
 function bkFinish(){if(BM.fin)return;BM.fin=true;const B=bkS(),tm=(performance.now()-BM.t0)/1000,st=Math.max(1,5-Math.floor(BM.mist/2)-(tm>240?1:0));B.own=B.own.filter(x=>x!==BM.id);if(!B.built.includes(BM.id))B.built.push(BM.id);B.stars=B.stars||{};B.stars[BM.id]=Math.max(B.stars[BM.id]||0,st);
-  S.cnt=S.cnt||{};S.cnt.bricks=(S.cnt.bricks||0)+1;up('ghappy',12+st*2);sfx('sparkle');anim.t=anim.dur-3.5;BM.stars=st;
+  S.cnt=S.cnt||{};if(!B.ever.includes(BM.id)){B.ever.push(BM.id);S.cnt.bricks=(S.cnt.bricks||0)+1}else achBump('bkRebuild');up('ghappy',12+st*2);sfx('sparkle');anim.t=anim.dur-3.5;BM.stars=st;
   toast((LANG==='pl'?`🧱 „${BM.set.n}” złożony w ${Math.round(tm)} s! ${'★'.repeat(st)}${'☆'.repeat(5-st)} Model stanie na stoliku w salonie.`:LANG==='zh'?`🧱 “${BM.set.n}”用 ${Math.round(tm)} 秒拼好了！${'★'.repeat(st)}${'☆'.repeat(5-st)} 模型会摆在客厅的桌子上。`:_x(`🧱 „${BM.set.n}” built in ${Math.round(tm)} s! ${'★'.repeat(st)}${'☆'.repeat(5-st)} The model will stand on the living-room table.`)),5);save()}
-function drawBricks(a){const q=BM.set,dt=1/60;c.fillStyle='rgba(28,36,58,.86)';c.fillRect(0,0,W,H);
+function drawBricks(a){if(BM.free)return drawFreeBricks(a);const q=BM.set,dt=1/60;c.fillStyle='rgba(28,36,58,.86)';c.fillRect(0,0,W,H);
   // instruction booklet
   const ni=bkNext(),stepN=BM.placed.length+(ni<0?0:1);rr(16,16,250,300,16,'#fffaf0');rr(16,16,250,36,16,'#d8302a');rr(16,36,250,16,0,'#d8302a');
   txt((LANG==='pl'?`📘 Instrukcja · krok ${Math.min(stepN,q.b.length)}/${q.b.length}`:LANG==='zh'?`📘 说明书 · 第 ${Math.min(stepN,q.b.length)}/${q.b.length} 步`:_x(`📘 Instructions · step ${Math.min(stepN,q.b.length)}/${q.b.length}`)),141,35,14,'#ffffff','center',900,FB);
@@ -3034,7 +3052,7 @@ for(const ev of['pointerdown','pointermove']){ui.addEventListener(ev,e=>{const a
   if(e.button===2){BM.rot=!BM.rot;return}const b=(BM.btn||[]).find(q=>x>=q[0]&&x<=q[0]+q[2]&&y>=q[1]&&y<=q[1]+q[3]);if(b){b[4]();return}if(x<700&&x>280)bkPlace()},true)}
 ui.addEventListener('contextmenu',e=>{e.preventDefault()},true);
 ui.addEventListener('wheel',e=>{if(!anim||anim.type!=='bricks')return;e.preventDefault();e.stopImmediatePropagation();const n=performance.now();if(n-(BM.wT||0)<250)return;BM.wT=n;bkTurn(e.deltaY>0?1:-1)},{capture:true,passive:false});
-addEventListener('keydown',e=>{const a=anim;if(!a||a.type!=='bricks')return;if(e.code==='KeyR'&&BM.sel){BM.rot=!BM.rot;sfx('click')}if(e.code==='KeyH'){BM.hint=2.5}if(e.code==='KeyQ'||e.code==='ArrowLeft')bkTurn(-1);if(e.code==='KeyE'||e.code==='ArrowRight')bkTurn(1);if(e.code==='Escape'){anim.t=anim.dur}
+addEventListener('keydown',e=>{const a=anim;if(!a||a.type!=='bricks')return;if(BM.free&&bkFreeKey(e)){e.stopImmediatePropagation();e.preventDefault();return}if(e.code==='KeyR'&&BM.sel){BM.rot=!BM.rot;sfx('click')}if(e.code==='KeyH'){BM.hint=2.5}if(e.code==='KeyQ'||e.code==='ArrowLeft')bkTurn(-1);if(e.code==='KeyE'||e.code==='ArrowRight')bkTurn(1);if(e.code==='Escape'){anim.t=anim.dur}
   const n=parseInt(e.key);if(n>=1&&n<=9){const p=bkPieces()[n-1];if(p){BM.sel=p;BM.rot=false}}e.stopImmediatePropagation();e.preventDefault()},true);
 // ---- 3D models: on the living-room table + display in the shop ----
 function brickModel(q,k=.05){const g=new THREE.Group(),u=k,hh=k*1.2;q.b.forEach(b=>{const m=box(g,b[3]*u-.002,hh-.002,b[4]*u-.002,BCOL[b[5]],(b[0]+b[3]/2-3)*u,b[2]*hh,(b[1]+b[4]/2-3)*u);
@@ -3043,9 +3061,9 @@ function brickModel(q,k=.05){const g=new THREE.Group(),u=k,hh=k*1.2;q.b.forEach(
 // living-room brick table
 LR.bt={x:2.3,z:2.55};{const{x,z}=LR.bt;box(LR.g,1.3,.55,.6,'#f4f0e4',x,0,z);box(LR.g,1.34,.04,.64,'#d8302a',x,.55,z);[-1,1].forEach(k=>box(LR.g,.3,.2,.25,['#2a6ad0','#f8c820'][k>0?1:0],x+k*.75,0,z-.1));
   LR.btM=new THREE.Group();LR.btM.position.set(x,.59,z);LR.g.add(LR.btM);LR.cols.push({x1:x-.7,x2:x+.7,z1:z-.32,z2:z+.32});LR.btN=-1}
-function bkTick(dt){if(view!=='living')return;const B=bkS(),k=B.built.join(',');if(k===LR.btN)return;LR.btN=k;while(LR.btM.children.length)LR.btM.remove(LR.btM.children[0]);
-  B.built.slice(-6).forEach((id,i)=>{const q=bkSet(id);if(!q)return;const m=brickModel(q,.032);m.position.set(-.52+(i%3)*.52,0,i<3?-.12:.13);m.rotation.y=-.5+i*.2;LR.btM.add(m)})}
-function bkSpots(){const B=bkS(),todo=B.own.filter(id=>!B.built.includes(id)).length;return[sp3(LR.bt.x,LR.bt.z-.75,todo?(LANG==='pl'?`🧱 Stolik do klocków — do złożenia: ${todo}`:LANG==='zh'?`🧱 积木桌 — 待拼：${todo}`:_x(`🧱 Brick table — to build: ${todo}`)):(LANG==='pl'?`🧱 Stolik do klocków — modele: ${B.built.length}`:LANG==='zh'?`🧱 积木桌 — 模型：${B.built.length}`:_x(`🧱 Brick table — models: ${B.built.length}`)),brickTable,1)]}
+function bkTick(dt){if(view!=='living')return;const B=bkS(),k=B.built.join(',')+'|'+B.free.map(m=>m.id+':'+m.b.length).join(',');if(k===LR.btN)return;LR.btN=k;while(LR.btM.children.length)LR.btM.remove(LR.btM.children[0]);
+  B.built.map(bkSet).filter(Boolean).concat(B.free).slice(-6).forEach((q,i)=>{const m=brickModel(q,.032);m.position.set(-.52+(i%3)*.52,0,i<3?-.12:.13);m.rotation.y=-.5+i*.2;LR.btM.add(m)})}
+function bkSpots(){const B=bkS(),todo=B.own.filter(id=>!B.built.includes(id)).length,nb=B.built.length+B.free.length;return[sp3(LR.bt.x,LR.bt.z-.75,todo?(LANG==='pl'?`🧱 Stolik do klocków — do złożenia: ${todo}`:LANG==='zh'?`🧱 积木桌 — 待拼：${todo}`:_x(`🧱 Brick table — to build: ${todo}`)):(LANG==='pl'?`🧱 Stolik do klocków — modele: ${nb}`:LANG==='zh'?`🧱 积木桌 — 模型：${nb}`:_x(`🧱 Brick table — models: ${nb}`)),brickTable,1)]}
 
 const KLS=shopRoom('bricks',8,6,['dots','#fff4c8','#ffe89a'],['checker','#f4f4f0','#e0e4ec'],'lane1',_t('Ulica Lipowa','Linden Street','椴树街'),'#d8302a',_t('KLOCKOWNIA „KOSTKA”','„KOSTKA” BRICK SHOP','“方块”积木店'),'#f8c820','#d8302a');
 {box(KLS.g,3,1,.7,'#d8302a',0,0,-.9);box(KLS.g,3.02,.06,.72,'#f8c820',0,1,-.9);KLS.cols.push({x1:-1.5,x2:1.5,z1:-1.3,z2:-.5});
@@ -5651,7 +5669,7 @@ $('bTreat').onclick=giveTreat;
 function setBar(id,v,good){const b=$('bar_'+id);b.style.width=v+'%';b.style.background=good>60?'var(--ok)':good>30?'var(--warn)':'var(--bad)';$('num_'+id).textContent=Math.round(v)}
 function hud(){
   {const vn=+window.CG_VERSION;$('hVer').textContent=_t('wersja','version','版本')+' v '+Math.floor(vn/100)+'.'+String(vn%100).padStart(2,'0')}
-  $('hDay').textContent=(LANG==='pl'?`${SEAS[season()].e} ${SEAS[season()].n} · ${WEATHER[wNow()].e} ${WEATHER[wNow()].n} · Dzień ${S.day} · ${clock()}${isGB()||isTB()?' · 🎂':''}${holNow()?' · '+holNow().e+' '+holNow().n:''}`:LANG==='zh'?`${SEAS[season()].e} ${SEAS[season()].n} · ${WEATHER[wNow()].e} ${WEATHER[wNow()].n} · 第 ${S.day} 天 · ${clock()}${isGB()||isTB()?' · 🎂':''}${holNow()?' · '+holNow().e+' '+holNow().n:''}`:_x(`${SEAS[season()].e} ${SEAS[season()].n} · ${WEATHER[wNow()].e} ${WEATHER[wNow()].n} · Day ${S.day} · ${clock()}${isGB()||isTB()?' · 🎂':''}${holNow()?' · '+holNow().e+' '+holNow().n:''}`));$('hMoney').textContent=(LANG==='pl'?`${Math.floor(S.money)} zł${S.loan?` · kredyt ${loanLeft()<0?'PO TERMINIE!':loanLeft()+' dni'}`:''}${S.bankAcct?' · 💳':''}`:LANG==='zh'?`${Math.floor(S.money)} 兹罗提${S.loan?` · 贷款 ${loanLeft()<0?'已逾期！':loanLeft()+' 天'}`:''}${S.bankAcct?' · 💳':''}`:_x(`${Math.floor(S.money)} zł${S.loan?` · loan ${loanLeft()<0?'OVERDUE!':loanLeft()+' days'}`:''}${S.bankAcct?' · 💳':''}`));
+  $('hDay').textContent=(LANG==='pl'?`${SEAS[season()].e} ${SEAS[season()].n} · ${WEATHER[wNow()].e} ${WEATHER[wNow()].n} · Rok ${yearN()} · Dzień ${S.day} · ${clock()}${isGB()||isTB()||fbToday()?' · 🎂':''}${holNow()?' · '+holNow().e+' '+holNow().n:''}`:LANG==='zh'?`${SEAS[season()].e} ${SEAS[season()].n} · ${WEATHER[wNow()].e} ${WEATHER[wNow()].n} · 第 ${yearN()} 年 · 第 ${S.day} 天 · ${clock()}${isGB()||isTB()||fbToday()?' · 🎂':''}${holNow()?' · '+holNow().e+' '+holNow().n:''}`:_x(`${SEAS[season()].e} ${SEAS[season()].n} · ${WEATHER[wNow()].e} ${WEATHER[wNow()].n} · Year ${yearN()} · Day ${S.day} · ${clock()}${isGB()||isTB()||fbToday()?' · 🎂':''}${holNow()?' · '+holNow().e+' '+holNow().n:''}`));$('hMoney').textContent=(LANG==='pl'?`${Math.floor(S.money)} zł${S.loan?` · kredyt ${loanLeft()<0?'PO TERMINIE!':loanLeft()+' dni'}`:''}${S.bankAcct?' · 💳':''}`:LANG==='zh'?`${Math.floor(S.money)} 兹罗提${S.loan?` · 贷款 ${loanLeft()<0?'已逾期！':loanLeft()+' 天'}`:''}${S.bankAcct?' · 💳':''}`:_x(`${Math.floor(S.money)} zł${S.loan?` · loan ${loanLeft()<0?'OVERDUE!':loanLeft()+' days'}`:''}${S.bankAcct?' · 💳':''}`));
   $('hItems').textContent=(LANG==='pl'?`${S.cape?'🦸 Peleryna (SS) · ':''}🍬 ${candyN()} · Karma ${S.items.food} · Szampon ${S.items.shampoo} · Smakołyki ${S.items.treat} · Pierogi ${S.items.groceries}${S.items.nuts>0?` · 🌰 ${S.items.nuts}`:''}${S.items.dbread>0?` · 🍞 ${S.items.dbread}`:''}${S.items.grain>0?` · 🌾 ${S.items.grain}`:''}`:LANG==='zh'?`${S.cape?'🦸 斗篷 (SS) · ':''}🍬 ${candyN()} · 猫粮 ${S.items.food} · 洗发水 ${S.items.shampoo} · 零食 ${S.items.treat} · 饺子 ${S.items.groceries}${S.items.nuts>0?` · 🌰 ${S.items.nuts}`:''}${S.items.dbread>0?` · 🍞 ${S.items.dbread}`:''}${S.items.grain>0?` · 🌾 ${S.items.grain}`:''}`:_x(`${S.cape?'🦸 Cape (SS) · ':''}🍬 ${candyN()} · Food ${S.items.food} · Shampoo ${S.items.shampoo} · Treats ${S.items.treat} · Pierogi ${S.items.groceries}${S.items.nuts>0?` · 🌰 ${S.items.nuts}`:''}${S.items.dbread>0?` · 🍞 ${S.items.dbread}`:''}${S.items.grain>0?` · 🌾 ${S.items.grain}`:''}`));
   $('hAggro').hidden=!P.aggro;tAggro.classList.toggle('on',P.aggro);
   $('obj').textContent=mode==='play'?objective():_t('Obejrzyj przelot nad Bridgestone i rozpocznij grę.','Watch the flight over Bridgestone and start the game.','观看飞越布里奇斯通的画面，然后开始游戏。');
@@ -6216,7 +6234,7 @@ function drawUI(){
     if(a.type==='sleep'){let al=t<1.2?t/1.2:t<9.2?1:Math.max(0,1-(t-9.2)/1.2);if(t>1.9&&t<8.4)al=Math.max(0,1-Math.min((t-1.9)/.5,(8.4-t)/.5));c.fillStyle=`rgba(8,10,28,${al})`;c.fillRect(0,0,W,H);
       if(t>.8&&t<1.9){c.globalAlpha=Math.min(1,(t-.8)/.3,(1.9-t)/.3);txt(_t('Dobranoc…','Good night…','晚安……'),W/2,H/2,42,'#ffcf5a');c.globalAlpha=1}
       if(t>1.9&&t<8.4&&a.dreamPhase){c.save();c.globalAlpha=Math.min(1,(t-1.9)/.45,(8.4-t)/.45);drawDream3D(a);c.restore();txt(_t('Esc — obudź babcię','Esc — wake Grandma','Esc — 叫醒奶奶'),W/2,H-16,12,'rgba(232,224,255,.8)','center',800,FB)}
-      if(t>8.4&&t<9.9){c.globalAlpha=Math.min(1,(t-8.4)/.3,(9.9-t)/.4);txt((LANG==='pl'?`Dzień ${S.day}`:LANG==='zh'?`第 ${S.day} 天`:_x(`Day ${S.day}`)),W/2,H/2,48,'#ffcf5a');c.globalAlpha=1}}
+      if(t>8.4&&t<9.9){c.globalAlpha=Math.min(1,(t-8.4)/.3,(9.9-t)/.4);txt((LANG==='pl'?`Rok ${yearN()} · Dzień ${S.day}`:LANG==='zh'?`第 ${yearN()} 年 · 第 ${S.day} 天`:_x(`Year ${yearN()} · Day ${S.day}`)),W/2,H/2,48,'#ffcf5a');c.globalAlpha=1}}
   }
   if(mode==='play'&&!(TP&&!tpNear)&&!anim){const k=window.__gmBl;
     if(k&&k.b>0){const u=1-Math.abs(k.b/.13*2-1),h=H/2*Math.min(1,u*1.25);c.fillStyle='#0a0a10';c.fillRect(0,0,W,h);c.fillRect(0,H-h,W,h);c.fillStyle=`rgba(10,10,16,${u*.6})`;c.fillRect(0,0,W,H)}}
@@ -11068,6 +11086,221 @@ function carRideHUD(a){const W=960,H=540,u=clamp((a.x+60)/(CR_END+60),0,1),kmh=M
 {const _h=holSpots;holSpots=function(){let r=_h.apply(this,arguments)||[];try{if(P.drive&&!anim){if(view==='street')r.push(sp3(68,4.2,_t('🌉 Wjedź autem na Wielki Most — wybierz kierunek','🌉 Drive onto the Great Bridge — choose a destination','🌉 开车上大桥 — 选择目的地'),carBridgeMenu,3.5));else if(DEST[view])r.push(sp3(-6,12.6,_t('🌉 Wielki Most — dokąd jedziemy?','🌉 Great Bridge — where to?','🌉 大桥 — 去哪儿？'),carBridgeMenu,4))}}catch(e){window.__cgErr=e.stack}return r}}
 ACH.push(['carBridge','🌉',_t('Za kółkiem przez most','At the wheel over the bridge','开车过大桥'),_t('Przejedź autem przez Wielki Most','Drive across the Great Bridge','开车穿过大桥'),()=>achCnt('carBridge')>=1]);ACH_CAT.carBridge='trips';ART_MAP.carBridge=['ocean','car'];
 ACH.push(['carClean','🧓',_t('Wzorowa kierowczyni','Model driver','模范司机'),_t('Przejedź Wielki Most, kierując sama, bez żadnej stłuczki','Cross the Great Bridge driving yourself, without a single bump','自己开车穿过大桥，一次都没碰撞'),()=>achCnt('carClean')>=1]);ACH_CAT.carClean='trips';ART_MAP.carClean=['ocean','car'];
+
+/* ===== v197: SZKOŁA JAZDY DLA BABUNI · URODZINY RODZINY · NOWY ROK · KLOCKI BEZ INSTRUKCJI ===== */
+
+/* ---------- 4. KLOCKI: rozmontowywanie, budowanie bez instrukcji i rozbudowa ---------- */
+// klocek w pudełku: [w,d,kolor,zestaw] (w<=d); klocek na płycie: [x,z,y,w,d,kolor,zestaw]
+function bkNorm(b,tag){return[Math.min(b[3],b[4]),Math.max(b[3],b[4]),b[5],tag]}
+function bkLeft(sets,placed){const pool=[];sets.forEach(id=>{const q=bkSet(id);if(q)q.b.forEach(b=>pool.push(bkNorm(b,id)))});
+  placed.forEach(p=>{const n=bkNorm(p,p[6]),i=pool.findIndex(q=>q[3]===n[3]&&q[0]===n[0]&&q[1]===n[1]&&q[2]===n[2]);if(i>=0)pool.splice(i,1)});return pool}
+function bkApart(m){const B=bkS();let name;
+  if(m.base){const q=bkSet(m.base);name=q.e+' '+q.n;B.built=B.built.filter(x=>x!==m.base);if(!B.own.includes(m.base))B.own.push(m.base)}
+  else{const f=B.free.find(x=>x.id===m.free);if(!f)return;name='🎨 '+f.n;B.free=B.free.filter(x=>x!==f);f.sets.forEach(id=>{if(!B.own.includes(id))B.own.push(id)})}
+  activity('bkapart',3,{title:_t('🔧 Rozmontowywanie modelu','🔧 Taking the model apart','🔧 拆模型'),joy:4,hideVM:true,cam:[2.3,1.6,1.4],look:[2.3,.6,2.6],camRate:3,mins:10,
+    path:a=>{if(!a.p&&a.t>.6){a.p=1;sfx('pop')}if(!a.q&&a.t>1.6){a.q=1;sfx('pop')}},
+    done:()=>{achBump('bkApart');save();toast((LANG==='pl'?`🔧 ${name} — rozmontowany! Klocki leżą w pudełku: złożysz go od nowa albo zbudujesz coś bez instrukcji.`:LANG==='zh'?`🔧 ${name} — 拆好了！积木在盒子里：可以重新拼，也可以不看说明书自由搭建。`:_x(`🔧 ${name} — taken apart! The bricks are in the box: build it again or make something without instructions.`)),5)},
+    after:_t('Klik, klik… i wszystko z powrotem w pudełku!','Click, click… and everything is back in the box!','咔哒，咔哒……全都放回盒子里了！')})}
+function bkFreeMenu(){const B=bkS(),todo=B.own.filter(id=>!B.built.includes(id));if(!todo.length)return say(_t('Wszystkie klocki są w modelach. Najpierw coś rozmontuję!','All my bricks are in models. I\'ll take something apart first!','所有积木都在模型里。我先拆一个！'),3);
+  const n=todo.reduce((a,id)=>a+bkSet(id).b.length,0),opts=[];if(todo.length>1)opts.push({label:L3(`🧺 Wszystkie pudełka naraz (${n} klocków)`,`🧺 All the boxes at once (${n} bricks)`,`🧺 所有盒子一起倒出来（${n} 块）`),desc:_t('Najwięcej klocków — najwięcej możliwości!','The most bricks — the most possibilities!','积木最多——花样最多！'),act:()=>bkFreeStart({sets:todo})});
+  todo.forEach(id=>{const q=bkSet(id);opts.push({label:`🎨 ${q.e} ${q.n}`,desc:(LANG==='pl'?`${q.b.length} klocków z tego pudełka`:LANG==='zh'?`这个盒子里的 ${q.b.length} 块积木`:_x(`${q.b.length} bricks from this box`)),act:()=>bkFreeStart({sets:[id]})})});
+  openChoice(_t('🎨 Budowanie bez instrukcji','🎨 Building without instructions','🎨 自由搭建'),_t('Które klocki wysypać na stolik? Nieużyte klocki zostaną przy budowli — przydadzą się do rozbudowy.','Which bricks shall we tip onto the table? Unused bricks stay with the build — handy for extending it later.','把哪些积木倒到桌上？没用上的积木会留在作品旁边——以后扩建用得上。'),opts)}
+function bkFreeStart(o){closePanel&&closePanel();releaseLock();const B=bkS(),todo=B.own.filter(id=>!B.built.includes(id));let keep=[],placed=[],name=null,fid=null,base=null;
+  if(o.base){base=o.base;keep=[o.base];placed=bkSet(o.base).b.map(b=>b.slice(0,6).concat([o.base]))}
+  else if(o.free){const f=B.free.find(x=>x.id===o.free);if(!f)return;fid=f.id;name=f.n;keep=f.sets.slice();placed=f.b.map(b=>b.slice())}
+  const extra=o.sets||todo,pool=bkLeft(keep,placed);extra.forEach(id=>bkSet(id).b.forEach(b=>pool.push(bkNorm(b,id))));
+  Object.assign(BM,{free:true,rm:false,base,fid,fname:name,keep,extra:extra.slice(),pool,placed,orig:placed.map(b=>b.join(',')).join(';'),sel:null,rot:false,hx:-1,hz:-1,hy:0,mist:0,hint:0,t0:performance.now(),shake:0,fin:false,msg:'',msgT:0,pg:0,view:0,turnT:0,set:{e:'🎨',n:name||_t('Budowla bez instrukcji','A build without instructions','自由搭建作品'),b:[]}});
+  startAnim('bricks',99999,bkFreeEnd,null,{hideVM:true,cam:[2.3,1.75,1.3],look:[2.3,.6,2.6]});sfx('click');
+  toast(_t('🎨 Buduj, co chcesz! Klik — połóż klocek · R — obrót klocka · X — zdejmij klocek · U — cofnij · Q/E — obrót modelu · Enter — gotowe','🎨 Build whatever you like! Click — place a brick · R — rotate brick · X — remove a brick · U — undo · Q/E — turn model · Enter — done','🎨 想搭什么就搭什么！点击——放积木 · R——旋转积木 · X——拿掉积木 · U——撤销 · Q/E——转动模型 · Enter——完成'),8)}
+function bkPickTop(mx,my){const pl=bkV(BM.placed),{ox,oy,s}=BKO,tw=BKG.TW*s/2,th=BKG.TH*s/2,bh=BKG.BH*s;
+  for(let Y=12;Y>=1;Y--){const a=(mx-ox)/tw,b=(my-oy+Y*bh)/th,X=(a+b)/2,Z=(b-a)/2,cx=Math.floor(X),cz=Math.floor(Z);
+    const i=pl.findIndex(q=>q[2]===Y-1&&cx>=q[0]&&cx<q[0]+q[3]&&cz>=q[1]&&cz<q[1]+q[4]);if(i>=0){const q=BM.placed[i];return bkH(BM.placed,q[0],q[1],q[3],q[4])===q[2]+1?i:-2}}return -1}
+function bkFreeTake(i){const p=BM.placed.splice(i,1)[0];BM.pool.push(bkNorm(p,p[6]));sfx('tick');BM.msg=_t('Klocek wrócił do pudełka.','The brick went back in the box.','积木放回盒子里了。');BM.msgT=1.2}
+function bkFreeClick(){if(BM.rm){const i=bkPickTop(BM.hx,BM.hy);if(i>=0)bkFreeTake(i);else if(i===-2){BM.shake=.3;sfx('bonk');BM.msg=_t('Najpierw zdejmij klocki z góry!','Take the bricks on top off first!','先把上面的积木拿掉！');BM.msgT=1.6}return}
+  const cu=bkCur(),pk=BM.pk;if(!cu||!pk)return;if(pk.y>=10){BM.shake=.3;sfx('bonk');BM.msg=_t('Za wysoko — wieża by się przewróciła!','Too high — the tower would topple!','太高了——塔会倒的！');BM.msgT=1.6;return}
+  const i=BM.pool.findIndex(p=>p[0]===BM.sel.w&&p[1]===BM.sel.d&&p[2]===BM.sel.col);if(i<0)return;const p=BM.pool.splice(i,1)[0];
+  BM.placed.push([pk.x,pk.z,pk.y,cu.w,cu.d,cu.col,p[3]]);sfx('pop');if(!bkPieces().find(q=>q.k===BM.sel.k))BM.sel=null;BM.msg=_t('Klik!','Click!','咔哒！');BM.msgT=.8}
+function bkFreeUndo(){if(!BM.placed.length)return;bkFreeTake(BM.placed.length-1)}
+function bkFreeDone(){if(anim&&anim.type==='bricks')anim.t=anim.dur}
+function bkFreeKey(e){const c0=e.code;if(c0==='KeyX'){BM.rm=!BM.rm;BM.sel=BM.rm?null:BM.sel;sfx('click');return true}if(c0==='KeyU'||c0==='Backspace'){bkFreeUndo();return true}if(c0==='Enter'){bkFreeDone();return true}if(c0==='Escape'){bkFreeDone();return true}if(c0==='KeyH')return true;
+  const n=parseInt(e.key);if(n>=1&&n<=9){const p=bkPieces()[BM.pg*18+n-1];if(p){BM.sel=p;BM.rot=false;BM.rm=false}return true}return false}
+function bkFreeEnd(){const B=bkS();BM.fin=true;const used=[...new Set(BM.placed.map(p=>p[6]))],extraUsed=BM.extra.filter(id=>used.includes(id));
+  const sameAsSet=BM.base&&BM.placed.map(b=>b.join(',')).join(';')===BM.orig;
+  if(sameAsSet||(BM.fid&&BM.placed.map(b=>b.join(',')).join(';')===BM.orig&&!extraUsed.length))return say(_t('Zostawiam tak, jak było — też jest pięknie!','I\'ll leave it as it was — it\'s lovely like that too!','保持原样——这样也很漂亮！'),3);
+  if(!BM.placed.length){if(BM.base){B.built=B.built.filter(x=>x!==BM.base);if(!B.own.includes(BM.base))B.own.push(BM.base)}
+    if(BM.fid){const f=B.free.find(x=>x.id===BM.fid);B.free=B.free.filter(x=>x.id!==BM.fid);if(f)f.sets.forEach(id=>{if(!B.own.includes(id))B.own.push(id)})}
+    save();return say(BM.base||BM.fid?_t('Wszystko rozebrane — klocki są w pudełku.','All taken apart — the bricks are in the box.','全拆开了——积木在盒子里。'):_t('Hmm… dziś jednak nic nie zbuduję. Klocki wracają do pudełka.','Hmm… I won\'t build anything today after all. The bricks go back in the box.','嗯……今天还是不搭了。积木放回盒子里。'),3)}
+  const sets=[...new Set(BM.keep.concat(extraUsed))];B.own=B.own.filter(id=>!extraUsed.includes(id));if(BM.base)B.built=B.built.filter(x=>x!==BM.base);
+  let f=BM.fid&&B.free.find(x=>x.id===BM.fid);const isNew=!f;
+  if(!f){B.fn=(B.fn||0)+1;const q=BM.base&&bkSet(BM.base);f={id:Date.now().toString(36),n:q?L3(`${q.n} — wersja babci`,`${q.n} — Grandma\'s version`,`${q.n}——奶奶版`):L3(`Budowla babci nr ${B.fn}`,`Grandma\'s build No. ${B.fn}`,`奶奶的作品 ${B.fn} 号`),sets:[],b:[]};B.free.push(f)}
+  f.sets=sets;f.b=BM.placed.map(b=>b.slice());achBump('bkFree');up('ghappy',10);sfx('sparkle');save();
+  toast((LANG==='pl'?`🎨 „${f.n}” stoi na stoliku w salonie (${f.b.length} klocków)! Możesz ją rozbudować albo rozmontować.`:LANG==='zh'?`🎨 “${f.n}”摆在客厅的积木桌上了（${f.b.length} 块）！可以扩建，也可以拆开。`:_x(`🎨 „${f.n}” is on the living-room table (${f.b.length} bricks)! You can extend it or take it apart.`)),5);
+  if(isNew&&!BM.base)try{diaryAdd('🧱',_t('Budowla bez instrukcji','A build without instructions','自由搭建'),L3(`Zbudowałam z klocków coś zupełnie swojego: „${f.n}” — ${f.b.length} klocków i ani jednej instrukcji!`,`I built something entirely my own from bricks: „${f.n}” — ${f.b.length} bricks and not a single instruction!`,`我用积木搭了完全属于自己的作品：“${f.n}”——${f.b.length} 块积木，一张说明书都没用！`))}catch(e){}}
+function drawFreeBricks(a){const dt=1/60;c.fillStyle='rgba(28,36,58,.86)';c.fillRect(0,0,W,H);
+  rr(16,16,250,300,16,'#fffaf0');rr(16,16,250,36,16,'#3aa04a');rr(16,36,250,16,0,'#3aa04a');txt(_t('🎨 Bez instrukcji','🎨 No instructions','🎨 自由搭建'),141,35,14,'#ffffff','center',900,FB);
+  c.save();c.beginPath();c.rect(16,52,250,200);c.clip();bkPlate(141,150,.42,BKG.N);bkDraw(bkV(BM.placed),141,150,.42);c.restore();
+  txt(L3(`Na płycie: ${BM.placed.length} · w pudełku: ${BM.pool.length}`,`On the plate: ${BM.placed.length} · in the box: ${BM.pool.length}`,`底板上：${BM.placed.length} · 盒子里：${BM.pool.length}`),141,268,12,'#2a2a30','center',800,FB);
+  txt(_t('Twoja wyobraźnia to instrukcja!','Your imagination is the manual!','你的想象力就是说明书！'),141,290,12,'#5a5a66','center',800,FB);
+  if(BM.shake>0)BM.shake-=dt;const sx=BM.shake>0?Math.sin(BM.shake*60)*5:0;if(BM.turnT>0)BM.turnT-=dt;const tk=Math.max(0,BM.turnT||0)/.25,sq=1-.35*Math.sin(tk*Math.PI);BKO.ox=450+sx;
+  c.save();c.translate(BKO.ox,BKO.oy+84);c.scale(sq,1);c.translate(-BKO.ox,-BKO.oy-84);bkPlate(BKO.ox,BKO.oy,1,BKG.N);
+  const hv=BM.rm&&BM.hx>=0?bkPickTop(BM.hx,BM.hy):-1;bkDraw(bkV(BM.placed),BKO.ox,BKO.oy,1,hv>=0?{hl:hv}:{});c.restore();
+  if(hv>=0){const q=bkV([BM.placed[hv]])[0];bkDraw([q.slice(0,5).concat(['#ff5a5a'])],BKO.ox,BKO.oy,1,{alpha:.45+Math.sin(performance.now()/120)*.15,mono:'#ff5a5a'})}
+  const cu=bkCur();BM.pk=!BM.rm&&cu&&BM.hx>=0?bkPick(BM.hx,BM.hy):null;if(cu&&BM.pk){const pk=BM.pk;bkDraw([[pk.vx,pk.vz,pk.y,pk.vw,pk.vd,cu.col]],BKO.ox,BKO.oy,1,{alpha:.7})}
+  txt('🎨 '+BM.set.n,141,336,15,'#ffd84a','center',900);
+  rr(714,16,230,420,16,'rgba(16,20,34,.92)');txt(_t('📦 Klocki w pudełku','📦 Bricks in the box','📦 盒中积木'),829,38,14,'#ffffff','center',900,FB);BM.btn=[];
+  const all=bkPieces(),np=Math.max(1,Math.ceil(all.length/18));BM.pg=Math.min(BM.pg,np-1);
+  all.slice(BM.pg*18,BM.pg*18+18).forEach((p,i)=>{const col=i%3,row=(i/3)|0,x=724+col*72,y=52+row*58,sel=BM.sel&&BM.sel.k===p.k;rr(x,y,68,54,9,sel?'#4a4020':'#262c40');if(sel){c.strokeStyle='#ffd84a';c.lineWidth=2.5;c.strokeRect(x+1,y+1,66,52)}
+    bkDraw([[0,0,0,p.w,p.d,p.col]],x+34-(p.w-p.d)*4,y+12-(p.w+p.d-2)*1.6,.3);txt(`${p.w}×${p.d}`,x+6,y+46,10,'#ffffff','left',900,FB);txt(`×${p.n}`,x+62,y+46,11,'#ffd84a','right',900,FB);BM.btn.push([x,y,68,54,()=>{BM.sel=p;BM.rot=false;BM.rm=false;sfx('click')}])});
+  if(!all.length)txt(_t('Pudełko puste!','The box is empty!','盒子空了！'),829,200,14,'#aab2c8','center',800,FB);
+  const bb=(x,y,w,label,f,on=true)=>{rr(x,y,w,34,10,on?'#ffd84a':'#3a4260');txt(label,x+w/2,y+18,12,on?'#1a1a1a':'#aab2c8','center',900,FB);BM.btn.push([x,y,w,34,f])};
+  if(np>1){bb(724,404,60,'◀',()=>{BM.pg=(BM.pg-1+np)%np;sfx('click')});txt(`${BM.pg+1}/${np}`,829,421,12,'#ffffff','center',900,FB);bb(874,404,60,'▶',()=>{BM.pg=(BM.pg+1)%np;sfx('click')})}
+  bb(726,446,106,_t('🔄 Klocek (R)','🔄 Brick (R)','🔄 积木 (R)'),()=>{BM.rot=!BM.rot;sfx('click')},!!BM.sel);bb(838,446,106,_t('🧲 Zdejmij (X)','🧲 Remove (X)','🧲 拿掉 (X)'),()=>{BM.rm=!BM.rm;if(BM.rm)BM.sel=null;sfx('click')},BM.rm);
+  bb(726,486,106,_t('↩ Cofnij (U)','↩ Undo (U)','↩ 撤销 (U)'),bkFreeUndo,BM.placed.length>0);bb(838,486,106,_t('✅ Gotowe','✅ Done','✅ 完成'),bkFreeDone);
+  bb(300,506,140,_t('⟲ Obróć model (Q)','⟲ Turn model (Q)','⟲ 转动模型 (Q)'),()=>bkTurn(-1));bb(460,506,140,_t('Obróć model (E) ⟳','Turn model (E) ⟳','转动模型 (E) ⟳'),()=>bkTurn(1));
+  if(BM.rm)txt(_t('🧲 Kliknij klocek, który chcesz zdjąć','🧲 Click the brick you want to remove','🧲 点击要拿掉的积木'),BKO.ox,446,15,'#ff9a8a','center',900,FB);
+  else if(!BM.sel)txt(all.length?_t('👉 Wybierz klocek z pudełka','👉 Pick a brick from the box','👉 从盒子里选一块积木'):_t('Wszystkie klocki na płycie! ✅ Gotowe?','All bricks are on the plate! ✅ Done?','积木都放上去了！✅ 完成了吗？'),BKO.ox,446,15,'#ffffff','center',900,FB);
+  if(BM.msgT>0){BM.msgT-=dt;txt(BM.msg,BKO.ox,476,16,'#ffd84a','center',900,FB)}}
+ACH.push(['bkFree','🎨',_t('Architektka bez instrukcji','Architect without instructions','不看说明书的建筑师'),_t('Zbuduj z klocków coś własnego, bez instrukcji','Build something of your own from bricks, without instructions','不看说明书，用积木搭出自己的作品'),()=>achCnt('bkFree')>=1]);ACH_CAT.bkFree='home';ART_MAP.bkFree=['sun','brick'];
+
+/* ---------- 2. URODZINY: dziadek Henryk, Crazy Mum (Kasia), Ola i Staś — przyjęcie w salonie ---------- */
+function fbCal(q){if(doy()===1&&S.day>1)q.unshift(L3(`🎆 Szczęśliwego Nowego Roku! Zaczyna się rok ${yearN()}.`,`🎆 Happy New Year! Year ${yearN()} begins.`,`🎆 新年快乐！第 ${yearN()} 年开始了。`));
+  const b=fbToday();if(b)q.push(L3(`🎂 Dziś ${b.bd} — ${fbAge(b)} ${plLat(fbAge(b))}! Przyjęcie w salonie: tort, „Sto lat” i prezent.`,`🎂 Today is ${b.bd} — turning ${fbAge(b)}! Party in the living room: cake, „Happy Birthday” and a present.`,`🎂 今天是${b.bd}——${fbAge(b)} 岁！在客厅办派对：蛋糕、唱生日歌、送礼物。`));
+  const nx=FAM_BD.find(x=>daysTo(x.d)===1);if(nx)q.push(L3(`🎁 Jutro ${nx.bd}! Przygotuj 20 zł na prezent.`,`🎁 Tomorrow is ${nx.bd}! Keep 20 zł ready for a present.`,`🎁 明天是${nx.bd}！准备 20 兹罗提买礼物。`))}
+LR.fb=new THREE.Group();LR.g.add(LR.fb);LR.fb.visible=false;
+{box(LR.fb,.7,.42,.7,'#a8774e',-1.3,0,.6);balloons(LR.fb,-3.6,-2.6);balloons(LR.fb,3.6,2.6);balloons(LR.fb,-3.6,2.2);garland(LR.fb,-3.6,3.6,2.5,-2.95);
+  LR.fbSign={};FAM_BD.forEach(b=>{LR.fbSign[b.id]=sign(LR.fb,b.sign,3,.42,b.col,'#ffffff',-3.97,2.05,0,Math.PI/2)});
+  LR.fbG={kasia:makePerson({s:.97,shirt:'#ff4fb0',pants:'#2ad0c8',shoes:'#ffd84a',skin:'#f1c7a6',hair:'#a85aff',hairType:'pony',glasses:1,glassCol:'#ff4fb0',extra:'headphones',noTalk:1}),
+    ola:makePerson({s:.6,shirt:'#ff6b9a',pants:'#ffcf3a',skirt:'#ffcf3a',skin:'#f1c7a6',hair:'#6a3a1a',hairType:'pony',noTalk:1}),
+    stas:makePerson({s:.58,shirt:'#3a7ad0',pants:'#2a3a5a',skin:'#f1c7a6',hair:'#c88a3a',hairType:'short',noTalk:1})};
+  Object.values(LR.fbG).forEach(p=>{p.g.position.set(1.3,0,.6);p.g.rotation.y=Math.PI*.75;LR.fb.add(p.g)});
+  LR.fbGift=new THREE.Group();LR.fbGift.position.set(1.05,0,1.05);LR.fb.add(LR.fbGift);box(LR.fbGift,.38,.3,.38,'#ff6b9a',0,0,0);box(LR.fbGift,.4,.32,.08,'#ffffff',0,0,0);box(LR.fbGift,.08,.32,.4,'#ffffff',0,0,0)}
+LR.cols.push({x1:-1.65,x2:-.95,z1:.25,z2:.95,vis:LR.fb});
+function fbTick(){const b=fbToday(),on=!!b&&!isGB();LR.fb.visible=on;if(!on)return;const ag=fbAge(b),key=b.id+ag;
+  if(LR.fbKey!==key){if(LR.fbCake)LR.fb.remove(LR.fbCake);LR.fbCake=cakeModel(LR.fb,-1.3,.42,.6,Math.min(12,Math.max(3,Math.round(ag/(ag>20?8:1)))),b.col);LR.fbKey=key}
+  for(const k in LR.fbSign)LR.fbSign[k].visible=k===b.id;const gk=typeof gkS==='function'&&gkS()&&gkS().met;for(const k in LR.fbG)LR.fbG[k].g.visible=k===b.id&&!((k==='ola'||k==='stas')&&gk);
+  LR.fbGift.visible=S.fbGift!==S.day;const blown=S.fbCake===S.day||(anim&&anim.type==='fbday'&&anim.t>4.6);LR.fbCake.flames.forEach(f=>{f.visible=!blown;f.scale.y=1.4+Math.sin(T*14+f.position.x*20)*.25});LR.fbCake.light.intensity=blown?0:.5}
+{const t0=LR.tick;LR.tick=dt=>{t0(dt);try{fbTick()}catch(e){window.__cgErr=e.stack}}}
+function fbParty(){const b=fbToday();if(!b)return;if(S.fbCake===S.day)return say(_t('Świeczki już zdmuchnięte… ale tortu jeszcze sporo!','The candles are already blown out… but there\'s plenty of cake left!','蜡烛已经吹灭了……但蛋糕还剩很多！'));const ag=fbAge(b),title=L3(`🎂 ${b.bd[0].toUpperCase()+b.bd.slice(1)} · ${ag} ${plLat(ag)}`,`🎂 ${b.bd} · ${ag} years`,`🎂 ${b.bd} · ${ag} 岁`);
+  activity('fbday',8,{title,joy:25,catJoy:12,look:[-1.3,.8,.6],hideVM:true,cam:[-.2,1.35,1.5],camRate:3,mins:60,
+    path:a=>{if(a.t>4.6&&!a.blown){a.blown=1;confetti(-1.3,1.2,.6,34);sfx('sparkle')}if(a.t>6&&!a.w){a.w=1;toast(b.wish,4.5)}},
+    done:()=>{S.fbCake=S.day;up('gfull',15);if(b.id==='henryk')try{gpUp('happy',35)}catch(e){}save();
+      try{diaryAdd('🎂',title,L3(`Dziś ${b.bd}! ${ag} ${plLat(ag)} — tort, świeczki i „Sto lat” w salonie.${S.fbGift===S.day?' Prezent się spodobał!':''}`,`Today was ${b.bd}! ${ag} years — cake, candles and „Happy Birthday” in the living room.${S.fbGift===S.day?' The present was a hit!':''}`,`今天是${b.bd}！${ag} 岁——客厅里有蛋糕、蜡烛和生日歌。${S.fbGift===S.day?'礼物很受欢迎！':''}`))}catch(e){}},
+    say:_t('Sto lat, sto lat, niech żyje, żyje nam!','Happy birthday to you, happy birthday to you!','祝你生日快乐，祝你生日快乐！'),after:_t('Wszystkie świeczki za jednym razem! Sto lat!','All the candles at once! Happy birthday!','一口气吹灭所有蜡烛！生日快乐！')})}
+function fbGiftGive(){const b=fbToday();if(!b)return;if(S.fbGift===S.day)return say(_t('Prezent już wręczony — radość na całego!','The present has been given — pure joy!','礼物已经送了——开心极了！'),2.5);
+  if(S.money<20)return say(_t('Na prezent potrzebuję 20 zł…','I need 20 zł for a present…','买礼物需要 20 兹罗提……'),2.6);S.money-=20;S.fbGift=S.day;hud();sfx('chaching');up('ghappy',10);if(b.id==='henryk')try{gpUp('happy',20);hearts(GP.x,2.1,GP.z,6)}catch(e){}hearts(1.3,1.6,.6,6);
+  float(_t('-20 zł','-20 zł','-20 兹罗提'),1.05,1.2,1.05,'#ff6767',20);toast(b.gift,5);save()}
+{const s0=LR.spots;LR.spots=()=>{const r=s0();try{const b=fbToday();if(b&&!isGB())r.push(sp3(-1.3,1.5,S.fbCake===S.day?L3(`🎂 ${b.bd[0].toUpperCase()+b.bd.slice(1)} (już świętowane)`,`🎂 ${b.bd} (already celebrated)`,`🎂 ${b.bd}（已经庆祝过了）`):L3(`🎂 ${b.bd[0].toUpperCase()+b.bd.slice(1)} — zapal świeczki i zaśpiewaj „Sto lat”`,`🎂 ${b.bd} — light the candles and sing „Happy Birthday”`,`🎂 ${b.bd}——点蜡烛，唱生日歌`),fbParty,1.3),
+  sp3(1.05,1.7,S.fbGift===S.day?_t('🎁 Prezent wręczony','🎁 Present given','🎁 礼物已送'):L3(`🎁 Wręcz prezent: ${b.who} (20 zł)`,`🎁 Give a present: ${b.who} (20 zł)`,`🎁 送礼物：${b.who}（20 兹罗提）`),fbGiftGive,1.1))}catch(e){window.__cgErr=e.stack}return r}}
+ACH.push(['famBday','🎂',_t('Babcia pamięta o wszystkich','Grandma remembers everyone','奶奶记得每个人'),_t('Wyprawiaj urodziny dziadka Henryka, Crazy Mum i wnuków — 4 przyjęcia','Throw birthday parties for Grandpa Henryk, Crazy Mum and the grandchildren — 4 parties','为亨里克爷爷、疯狂妈妈和孙辈们办生日派对——4 次'),()=>achCnt('fbday')>=4]);ACH_CAT.famBday='home';ART_MAP.famBday=['sun','heart'];ACH_PROG.famBday=()=>achCnt('fbday')/4;
+
+/* ---------- 1. SZKOŁA JAZDY DLA BABUNI (Nowe Miasto, ul. przy południowej pierzei) ---------- */
+// biuro nm_dsch (drzwi w Nowym Mieście) + plac manewrowy dsch_yard; lekcja = animacja 'dsch' z własną fizyką auta „Elka” (przód w −z, kierownica po lewej, ruch prawostronny)
+const DS_DOOR=[86,44.4];
+{const g=NM.g,[x,z]=DS_DOOR;box(g,2,2.6,.12,'#3a6ad0',x,0,z+.5);sign(g,_t('🚗 SZKOŁA JAZDY DLA BABUNI','🚗 GRANNY\'S DRIVING SCHOOL','🚗 奶奶驾校'),6,.8,'#3a6ad0','#ffffff',x,3.4,z+.42,Math.PI);
+  {const L=new THREE.Group();L.position.set(x+2.4,2.2,z+.4);g.add(L);box(L,.9,.9,.06,'#2a5ad0',0,0,0);sign(L,'L',.7,.7,'#2a5ad0','#ffffff',0,.45,-.04,Math.PI)}
+  NM_DOORS.push({id:'nm_dsch',x,z:z-.4,label:_t('🚗 Szkoła jazdy dla babuni','🚗 Granny\'s Driving School','🚗 奶奶驾校'),act:()=>go('nm_dsch','downtown')});NM.spawn.nm_dsch=[x,z-1.8,0]}
+const DSO=nmRoom('nm_dsch',9,7,3.2,['stripes','#e8f0fa','#d8e4f4'],['checker','#e8e8ec','#d8d8e0'],_t('Szkoła jazdy dla babuni','Granny\'s Driving School','奶奶驾校'),'#3a6ad0');
+{const g=DSO.g;box(g,2.2,.8,.9,'#8a5a32',0,0,-1.8);box(g,2.24,.05,.94,'#6a4226',0,.8,-1.8);DSO.cols.push({x1:-1.2,x2:1.2,z1:-2.3,z2:-1.3});
+  DSO.inst=makePerson({s:1,shirt:'#3a6ad0',pants:'#2a2a3a',skin:'#e6b892',hair:'#5a4a3a',hairType:'short',mustache:'#5a4a3a',glasses:1,noTalk:1});DSO.inst.g.position.set(0,0,-2.7);g.add(DSO.inst.g);
+  plane(g,3.2,1.6,new THREE.MeshLambertMaterial({map:canvasTex(512,256,(w,h)=>{R(0,0,w,h,'#ffffff');txt(_t('ZNAKI DROGOWE','ROAD SIGNS','交通标志'),w/2,24,22,'#1a2a4a');
+    circ(70,120,46,'#d8302a');circ(70,120,36,'#ffffff');txt('30',70,122,30,'#1a1a1a');poly([[170,165],[220,80],[270,165]],'#d8302a');poly([[184,155],[220,94],[256,155]],'#ffffff');txt('!',220,138,34,'#1a1a1a');
+    poly([[318,92],[346,74],[382,74],[410,92],[410,148],[382,166],[346,166],[318,148]],'#d8302a');txt('STOP',364,122,26,'#ffffff');circ(460,120,44,'#2a6ad0');txt('➜',460,122,40,'#ffffff');
+    txt(_t('Babciu, jedź swoim pasem — po prawej!','Granny, keep to your lane — on the right!','奶奶，靠右行驶！'),w/2,222,18,'#3a6ad0')})}),0,1.75,-3.46);
+  {const t=new THREE.Group();t.position.set(-3.2,0,-1.4);g.add(t);box(t,1.2,.5,2.2,'#f4f4f0',0,.2,0);box(t,1,.4,1.1,'#cfe8f5',0,.7,.1);[[-.62,-.7],[.62,-.7],[-.62,.7],[.62,.7]].forEach(([x,z])=>{const w=cyl(t,.22,.22,.16,'#2a2a2e',x,.1,z,12);w.rotation.z=Math.PI/2;w.position.y=.22});box(t,.5,.5,.05,'#2a5ad0',0,1.1,.1);DSO.cols.push({x1:-3.9,x2:-2.5,z1:-2.6,z2:-.2})}
+  DSO.lamp=new THREE.PointLight('#fff4e0',.7,14);DSO.lamp.position.set(0,2.8,0);g.add(DSO.lamp)}
+DSO.spawn.dsch_yard=[0,1.4,0];
+function dsS(){S.dsch=S.dsch||{les:{},lic:0,tries:0};return S.dsch}
+const DS_PRICE=15,DS_EXAM=40;
+const DS_LES=[
+ {e:'🛑',n:_t('Ruszanie i hamowanie','Pulling away and braking','起步和刹车'),d:_t('Ruszaj płynnie i zatrzymaj się dokładnie na liniach STOP.','Pull away smoothly and stop exactly at the STOP lines.','平稳起步，准确停在停车线前。'),start:[-28,18,-Math.PI/2],steps:[{k:'stop',x:-1.6,z:18},{k:'stop',x:23.4,z:18}]},
+ {e:'🔶',n:_t('Slalom między pachołkami','Slalom between the cones','绕锥桶'),d:_t('Przejedź przez zielone bramki, nie potrącając pachołków.','Drive through the green gates without hitting the cones.','穿过绿色门，不要撞倒锥桶。'),start:[-30,8,-Math.PI/2],steps:[{k:'cp',x:-20,z:11},{k:'cp',x:-12,z:5},{k:'cp',x:-4,z:11},{k:'cp',x:4,z:5},{k:'cp',x:12,z:11},{k:'cp',x:20,z:5},{k:'stop',x:28,z:8}]},
+ {e:'🅿️',n:_t('Parkowanie na kopercie','Parking in a bay','停车入位'),d:_t('Zaparkuj prosto między autami na wolnym miejscu. Wolno cofać (S).','Park straight in the free space between the cars. You may reverse (S).','在两辆车之间的空位上停正。可以倒车（S）。'),start:[-24,-6,-Math.PI/2],steps:[{k:'park',x:4,z:-15.5}]},
+ {e:'🚦',n:_t('Światła na skrzyżowaniu','Traffic lights at the crossroads','路口红绿灯'),d:_t('Na czerwonym czekaj przed linią, na zielonym jedź dalej.','Wait before the line on red, go on green.','红灯在线前等，绿灯再走。'),start:[-28,-2,-Math.PI/2],steps:[{k:'light'},{k:'stop',x:24,z:-2}]},
+ {e:'📜',n:_t('EGZAMIN na prawo jazdy babuni','EXAM for Granny\'s driving licence','奶奶驾照考试'),d:_t('Wszystko naraz: STOP, slalom, światła i parkowanie. Najwyżej 2 błędy!','Everything at once: STOP, slalom, lights and parking. 2 mistakes at most!','全部一起考：停车线、绕桩、红绿灯和停车。最多错 2 次！'),exam:1,start:[-28,18,-Math.PI/2],
+  steps:[{k:'stop',x:-1.6,z:18},{k:'cp',x:28,z:13},{k:'cp',x:20,z:5},{k:'cp',x:12,z:11},{k:'cp',x:4,z:5},{k:'cp',x:-4,z:11},{k:'cp',x:-12,z:5},{k:'cp',x:-20,z:11},{k:'cp',x:-30,z:2},{k:'light'},{k:'park',x:4,z:-15.5}]}];
+const DS_STEPN={stop:_t('Zatrzymaj się na linii STOP','Stop at the STOP line','停在停车线前'),cp:_t('Przejedź przez zieloną bramkę','Drive through the green gate','穿过绿色门'),park:_t('Zaparkuj na wolnym miejscu','Park in the free space','停进空车位'),light:_t('Przejedź skrzyżowanie na zielonym','Cross the junction on green','绿灯时通过路口')};
+const DS_CONES=[-20,-12,-4,4,12,20].map(x=>[x,8]),DS_PARKED=[[1,-15.5],[7,-15.5],[-5,-15.5],[13,-15.5]],DS_LX=-3.2;
+const DSY=mkLevel('dsch_yard',false);SC.dsch_yard={indoor:0,name:_t('Plac manewrowy szkoły jazdy','Driving school practice yard','驾校练习场')};outdoorLights(DSY,0);
+DSY.bounds={x1:-35,x2:35,z1:-25,z2:25};DSY.spawn={nm_dsch:[-31,22,-Math.PI/2],def:[-31,22,-Math.PI/2]};DSY.spots=()=>[sp3(-31,23.5,_t('🚪 Do biura szkoły jazdy','🚪 To the driving school office','🚪 去驾校办公室'),()=>go('nm_dsch','dsch_yard'),1.5)];
+{const g=DSY.g,gr=plane(g,240,200,patMat('grass','#7fae5a','#73a250',60,50),0,-.03,0);gr.rotation.x=-Math.PI/2;const as=plane(g,72,52,mat('#5c6068'),0,0,0);as.rotation.x=-Math.PI/2;
+  const ln=(x,z,w,d,col='#f4f0e0')=>{const m=plane(g,w,d,mat(col),x,.012,z);m.rotation.x=-Math.PI/2;return m};
+  ln(0,18,.4,4.2);ln(25,18,.4,4.2);ln(DS_LX,-2,.4,4.2);for(let x=-32;x<34;x+=4){ln(x,15.9,2,.12);ln(x,-4.1,2,.12)}ln(1.5,-2,4.2,.12,'#f4f0e0');
+  [[0,18],[25,18]].forEach(([x,z])=>{cyl(g,.05,.05,2,'#9aa0aa',x+.5,0,z+2.6,6);const s=sign(g,'STOP',.7,.7,'#d8302a','#ffffff',x+.5,2.2,z+2.6,-Math.PI/2)});
+  for(let i=-3;i<=4;i++){const x=i*6+1;ln(x-3,-15.5,.12,5)}ln(4,-13,30,.12);
+  for(let x=-34;x<=34;x+=2){box(g,.08,1,.08,'#e0e0e4',x,0,-25.5);box(g,.08,1,.08,'#e0e0e4',x,0,25.5)}for(let z=-24;z<=24;z+=2){box(g,.08,1,.08,'#e0e0e4',-35.5,0,z);box(g,.08,1,.08,'#e0e0e4',35.5,0,z)}
+  boxC(g,71,.06,.06,'#d8302a',0,.9,-25.5);boxC(g,71,.06,.06,'#d8302a',0,.9,25.5);boxC(g,.06,.06,51,'#d8302a',-35.5,.9,0);boxC(g,.06,.06,51,'#d8302a',35.5,.9,0);
+  box(g,14,5,6,'#f0e8d8',-28,0,31);sign(g,_t('SZKOŁA JAZDY DLA BABUNI · PLAC MANEWROWY','GRANNY\'S DRIVING SCHOOL · PRACTICE YARD','奶奶驾校 · 练习场'),12,.8,'#3a6ad0','#ffffff',-28,4,27.95,Math.PI);
+  DSY.cones=DS_CONES.map(([x,z])=>{const m=new THREE.Group();m.position.set(x,0,z);g.add(m);cone(m,.28,.7,'#ff7a1a',0,0,0,12);cyl(m,.2,.22,.08,'#ffffff',0,.3,0,12);box(m,.6,.05,.6,'#ff7a1a',0,0,0);return m});
+  DSY.parked=DS_PARKED.map(([x,z],i)=>{const m=new THREE.Group();m.position.set(x,0,z);g.add(m);const col=['#d0443a','#3a8ad0','#5ccf7a','#ffcf3a'][i];box(m,1.6,.55,3.1,col,0,.25,0);box(m,1.4,.45,1.5,'#cfe8f5',0,.8,.1);[[-.8,-1],[.8,-1],[-.8,1],[.8,1]].forEach(([wx,wz])=>{const w=cyl(m,.3,.3,.2,'#2a2a2e',wx,0,wz,10);w.rotation.z=Math.PI/2;w.position.y=.3});return m});
+  {const t=new THREE.Group();t.position.set(DS_LX-.6,0,1.2);g.add(t);cyl(t,.07,.07,3,'#3a3a44',0,0,0,8);box(t,.4,1.1,.35,'#2a2a2e',0,2.9,0);DSY.tl=['#ff3030','#ffc020','#30e050'].map((col,i)=>{const m=new THREE.MeshBasicMaterial({color:'#333333'});const s=new THREE.Mesh(new THREE.SphereGeometry(.13,10,8),m);s.position.set(-.19,3.75-i*.33,0);t.add(s);return{m,col}})}
+  DSY.cross=new THREE.Group();g.add(DSY.cross);box(DSY.cross,1.6,.55,3.1,'#8a5ad0',0,.25,0);box(DSY.cross,1.4,.45,1.5,'#cfe8f5',0,.8,0);DSY.cross.visible=false;
+  DSY.mark=new THREE.Group();g.add(DSY.mark);{const rm=new THREE.MeshBasicMaterial({color:'#5cff7a',transparent:true,opacity:.35,depthWrite:false,side:THREE.DoubleSide});const r=new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.4,1.6,28,1,true),rm);r.position.y=.8;DSY.mark.add(r);DSY.markR=r;
+    const ar=new THREE.Mesh(new THREE.ConeGeometry(.45,.9,10),new THREE.MeshBasicMaterial({color:'#5cff7a'}));ar.rotation.x=Math.PI;ar.position.y=3.2;DSY.mark.add(ar);DSY.markA=ar}
+  DSY.car=new THREE.Group();g.add(DSY.car);{const c0=DSY.car;box(c0,1.6,.55,3,'#f4f4f0',0,.25,0);boxC(c0,1.62,.12,3.02,'#d8302a',0,.55,0);box(c0,1.4,.5,1.5,'#cfe8f5',0,.8,.15);box(c0,1.42,.06,1.52,'#f4f4f0',0,1.3,.15);
+    [[-.8,-1],[.8,-1],[-.8,1],[.8,1]].forEach(([wx,wz])=>{const w=cyl(c0,.3,.3,.2,'#2a2a2e',wx,0,wz,12);w.rotation.z=Math.PI/2;w.position.y=.3});
+    sph(c0,.1,mat('#fff6c8',{emissive:'#a89a50'}),-.5,.5,-1.5,8);sph(c0,.1,mat('#fff6c8',{emissive:'#a89a50'}),.5,.5,-1.5,8);
+    const sw=new THREE.Mesh(new THREE.TorusGeometry(.14,.02,6,16),mat('#2a2a2e'));sw.position.set(-.3,1,-.45);sw.rotation.x=-1.05;c0.add(sw);
+    sph(c0,.15,'#f1c7a6',-.3,1.15,.15,10);sph(c0,.16,'#dcdcdc',-.3,1.22,.2,10);sph(c0,.15,'#e6b892',.3,1.15,.15,10);sph(c0,.14,'#5a4a3a',.3,1.22,.2,10);
+    const rs=new THREE.Group();rs.position.set(0,1.33,.15);c0.add(rs);box(rs,.5,.42,.1,'#2a5ad0',0,0,0);sign(rs,'L',.4,.36,'#2a5ad0','#ffffff',0,.21,-.055,Math.PI);sign(rs,'L',.4,.36,'#2a5ad0','#ffffff',0,.21,.055,0);
+    c0.wheels=c0.children.filter(m=>m.geometry&&m.geometry.type==='CylinderGeometry'&&Math.abs(m.rotation.z-Math.PI/2)<.01)}
+  DSY.lamp=new THREE.PointLight('#ffe8c0',0,40);DSY.lamp.position.set(0,12,0);g.add(DSY.lamp);DSY.lamps.push(DSY.lamp)}
+function dsLight(t){if(t<7)return 0;const u=(t-7)%14;return u<6?2:u<8?1:0} // 0 czerwone, 1 żółte, 2 zielone
+function dsMenu(){const D=dsS(),done=DS_LES.slice(0,4).filter((l,i)=>D.les[i]).length;
+  openChoice(_t('🚗 Szkoła jazdy dla babuni','🚗 Granny\'s Driving School','🚗 奶奶驾校'),D.lic?_t('Pan Zdzisław: „Pani Alice, prawo jazdy już pani ma! Ale wprawy nigdy za wiele.”','Mr Zdzisław: „Mrs Alice, you already have your licence! But practice never hurts.”','兹季斯瓦夫先生：“爱丽丝夫人，您已经有驾照了！不过多练练总没坏处。”'):L3(`Pan Zdzisław: „Cztery lekcje i egzamin. Zaliczone lekcje: ${done}/4. Lekcja ${DS_PRICE} zł, egzamin ${DS_EXAM} zł.”`,`Mr Zdzisław: „Four lessons and an exam. Lessons passed: ${done}/4. A lesson costs ${DS_PRICE} zł, the exam ${DS_EXAM} zł.”`,`兹季斯瓦夫先生：“四节课加一场考试。已通过：${done}/4。每节课 ${DS_PRICE} 兹罗提，考试 ${DS_EXAM} 兹罗提。”`),
+    DS_LES.map((l,i)=>{const price=l.exam?DS_EXAM:DS_PRICE,lock=l.exam&&done<4,st=D.les[i];return{label:`${l.e} ${l.n}${st?' '+'⭐'.repeat(st):''}`,desc:lock?_t('🔒 Najpierw zalicz cztery lekcje','🔒 Pass the four lessons first','🔒 先通过四节课'):l.d+(LANG==='pl'?` · ${price} zł`:LANG==='zh'?` · ${price} 兹罗提`:_x(` · ${price} zł`)),disabled:lock||S.money<price,act:()=>dsBegin(i)}}));
+  $('pClose').textContent=_t('Może innym razem','Maybe another time','下次吧')}
+function dsBegin(i){const l=DS_LES[i],price=l.exam?DS_EXAM:DS_PRICE;if(S.money<price)return say(_t('Brakuje mi pieniędzy na lekcję…','I don\'t have enough money for the lesson…','我的钱不够上课……'));S.money-=price;hud();sfx('chaching');dsS().tries++;
+  go('dsch_yard','nm_dsch',()=>{const[sx,sz,sr]=l.start;P.x=-31;P.z=22;P.yaw=-Math.PI/2;snapCam=true;DSY.cones.forEach(m=>{m.rotation.set(0,0,0);m.hit=0});
+    const a0={x:sx,z:sz,ry:sr,v:0,i,step:0,mist:0,hold:0,cd:0,spd:0,fpv:false,lt:0,crossZ:-30,lr:0};
+    startAnim('dsch',99999,()=>dsEnd(a0),null,{hideVM:true,camRate:7,ds:a0,title:`${l.e} ${l.n}`,cam:[sx+6,4,sz],look:[sx-4,.8,sz],path:dsPath});
+    toast(L3(`Pan Zdzisław: „${l.d} Proszę ruszać!”`,`Mr Zdzisław: „${l.d} Off you go!”`,`兹季斯瓦夫先生：“${l.d}请出发！”`),5)})}
+function dsStep(a){const L=DS_LES[a.i];return L.steps[a.step]}
+function dsMist(a,msg){a.mist++;sfx('bonk');shake=Math.max(shake,.3);toast(L3(`❌ Błąd ${a.mist}: ${msg}`,`❌ Mistake ${a.mist}: ${msg}`,`❌ 错误 ${a.mist}：${msg}`),3);if(a.mist>=3){a.res='fail';anim.t=anim.dur}}
+function dsPath(an,dt){const a=an.ds;dt=Math.min(dt,.1);a.lt+=dt;a.cd=Math.max(0,a.cd-dt);const st=dsStep(a);
+  const steer=((keys.left||keys.turnL)?1:0)-((keys.right||keys.turnR)?1:0),gas=keys.fwd?1:0,brake=keys.back?1:0;
+  if(gas)a.v+=(a.v<0?9:4.2)*dt;else if(brake)a.v-=(a.v>.2?9:2.6)*dt;else a.v-=Math.sign(a.v)*Math.min(Math.abs(a.v),1.6*dt);a.v=clamp(a.v,-3.2,12);
+  a.ry+=steer*dt*Math.min(1.7,Math.abs(a.v)*.45)*Math.sign(a.v);const fx=-Math.sin(a.ry),fz=-Math.cos(a.ry),ox=a.x,oz=a.z;a.x+=fx*a.v*dt;a.z+=fz*a.v*dt;
+  if(Math.abs(a.x)>33.6||Math.abs(a.z)>23.6){a.x=clamp(a.x,-33.6,33.6);a.z=clamp(a.z,-23.6,23.6);a.v*=-.2;if(!a.cd){a.cd=1.2;dsMist(a,_t('auto uderzyło w ogrodzenie placu!','the car hit the yard fence!','车撞到了场地围栏！'))}}
+  DSY.parked.forEach(m=>{const dx=a.x-m.position.x,dz=a.z-m.position.z;if(Math.abs(dx)<1.55&&Math.abs(dz)<2.5){a.x=ox;a.z=oz;a.v*=-.25;if(!a.cd){a.cd=1.2;sfx('carhorn');dsMist(a,_t('stłuczka z zaparkowanym autem!','bumped into a parked car!','撞到了停着的车！'))}}});
+  DSY.cones.forEach(m=>{if(m.hit)return;if(Math.hypot(a.x-m.position.x,a.z-m.position.z)<1.25){m.hit=1;m.rotation.z=Math.PI/2*(a.z>m.position.z?-1:1);m.position.y=.28;dsMist(a,_t('potrącony pachołek!','a cone knocked over!','撞倒了锥桶！'))}});
+  if(a.v>8.4){a.spd+=dt;if(a.spd>.6&&!a.cd){a.cd=2.5;a.spd=0;dsMist(a,_t('za szybko — na placu najwyżej 30 km/h!','too fast — 30 km/h max in the yard!','太快了——场地限速 30 公里/时！'))}}else a.spd=0;
+  const lc=dsLight(a.lt);DSY.tl.forEach((q,i)=>q.m.color.set(i===2-lc?q.col:'#333333'));
+  DSY.cross.visible=lc===0&&a.lt>1&&!!st&&st.k==='light';if(DSY.cross.visible){a.crossZ+=dt*9;if(a.crossZ>9)a.crossZ=-13;DSY.cross.position.set(1.5,0,a.crossZ);if(Math.abs(a.x-1.5)<1.7&&Math.abs(a.z-a.crossZ)<2.6&&!a.cd){a.cd=1.5;a.v=-2;sfx('carhorn');dsMist(a,_t('zderzenie na skrzyżowaniu!','a crash at the junction!','在路口撞车了！'))}}else a.crossZ=-13;
+  if(st){const tx=st.k==='light'?DS_LX+8:st.x,tz=st.k==='light'?-2:st.z;
+    if(st.k==='cp'){if(Math.hypot(a.x-st.x,a.z-st.z)<2.6)dsNext(a)}
+    else if(st.k==='stop'){if(Math.hypot(a.x-st.x,a.z-st.z)<1.7&&Math.abs(a.v)<.35){a.hold+=dt;if(a.hold>.8)dsNext(a)}else a.hold=0}
+    else if(st.k==='park'){const ok=Math.hypot(a.x-st.x,a.z-st.z)<.85&&Math.abs(Math.sin(a.ry))<.26;if(ok&&Math.abs(a.v)<.3){a.hold+=dt;if(a.hold>1)dsNext(a)}else a.hold=0;a.parkOk=ok}
+    else if(st.k==='light'){if(ox<DS_LX+1.5&&a.x>=DS_LX+1.5&&Math.abs(a.z+2)<4.5&&lc===0){dsMist(a,_t('przejazd na czerwonym świetle!','ran a red light!','闯红灯了！'))}if(a.x>DS_LX+8&&Math.abs(a.z+2)<4.5)dsNext(a)}
+    DSY.mark.visible=true;DSY.mark.position.set(tx,0,tz);const r=st.k==='cp'?1:st.k==='light'?1.2:.75;DSY.markR.scale.set(r,1,r);DSY.markA.position.y=3.2+Math.sin(T*4)*.3;DSY.markR.material.color.set(st.k==='park'?(a.parkOk?'#5cff7a':'#ffd84a'):st.k==='stop'?'#ff9a4a':'#5cff7a')}else DSY.mark.visible=false;
+  const c0=DSY.car;c0.position.set(a.x,0,a.z);c0.rotation.y=a.ry;c0.wheels.forEach(w=>w.rotation.x+=dt*a.v/.3);
+  P.x=a.x;P.z=a.z;P.moving=Math.abs(a.v)>.3;
+  if(a.fpv){const cs=Math.cos(a.ry),sn=Math.sin(a.ry),lx=-.3,lz=.05;an.cam=[a.x+lx*cs+lz*sn,1.3,a.z-lx*sn+lz*cs];an.look=[a.x+fx*12,.9,a.z+fz*12];an.camRate=30}
+  else{an.cam=[a.x-fx*7,3.8,a.z-fz*7];an.look=[a.x+fx*3,.6,a.z+fz*3];an.camRate=7}}
+function dsNext(a){a.step++;a.hold=0;sfx('chime');const L=DS_LES[a.i];if(a.step>=L.steps.length){a.res='ok';anim.t=anim.dur;return}
+  const st=L.steps[a.step];toast(L3(`✅ Dobrze! Następne: ${DS_STEPN[st.k]}.`,`✅ Good! Next: ${DS_STEPN[st.k]}.`,`✅ 很好！下一步：${DS_STEPN[st.k]}。`),2.5)}
+function dsEnd(a){const D=dsS(),L=DS_LES[a.i],ok=a.res==='ok',stars=ok?Math.max(1,3-a.mist):0;DSY.mark.visible=false;DSY.cross.visible=false;
+  if(ok){D.les[a.i]=Math.max(D.les[a.i]||0,stars);achBump('dschLesson');up('ghappy',10+stars*3)}
+  const firstLic=ok&&L.exam&&!D.lic;if(firstLic){D.lic=S.day;achBump('dschLic');up('ghappy',30);sfx('trumpet');try{diaryAdd('🚗',_t('Prawo jazdy babuni!','Granny\'s driving licence!','奶奶的驾照！'),L3(`Zdałam egzamin w Szkole jazdy dla babuni${a.mist?` (błędy: ${a.mist})`:' bez ani jednego błędu'}! Pan Zdzisław wręczył mi różowe prawo jazdy. Mruczek jest dumny.`,`I passed the exam at Granny\'s Driving School${a.mist?` (mistakes: ${a.mist})`:' without a single mistake'}! Mr Zdzisław handed me a pink driving licence. Mruczek is proud.`,`我在奶奶驾校通过了考试${a.mist?`（错误：${a.mist}）`:'，一次都没错'}！兹季斯瓦夫先生给了我一本粉色驾照。米鲁切克很骄傲。`))}catch(e){}}
+  save();go('nm_dsch','dsch_yard',()=>{P.yaw=0;
+    if(a.res==='abort')toast(_t('Pan Zdzisław: „Przerwaliśmy lekcję. Wrócimy, kiedy pani zechce!”','Mr Zdzisław: „We stopped the lesson. We\'ll go again whenever you like!”','兹季斯瓦夫先生：“这节课停了。您想继续随时来！”'),4);
+    else if(!ok)toast(_t('Pan Zdzisław: „Trzy błędy — dziś nie zaliczamy. Ale jest coraz lepiej, pani Alice!”','Mr Zdzisław: „Three mistakes — not a pass today. But you\'re getting better, Mrs Alice!”','兹季斯瓦夫先生：“三个错误——今天不及格。不过您越来越好了，爱丽丝夫人！”'),5);
+    else if(firstLic)toast(_t('📜 ZDANE! Pan Zdzisław: „Gratuluję, pani Alice — oto prawo jazdy babuni! Szerokiej drogi!”','📜 PASSED! Mr Zdzisław: „Congratulations, Mrs Alice — here is your granny\'s driving licence! Safe travels!”','📜 通过了！兹季斯瓦夫先生：“恭喜您，爱丽丝夫人——这是您的奶奶驾照！一路平安！”'),6);
+    else toast(L3(`✅ Zaliczone: ${L.n} ${'⭐'.repeat(stars)}${a.mist?` (błędy: ${a.mist})`:''}`,`✅ Passed: ${L.n} ${'⭐'.repeat(stars)}${a.mist?` (mistakes: ${a.mist})`:''}`,`✅ 通过：${L.n} ${'⭐'.repeat(stars)}${a.mist?`（错误：${a.mist}）`:''}`),5);
+    if(firstLic)setTimeout(()=>{try{confetti(P.x,1.4,P.z-1,30)}catch(e){}},400)})}
+addEventListener('keydown',e=>{const a=anim;if(!a||a.type!=='dsch'||!a.ds)return;if(e.code==='Escape'){a.ds.res='abort';a.t=a.dur;e.preventDefault();e.stopImmediatePropagation()}else if(e.code==='KeyV'&&!e.repeat){a.ds.fpv=!a.ds.fpv;sfx('click');e.preventDefault();e.stopImmediatePropagation()}},true);
+function dsHUD(an){const a=an.ds,L=DS_LES[a.i],st=dsStep(a),kmh=Math.round(Math.abs(a.v)*3.6),W0=960,H0=540;
+  rr(W0/2-250,106,500,52,14,'rgba(26,31,46,.88)');txt(st?L3(`Zadanie ${a.step+1}/${L.steps.length}: ${DS_STEPN[st.k]}`,`Task ${a.step+1}/${L.steps.length}: ${DS_STEPN[st.k]}`,`任务 ${a.step+1}/${L.steps.length}：${DS_STEPN[st.k]}`):'✅',W0/2,124,15,'#fff7e6','center',800,FB);
+  txt(L3(`Błędy: ${a.mist}/2 dozwolone`,`Mistakes: ${a.mist}/2 allowed`,`错误：${a.mist}/2（允许）`),W0/2,145,12,a.mist?'#ff9a8a':'#9ae0a8','center',800,FB);
+  if(st&&st.k==='light'){const lc=dsLight(a.lt);rr(W0-74,170,54,120,12,'rgba(16,20,34,.9)');['#ff3030','#ffc020','#30e050'].forEach((col,i)=>circ(W0-47,200+i*32,12,i===2-lc?col:'#3a3a44'))}
+  const bx=20;rr(bx,H0-118,170,78,14,'rgba(26,31,46,.88)');txt(_t('🚗 ELKA · NAUKA JAZDY','🚗 LEARNER CAR','🚗 教练车'),bx+85,H0-100,12,'#7ec8e8','center',900,FB);
+  txt(`${kmh}`,bx+72,H0-68,30,kmh>30?'#ff7a5a':'#ffffff','right',900,FD);txt(a.v<-.3?_t('km/h ⟲','km/h ⟲','公里/时 ⟲'):_t('km/h','km/h','公里/时'),bx+78,H0-64,13,'#aab2c8','left',800,FB);
+  rr(bx+14,H0-50,142,6,3,'#3d4766');rr(bx+14,H0-50,142*clamp(Math.abs(a.v)/12,0,1),6,3,kmh>30?'#ff7a5a':'#7ed08a');
+  txt(_t('W ▲ gaz · S ▼ hamulec / wsteczny · A D ◀ ▶ skręt · V — widok zza kierownicy · Esc — przerwij','W ▲ gas · S ▼ brake / reverse · A D ◀ ▶ steer · V — driver\'s view · Esc — stop','W ▲ 油门 · S ▼ 刹车/倒车 · A D ◀ ▶ 转向 · V — 驾驶员视角 · Esc — 停止'),W0/2,H0-14,12,'rgba(255,255,255,.85)','center',700,FB)}
+{const ld=lindorDraw;lindorDraw=function(){ld();try{if(anim&&anim.type==='dsch'&&anim.ds)dsHUD(anim)}catch(e){window.__cgErr=e.stack}}}
+DSO.spots=()=>[DSO.exit(),sp3(0,-.8,dsS().lic?_t('🚗 Pan Zdzisław — jazdy doszkalające','🚗 Mr Zdzisław — refresher drives','🚗 兹季斯瓦夫先生——进修驾驶'):_t('🚗 Pan Zdzisław — lekcje jazdy i egzamin','🚗 Mr Zdzisław — driving lessons and the exam','🚗 兹季斯瓦夫先生——驾驶课和考试'),dsMenu,1.4),
+  ...(dsS().lic?[sp3(1.6,-.6,_t('📜 Moje prawo jazdy babuni','📜 My granny\'s driving licence','📜 我的奶奶驾照'),()=>say(L3(`Prawo jazdy babuni, wydane w dniu ${dsS().lic}. Kategoria: B jak Babcia!`,`Granny\'s driving licence, issued on day ${dsS().lic}. Category: G for Granny!`,`奶奶驾照，第 ${dsS().lic} 天颁发。类别：奶奶级！`),3.5),1)]:[])];
+ACH.push(['dschLesson','🚗',_t('Babcia na kursie','Granny on a course','奶奶学车'),_t('Zalicz lekcję w Szkole jazdy dla babuni','Pass a lesson at Granny\'s Driving School','在奶奶驾校通过一节课'),()=>achCnt('dschLesson')>=1]);ACH_CAT.dschLesson='trips';ART_MAP.dschLesson=['ocean','car'];
+ACH.push(['dschLic','📜',_t('Prawo jazdy babuni','Granny\'s driving licence','奶奶驾照'),_t('Zdaj egzamin w Szkole jazdy dla babuni','Pass the exam at Granny\'s Driving School','通过奶奶驾校的考试'),()=>!!(S.dsch&&S.dsch.lic)]);ACH_CAT.dschLic='trips';ART_MAP.dschLic=['gold','car'];
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
