@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='195';
+window.CG_VERSION='196';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -6480,7 +6480,7 @@ const CARM=new THREE.Group();{const g=CARM,body='#7fc8b8';
   box(g,.12,.22,1.1,body,-.69,.8,.15);box(g,.12,.22,1.1,body,.69,.8,.15);
   box(g,1.2,.35,.12,'#e8d8c0',0,.8,.62);box(g,1.2,.12,.6,'#e8d8c0',0,.8,.3);
   const ws=plane(g,1.3,.26,mat('#cfe8f5',{transparent:true,opacity:.25,side:THREE.DoubleSide}),0,1.02,-.45);ws.rotation.x=-.35;boxC(g,1.36,.04,.04,'#e8e8ee',0,1.15,-.41);
-  const sw=new THREE.Mesh(new THREE.TorusGeometry(.16,.022,6,18),mat('#2a2a2e'));sw.position.set(0,1.02,-.25);sw.rotation.x=-1.05;g.add(sw);cyl(g,.02,.02,.3,'#2a2a2e',0,.8,-.38,5).rotation.x=.5;
+  const sw=new THREE.Mesh(new THREE.TorusGeometry(.16,.022,6,18),mat('#2a2a2e'));sw.position.set(-.3,1.02,-.25);sw.rotation.x=-1.05;g.add(sw);cyl(g,.02,.02,.3,'#2a2a2e',-.3,.8,-.38,5).rotation.x=.5;
   [[-.76,-.95],[.76,-.95],[-.76,.95],[.76,.95]].forEach(([x,z])=>{const w=cyl(g,.3,.3,.22,'#2a2a2e',x,.19,z,14);w.rotation.z=Math.PI/2;w.position.y=.3;const h=cyl(g,.14,.14,.24,'#d8dce4',x,.19,z,10);h.rotation.z=Math.PI/2;h.position.y=.3;(g.wheels=g.wheels||[]).push(w,h)});
   sph(g,.1,mat('#fff6c8',{emissive:'#a89a50'}),-.5,.65,-1.46,8);sph(g,.1,mat('#fff6c8',{emissive:'#a89a50'}),.5,.65,-1.46,8);
   box(g,.18,.1,.04,'#d0203a',-.55,.62,1.46);box(g,.18,.1,.04,'#d0203a',.55,.62,1.46);boxC(g,1.56,.1,.1,'#d8dce4',0,.36,-1.48);boxC(g,1.56,.1,.1,'#d8dce4',0,.36,1.48);
@@ -11032,7 +11032,7 @@ function carRide(dest,manual){const from=DEST[S.scene]?DEST[S.scene].name:_t('Br
   go('ride','def',()=>{P.drive=true;RD.setDest(dest);RD.bus.g.visible=false;RD.cx=-60;RD.cz=2.1;RD.bx=-60;P.x=-60;P.z=2.1;P.yaw=-Math.PI/2;P.pitch=-.05;snapCam=true;
     RD.cars2.forEach((c2,i)=>{c2.x=80+i*90;c2.z=-2.1;c2.hit=0;c2.honk=0});
     startAnim('ride',9999,()=>{RD.bus.g.visible=true;RD.cx=null;RD.cz=null;RD.bx=-60;go(target,'bridgecar',()=>{P.drive=true;toast(dest?(LANG==='pl'?`Dojechałaś: ${toName}!`:LANG==='zh'?`到达：${toName}！`:_x(`You\'ve arrived: ${toName}!`)):_t('Z powrotem w Bridgestone!','Back in Bridgestone!','回到布里奇斯通了！'),3.5);say(dest?DEST[dest].hello:_t('Dobrze być w domu… a auto spisało się na medal!','Good to be home… and the car did brilliantly!','回家真好……车子表现太棒了！'))})},null,
-      {cam:[-60,7.25,1.85],camRate:40,hideVM:true,car:1,toName,x:-60,z:2.1,v:0,auto:!manual,bumps:0,label:(LANG==='pl'?`🚗 Autem · ${from} → ${toName}`:LANG==='zh'?`🚗 开车 · ${from} → ${toName}`:_x(`🚗 By car · ${from} → ${toName}`)),path:carRidePath});
+      {cam:[-60,7.25,2.1],camRate:40,hideVM:true,car:1,toName,x:-60,z:2.1,v:0,auto:!manual,bumps:0,label:(LANG==='pl'?`🚗 Autem · ${from} → ${toName}`:LANG==='zh'?`🚗 开车 · ${from} → ${toName}`:_x(`🚗 By car · ${from} → ${toName}`)),path:carRidePath});
     toast(manual?_t('Babcia: „Pasy zapięte, lusterka ustawione — prowadzę sama!”','Grandma: „Seatbelts on, mirrors set — I\'m driving!”','奶奶：“安全带系好，后视镜调好——我自己开！”'):_t('Babcia: „Autopilot włączony. Mruczku, podziwiamy widoki!”','Grandma: „Autopilot on. Mruczek, let\'s enjoy the view!”','奶奶：“自动驾驶已打开。米鲁切克，我们看风景吧！”'),4);
     if(manual)achBump('carSelf');S.cnt.ride=Math.max(0,(S.cnt.ride||1)-1);achBump('carBridge')})}
 function carRidePath(a,dt){dt=Math.min(dt,.1);const left=CR_END-a.x;
@@ -11053,7 +11053,7 @@ function carRidePath(a,dt){dt=Math.min(dt,.1);const left=CR_END-a.x;
       part('spark',a.x+2,6.5,(a.z+(c2.z??-2.1))/2,0,1.2,0,.6);toast([_t('Babcia: „Bęc! Przepraszam bardzo! Nic się nie stało?”','Grandma: „Bump! I\'m so sorry! Is everyone all right?”','奶奶：“砰！真对不起！没事吧？”'),_t('Kierowca z naprzeciwka: „Proszę jechać swoim pasem, pani Alice!”','Oncoming driver: „Please keep to your lane, Mrs Alice!”','对面司机：“爱丽丝夫人，请走自己的车道！”'),_t('Babcia: „Ups! Mruczek, nie patrz — to się nie liczy!”','Grandma: „Oops! Mruczek, don\'t look — that one doesn\'t count!”','奶奶：“哎呀！米鲁切克，别看——这次不算！”')][a.bumps%3],3.5)}});
   RD.cx=a.x;RD.cz=a.z;P.x=a.x;P.z=a.z;P.yaw=-Math.PI/2;P.moving=Math.abs(a.v)>.3;P.run=a.v>28;
   a.ry=Math.atan2(-Math.max(Math.abs(a.v),2),-(a.v<0?-vz:vz));
-  a.cam=[a.x-.1,7.25+Math.sin(T*22)*.01*Math.min(1,Math.abs(a.v)/8),a.z-.25];a.look=[a.x+40,6.6,a.z+.2+vz*2.5+(a.auto?Math.sin(a.t*.3)*3:0)];
+  a.cam=[a.x-.1,7.25+Math.sin(T*22)*.01*Math.min(1,Math.abs(a.v)/8),a.z];a.look=[a.x+40,6.6,a.z-.2+vz*2.5+(a.auto?Math.sin(a.t*.3)*3:0)];
   const u=(a.x+60)/(CR_END+60);[[.05,_t('Babcia: „Ale widok z mostu! Mruczku, nie wychylaj się przez okno.”','Grandma: „What a view from the bridge! Mruczek, don\'t lean out of the window.”','奶奶：“桥上的风景真美！米鲁切克，别把头伸出窗外。”')],[.5,_t('Babcia: „Połowa mostu! Najdłuższy most na całym morzu.”','Grandma: „Halfway across! The longest bridge on the whole sea.”','奶奶：“桥已经过了一半！这是整片海上最长的桥。”')],[.9,(LANG==='pl'?`Babcia: „Zjazd z mostu: ${a.toName}!”`:LANG==='zh'?`奶奶：“下桥：${a.toName}！”`:_x(`Grandma: „Bridge exit: ${a.toName}!”`))]].forEach(([uu,m],i)=>{if(!a['m'+i]&&u>=uu){a['m'+i]=1;toast(m,4)}});
   if(a.v>30&&!a.fast&&!a.auto){a.fast=1;toast(_t('Babcia: „Gaz do dechy! Za moich czasów tak się nie jeździło…”','Grandma: „Pedal to the metal! We didn\'t drive like this in my day…”','奶奶：“油门踩到底！我年轻时可不这么开……”'),3)}
   if(a.x>=CR_END){if(!a.auto&&!a.bumps)achBump('carClean');a.t=a.dur}}
