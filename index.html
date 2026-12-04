@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='198';
+window.CG_VERSION='199';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -11448,7 +11448,7 @@ function polEscape(){const p=PCH;PCH=null;PCH_CD=90;try{p.o.g.parent&&p.o.g.pare
 function polStop(esc){const p=PCH;if(!p||p.talk)return;p.talk=1;for(const k in keys)keys[k]=false;P.moving=false;const o=p.o,D=dsS(),O=polS();O.stops++;achBump('polStop');sfx('door');
   if(esc){toast(_t('🚓 Radiowóz zajechał babci drogę! Koniec wyścigów.','🚓 The police car cut Grandma off! The race is over.','🚓 警车拦在了奶奶前面！比赛结束。'),3)}
   const rx=Math.cos(P.yaw),rz=-Math.sin(P.yaw);try{const cop=makePerson({s:1,shirt:'#2a3a6a',pants:'#1a2240',skin:'#e6b892',hair:'#3a2a1a',hairType:'cap',cap:'#2a3a6a',noTalk:1});const cx=P.x-rx*1.6,cz=P.z-rz*1.6;cop.g.position.set(cx,0,cz);cop.g.rotation.y=Math.atan2(-rx,-rz)+Math.PI/2;LV[view].g.add(cop.g);p.cop=cop}catch(e){}
-  const base=esc?150:80,bp=esc?10:6,why=esc?_t('za szybko i bez zatrzymania się do kontroli','too fast and not stopping for the police','超速且不停车接受检查'):_t('81 km/h w terenie zabudowanym (limit 50)','81 km/h in a built-up area (limit 50)','在市区开到 81 公里/时（限速 50）');
+  const kmh=p.kmh||81,lim=p.lim||50,ov=kmh-lim,base=esc?150:ov>40?150:ov>20?100:60,bp=esc?10:ov>40?10:ov>20?6:3,why=esc?_t('za szybko i bez zatrzymania się do kontroli','too fast and not stopping for the police','超速且不停车接受检查'):L3(`${kmh} km/h przy ograniczeniu do ${lim}`,`${kmh} km/h with a ${lim} limit`,`限速 ${lim} 时开到 ${kmh} 公里/时`);
   p.def=[esc?'escape':'speed',D.lic?base:base+100,D.lic?bp:bp+4,why];const end=()=>{polEnd()};const opts=[];
   if(D.lic)opts.push({label:_t('🪪 Pokaż prawo jazdy babuni','🪪 Show Granny\'s driving licence','🪪 出示奶奶驾照'),desc:L3(`Mandat ${base} zł i ${bp} pkt karnych. Policjant zapisze to w karcie kierowcy.`,`A ${base} zł fine and ${bp} penalty points. The officer will note it on the driver record.`,`罚款 ${base} 兹罗提和 ${bp} 罚分。警察会记录在驾驶档案里。`),act:()=>{say(_t('Proszę, panie władzo. Kategoria B jak Babcia.','Here you are, officer. Category G for Granny.','给您，警官。奶奶级驾照。'),2.6);polFine(esc?'escape':'speed',base,bp,why);end()}});
   else opts.push({label:_t('🙈 Ja… nie mam prawa jazdy','🙈 I… don\'t have a driving licence','🙈 我……没有驾照'),desc:L3(`Mandat ${base+100} zł i ${bp+4} pkt — jazda bez uprawnień! Zapisz się do Szkoły jazdy dla babuni w Nowym Mieście.`,`A ${base+100} zł fine and ${bp+4} points — driving without a licence! Sign up at Granny\'s Driving School in New Town.`,`罚款 ${base+100} 兹罗提和 ${bp+4} 分——无证驾驶！去新城的奶奶驾校报名吧。`),act:()=>{achBump('polNoLic');polFine('nolic',base+100,bp+4,_t('za szybko i bez prawa jazdy','speeding without a licence','超速且无证驾驶'));setTimeout(()=>toast(_t('👮 „Szkoła jazdy dla babuni jest w Nowym Mieście. Do zobaczenia na egzaminie!”','👮 „Granny\'s Driving School is in New Town. See you at the exam!”','👮 警察：“奶奶驾校，在新城阳光街旁边。考试见！”'),5),6000);end()}});
@@ -11456,7 +11456,7 @@ function polStop(esc){const p=PCH;if(!p||p.talk)return;p.talk=1;for(const k in k
       else{toast(_t('👮 „Dziękuję, zjem na przerwie. Ale mandat i tak będzie!”','👮 „Thank you, I\'ll eat it on my break. But there\'s still a fine!”','👮 “谢谢，我休息时吃。但罚单还是要开的！”'),3.5);setTimeout(()=>polFine(esc?'escape':'speed',D.lic?base:base+100,D.lic?bp:bp+4,why),3600)}end()}});
   opts.push({label:_t('😇 Przeproś i obiecaj poprawę','😇 Apologise and promise to do better','😇 道歉并保证改正'),desc:_t('Za pierwszym razem policjant często kończy na pouczeniu.','The first time, the officer often lets you off with a warning.','第一次的话，警察通常只是口头警告。'),act:()=>{const first=O.f.filter(f=>f.k!=='radar').length===0&&!esc;if(first){achBump('polWarn');toast(_t('👮 „Pierwszy raz? To tylko pouczenie. Proszę jeździć 50 w mieście, pani Alice.”','👮 „First time? Just a warning then. Please keep to 50 in town, Mrs Alice.”','👮 “第一次？那就口头警告。市区请开 50，爱丽丝夫人。”'),5)}
       else{toast(_t('👮 „Słyszałem to już ostatnio, pani Alice…”','👮 „I heard that last time, Mrs Alice…”','👮 “上次我就听过了，爱丽丝夫人……”'),3.5);setTimeout(()=>polFine(esc?'escape':'speed',D.lic?base:base+100,D.lic?bp:bp+4,why),3600)}end()}});
-  openChoice(_t('🚓 Kontrola drogowa','🚓 Traffic stop','🚓 交通检查'),L3(`Sierżant Kowalczyk: „Dzień dobry, drogówka. Pani Alice, ${esc?'gonię panią od kilku ulic!':'81 km/h, a tu jest pięćdziesiątka!'} Prawo jazdy poproszę.” · Punkty karne: ${O.pts}/24`,`Sergeant Kowalczyk: „Good day, traffic police. Mrs Alice, ${esc?'I\'ve been chasing you for blocks!':'81 km/h in a 50 zone!'} Licence, please.” · Penalty points: ${O.pts}/24`,`科瓦尔奇克警长：“您好，交警。爱丽丝夫人，${esc?'我追了您好几条街！':'这里限速 50，您开到了 81！'}请出示驾照。” · 罚分：${O.pts}/24`),opts);
+  openChoice(_t('🚓 Kontrola drogowa','🚓 Traffic stop','🚓 交通检查'),L3(`Sierżant Kowalczyk: „Dzień dobry, drogówka. Pani Alice, ${esc?'gonię panią od kilku ulic!':kmh+' km/h, a tu jest ograniczenie do '+lim+'!'} Prawo jazdy poproszę.” · Punkty karne: ${O.pts}/24`,`Sergeant Kowalczyk: „Good day, traffic police. Mrs Alice, ${esc?'I\'ve been chasing you for blocks!':kmh+' km/h in a '+lim+' zone!'} Licence, please.” · Penalty points: ${O.pts}/24`,`科瓦尔奇克警长：“您好，交警。爱丽丝夫人，${esc?'我追了您好几条街！':'这里限速 '+lim+'，您开到了 '+kmh+'！'}请出示驾照。” · 罚分：${O.pts}/24`),opts);
   $('pClose').textContent=_t('Bez słowa przyjmij mandat','Accept the fine without a word','默默接受罚单')}
 function polEnd(){const p=PCH;PCH=null;PCH_CD=120;PCH_SPD=0;if(!p)return;setTimeout(()=>{try{p.o.g.parent&&p.o.g.parent.remove(p.o.g)}catch(e){}},2500);try{p.cop&&p.cop.g.parent&&p.cop.g.parent.remove(p.cop.g)}catch(e){}save()}
 function polDesk(){const o=polS(),D=dsS(),opts=[];
@@ -11776,6 +11776,54 @@ ZAK.spots=()=>[sp3(-30,-8.6,_t('🚆 Pociąg powrotny do Bridgestone','🚆 Retu
  ['trHike','🥾',_t('Zdobywczyni Kociej Kopy','Conqueror of Cat\'s Peak','猫峰征服者'),_t('Wejdź szlakiem na szczyt Kociej Kopy','Hike up to the top of Cat\'s Peak','沿步道登上猫峰顶'),()=>achCnt('trHike')>=1,'trips',['green','medal2']],
  ['trShells','🐚',_t('Kolekcja muszelek','Seashell collection','贝壳收藏'),_t('Zbierz 10 muszelek na plaży w Sopotkach','Collect 10 seashells on the beach at Sopotki','在索波特基海滩收集 10 个贝壳'),()=>achCnt('trShell')>=10,'trips',['ocean','anchor'],()=>achCnt('trShell')/10]
 ].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;if(prog)ACH_PROG[id]=()=>Math.min(.99,prog())});
+
+/* ===== v199: LICZNIK KM/H W AUCIE · ZNAKI OGRANICZENIA PRĘDKOŚCI (strefy i odcinki) ===== */
+// limit zależy od sceny (SPD_SC) i od odcinka drogi (SPD_Z: prostokąty w danej scenie); prędkość auta liczona z ruchu P w spdTick
+const SPD_SC={street:50,downtown:40,lane1:30,lane2:30,osiedle:20,osz_ul:20,park:20,kolej:50,wmz:10,tr_sea:30,tr_mount:30,dsch_yard:30,allot:20,garden:10};
+const SPD_N={50:_t('teren zabudowany','built-up area','市区'),40:_t('centrum miasta','town centre','市中心'),30:_t('strefa 30','30 zone','30 区'),20:_t('strefa zamieszkania','residential zone','居住区'),10:_t('teren rekreacyjny','leisure area','休闲区')};
+const SPD_Z=[
+  {v:'street',x1:0,x2:26,z1:-9,z2:12,lim:30,n:_t('przy domu babci','by Grandma\'s house','奶奶家附近')},
+  {v:'kolej',x1:-58,x2:-18,z1:-22,z2:-5,lim:10,n:_t('teren stacji paliw','filling-station forecourt','加油站区域')},
+  {v:'kolej',x1:8,x2:58,z1:-22,z2:14,lim:30,n:_t('przy dworcu','by the station','火车站附近')},
+  {v:'downtown',x1:70,x2:104,z1:30,z2:45,lim:20,n:_t('przy szkole jazdy','by the driving school','驾校附近')}];
+for(const id in DEST)if(!SPD_SC[id])SPD_SC[id]=50;
+function spdLim(v,x,z){const L=LV[v];if(!L)return 50;for(const q of SPD_Z)if(q.v===v&&x>=q.x1&&x<=q.x2&&z>=q.z1&&z<=q.z2)return{lim:q.lim,n:q.n};const lim=L.indoor?10:SPD_SC[v]||50;return{lim,n:L.indoor?_t('wewnątrz','indoors','室内'):SPD_N[lim]||''}}
+const DRV={kmh:0,lx:0,lz:0,sc:null,lim:50,n:'',over:0,max:0};
+function spdTick(dt){if(paused||mode!=='play'||dt<=0)return;
+  if(!P.drive||anim||view!==S.scene){DRV.sc=null;DRV.kmh=0;DRV.over=0;return}
+  if(DRV.sc!==view){DRV.sc=view;DRV.lx=P.x;DRV.lz=P.z;DRV.lim=0}
+  const d=Math.hypot(P.x-DRV.lx,P.z-DRV.lz);DRV.lx=P.x;DRV.lz=P.z;const k=d>3?0:d/dt*3.6;DRV.kmh+=(k-DRV.kmh)*Math.min(1,dt*6);if(DRV.kmh<.5)DRV.kmh=0;
+  const z=spdLim(view,P.x,P.z);if(z.lim!==DRV.lim){const first=!DRV.lim;DRV.lim=z.lim;DRV.n=z.n;if(!first){sfx('tick');toast(L3(`🚸 Ograniczenie ${z.lim} km/h — ${z.n}${z.lim<=30?' · Shift = jedź wolno':''}`,`🚸 Speed limit ${z.lim} km/h — ${z.n}${z.lim<=30?' · Shift = drive slowly':''}`,`🚸 限速 ${z.lim} 公里/时 — ${z.n}${z.lim<=30?' · Shift = 慢速行驶':''}`),3.5)}}else DRV.n=z.n;
+  if(DRV.kmh>DRV.lim+(DRV.lim<=30?5:10)){DRV.over+=dt;DRV.max=Math.max(DRV.max,DRV.kmh)}else{DRV.over=Math.max(0,DRV.over-dt*2);if(DRV.over<=0)DRV.max=0}}
+function spdSign(x,y,r,lim){circ(x,y,r,'#ffffff');c.strokeStyle='#d02020';c.lineWidth=r*.22;c.beginPath();c.arc(x,y,r*.82,0,7);c.stroke();txt(String(lim),x,y+1,r*.78,'#1a1a1a','center',900,FB)}
+function spdDraw(){const W=960,H=540,x=W-196,y=H-150,lim=DRV.lim||50,kmh=Math.round(DRV.kmh),over=kmh>lim;
+  rr(x,y,176,96,14,'rgba(26,31,46,.88)');
+  // tarcza licznika
+  const cx=x+58,cy=y+56,R0=38,a0=Math.PI*.8,a1=Math.PI*2.2,vm=100;c.lineWidth=6;c.strokeStyle='#3d4766';c.beginPath();c.arc(cx,cy,R0,a0,a1);c.stroke();
+  const al=a0+(a1-a0)*Math.min(1,lim/vm);c.strokeStyle='#ff5a4a';c.beginPath();c.arc(cx,cy,R0,al,a1);c.stroke();
+  for(let v=0;v<=vm;v+=20){const a=a0+(a1-a0)*v/vm;c.strokeStyle='#aab2c8';c.lineWidth=2;c.beginPath();c.moveTo(cx+Math.cos(a)*(R0-9),cy+Math.sin(a)*(R0-9));c.lineTo(cx+Math.cos(a)*(R0-3),cy+Math.sin(a)*(R0-3));c.stroke()}
+  const an=a0+(a1-a0)*Math.min(1.04,kmh/vm);c.strokeStyle=over?'#ff5a4a':'#ffcf5a';c.lineWidth=3;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(an)*(R0-6),cy+Math.sin(an)*(R0-6));c.stroke();circ(cx,cy,4,'#ffcf5a');
+  txt(String(kmh),cx,cy+20,18,over?'#ff7a5a':'#ffffff','center',900,FD);txt(_t('km/h','km/h','公里/时'),cx,cy+34,9,'#aab2c8','center',800,FB);
+  // znak z ograniczeniem i nazwa strefy
+  const sx=x+136,sy=y+40;if(over&&Math.sin(T*10)>0)circ(sx,sy,27,'rgba(255,80,60,.55)');spdSign(sx,sy,22,lim);
+  txt(DRV.n.length>16?DRV.n.slice(0,15)+'…':DRV.n,sx,y+76,9,'#aab2c8','center',800,FB);if(over)txt(_t('⚠️ za szybko!','⚠️ too fast!','⚠️ 太快了！'),sx,y+89,10,'#ff7a5a','center',900,FB)}
+{const ld=lindorDraw;lindorDraw=function(){ld();try{if(P.drive&&mode==='play'&&!anim&&!mapOpen&&view===S.scene)spdDraw()}catch(e){window.__cgErr=e.stack}}}
+{const _et=extTick;extTick=function(dt){spdTick(dt);_et(dt)}}
+// policja reaguje na przekroczenie limitu danej strefy (+10 km/h tolerancji) zamiast samego „gazu do dechy”
+polTick=function(dt){if(paused||mode!=='play')return;PCH_CD=Math.max(0,PCH_CD-dt);
+  if(PCH){const o=PCH.o;if(view!==PCH.sc||!P.drive){if(!P.drive&&view===PCH.sc&&!PCH.talk){polStop(false);return}polEscape();return}
+    if(PCH.talk){if(panelEl.hidden){const d=PCH.def;polEnd();if(d)polFine(...d)}return}PCH.t+=dt;if((PCH.siren-=dt)<=0){PCH.siren=1.3;polSiren()}
+    const[fx,fz]=fwdV(),tx=P.x-fx*5.5+Math.cos(P.yaw)*.4,tz=P.z-fz*5.5-Math.sin(P.yaw)*.4,dx=tx-PCH.x,dz=tz-PCH.z,d=Math.hypot(dx,dz);
+    if(d>.2){const s=Math.min(d,dt*(d>20?30:d>6?17:8));PCH.x+=dx/d*s;PCH.z+=dz/d*s;o.g.rotation.y=Math.atan2(-dz,dx);o.wheels.forEach(w=>w.rotation.z-=s/.33)}o.g.position.set(PCH.x,0,PCH.z);
+    const on=Math.sin(T*10)>0;o.lr.material=mat(on?'#ff3030':'#5a1a1a',on?{emissive:'#ff2020'}:undefined);o.lb.material=mat(on?'#1a2a5a':'#3050ff',on?undefined:{emissive:'#2040ff'});
+    if(!P.moving&&PCH.t>1.2){PCH.still+=dt;if(PCH.still>1.1)polStop(false)}else PCH.still=0;
+    if(PCH.t>15)polStop(true);return}
+  if(DRV.over>2.5&&PCH_CD<=0&&!POL_NOPE.has(view)&&LV[view]&&!LV[view].indoor){const kmh=Math.round(DRV.max),lim=DRV.lim;DRV.over=0;if(Math.random()<.7){polStart();if(PCH){PCH.kmh=kmh;PCH.lim=lim}}else PCH_CD=20}};
+// znaki 3D na granicach odcinków
+function spdPole(L,x,z,lim,ry){const g=L.g;cyl(g,.05,.05,2.4,'#8a8e96',x,0,z,6);const t=canvasTex(64,64,(w,h)=>{c.fillStyle='#ffffff';c.beginPath();c.arc(32,32,30,0,7);c.fill();c.strokeStyle='#d02020';c.lineWidth=8;c.beginPath();c.arc(32,32,26,0,7);c.stroke();c.fillStyle='#1a1a1a';c.font='900 26px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(String(lim),32,34)});
+  const m=new THREE.Mesh(new THREE.CircleGeometry(.42,20),new THREE.MeshLambertMaterial({map:t,side:THREE.DoubleSide}));m.position.set(x,2.5,z);m.rotation.y=ry;g.add(m)}
+spdPole(KLJ,-17.6,5.6,10,-Math.PI/2);spdPole(KLJ,-17.4,5.6,50,Math.PI/2);spdPole(KLJ,7.6,5.6,30,-Math.PI/2);spdPole(KLJ,8.4,5.6,50,Math.PI/2);spdPole(KLJ,-55,-5.6,50,-Math.PI/2);
+spdPole(ST,26.4,9,30,Math.PI/2);spdPole(ST,25.6,9,50,-Math.PI/2);spdPole(WMZ,3.4,11.4,10,0);
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
