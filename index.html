@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='201';
+window.CG_VERSION='202';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -9798,7 +9798,7 @@ const BL7_WANDA=[_t('Pani Wanda: „Ten Tymek z 4,5 to złote dziecko. Wczoraj p
   _t('Pani Wanda: „Winda znowu jeździ jak szalona. Pan Stefan z jedynki ją naprawił śrubokrętem i modlitwą.”','Mrs Wanda: „The lift runs like mad again. Mr Stefan from flat 1 fixed it with a screwdriver and a prayer.”','万达太太：“电梯又跑得飞快了。1号的斯特凡先生用一把螺丝刀和一段祷告修好了它。”'),
   _t('Pani Wanda: „Na naszym osiedlu każdy blok ma inny kolor. Dlatego Tęczowe!”','Mrs Wanda: „On our estate every block is a different colour. That\'s why it\'s called Rainbow!”','万达太太：“我们小区每栋楼颜色都不一样。所以叫彩虹小区！”')];
 function bl7Intercom(){sfx('doorbell');const n=bl7Night();toast(n?_t('🔔 Domofon m. 4,5: „Mamo, jest późno… Tymek już śpi. Przyjdź jutro!”','🔔 Intercom flat 4,5: „Mum, it\'s late… Tymek is already asleep. Come tomorrow!”','🔔 4,5号对讲机：“妈，太晚了……蒂梅克已经睡了。明天再来吧！”'):_t('🔔 Domofon m. 4,5: „Babcia?! Wjeżdżaj windą na drugie piętro!” *bzzz*','🔔 Intercom flat 4,5: „Grandma?! Take the lift to the second floor!” *bzzz*','🔔 4,5号对讲机：“奶奶？！坐电梯上三楼！”*嗞——*'),4.5)}
-OSD.spots=()=>{const sn=season()===3;return bkSpots('osiedle').concat([sp3(94.6,0,_t('🏘️ Aleja Osiedli — 10 osiedli','🏘️ Estates Avenue — 10 estates','🏘️ 小区大道 — 10个小区'),()=>go('osz_ul','osiedle'),1.6),sp3(1.4,0,_t('← Wróć do Nowego Miasta','← Back to New Town','← 回到新城'),()=>go('downtown','osiedle'),2),
+OSD.spots=()=>{const sn=season()===3;return bkEntSpots('osiedle').concat([sp3(94.6,0,_t('🏘️ Aleja Osiedli — 10 osiedli','🏘️ Estates Avenue — 10 estates','🏘️ 小区大道 — 10个小区'),()=>go('osz_ul','osiedle'),1.6),sp3(1.4,0,_t('← Wróć do Nowego Miasta','← Back to New Town','← 回到新城'),()=>go('downtown','osiedle'),2),
   sp3(30,-8.7,_t('🚪 Wejdź do bloku 7 (klatka A)','🚪 Enter block 7 (entrance A)','🚪 进入7号楼（A单元）'),()=>go('blk0','osiedle'),1.3),sp3(31.6,-9,_t('🔔 Domofon — zadzwoń do m. 4,5','🔔 Intercom — ring flat 4,5','🔔 对讲机 — 呼叫4,5号'),bl7Intercom,.9),
   sp3(11.5,4.9,sn?_t('Trampolina (zimą ślisko!)','Trampoline (slippery in winter!)','蹦床（冬天很滑！）'):_t('🤸 Poskacz na trampolinie','🤸 Jump on the trampoline','🤸 跳蹦床'),()=>sn?say(_t('Zimą trampolina jest ośnieżona. Nie ryzykuję!','The trampoline is snowy in winter. I won\'t risk it!','冬天蹦床上全是雪。我可不冒这个险！')):trampoline(),1.4),
   sp3(6.5,8.7,_t('Pohuśtaj się na huśtawce','Have a go on the swing','荡秋千'),bl7Swing,1.3),sp3(14,9.2,_t('Zjedź ze zjeżdżalni','Go down the slide','玩滑梯'),bl7Slide,1.2),sp3(17,7,_t('Pobujaj się na ważce z Kubą','Ride the seesaw with Kuba','和库巴玩跷跷板'),bl7See,1.2),
@@ -9961,7 +9961,7 @@ const bkHash=s=>{let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%214
 /* rejestracja bloku na osiedlu: wejście na lokalnym (0,0), fasada patrzy w lokalne +z */
 function bkReg(L,lv,num,en,x,z,ry,col){const[sx,sz]=nmToW(x,z,ry,0,1.3),[px,pz]=nmToW(x,z,ry,0,1.9);const b={lv,num,en,col,key:lv+'#'+num,x:sx,z:sz};(BK_ALL[lv]=BK_ALL[lv]||[]).push(b);
   L.spawn['bk'+num]=[px,pz,ry+Math.PI];[-2,2].forEach(k=>{const[cx,cz]=nmToW(x,z,ry,k,2.2);L.circs.push({x:cx,z:cz,r:.2})});return b}
-function bkSpots(lv){return(BK_ALL[lv]||[]).map(b=>sp3(b.x,b.z,(LANG==='pl'?`🚪 Wejdź do bloku ${b.num} (klatka A)`:LANG==='zh'?`🚪 进入${b.num}号楼（A单元）`:_x(`🚪 Enter block ${b.num} (entrance A)`)),()=>(Object.assign(BKC,b),go('bkx0',lv)),1.3))}
+function bkEntSpots(lv){return(BK_ALL[lv]||[]).map(b=>sp3(b.x,b.z,(LANG==='pl'?`🚪 Wejdź do bloku ${b.num} (klatka A)`:LANG==='zh'?`🚪 进入${b.num}号楼（A单元）`:_x(`🚪 Enter block ${b.num} (entrance A)`)),()=>(Object.assign(BKC,b),go('bkx0',lv)),1.3))}
 const BK_ORDF=n=>LANG==='pl'?`m. ${n}`:LANG==='zh'?`${n}号`:_x(`flat ${n}`);
 const bkFl=f=>[String(f*2+1),String(f*2+2)];
 /* losowi mieszkańcy: imię, wygląd, wystrój, rozmowa i czynność zależą od osiedla, bloku i numeru */
@@ -10087,7 +10087,7 @@ const OSZ_LV=OSZ.map(([en,cols,acc],i)=>{const id='osz'+(i+1),L=laneBase(id,100)
   const fx=[[_t('🪙 Wrzuć monetę do fontanny','🪙 Throw a coin into the fountain','🪙 往喷泉里扔硬币'),_t('Plusk! Życzę sobie… żeby Mruczek nie zrzucał kubków ze stołu.','Plop! I wish… that Mruczek would stop knocking mugs off the table.','扑通！我许愿……米鲁切克别再把杯子推下桌了。'),[60,4.4]],
     [_t('🏀 Rzuć do kosza','🏀 Shoot some hoops','🏀 投篮'),_t('Kosz z połowy boiska! Chłopaki z osiedla aż zaniemówili.','A basket from half court! The estate lads were speechless.','半场投篮命中！小区的男孩们都惊呆了。'),[62.4,7.5]],
     [_t('🌷 Powąchaj kwiaty w ogródkach','🌷 Smell the flowers in the garden plots','🌷 闻闻花园里的花'),_t('Pachnie jak u mnie w ogródku. Prawie tak ładnie!','Smells like my own garden. Almost as nice!','闻起来像我自家的花园。差不多一样香！'),[59,11]]][kind];
-  L.spots=()=>bkSpots(id).concat([sp3(1.4,0,_t('← Wróć na Aleję Osiedli','← Back to Estates Avenue','← 回到小区大道'),()=>go('osz_ul',id),2),
+  L.spots=()=>bkEntSpots(id).concat([sp3(1.4,0,_t('← Wróć na Aleję Osiedli','← Back to Estates Avenue','← 回到小区大道'),()=>go('osz_ul',id),2),
     sp3(9,8.1,_t('Pohuśtaj się na huśtawce','Have a go on the swing','荡秋千'),()=>activity('oszswing',6,{title:_t('Huśtawka','Swing','秋千'),joy:9,hideVM:true,camRate:30,mins:15,path:a=>{const th=Math.sin(a.t*2.3)*Math.min(.8,.15+a.t*.18);a.cam=[8.4,2.3-Math.cos(th)*1.7+.75,9.6+Math.sin(th)*1.7];a.look=[8.4,1.2+th*2,3]},after:_t('Wiatr we włosach! Na tym osiedlu huśtawki są szybkie.','Wind in my hair! The swings on this estate are fast.','风吹着头发！这个小区的秋千真快。')}),1.3),
     sp3(fx[2][0],fx[2][1],fx[0],()=>activity('oszfun',5,{title:fx[0].replace(/^\S+\s/,''),joy:8,mins:15,look:[60,1,7],after:fx[1]}),1.4),
     sp3(30,-.6,(LANG==='pl'?'Pogawędka: sąsiadka z ławki':LANG==='zh'?'聊天：长椅上的邻居':_x('Chat: the neighbour on the bench')),()=>toast(BK_LINES[(S.day+i)%BK_LINES.length](en),5),1.4),

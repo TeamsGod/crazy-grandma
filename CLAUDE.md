@@ -71,7 +71,7 @@
 - v199 (sekcja `/* ===== v199: LICZNIK KM/H …`): limity prędkości `SPD_SC` (scena → km/h) i odcinki `SPD_Z` (`{v,x1,x2,z1,z2,lim,n}`), `spdLim(scena,x,z)`; prędkość auta mierzona z ruchu P w `spdTick` (stan `DRV`: `kmh`, `lim`, `n`, `over`, `max`; doklejony na początku `extTick`), licznik i znak rysuje `spdDraw` w `lindorDraw`, znaki 3D `spdPole(L,x,z,lim,ry)`. `polTick` jest nadpisany: pościg startuje, gdy `DRV.over>2.5` s, a `polStop` liczy mandat z `PCH.kmh`/`PCH.lim`.
 
 ## Pułapki
-- **Kolizje nazw globalnych.** Krótkie nazwy już istnieją. Wcześniej trzeba było zmienić `BK→BKG`, `BS→KLS`, `AQ→AQR`, `HX→HLX`, `WD→WLD`. Przed dodaniem globala zrób grep.
+- **Kolizje nazw globalnych.** Dotyczy też deklaracji `function` — późniejsza po cichu zastępuje wcześniejszą w całym pliku (v202: `bkSpots` osiedli wyłączyło stolik do klocków; teraz wejścia do bloków to `bkEntSpots(lv)`). Sprawdzaj: `grep -o "function [A-Za-z_$][A-Za-z0-9_$]*(" index.html | sort | uniq -d`. Krótkie nazwy już istnieją. Wcześniej trzeba było zmienić `BK→BKG`, `BS→KLS`, `AQ→AQR`, `HX→HLX`, `WD→WLD`. Przed dodaniem globala zrób grep.
 - **Globalny CSS ustawia canvasom `position:absolute`.** Nowy canvas w DOM-ie potrzebuje `position:relative` (patrz stolik do rysowania, `#drC`).
 - `startAnim(type)` sam zwiększa `S.cnt[type]` (achBump) — nie nazywaj typu animacji tak jak własnego licznika.
 - Nie nazywaj parametrów `save`, `go`, `say` itp., bo przesłonią globalne funkcje.
