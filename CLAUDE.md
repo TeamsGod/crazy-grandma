@@ -1,7 +1,7 @@
 # CLAUDE.md: notatki dla osób (i Claude'a) rozwijających Crazy Grandma
 
 ## Zasady projektu
-- Cała gra to **jeden plik `index.html`** (~11 800 linii, ~2,4 MB): HTML + CSS + JS w jednym. Nie dzielimy go bez uzgodnienia i nie dodajemy kroku budowania.
+- Cała gra to **jeden plik `index.html`** (~12 700 linii, ~2,6 MB): HTML + CSS + JS w jednym. Nie dzielimy go bez uzgodnienia i nie dodajemy kroku budowania.
 - **Każdy tekst widoczny dla gracza** przechodzi przez `_t(pl, en, zh)`: polski, angielski (UK) i chiński. Wersja US powstaje automatycznie z UK przez `_x()` (słownik zamian typu `colour→color`, `queue→line`). Nie wpisuj samego polskiego.
 - Odpowiedzi i opisy zmian dla autora: krótko, po polsku, z listą tego, co dodano.
 - **Numer wersji:** przy każdej nowej wersji podbij `window.CG_VERSION` (na początku skryptu ekranu ładowania) — ten sam numer co w commicie i w README (zapis liczbą, np. `'159'`; loader i HUD nad porą roku pokazują go jako „v 1.59”).
@@ -77,3 +77,5 @@
 - Nie nazywaj parametrów `save`, `go`, `say` itp., bo przesłonią globalne funkcje.
 - Okna DOM (np. `#drawBox`) blokują klawisze gry nasłuchiwaczem `keydown` w fazie capture. Pola tekstowe trzeba z tego wyłączyć.
 - Salon `LR` ma wymiary 8×6 (x ±4, z ±3). Zajęte miejsca: lodówka (3.6, 0, 1.6), akwarium (-3.68, 0, 1.9), stolik (-1.1, 0, 2.52), półka z kasztanami na przedniej ścianie.
+
+- v201 (sekcja `/* ===== v201: BULWAR REKREACYJNY …` przed „rescue button”): stan `v2S()` = `S.v201` (`cold`, `sms`, `knit`, `gc`, `odp`, `fish`, `bike`, `taxi`, `rod`, `ice`). Poziom `bulwar` (`BW`, brama na wschodzie `KLJ` x=58.6, spot (56,0)); stałe pozycje `BW_AQ`, `BW_PZ`, `BW_KO`, `BW_RINK`, `BW_HILL`, `BW_BIKE`, `BW_ODP`. Wnętrza: aquapark `aqp` (`AQP`, zjeżdżalnie `AQP.slides` z krzywą `curve` — ten sam `CatmullRomCurve3` buduje rurę i prowadzi kamerę w `aqpSlide`), przychodnia `przych` (`PRZ`; przeziębienie `coldStart`/`coldDoc`/`coldSpots` w salonie, model na kanapie `LR.sick`), kościół `kosc` (`KOS`; odpust `odpOn()` = niedziela 9–19, stragany `BW.stalls` + `ODP_IT`). Łyżwy/wrotki `bwSkate`, sanki `bwSled` (zima albo `snowy()`), rowery: poziom-animacja `bikeT` (`BKT.curve`, `bikeTrip(long)`). Wędkowanie w `SOP`: `fishGame` (nakładka `MG_OVL`), ryby `FISH_B` (nowe dopisuj NA KOŃCU), atlas = zakładka `fish` w `BK_TABS` (`fishAtlasDraw`). Telefon: `telSend(kontakt,tekst)` (kontakty `TEL_C`, losowe SMS-y `TEL_POOL` w `telTick`), nakładka `telOpen` (klawisz T, chip `#hTel`). Robótki dla rodziny: `knfMenu` → `knfGame` w `CLB`. Konkurs ogrodów: ozdoby `GC_DECO`/`GCM` w `GDN`, `gcOn()` = lato dni 8–14, `gcScore`, `gcEnter`. Taxi: `TAXI` (w pamięci), postój `TX_STAND` w `NM`, `txTick` w `extTick`, HUD `txHUD` w `lindorDraw`. Działka: `AL_FRUIT` (owoce w `rod.fruit`, zbiór co 3 dni w sezonie), grill `AL_GRILL`, domek `AL_TH`, basenik `AL_POOL`, drzewa ozdobne `ALT.orn` (kolory wg pory roku w `alV2Sync`).
