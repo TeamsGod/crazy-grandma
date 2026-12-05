@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='204';
+window.CG_VERSION='205';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -4348,7 +4348,7 @@ function dogTick(dt){if(S.hasCat&&!S.dog&&!S.dogAv&&S.day>=2){S.dogAv=1;toast(_t
         if(!S.dogTip){S.dogTip=1;toast(_t('🐶 To Kostka — wesoły bezdomny piesek! Chce się bawić: rzuć jej patyk (kupka patyków pod kasztanem przy ścieżce).','🐶 That\'s Kostka — a cheerful stray dog! She wants to play: throw her a stick (pile of sticks under the chestnut tree by the path).','🐶 那是科斯特卡——一只快乐的流浪狗！它想玩：扔根树枝给它（小路边栗树下有一堆树枝）。'),6)}}}
     else if(D.st==='bounce'){D.t-=dt;dogMove(D.tx,D.tz,5,dt);if(D.t<=0)D.st='play'}
     else if(D.st==='fetch'){const s=D.stick;if(!s){D.st='play'}else if(dogMove(s.position.x,s.position.z,6,dt)<.35){D.st='return';dogBark(_t('*chrup*','*chomp*','*叼住*'))}}
-    else if(D.st==='return'){if(D.stick)D.stick.position.set(D.x+Math.cos(-D.ry)*.42,.5,D.z+Math.sin(-D.ry)*.42);if(dogMove(P.x,P.z,5,dt)<1.3){D.st='sit';D.t=9;if(D.stick){D.stick.position.set(D.x+.3,.03,D.z+.3);D.stick.rotation.z=Math.PI/2}dogBark(_t('Hau! (jeszcze raz?)','Woof! (again?)','汪！（再来一次？）'))}}
+    else if(D.st==='return'){if(D.stick)D.stick.position.set(D.x+Math.cos(-D.ry)*.42,.5,D.z+Math.sin(-D.ry)*.42);if(dogMove(P.x,P.z,5,dt)<1.3){D.st='sit';D.t=15;if(!S.dogSitTip){S.dogSitTip=1;toast(_t('🐶 Kostka przyniosła patyk i czeka! Naciśnij E, żeby ją przygarnąć.','🐶 Kostka brought the stick back and is waiting! Press E to adopt her.','🐶 科斯特卡叼回了树枝，正在等你！按E收养它。'),5)}if(D.stick){D.stick.position.set(D.x+.3,.03,D.z+.3);D.stick.rotation.z=Math.PI/2}dogBark(_t('Hau! (jeszcze raz?)','Woof! (again?)','汪！（再来一次？）'))}}
     else if(D.st==='sit'){D.t-=dt;D.ry=angLerp(D.ry,Math.atan2(-(P.z-D.z),P.x-D.x),Math.min(1,dt*6));if(D.t<=0){D.st='play';if(D.stick){D.stick.parent&&D.stick.parent.remove(D.stick);D.stick=null}}}}
   else{// adopted companion
     const[fx,fz]=fwdV(),fw=view==='space'?0:1.8,sd=view==='space'?1.5:.8,tx=P.x+fx*fw-fz*sd,tz=P.z+fz*fw+fx*sd,d=Math.hypot(tx-D.x,tz-D.z);
@@ -4374,7 +4374,8 @@ function petDog(){if(petCd>0)return;petCd=1.1;S.dog.happy=Math.min(100,(S.dog.ha
   say([_t('Kto jest dobrym pieskiem? Kostka!','Who\'s a good dog? Kostka!','谁是好狗狗？科斯特卡！'),_t('Kostka, łapa! Brawo!','Kostka, paw! Well done!','科斯特卡，握手！真棒！'),_t('Ogonek jak wiatraczek!','A tail like a propeller!','尾巴摇得像螺旋桨！')][Math.random()*3|0],2.4)}
 function dogSpots(){const L=[];if(!DG.g.visible)return L;const pd=Math.hypot(P.x-D.x,P.z-D.z);
   if(S.dog){if(pd<2.2)L.push(sp3(D.x,D.z,_t('🐶 Pogłaszcz Kostkę','🐶 Pet Kostka','🐶 摸摸科斯特卡'),petDog,1.8));if(view==='park')L.push(sp3(32,1.6,_t('🪵 Pobaw się z Kostką w aport (radość +15)','🪵 Play fetch with Kostka (joy +15)','🪵 和科斯特卡玩捡树枝（快乐 +15）'),()=>{if(D.st==='fetch'||D.st==='return')return;throwStick()},1.6))}
-  else if(view==='park'){L.push(sp3(32,1.6,D.st==='fetch'||D.st==='return'?_t('🪵 Kostka biegnie po patyk…','🪵 Kostka is running for the stick…','🪵 科斯特卡跑去捡树枝了……'):_t('🪵 Rzuć Kostce patyk','🪵 Throw Kostka a stick','🪵 给科斯特卡扔树枝'),()=>{if(D.st==='fetch'||D.st==='return')return;throwStick()},1.6));
+  else if(view==='park'){/* v205: siedzącą Kostkę przygarnia się zamiast rzucać patyk jeszcze raz (babcia stoi przy kupce patyków, więc „Rzuć” zawsze wygrywało z „Przygarnij”) */if(D.st==='sit'&&pd<2.8){L.push(sp3(D.x,D.z,_t('🐶 Przygarnij Kostkę','🐶 Adopt Kostka','🐶 收养科斯特卡'),adoptDog,2.8));return L}
+    L.push(sp3(32,1.6,D.st==='fetch'||D.st==='return'?_t('🪵 Kostka biegnie po patyk…','🪵 Kostka is running for the stick…','🪵 科斯特卡跑去捡树枝了……'):_t('🪵 Rzuć Kostce patyk','🪵 Throw Kostka a stick','🪵 给科斯特卡扔树枝'),()=>{if(D.st==='fetch'||D.st==='return')return;throwStick()},1.6));
     if(D.st==='sit'&&pd<2.8)L.push(sp3(D.x,D.z,_t('🐶 Przygarnij Kostkę','🐶 Adopt Kostka','🐶 收养科斯特卡'),adoptDog,2.2))}return L}
 // stick pile under the chestnut by the path
 {const g=new THREE.Group();g.position.set(32,0,1.2);PK.g.add(g);for(let i=0;i<5;i++){const s=boxC(g,.6,.05,.05,'#7a5232',rand(-.15,.15),.03+i*.04,rand(-.15,.15));s.rotation.y=i*.7}}
