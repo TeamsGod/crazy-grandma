@@ -34,7 +34,7 @@ addEventListener('keydown',function(e){var tg=e.target&&e.target.tagName;if(tg==
 </script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Grandstander:wght@600;800;900&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Shantell+Sans:wght@500;700&family=Grandstander:wght@600;800;900&family=Nunito:wght@500;700;800&display=swap">
 <style>
 /* Layout: one game-cabinet column — status strip, 16:9 first-person stage, objective + Alice/kitten cards, touch pad */
 :root{
@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='202';
+window.CG_VERSION='203';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -145,7 +145,7 @@ window.__cgFail=function(title,text,detail){if(document.getElementById('cgFail')
   const bt=d.querySelector('button');bt.textContent=_t('Odśwież grę','Reload the game','重新加载游戏');bt.onclick=()=>location.reload();document.body.appendChild(d)};
 const t0=performance.now(),INK='#343438',PAPER='#ecebe7';const TIPS=[['Naciśnij E przy świecącej podpowiedzi, żeby coś zrobić.','Press E at a glowing hint to do something.','在发光提示旁按E进行互动。'],['Pilnuj pasków kotów: sytość, czystość, radość i zdrowie.','Keep an eye on the cats\' bars: fullness, cleanliness, joy and health.','留意猫咪的状态条：饱腹、清洁、快乐和健康。'],['Klawisz J otwiera cukierki — także znalezione Lindory!','The J key opens your sweets — found Lindors too!','按J打开糖果 — 包括捡到的瑞士莲！'],['Lindory leżą na ziemi jak kasztany. Kolekcja: pudełko w korytarzu.','Lindors lie on the ground like conkers. Collection: the box in the hallway.','瑞士莲像栗子一样躺在地上。收藏：走廊里的盒子。'],['Grządki w ogródku trzeba podlewać codziennie — chyba że pada.','Water the garden beds every day — unless it rains.','小菜园的菜畦要每天浇水 — 除非下雨。'],['Mruczek kopie w grządce? Pogroź mu laską klawiszem G!','Mruczek digging in the bed? Shake the cane at him with G!','米鲁切克在刨菜畦？按G用拐杖吓唬它！'],['Zajrzyj rano do skrzynki pocztowej przed domem.','Check the mailbox in front of the house every morning.','每天早上看看屋前的信箱。'],['Aparat od Tymka robi zdjęcia klawiszem V.','Tymek\'s camera takes photos with the V key.','蒂梅克送的相机按V拍照。'],['W klubie seniora plotki zdradzają, gdzie chowa się kotek.','At the senior club, gossip reveals where the kitten is hiding.','在老年俱乐部，八卦会透露小猫藏在哪里。'],['Pani Danusia przepowiada jutrzejszą pogodę z kolana.','Mrs Danusia forecasts tomorrow\'s weather with her knee.','达努霞太太用膝盖预测明天的天气。'],['W deszczu kotek chowa się pod wiatą w parku — łatwiej go złapać.','In the rain the kitten hides under the park shelter — easier to catch.','下雨时小猫躲在公园凉亭下 — 更容易抓到。'],['Na śniegu idź po śladach łapek, a znajdziesz kotka.','In the snow, follow the paw prints to find the kitten.','在雪地里顺着爪印就能找到小猫。'],['Dziadek Henryk ma w domu swoje sprawy. Na miasto zabierzesz go z menu.','Grandpa Henryk has his own things to do at home. Take him to town from his menu.','亨里克爷爷在家有自己的事。从他的菜单带他去镇上。'],['H albo prawy przycisk myszy — kręć się i uderzaj torebką!','H or the right mouse button — spin and swing the handbag!','H或鼠标右键 — 转圈甩手提包！'],['P otwiera mapę Bridgestone, O — osiągnięcia.','P opens the map of Bridgestone, O — achievements.','P打开布里奇斯通地图，O — 成就。'],['L zmienia język gry: polski, angielski, chiński.','L changes the language: Polish, English, Chinese.','L切换语言：波兰语、英语、中文。'],['W Halloween po 21:00 może przyjść duch Zbycha Skutera…','On Halloween after 9 pm Zbych the Scooter\'s ghost may appear…','万圣节晚上9点后，摩托兹比赫的鬼魂可能会出现……'],['Sweterek dla kota albo Kostki udziergasz w klubie seniora.','Knit a jumper for a cat or Kostka at the senior club.','在老年俱乐部可以给猫或科斯特卡织毛衣。'],['Lindorów jest aż 126 smaków — od popcornowego po brokułowy!','There are 126 Lindor flavours — from popcorn to broccoli!','瑞士莲共有126种口味 — 从爆米花到西兰花！'],['Biblioteka na ulicy Lipowej: 3 książki naraz, zwrot w 15 dni!','The library on Linden Street: 3 books at a time, return within 15 days!','椴树街的图书馆：一次借3本，15天内归还！'],['Nowe Miasto: wejście z ulicy Morskiej (brama „NOWE MIASTO”) albo z końca ulicy Lipowej. Tramwajem seniorzy jeżdżą za darmo!'],['Centrum Handlowe „Arkada” na ulicy Słonecznej ma 150 sklepów, food court i parking podziemny. Winda jeździ na wszystkie piętra!','The „Arkada” Shopping Centre on Sunny Street has 150 shops, a food court and an underground car park. The lift goes to every floor!','阳光街的“拱廊”购物中心有150家商店、美食广场和地下停车场。电梯可到所有楼层！','New Town: enter from Sea Street (the „NEW TOWN” gate) or from the end of Linden Street. Seniors ride the tram for free!','新城：从海洋街（“新城”大门）或椴树街尽头进入。老年人免费乘坐有轨电车！'],['Burza? Przytul Mruczka, on się boi grzmotów.','A storm? Hug Mruczek, he\'s scared of thunder.','雷暴？抱抱米鲁切克，它怕打雷。']],TIP0=Math.random()*TIPS.length|0;
 let p=0,doneAt=0,W=0,H=0,dpr=1,fontOk=false;
-try{document.fonts.load('900 80px Grandstander').then(()=>fontOk=true);document.fonts.load('40px "Gochi Hand"').then(()=>fontOk=true)}catch(e){}
+try{document.fonts.load('900 80px Grandstander').then(()=>fontOk=true);document.fonts.load('40px "Gochi Hand"').then(()=>fontOk=true);document.fonts.load('500 40px "Shantell Sans"','ŁąćęńóśźżZ3')}catch(e){}
 function rnd(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
 // paper grain (static)
 const grain=document.createElement('canvas');grain.width=grain.height=256;{const g=grain.getContext('2d'),r=rnd(7);for(let i=0;i<2600;i++){g.fillStyle=`rgba(0,0,0,${r()*.05})`;g.fillRect(r()*256,r()*256,1+r()*1.5,1)}}
@@ -156,6 +156,8 @@ addEventListener('resize',resize);resize();
 // rough pencil helpers: every shape is drawn twice with a fixed tiny offset
 function pencil(fn,w=3){c.strokeStyle=INK;c.lineCap=c.lineJoin='round';c.lineWidth=w;c.beginPath();fn(0);c.stroke();c.globalAlpha=.45;c.lineWidth=w*.6;c.beginPath();fn(1.2);c.stroke();c.globalAlpha=1}
 function hand(sz){return `${sz}px "Gochi Hand", "Comic Sans MS", cursive`}
+// v203: podpowiedzi czytelną czcionką (w Gochi Hand „Z” wyglądało jak „3”; Shantell Sans ma polskie znaki i wyraźne Z)
+function tipF(sz){return `500 ${sz}px "Shantell Sans", Nunito, "Comic Sans MS", sans-serif`}
 function spiral(x,y,r,turns=3.2){c.moveTo(x,y);for(let a=0;a<turns*Math.PI*2;a+=.15){const rr=r*a/(turns*Math.PI*2);c.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}}
 const TCOL=['#ff5a7a','#ffb340','#ffd84a','#5ccf7a','#4ab8f0','#8a7aff','#ff7ad0'];
 function title(word,x,y,size,rIdx,flip=[],ci=0){c.font=`900 ${size}px Grandstander, "Arial Rounded MT Bold", sans-serif`;c.textBaseline='alphabetic';let cx=x;
@@ -199,7 +201,7 @@ function frame(now){if(!box.isConnected)return;const t=(now-t0)/1000;
   const rx=bx+Math.max(55,Math.min(bw-55,bw*p)),rr2=50;c.fillStyle='#ffd84a';c.beginPath();c.arc(rx,by,rr2,0,7);c.fill();pencil(o=>{c.arc(rx+o*.5,by,rr2,0,7)},3.2);
   c.save();c.translate(rx,by);c.rotate(t*6);pencil(o=>{for(let i=0;i<3;i++){const a=i*2.094;c.moveTo(0,0);c.lineTo(Math.cos(a)*rr2*.8,Math.sin(a)*rr2*.8)}},2.4);c.beginPath();c.arc(0,0,rr2*.9,-.6,.6);c.lineWidth=5;c.strokeStyle=INK;c.stroke();c.restore();
   c.font=hand(46);c.textAlign='center';c.fillStyle='#d0306a';c.fillText(`${Math.round(p*100)}%`,700,960);
-  {const ti=(TIP0+Math.floor(t/4.5))%TIPS.length,tp=TIPS[ti],ph=(t%4.5)/4.5,al=Math.min(1,ph*6,(1-ph)*6),tx='💡 '+_t(tp[0],tp[1],tp[2]);let fs=40;c.font=hand(fs);while(c.measureText(tx).width>1300&&fs>22){fs-=2;c.font=hand(fs)}c.save();c.globalAlpha=al;c.textAlign='center';c.fillStyle=INK;c.fillText(tx,700,1022);c.restore()}
+  {const ti=(TIP0+Math.floor(t/4.5))%TIPS.length,tp=TIPS[ti],ph=(t%4.5)/4.5,al=Math.min(1,ph*6,(1-ph)*6),tx='💡 '+_t(tp[0],tp[1],tp[2]);let fs=38;c.font=tipF(fs);while(c.measureText(tx).width>1300&&fs>22){fs-=2;c.font=tipF(fs)}c.save();c.globalAlpha=al;c.textAlign='center';c.fillStyle=INK;c.fillText(tx,700,1022);c.restore()}
   {const vn=+window.CG_VERSION,vt=_t('wersja ','version ','版本 ')+'v '+Math.floor(vn/100)+'.'+String(vn%100).padStart(2,'0');c.save();c.translate(1185,535);c.rotate(-.06);c.font=hand(50);c.textAlign='center';const vw=c.measureText(vt).width+44;c.fillStyle='#ffd84a';c.beginPath();c.roundRect(-vw/2,-40,vw,62,14);c.fill();pencil(o=>{c.roundRect(-vw/2+o,-40,vw,62,14)},2.4);c.fillStyle=INK;c.fillText(vt,0,8);c.restore()}
   c.restore();
   if(p>=1&&!doneAt)doneAt=now;if(doneAt&&now-doneAt>450){box.classList.add('done');setTimeout(()=>box.remove(),650);return}
