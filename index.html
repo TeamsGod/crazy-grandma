@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='206';
+window.CG_VERSION='207';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -1061,12 +1061,7 @@ cyl(PO.snowman,.32,.32,.03,'#1a1a1a',0,2.3,0,12);cyl(PO.snowman,.2,.2,.32,'#1a1a
 PO.tree=new THREE.Group();PO.tree.position.set(2,0,-14);PO.g.add(PO.tree);
 cyl(PO.tree,.28,.34,.9,'#6b4226',0,0,0,8);
 [[2.3,2.1,.7],[1.85,2,1.8],[1.45,1.8,2.85],[1,1.6,3.8]].forEach(([r,h,y])=>{cone(PO.tree,r,h,'#1f6a3a',0,y,0,12);cone(PO.tree,r*.32,h*.3,'#f6fbff',0,y+h*.7,0,12)});
-PO.deco=new THREE.Group();PO.tree.add(PO.deco);PO.lightMats=['#ff4d4d','#ffd447','#4ad8ff','#7dff8a'].map(c0=>new THREE.MeshLambertMaterial({color:c0,emissive:c0,emissiveIntensity:0}));
-PO.baubles=[];{const r=srand(13);for(let i=0;i<30;i++){const y=.9+r()*4,rad=Math.max(.35,2.25*(1-(y-.7)/4.9))+.05,a=r()*Math.PI*2;
-  const b=sph(PO.deco,.13,['#d0243a','#ffd447','#3a7ad0','#e8e8f0','#c49bff'][i%5],Math.cos(a)*rad,y,Math.sin(a)*rad,10);PO.baubles.push(b)}
-  for(let i=0;i<48;i++){const y=.9+(i/48)*4.1,rad=Math.max(.3,2.2*(1-(y-.7)/4.9)),a=i*1.1;sph(PO.deco,.055,PO.lightMats[i%4],Math.cos(a)*rad,y,Math.sin(a)*rad,6)}}
-{const sh=new THREE.Shape();for(let i=0;i<10;i++){const a=Math.PI/2+i*Math.PI/5,r=i%2?.18:.42;i?sh.lineTo(Math.cos(a)*r,Math.sin(a)*r):sh.moveTo(Math.cos(a)*r,Math.sin(a)*r)}
-  const st=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.08,bevelEnabled:false}),new THREE.MeshLambertMaterial({color:'#ffd447',emissive:'#ffb000',emissiveIntensity:.9}));st.position.set(0,5.75,-.04);PO.deco.add(st);PO.star=st}
+PO.deco=new THREE.Group();PO.tree.add(PO.deco); // ozdoby buduje xtApply('polar') (v207)
 PO.treeLight=new THREE.PointLight('#ffd890',0,14);PO.treeLight.position.set(0,3,2);PO.tree.add(PO.treeLight);
 PO.gifts=new THREE.Group();PO.tree.add(PO.gifts);[[1.2,.9,'#d0243a','#ffd447'],[-1.1,1,'#3a7ad0','#ffffff'],[.2,1.6,'#7fd48a','#d0243a']].forEach(([x,z,c1,c2])=>{
   box(PO.gifts,.6,.5,.6,c1,x,0,z);box(PO.gifts,.62,.52,.1,c2,x,0,z);box(PO.gifts,.1,.52,.62,c2,x,0,z);sph(PO.gifts,.09,c2,x,.56,z,6)});
@@ -1144,9 +1139,8 @@ PO.tick=dt=>{calvTick(dt);
     p.g.position.set(p.x,dance?Math.abs(Math.sin(T*7+p.i))*.35:0,p.z);p.g.rotation.x=mv?Math.sin(T*9+p.i)*.13:0;p.fl.forEach((f,j)=>f.rotation.x=(dance||mv)?Math.sin(T*10+j*3)*.5:0)});
   PO.snowman.visible=!!(S.snowman===S.day||(anim&&anim.type==='snowman'));PO.snowman.scale.setScalar(anim&&anim.type==='snowman'?Math.min(1,.15+anim.t/anim.dur):1);
   PO.candle.intensity=anim&&anim.type==='igloo'?1.8:0;
-  const decorating=anim&&anim.type==='xmas',dec=!!S.xmas||decorating,u=decorating?anim.t/anim.dur:1;PO.deco.visible=dec;
-  PO.baubles.forEach((b,i)=>b.visible=i<PO.baubles.length*u*1.2);PO.star.visible=!decorating||u>.85;PO.star.rotation.y=T*.8;
-  PO.lightMats.forEach((m,i)=>m.emissiveIntensity=dec&&(!decorating||u>.5)?(Math.sin(T*3+i*1.7)>0?1:.2):0);PO.treeLight.intensity=dec?.9+Math.sin(T*2)*.15:0;
+  const decorating=anim&&anim.type==='xmas',dec=!!S.xmas||decorating;PO.deco.visible=dec;{xtSync('polar');if(dec)xtAnim(PO.deco.userData.d)}
+  PO.treeLight.intensity=dec?.9+Math.sin(T*2)*.15:0;
   PO.gifts.visible=dec&&S.gift!==S.day&&!(anim&&anim.type==='gift'&&anim.t>2);
   if(PO.snowman.visible&&!PO.smCol){PO.smCol=1;PO.circs.push({x:6,z:-2.2,r:.65})}
 };
@@ -1161,8 +1155,8 @@ function auroraWatch(){activity('aurora',9,{title:_t('Zorza polarna','Northern l
 function snowmanBuild(){if(S.snowman===S.day)return say(_t('Bałwan już stoi. Ma nawet kapelusz!','The snowman is already standing. He even has a hat!','雪人已经堆好了。他还戴着帽子呢！'));activity('snowman',4.5,{title:_t('Lepienie bałwana','Building a snowman','堆雪人'),joy:12,catJoy:4,cam:[6,1.35,1.4],look:[6,1.1,-2.2],done:()=>{S.snowman=S.day},after:_t('Gotowe! Nazwę go Henryk Drugi.','Done! I\'ll call him Henryk the Second.','好了！我叫他亨里克二世。')})}
 function iglooVisit(){activity('igloo',5,{title:_t('W środku igloo','Inside the igloo','冰屋里'),joy:8,cam:[-11,1.0,-7.2],look:[-10.4,.5,-8.6],hideVM:true,catWatch:false,after:_t('Ciepło jak u mnie w sypialni!','As warm as my bedroom!','像我的卧室一样暖和！')})}
 function xmasTree(){
-  if(!S.xmas)return activity('xmas',7,{title:_t('Ubieranie choinki','Decorating the Christmas tree','装饰圣诞树'),joy:18,catJoy:10,cam:[2,2.3,-6.8],look:[2,2.9,-14],hideVM:true,camRate:2.5,done:()=>{S.xmas=1},
-    say:_t('Bombki, lampki i gwiazda na czubek!','Baubles, lights and a star on top!','彩球、彩灯，顶上还有一颗星！'),after:wc=>wc?_t('Najpiękniejsza choinka na biegunie! Mruczek już strąca bombkę…','The most beautiful tree at the pole! Mruczek is already knocking off a bauble…','极地最美的圣诞树！米鲁切克已经在拍彩球了……'):_t('Najpiękniejsza choinka na całym biegunie!','The most beautiful tree at the whole pole!','整个极地最美的圣诞树！')});
+  if(!S.xmas)return xtGame('polar',ok=>ok&&activity('xmas',4,{title:_t('Ubieranie choinki','Decorating the Christmas tree','装饰圣诞树'),joy:18,catJoy:10,cam:[2,2.3,-6.8],look:[2,2.9,-14],hideVM:true,camRate:2.5,done:()=>{S.xmas=1},
+    say:_t('Bombki, lampki i gwiazda na czubek!','Baubles, lights and a star on top!','彩球、彩灯，顶上还有一颗星！'),after:wc=>wc?_t('Najpiękniejsza choinka na biegunie! Mruczek już strąca bombkę…','The most beautiful tree at the pole! Mruczek is already knocking off a bauble…','极地最美的圣诞树！米鲁切克已经在拍彩球了……'):_t('Najpiękniejsza choinka na całym biegunie!','The most beautiful tree at the whole pole!','整个极地最美的圣诞树！')}));
   if(S.gift===S.day)return say(_t('Prezent już otwarty. Mikołaj przyjdzie jutro!','Present already opened. Santa will come tomorrow!','礼物已经打开了。圣诞老人明天还会来！'));
   activity('gift',4,{title:_t('Prezent pod choinką','Present under the tree','树下的礼物'),look:[2,.4,-12.6],done:wc=>{S.gift=S.day;const k=Math.random()*3|0;
     if(k===0){S.money+=10;toast(_t('W kopercie od Mikołaja było 10 zł!','There was 10 zł in Santa\'s envelope!','圣诞老人的信封里有 10 兹罗提！'),4)}else if(k===1){if(S.hasCat)upc('happy',20);S.toys=Math.min(99,(S.toys||0)+1);toast(_t('Wełniana myszka dla Mruczka!','A woolly mouse for Mruczek!','给米鲁切克的毛线老鼠！'),4)}else{up('ghappy',15);toast(_t('Szalik w renifery! Radość +15','A reindeer scarf! Joy +15','驯鹿围巾！快乐 +15'),4)}},
@@ -1430,8 +1424,7 @@ LR.hol={};
     const lt=plane(G,.6,.42,new THREE.MeshBasicMaterial({map:canvasTex(120,84,()=>{R(0,0,120,84,'#fff4f8');txt(_t('Dla Babci','For Grandma','给奶奶'),60,16,13,'#d0203a');circ(30,50,12,'#ff8ab0');circ(46,46,12,'#ff8ab0');poly([[20,54],[56,54],[38,74]],'#ff8ab0');txt(_t('i Dziadka','and Grandpa','和爷爷'),86,52,11,'#3a7ad0');txt(_t('♥ Tymek','♥ Tymek','♥ 蒂梅克'),86,70,10,'#5a3a2a')})}),-3.96,1.6,1,Math.PI/2)}
   // Boże Narodzenie: choinka + prezenty + stół wigilijny
   {const G=mk('xmas');const tx=3.2,tz=-2.4;cyl(G,.06,.08,.3,'#6a4a2a',tx,0,tz,6);[[.75,.9,.3],[.6,.8,.85],[.42,.7,1.35],[.25,.55,1.8]].forEach(([r,h,y])=>cone(G,r,h,'#2a7a3a',tx,y,tz,10));
-    const star=sph(G,.09,mat('#ffd84a',{emissive:'#a88010'}),tx,2.45,tz,6);LR.xstar=star;LR.xlights=[];
-    for(let i=0;i<22;i++){const a=i*1.7,y=.4+i*.085,r=.7-i*.025;const b=sph(G,.04,mat(['#ff3a3a','#ffd84a','#4ab8f0','#ffffff'][i%4],{emissive:['#a01010','#a08010','#1060a0','#808080'][i%4]}),tx+Math.cos(a)*r,y,tz+Math.sin(a)*r,6);LR.xlights.push(b)}
+    // bombki, lampki i gwiazdę buduje xtApply('home') (v207)
     [[2.6,-1.7,'#d0203a'],[3.6,-1.8,'#3a7ad0'],[3.1,-1.5,'#5ccf7a']].forEach(([x,z,c0])=>{box(G,.32,.26,.32,c0,x,0,z);boxC(G,.34,.04,.34,'#ffd84a',x,.27,z);boxC(G,.06,.27,.34,'#ffd84a',x,.135,z)});
     box(G,.7,.02,.7,'#ffffff',-1.3,.42,.6);[[-1.45,.48],[-1.15,.72]].forEach(([x,z])=>{cyl(G,.08,.06,.02,'#ffffff',x,.44,z,10);sph(G,.03,'#f4e0b0',x,.47,z,6)});cyl(G,.03,.03,.14,'#d0203a',-1.3,.44,.6,6);sph(G,.022,mat('#ffd84a',{emissive:'#ff8a20'}),-1.3,.6,.6,6);
     LR.cols.push({x1:2.5,x2:3.9,z1:-3.1,z2:-1.4,vis:G})}
@@ -1440,7 +1433,7 @@ LR.hol={};
     cyl(G,.05,.06,.3,'#2a5a3a',-1.3,0,.6,8);cyl(G,.02,.03,.08,'#2a5a3a',-1.3,.3,.6,6);[-1.1,-1.5].forEach(x=>{cyl(G,.02,.03,.12,mat('#e8f8ff',{transparent:true,opacity:.6}),x,0,.7,8)});
     sign(G,_t('SZCZĘŚLIWEGO NOWEGO ROKU!','HAPPY NEW YEAR!','新年快乐！'),2.6,.4,'#1a1a2a','#ffd84a',0,2.2,-2.96)}}
 function holTick(dt){const h=holNow(),hk=h&&(h.id==='wigilia'?'xmas':h.id);for(const k in LR.hol)LR.hol[k].visible=!!h&&hk===k&&!isGB();
-  if(h&&hk==='xmas'&&view==='living'){LR.xlights.forEach((b,i)=>b.visible=Math.sin(T*3+i)>-.3);LR.xstar.rotation.y+=dt}
+  if(h&&hk==='xmas'&&view==='living'&&LR.xdeco){xtSync('home');LR.xdeco.visible=h.id!=='wigilia'||holAdone('wigilia','tree')||!!(anim&&anim.type==='htree');xtAnim(LR.xdeco.userData.d)}
   if(h&&h.id==='nye'&&S.time>=22*60&&LV[view]&&!LV[view].indoor&&Math.random()<dt*1.6){const an=P.yaw+rand(-.7,.7),dd=rand(25,40),x=P.x-Math.sin(an)*dd,z=P.z-Math.cos(an)*dd,y=rand(20,30),col=['#ff3a3a','#ffd84a','#4ab8f0','#5ccf7a','#ff6bd0'][Math.random()*5|0];sfx('crack');
     for(let i=0;i<26;i++){const a=Math.random()*6.28,b=Math.random()*3.14;part('spark',x,y,z,Math.cos(a)*Math.sin(b)*9,Math.cos(b)*9,Math.sin(a)*Math.sin(b)*9,1.6,col)}}
   if(h&&hk==='xmas'&&LV[view]&&!LV[view].indoor&&!['desert','reef','carib','cb_lagoon','paris','tokyo','iceland','mars','space','pyramid','iss','dream'].includes(view)&&Math.random()<dt*25)part('snow',P.x+rand(-12,12),rand(6,10),P.z+rand(-12,12),rand(-.3,.3),-1.2,rand(-.3,.3),6)}
@@ -12472,6 +12465,146 @@ setTimeout(telChip,500);setInterval(telChip,4000);
  ['taxi10','🚕',_t('Taksówkarka z Bridgestone','Bridgestone cabbie','布里奇斯通的出租车司机'),_t('Przewieź 10 pasażerów taksówką babci w Nowym Mieście','Drive 10 passengers in Granny\'s taxi in New Town','用奶奶出租车在新城载10位乘客'),()=>achCnt('taxiRide')>=10,'trips',['sun','car'],()=>achCnt('taxiRide')/10],
  ['rodFun','🏡',_t('Działkowe lato','Allotment summer','菜园之夏'),_t('Na działce ROD: grill, domek na drzewie, basenik i zbiór owoców','At the allotment: a barbecue, the tree house, the paddling pool and a fruit harvest','在菜园：烧烤、树屋、儿童泳池和采摘水果'),()=>V2A('alGrill','alTH','alPool','alFruit')>=4,'home',['sun','apple'],()=>V2A('alGrill','alTH','alPool','alFruit')/4]
 ].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;if(prog)ACH_PROG[id]=()=>Math.min(.99,prog())})}
+
+/* ===== v207: CHOINKA — mini-gra ubierania choinki (salon w Wigilię i biegun) =====
+   Układ ozdób: S.xtree[k] = {o:[[typ,kolor,x,y,z],…], lt: lampki 0–3, ch: łańcuch -1…3, tp: czubek 0–3}, k = 'home' | 'polar'.
+   Ta sama funkcja xtDeco buduje ozdoby w mini-grze i w świecie, więc choinka w grze wygląda jak model z okna. */
+const XT_K={
+ home:{tiers:[[.75,.9,.3],[.6,.8,.85],[.42,.7,1.35],[.25,.55,1.8]],trunk:[.06,.08,.3],col:'#2a7a3a',snow:0,top:2.45,s:.46,max:45,y0:.36,y1:2.15,cam:4.4,nl:30,floor:'#8a6040'},
+ polar:{tiers:[[2.3,2.1,.7],[1.85,2,1.8],[1.45,1.8,2.85],[1,1.6,3.8]],trunk:[.28,.34,.9],col:'#1f6a3a',snow:1,top:5.75,s:1.3,max:80,y0:.85,y1:5.1,cam:12,nl:48,floor:'#eef4fc'}};
+const XT_COL=['#d0243a','#ffd447','#3a7ad0','#f0f0f6','#c49bff','#3ac46a','#ff8ab0','#ff9a2a','#b8c4d0','#8a5a32'];
+const XT_T=[['🔴',_t('Bombka','Bauble','彩球')],['🟠',_t('Mała bombka','Small bauble','小彩球')],['🧊',_t('Sopel','Icicle','冰柱')],['🔔',_t('Dzwonek','Bell','铃铛')],
+ ['⭐',_t('Gwiazdka','Little star','小星星')],['🍬',_t('Laska cukrowa','Candy cane','拐杖糖')],['❤️',_t('Serduszko','Heart','爱心')],['🌰',_t('Szyszka','Pine cone','松果')]];
+const XT_LT=[[_t('Bez lampek','No lights','不挂彩灯')],[_t('Kolorowe','Colourful','彩色'),['#ff4d4d','#ffd447','#4ad8ff','#7dff8a']],[_t('Ciepłe białe','Warm white','暖白'),['#ffe6a8','#fff0c8','#ffd890','#fff6e0']],[_t('Niebieskie','Blue','蓝色'),['#4ad8ff','#8ae8ff','#3a8aff','#d8f4ff']]];
+const XT_CH=[[_t('Złoty','Gold','金色'),'#ffd447'],[_t('Srebrny','Silver','银色'),'#d0d8e8'],[_t('Czerwony','Red','红色'),'#e0303a'],[_t('Zielony','Green','绿色'),'#5ce07a']];
+const XT_TP=[_t('Złota gwiazda','Gold star','金星'),_t('Srebrna gwiazda','Silver star','银星'),_t('Szpic','Glass spire','玻璃尖顶'),_t('Nic','Nothing','不放')];
+const XTG={},XTM={},XT_AP={};
+const xtG=(k,f)=>XTG[k]||(XTG[k]=f());
+const xtM=c=>XTM[c]||(XTM[c]=new THREE.MeshPhongMaterial({color:c,shininess:90,specular:'#ffffff',emissive:new THREE.Color(c).multiplyScalar(.14)}));
+function xtStarSh(r1,r2){const sh=new THREE.Shape();for(let i=0;i<10;i++){const a=Math.PI/2+i*Math.PI/5,r=i%2?r2:r1;i?sh.lineTo(Math.cos(a)*r,Math.sin(a)*r):sh.moveTo(Math.cos(a)*r,Math.sin(a)*r)}return sh}
+function xtCaneM(c){return XTM['cane'+c]||(XTM['cane'+c]=(()=>{const cv=document.createElement('canvas');cv.width=8;cv.height=64;const x=cv.getContext('2d');x.fillStyle='#ffffff';x.fillRect(0,0,8,64);x.fillStyle=c;for(let i=0;i<8;i++)x.fillRect(0,i*8,8,4);
+  const tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;return new THREE.MeshPhongMaterial({map:tx,shininess:70,specular:'#ffffff'})})())}
+// pojedyncza ozdoba w jednostkach choinki z bieguna (s = skala choinki)
+function xtOrn(t,c,s){const g=new THREE.Group(),m=xtM(c),gold=xtM('#d8b040'),add=(geo,mt,x,y,z)=>{const o=new THREE.Mesh(geo,mt);o.position.set(x,y,z);g.add(o);return o};
+  const cap=(r,y)=>add(xtG('cap',()=>new THREE.CylinderGeometry(1,1,1,8)),gold,0,y,0).scale.set(r,r*1.4,r);
+  if(t===0){add(xtG('b0',()=>new THREE.SphereGeometry(.14,16,12)),m,0,0,0);cap(.035,.15)}
+  else if(t===1){add(xtG('b1',()=>new THREE.SphereGeometry(.09,14,10)),m,0,0,0);cap(.025,.1)}
+  else if(t===2){add(xtG('ic',()=>new THREE.ConeGeometry(.05,.36,8).rotateX(Math.PI)),m,0,-.1,0);cap(.03,.1)}
+  else if(t===3){add(xtG('bell',()=>new THREE.LatheGeometry([[0,.1],[.035,.1],[.045,.06],[.065,0],[.11,-.08],[.12,-.1],[0,-.1]].map(p=>new THREE.Vector2(p[0],p[1])),14)),m,0,0,0);add(xtG('clap',()=>new THREE.SphereGeometry(.03,8,6)),gold,0,-.11,0);cap(.025,.12)}
+  else if(t===4){add(xtG('st',()=>new THREE.ExtrudeGeometry(xtStarSh(.16,.07),{depth:.05,bevelEnabled:false}).translate(0,0,-.025)),m,0,0,0)}
+  else if(t===5){const cm=xtCaneM(c);add(xtG('cs',()=>new THREE.CylinderGeometry(.026,.026,.26,8)),cm,.055,-.07,0);add(xtG('ct',()=>new THREE.TorusGeometry(.055,.026,6,12,Math.PI)),cm,0,.06,0)}
+  else if(t===6){add(xtG('ht',()=>{const h=new THREE.Shape();h.moveTo(0,-.13);h.bezierCurveTo(-.05,-.08,-.15,-.02,-.15,.05);h.bezierCurveTo(-.15,.12,-.06,.15,0,.08);h.bezierCurveTo(.06,.15,.15,.12,.15,.05);h.bezierCurveTo(.15,-.02,.05,-.08,0,-.13);
+     return new THREE.ExtrudeGeometry(h,{depth:.05,bevelEnabled:true,bevelThickness:.015,bevelSize:.012,bevelSegments:2}).translate(0,0,-.025)}),m,0,0,0)}
+  else{const p=add(xtG('pc',()=>new THREE.SphereGeometry(.075,10,8)),m,0,-.02,0);p.scale.y=1.6;cap(.03,.12)}
+  g.scale.setScalar(s);return g}
+const xtRad=(K,y)=>{let r=0;for(const [tr,th,ty] of K.tiers)if(y>=ty&&y<=ty+th)r=Math.max(r,tr*(1-(y-ty)/th));return r};
+// punkt na gałęzi → miejsce zawieszenia ozdoby (trochę na zewnątrz i niżej)
+function xtHang(k,p){const K=XT_K[k],d=Math.hypot(p[0],p[2])||1,o=.08*K.s,f=v=>Math.round(v*1000)/1000;return[f(p[0]+p[0]/d*o),f(p[1]-.05*K.s),f(p[2]+p[2]/d*o)]}
+function xtRandom(k,seed,n,keep){const K=XT_K[k],r=srand(seed||1),o=[],pal=[[0,1,3],[0,3,5],[2,3,8],[4,6,3],[1,7,0],[0,1,2,3,4,5,6,7]][r()*6|0];
+  for(let i=0;i<n;i++){const y=K.y0+(1-Math.sqrt(r()))*(K.y1-K.y0),a=r()*Math.PI*2,R=xtRad(K,y),t=[0,0,0,1,1,2,3,4,5,6,7][r()*11|0];o.push([t,t===7&&r()<.6?9:pal[r()*pal.length|0],...xtHang(k,[Math.cos(a)*R,y,Math.sin(a)*R])])}
+  return keep?{o,lt:keep.lt,ch:keep.ch,tp:keep.tp}:{o,lt:1+(r()*3|0),ch:r()<.6?r()*4|0:-1,tp:r()*3|0}}
+const XT_DEF={};
+const xtDef=k=>XT_DEF[k]||(XT_DEF[k]=k==='home'?Object.assign(xtRandom('home',7,22),{lt:1,ch:-1,tp:0}):Object.assign(xtRandom('polar',13,30),{lt:1,ch:-1,tp:0}));
+const xtLay=k=>(S.xtree&&S.xtree[k])||xtDef(k);
+// buduje całą dekorację choinki (ozdoby, lampki, łańcuch, czubek)
+function xtDeco(k,L){const K=XT_K[k],s=K.s,g=new THREE.Group();
+  (L.o||[]).forEach(([t,c,x,y,z],i)=>{const o=xtOrn(t,XT_COL[c]||XT_COL[0],s);o.position.set(x,y,z);o.rotation.y=-Math.atan2(z,x)+Math.PI/2;o.userData.oi=i;o.traverse(q=>q.userData.oi=i);g.add(o)});
+  if(L.lt>0&&XT_LT[L.lt]){const lm=XT_LT[L.lt][1].map(c=>new THREE.MeshLambertMaterial({color:c,emissive:c,emissiveIntensity:1})),geo=xtG('lt',()=>new THREE.SphereGeometry(.055,6,5));g.userData.lm=lm;
+    for(let i=0;i<K.nl;i++){const y=K.y0+.05*s+(i/K.nl)*(K.y1-K.y0),a=i*1.1,r=xtRad(K,y)+.01*s,b=new THREE.Mesh(geo,lm[i%4]);b.position.set(Math.cos(a)*r,y,Math.sin(a)*r);b.scale.setScalar(s);b.userData.light=1;g.add(b)}}
+  if(L.ch>=0&&XT_CH[L.ch]){const pts=[],N=160,turns=4.5;for(let i=0;i<=N;i++){const u=i/N,y=K.y1-u*(K.y1-K.y0)*.98,a=u*turns*Math.PI*2+.4,r=xtRad(K,y)+.05*s;pts.push(new THREE.Vector3(Math.cos(a)*r,y-Math.sin(u*turns*Math.PI*4)*.03*s,Math.sin(a)*r))}
+    const tb=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),320,.028*s,5),xtM(XT_CH[L.ch][1]));tb.userData.own=1;g.add(tb)}
+  if(L.tp===0||L.tp===1){const st=new THREE.Mesh(xtG('top',()=>new THREE.ExtrudeGeometry(xtStarSh(.42,.18),{depth:.08,bevelEnabled:false}).translate(0,0,-.04)),new THREE.MeshLambertMaterial({color:L.tp?'#e8eef8':'#ffd447',emissive:L.tp?'#8090a8':'#ffb000',emissiveIntensity:.9}));
+    st.position.set(0,K.top,0);st.scale.setScalar(k==='home'?.36:1);g.add(st);g.userData.star=st}
+  else if(L.tp===2){const sp=new THREE.Group(),sm=xtM('#e0303a');[[xtG('sp1',()=>new THREE.SphereGeometry(.13,12,10)),0],[xtG('sp2',()=>new THREE.ConeGeometry(.07,.55,10)),.36],[xtG('sp3',()=>new THREE.SphereGeometry(.07,10,8)),.14]].forEach(([geo,y])=>{const q=new THREE.Mesh(geo,sm);q.position.y=y;sp.add(q)});
+    sp.position.set(0,K.top-.3*(k==='home'?.36:1),0);sp.scale.setScalar(k==='home'?.36:1);g.add(sp)}
+  return g}
+function xtAnim(g,t){if(!g)return;t=t==null?T:t;const lm=g.userData.lm;if(lm)lm.forEach((m,i)=>m.emissiveIntensity=Math.sin(t*3+i*1.7)>0?1:.2);if(g.userData.star)g.userData.star.rotation.y=t*.8}
+function xtTarget(k){return k==='home'?LR.xdeco:PO.deco}
+function xtApply(k){const tg=xtTarget(k);if(!tg)return;const L0=(S.xtree&&S.xtree[k])||null;XT_AP[k]=L0;
+  while(tg.children.length){const c=tg.children[0];tg.remove(c);c.traverse(q=>{if(q.userData.own&&q.geometry)q.geometry.dispose()})}
+  const d=xtDeco(k,L0||xtDef(k));tg.add(d);tg.userData.d=d}
+function xtSync(k){const L0=(S.xtree&&S.xtree[k])||null;if(!(k in XT_AP)||XT_AP[k]!==L0)xtApply(k)}
+
+// ---- okno mini-gry ----
+function xtGame(k,cb){const K=XT_K[k],st=$('stage');if(!st||!window.THREE){cb&&cb(false);return}
+  const L=JSON.parse(JSON.stringify(xtLay(k)));L.o=L.o||[];const hist=[],sel={t:0,c:0};let auto=false;
+  const W=600,H=500,ov=document.createElement('div');releaseLock();paused=true;
+  ov.style.cssText='position:absolute;inset:0;z-index:40;background:rgba(12,20,34,.96);display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;font-weight:800;padding:8px;box-sizing:border-box';
+  ov.innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0"><div style="font-size:clamp(14px,2vw,20px)">${k==='home'?_t('🎄 Ubieramy choinkę w salonie','🎄 Decorating the tree in the living room','🎄 装饰客厅里的圣诞树'):_t('🎄 Ubieramy choinkę na biegunie','🎄 Decorating the tree at the North Pole','🎄 装饰北极的圣诞树')}</div>
+   <canvas width="${W}" height="${H}" style="position:relative;border-radius:14px;touch-action:none;cursor:crosshair;max-width:100%"></canvas><div class="xtH" style="font-size:12px;opacity:.85;text-align:center;max-width:${W}px"></div></div>
+   <div style="width:258px;flex:none;max-height:100%;display:flex;flex-direction:column;background:rgba(255,255,255,.07);border-radius:14px;box-sizing:border-box"><div class="xtP" style="overflow:auto;padding:4px 10px 6px;font-size:12.5px;min-height:0"></div><div class="xtF" style="padding:8px 10px 10px;border-top:1px solid rgba(255,255,255,.12)"></div></div>`;
+  st.appendChild(ov);const cv=ov.querySelector('canvas'),pan=ov.querySelector('.xtP'),foot=ov.querySelector('.xtF'),help=ov.querySelector('.xtH');
+  try{const r=st.getBoundingClientRect(),f=Math.min((r.width-300)/W,(r.height-70)/H,1.25);if(f>0)cv.style.width=Math.floor(W*f)+'px'}catch(e){}
+  const HELP=_t('Klik na gałąź — powieś ozdobę · klik na ozdobę — zdejmij · przeciągnij — obracaj · kółko — przybliż · W/S — wyżej/niżej · Z — cofnij · Esc — anuluj','Click a branch — hang an ornament · click an ornament — take it off · drag — rotate · wheel — zoom · W/S — up/down · Z — undo · Esc — cancel','点击树枝——挂装饰 · 点击装饰——取下 · 拖动——旋转 · 滚轮——缩放 · W/S——上/下 · Z——撤销 · Esc——取消');
+  let msgT=0;const flash=m=>{help.textContent=m;help.style.color='#ffd84a';msgT=2.2};help.textContent=HELP;
+  let rd;try{rd=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){ov.remove();paused=false;cb&&cb(false);return}
+  rd.setPixelRatio(Math.min(2,window.devicePixelRatio||1));rd.setSize(W,H,false);
+  const sc=new THREE.Scene();sc.background=new THREE.Color(k==='home'?'#2a1c18':'#0d1a2e');
+  sc.add(new THREE.HemisphereLight('#dfe8ff','#3a3020',.6));const dl=new THREE.DirectionalLight('#fff4e0',.75);dl.position.set(4,9,7);sc.add(dl);const pl=new THREE.PointLight('#ffd890',.5,K.top*4);pl.position.set(0,K.top*.6,K.top);sc.add(pl);
+  const fl=new THREE.Mesh(new THREE.CircleGeometry(K.tiers[0][0]*1.6,32),new THREE.MeshLambertMaterial({color:K.floor}));fl.rotation.x=-Math.PI/2;sc.add(fl);
+  if(k==='polar'){const R=srand(5),sg=new THREE.BufferGeometry(),a=[];for(let i=0;i<300;i++)a.push((R()-.5)*40,R()*20,-8-R()*20);sg.setAttribute('position',new THREE.Float32BufferAttribute(a,3));sc.add(new THREE.Points(sg,new THREE.PointsMaterial({color:'#ffffff',size:.12})))}
+  const TG=new THREE.Group();sc.add(TG);const body=[];
+  cyl(TG,K.trunk[0],K.trunk[1],K.trunk[2],k==='home'?'#6a4a2a':'#6b4226',0,0,0,8);
+  K.tiers.forEach(([r,h,y])=>{body.push(cone(TG,r,h,K.col,0,y,0,k==='home'?10:12));if(K.snow)body.push(cone(TG,r*.32,h*.3,'#f6fbff',0,y+h*.7,0,12))});
+  let DG=null;const reb=()=>{if(DG){TG.remove(DG);DG.traverse(q=>{if(q.userData.own&&q.geometry)q.geometry.dispose()})}DG=xtDeco(k,L);TG.add(DG);panel()};
+  let GH=null;const ghost=()=>{if(GH)TG.remove(GH);GH=xtOrn(sel.t,XT_COL[sel.c],K.s);GH.traverse(q=>{if(q.material){q.material=q.material.clone();q.material.transparent=true;q.material.opacity=.55}});GH.visible=false;TG.add(GH)};
+  const cam=new THREE.PerspectiveCamera(38,W/H,.05,300);const O={rot:0,el:.22,dist:K.cam,cy:K.top*.5};
+  const placeCam=()=>{cam.position.set(0,O.cy+Math.sin(O.el)*O.dist,Math.cos(O.el)*O.dist);cam.lookAt(0,O.cy,0);TG.rotation.y=O.rot};
+  const snap=()=>{hist.push(JSON.stringify(L));if(hist.length>40)hist.shift()};
+  const rc=new THREE.Raycaster(),nd=new THREE.Vector2();
+  const pick=e=>{const r=cv.getBoundingClientRect();nd.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);placeCam();rc.setFromCamera(nd,cam);
+    const ho=DG?rc.intersectObjects(DG.children,true).filter(h=>h.object.userData.oi!=null):[],hb=rc.intersectObjects(body,false).filter(h=>!h.face||h.face.normal.y>-.5);
+    if(ho.length&&(!hb.length||ho[0].distance<=hb[0].distance+.02))return{orn:ho[0].object.userData.oi};if(hb.length){const p=TG.worldToLocal(hb[0].point.clone());return{p:[p.x,p.y,p.z]}}return null};
+  const click=e=>{const h=pick(e);if(!h)return;
+    if(h.orn!=null){snap();L.o.splice(h.orn,1);sfx('pop');reb();return}
+    if(L.o.length>=K.max)return flash(_t(`Więcej się nie zmieści! (${K.max} ozdób)`,`No room for more! (${K.max} ornaments)`,`放不下了！（${K.max}个装饰）`));
+    snap();L.o.push([sel.t,sel.c,...xtHang(k,h.p)]);sfx('plop');reb()};
+  const hover=e=>{if(!GH)return;const h=pick(e);if(h&&h.p){const q=xtHang(k,h.p);GH.position.set(q[0],q[1],q[2]);GH.rotation.y=-Math.atan2(q[2],q[0])+Math.PI/2;GH.visible=L.o.length<K.max;cv.style.cursor='crosshair'}else{GH.visible=false;cv.style.cursor=h&&h.orn!=null?'pointer':'grab'}};
+  let pd=null;
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();pd={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,mv:false};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener('pointermove',e=>{if(!pd)return hover(e);const dx=e.clientX-pd.lx,dy=e.clientY-pd.ly;if(Math.hypot(e.clientX-pd.x,e.clientY-pd.y)>6)pd.mv=true;
+    if(pd.mv){O.rot+=dx*.012;O.el=clamp(O.el+dy*.006,-.15,1.1);if(GH)GH.visible=false;cv.style.cursor='grabbing'}pd.lx=e.clientX;pd.ly=e.clientY});
+  cv.addEventListener('pointerup',e=>{if(pd&&!pd.mv)click(e);pd=null;hover(e)});
+  cv.addEventListener('pointerleave',()=>{if(GH&&!pd)GH.visible=false});
+  cv.addEventListener('wheel',e=>{e.preventDefault();O.dist=clamp(O.dist*(e.deltaY>0?1.1:.9),K.cam*.4,K.cam*1.4)},{passive:false});
+  cv.addEventListener('contextmenu',e=>e.preventDefault());
+  const B=(a,lab,on,css)=>`<button data-a="${a}" style="cursor:pointer;border:2px solid ${on?'#ffd84a':'rgba(255,255,255,.18)'};background:${on?'rgba(255,216,74,.18)':'rgba(255,255,255,.06)'};color:#fff;border-radius:9px;padding:4px 6px;font:800 12px Nunito,sans-serif;${css||''}">${lab}</button>`;
+  const hd=t0=>`<div style="margin:8px 0 4px;opacity:.8;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px">${t0}</div>`;
+  function panel(){pan.innerHTML=hd(_t('Ozdoba','Ornament','装饰'))+`<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">${XT_T.map((q,i)=>B('t'+i,q[0]+' '+q[1],sel.t===i,'text-align:left')).join('')}</div>`
+     +hd(_t('Kolor','Colour','颜色'))+`<div style="display:flex;flex-wrap:wrap;gap:5px">${XT_COL.map((c,i)=>`<button data-a="c${i}" style="cursor:pointer;width:24px;height:24px;border-radius:50%;background:${c};border:3px solid ${sel.c===i?'#fff':'rgba(0,0,0,.3)'};box-shadow:${sel.c===i?'0 0 0 2px #ffd84a':'none'}"></button>`).join('')}</div>`
+     +hd(_t('Lampki','Lights','彩灯'))+`<div style="display:flex;flex-wrap:wrap;gap:4px">${XT_LT.map((q,i)=>B('l'+i,q[0],L.lt===i)).join('')}</div>`
+     +hd(_t('Łańcuch','Tinsel','彩链'))+`<div style="display:flex;flex-wrap:wrap;gap:4px">${B('h-1',_t('Bez łańcucha','None','不挂'),L.ch<0)}${XT_CH.map((q,i)=>B('h'+i,q[0],L.ch===i)).join('')}</div>`
+     +hd(_t('Na czubek','Tree topper','树顶'))+`<div style="display:flex;flex-wrap:wrap;gap:4px">${XT_TP.map((q,i)=>B('p'+i,q,L.tp===i)).join('')}</div>`
+     +hd(_t('Widok i porządki','View and tidying','视角与整理'))+`<div style="display:flex;flex-wrap:wrap;gap:4px">${B('rl','⟲')}${B('rr','⟳')}${B('sp',_t('🔄 Kręć','🔄 Spin','🔄 旋转'),auto)}${B('un',_t('↶ Cofnij','↶ Undo','↶ 撤销'))}${B('rn',_t('🎲 Losowo','🎲 Random','🎲 随机'))}${B('cl',_t('🧹 Zdejmij ozdoby','🧹 Take all off','🧹 全部取下'))}</div>`;
+   foot.innerHTML=`<div style="font-size:13px;margin-bottom:6px">${_t('Ozdoby','Ornaments','装饰')}: ${L.o.length} / ${K.max}</div><div style="display:flex;gap:6px">${B('ok',_t('✔ Gotowe!','✔ Done!','✔ 完成！'),true,'flex:1;font-size:14px;padding:8px;background:#3a9a4a;border-color:#7ae08a')}${B('no',_t('✖ Anuluj','✖ Cancel','✖ 取消'),false,'padding:8px')}</div>`}
+  const onBtn=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,n=+a.slice(1);sfx('click');
+    if(a[0]==='t'&&a!=='t'){sel.t=n;ghost();panel()}else if(a[0]==='c'&&a!=='cl'){sel.c=n;ghost();panel()}
+    else if(a[0]==='l'){snap();L.lt=n;reb()}else if(a[0]==='h'){snap();L.ch=n;reb()}else if(a[0]==='p'){snap();L.tp=n;reb()}
+    else if(a==='rl')O.rot-=Math.PI/4;else if(a==='rr')O.rot+=Math.PI/4;else if(a==='sp'){auto=!auto;panel()}
+    else if(a==='un')undo();else if(a==='rn'){snap();Object.assign(L,xtRandom(k,Math.random()*2e9|0,k==='home'?26:40));sfx('sparkle');reb()}
+    else if(a==='cl'){if(L.o.length){snap();L.o=[];reb()}}else if(a==='ok')fin(true);else if(a==='no')fin(false)};pan.addEventListener('click',onBtn);foot.addEventListener('click',onBtn);
+  const undo=()=>{if(!hist.length)return flash(_t('Nie ma czego cofnąć.','Nothing to undo.','没有可撤销的。'));Object.assign(L,JSON.parse(hist.pop()));sfx('pop');reb()};
+  const kd=e=>{const tg=e.target;if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'))return;e.stopImmediatePropagation();e.preventDefault();const c=e.code;
+    if(c==='ArrowLeft'||c==='KeyA')O.rot-=.15;else if(c==='ArrowRight'||c==='KeyD')O.rot+=.15;else if(c==='ArrowUp'||c==='KeyW')O.cy=clamp(O.cy+K.top*.05,K.top*.1,K.top*.95);else if(c==='ArrowDown'||c==='KeyS')O.cy=clamp(O.cy-K.top*.05,K.top*.1,K.top*.95);
+    else if(c==='KeyZ'&&!e.repeat)undo();else if(c==='Escape'&&!e.repeat)fin(false);else if(c==='Enter'&&!e.repeat)fin(true);else if(/^Digit[1-8]$/.test(c)){sel.t=+c.slice(5)-1;ghost();panel()}};
+  addEventListener('keydown',kd,true);
+  let done=false;function fin(ok){if(done)return;done=true;removeEventListener('keydown',kd,true);ov.remove();paused=false;try{rd.dispose();rd.forceContextLoss()}catch(e){}
+    if(ok){S.xtree=S.xtree||{};S.xtree[k]=L;S.cnt=S.cnt||{};S.cnt.xtOrn=Math.max(S.cnt.xtOrn||0,L.o.length);xtApply(k);sfx('jingle');save();
+      toast(LANG==='pl'?`🎄 Choinka ubrana: ${L.o.length} ozdób${L.lt?', lampki':''}${L.ch>=0?', łańcuch':''}${L.tp<3?' i '+XT_TP[L.tp].toLowerCase():''}.`:LANG==='zh'?`🎄 圣诞树装饰好了：${L.o.length}个装饰${L.lt?'，彩灯':''}${L.ch>=0?'，彩链':''}${L.tp<3?'，'+XT_TP[L.tp]:''}。`:_x(`🎄 Tree decorated: ${L.o.length} ornaments${L.lt?', lights':''}${L.ch>=0?', tinsel':''}${L.tp<3?' and a '+XT_TP[L.tp].toLowerCase():''}.`),4)}
+    cb&&cb(ok)}
+  reb();ghost();placeCam();
+  let last=performance.now(),tt=0;const fr=now=>{if(done)return;const dt=Math.min(.05,(now-last)/1000);last=now;tt+=dt;if(auto&&!pd)O.rot+=dt*.5;
+    if(msgT>0){msgT-=dt;if(msgT<=0){help.textContent=HELP;help.style.color=''}}placeCam();xtAnim(DG,tt);rd.render(sc,cam);requestAnimationFrame(fr)};requestAnimationFrame(fr)}
+
+// ---- świat: podmiana starych ozdób na układ z mini-gry ----
+try{const G=LR.hol&&LR.hol.xmas;if(G){LR.xdeco=new THREE.Group();LR.xdeco.position.set(3.2,0,-2.4);G.add(LR.xdeco)}
+  xtApply('home');xtApply('polar')}catch(e){window.__cgErr=e.stack}
+// salon (Wigilia / Boże Narodzenie): po ubraniu choinki można ją przestroić; biegun: przestrój ubraną choinkę
+{const _h=holSpots;holSpots=function(){let r=_h.apply(this,arguments)||[];try{if(!anim){const h=holNow();
+  if(view==='living'&&h&&(h.id==='xmas'||(h.id==='wigilia'&&holAdone('wigilia','tree')))&&!isGB())r.push(sp3(2.5,-1,_t('🎄 Przestrój choinkę','🎄 Redecorate the tree','🎄 重新装饰圣诞树'),()=>xtGame('home',ok=>ok&&say(_t('Teraz jest jeszcze piękniejsza!','Now it\'s even prettier!','现在更漂亮了！'),2.4)),.9));
+  if(view==='polar'&&S.xmas)r.push(sp3(-1.2,-11.6,_t('🎄 Przestrój choinkę','🎄 Redecorate the tree','🎄 重新装饰圣诞树'),()=>xtGame('polar',ok=>ok&&say(_t('Pingwiny biją brawo skrzydełkami!','The penguins are clapping their flippers!','企鹅们拍着翅膀鼓掌！'),2.6)),1.2))}}catch(e){window.__cgErr=e.stack}return r}}
+// Wigilia: tradycja „Ubierz choinkę” najpierw otwiera mini-grę
+try{const q=(HOLX.wigilia||[]).find(q=>q.k==='tree');if(q){const a0=q.act;q.act=()=>xtGame('home',ok=>{if(ok)a0()})}}catch(e){window.__cgErr=e.stack}
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
