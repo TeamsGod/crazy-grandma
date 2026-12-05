@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='199';
+window.CG_VERSION='200';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -8753,7 +8753,7 @@ function mlVR(kind){if(S.money<5)return say(_t('Wirtualna rzeczywistość kosztu
   let sd=kind*977+4242;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
   const close=()=>{if(closed)return;closed=true;removeEventListener('keydown',kd,true);removeEventListener('keyup',kd,true);
     sc.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)[].concat(o.material).forEach(m=>{if(m.map)m.map.dispose();m.dispose()})});try{R.dispose();R.forceContextLoss()}catch(e){}
-    ov.remove();paused=false;cntUp('vrRides');up('ghappy',16+Math.min(10,score*2));S.time+=15;hud();save();
+    ov.remove();paused=false;cntUp('vrRides');S.vrK=S.vrK||{};S.vrK[kind]=1;up('ghappy',16+Math.min(10,score*2));S.time+=15;hud();save();
     say([_t('Aaaa! Jeszcze raz! Ale najpierw herbatka…','Aaaah! Again! But first a cup of tea…','啊啊啊！再来一次！不过先喝杯茶……'),_t('Mały krok dla babci, wielki skok dla kotów!','One small step for Grandma, one giant leap for cats!','奶奶的一小步，猫咪的一大步！'),_t('Bul, bul! Mruczek nie zamoczył ani jednego wąsa.','Blub, blub! Mruczek didn\'t get a single whisker wet.','咕噜咕噜！米鲁切克一根胡须都没湿。')][kind],3)};
   const kd=e=>{if(e.type==='keyup'){K[e.code]=0;return}e.stopImmediatePropagation();e.preventDefault();K[e.code]=1;if(e.code==='Escape')close();if(e.code==='KeyG'&&!e.repeat){stereo=!stereo;sfx('click')}};
   addEventListener('keydown',kd,true);addEventListener('keyup',kd,true);
@@ -11187,7 +11187,7 @@ function fbParty(){const b=fbToday();if(!b)return;if(S.fbCake===S.day)return say
       try{diaryAdd('🎂',title,L3(`Dziś ${b.bd}! ${ag} ${plLat(ag)} — tort, świeczki i „Sto lat” w salonie.${S.fbGift===S.day?' Prezent się spodobał!':''}`,`Today was ${b.bd}! ${ag} years — cake, candles and „Happy Birthday” in the living room.${S.fbGift===S.day?' The present was a hit!':''}`,`今天是${b.bd}！${ag} 岁——客厅里有蛋糕、蜡烛和生日歌。${S.fbGift===S.day?'礼物很受欢迎！':''}`))}catch(e){}},
     say:_t('Sto lat, sto lat, niech żyje, żyje nam!','Happy birthday to you, happy birthday to you!','祝你生日快乐，祝你生日快乐！'),after:_t('Wszystkie świeczki za jednym razem! Sto lat!','All the candles at once! Happy birthday!','一口气吹灭所有蜡烛！生日快乐！')})}
 function fbGiftGive(){const b=fbToday();if(!b)return;if(S.fbGift===S.day)return say(_t('Prezent już wręczony — radość na całego!','The present has been given — pure joy!','礼物已经送了——开心极了！'),2.5);
-  if(S.money<20)return say(_t('Na prezent potrzebuję 20 zł…','I need 20 zł for a present…','买礼物需要 20 兹罗提……'),2.6);S.money-=20;S.fbGift=S.day;hud();sfx('chaching');up('ghappy',10);if(b.id==='henryk')try{gpUp('happy',20);hearts(GP.x,2.1,GP.z,6)}catch(e){}hearts(1.3,1.6,.6,6);
+  if(S.money<20)return say(_t('Na prezent potrzebuję 20 zł…','I need 20 zł for a present…','买礼物需要 20 兹罗提……'),2.6);S.money-=20;S.fbGift=S.day;cntUp('fbGift');hud();sfx('chaching');up('ghappy',10);if(b.id==='henryk')try{gpUp('happy',20);hearts(GP.x,2.1,GP.z,6)}catch(e){}hearts(1.3,1.6,.6,6);
   float(_t('-20 zł','-20 zł','-20 兹罗提'),1.05,1.2,1.05,'#ff6767',20);toast(b.gift,5);save()}
 {const s0=LR.spots;LR.spots=()=>{const r=s0();try{const b=fbToday();if(b&&!isGB())r.push(sp3(-1.3,1.5,S.fbCake===S.day?L3(`🎂 ${b.bd[0].toUpperCase()+b.bd.slice(1)} (już świętowane)`,`🎂 ${b.bd} (already celebrated)`,`🎂 ${b.bd}（已经庆祝过了）`):L3(`🎂 ${b.bd[0].toUpperCase()+b.bd.slice(1)} — zapal świeczki i zaśpiewaj „Sto lat”`,`🎂 ${b.bd} — light the candles and sing „Happy Birthday”`,`🎂 ${b.bd}——点蜡烛，唱生日歌`),fbParty,1.3),
   sp3(1.05,1.7,S.fbGift===S.day?_t('🎁 Prezent wręczony','🎁 Present given','🎁 礼物已送'):L3(`🎁 Wręcz prezent: ${b.who} (20 zł)`,`🎁 Give a present: ${b.who} (20 zł)`,`🎁 送礼物：${b.who}（20 兹罗提）`),fbGiftGive,1.1))}catch(e){window.__cgErr=e.stack}return r}}
@@ -11824,6 +11824,32 @@ function spdPole(L,x,z,lim,ry){const g=L.g;cyl(g,.05,.05,2.4,'#8a8e96',x,0,z,6);
   const m=new THREE.Mesh(new THREE.CircleGeometry(.42,20),new THREE.MeshLambertMaterial({map:t,side:THREE.DoubleSide}));m.position.set(x,2.5,z);m.rotation.y=ry;g.add(m)}
 spdPole(KLJ,-17.6,5.6,10,-Math.PI/2);spdPole(KLJ,-17.4,5.6,50,Math.PI/2);spdPole(KLJ,7.6,5.6,30,-Math.PI/2);spdPole(KLJ,8.4,5.6,50,Math.PI/2);spdPole(KLJ,-55,-5.6,50,-Math.PI/2);
 spdPole(ST,26.4,9,30,Math.PI/2);spdPole(ST,25.6,9,50,-Math.PI/2);spdPole(WMZ,3.4,11.4,10,0);
+
+/* ===== v200: 20 NOWYCH OSIĄGNIĘĆ (szkoła jazdy, urodziny, rok, klocki, Kropelka, policja, km/h, wesołe miasteczko, pociągi, VR, most, muzeum) ===== */
+// nowe liczniki: S.cnt.spdOkM (metry przejechane zgodnie z limitem), S.spdZ (limity stref, w których babcia jechała), S.vrK (przygody VR), S.cnt.fbGift (prezenty urodzinowe)
+{const _et=extTick;extTick=function(dt){_et(dt);try{if(P.drive&&!anim&&view===S.scene&&!paused&&mode==='play'&&DRV.lim&&DRV.kmh>5){S.spdZ=S.spdZ||{};S.spdZ[DRV.lim]=1;if(DRV.kmh<=DRV.lim&&!PCH)cntUp('spdOkM',DRV.kmh/3.6*dt)}}catch(e){window.__cgErr=e.stack}}}
+const A200=(...ks)=>ks.filter(k=>achCnt(k)>=1).length,DS_EXI=()=>DS_LES.findIndex(l=>l.exam),TR_N=()=>Object.values(trS().trips).reduce((a,b)=>a+b,0);
+[['dsAll','🚦',_t('Prymuska pana Zdzisława','Mr Zdzisław\'s top pupil','兹季斯瓦夫先生的优等生'),_t('Zalicz wszystkie 4 lekcje w szkole jazdy na 3 gwiazdki','Pass all 4 driving-school lessons with 3 stars','驾校 4 节课全部获得 3 颗星'),()=>DS_LES.every((l,i)=>l.exam||(dsS().les[i]||0)>=3),'trips',['gold','star'],()=>DS_LES.filter((l,i)=>!l.exam&&(dsS().les[i]||0)>=3).length/4],
+ ['dsExam3','🎓',_t('Egzamin bez jednego błędu','A flawless exam','零失误考试'),_t('Zdaj egzamin na prawo jazdy babuni bez żadnego błędu','Pass the granny\'s driving exam without a single mistake','奶奶驾照考试零失误通过'),()=>(dsS().les[DS_EXI()]||0)>=3,'trips',['gold','medal']],
+ ['year3','🥂',_t('Trzeci rok w Bridgestone','Third year in Bridgestone','布里奇斯通第三年'),_t('Doczekaj 3. roku w grze (licznik lat w kalendarzu)','Reach year 3 in the game (the year counter in the calendar)','在游戏中迎来第 3 年（日历里的年数）'),()=>yearN()>=3,'home',['fest','calendar'],()=>S.day/(2*YEAR+1)],
+ ['fbGift4','🎁',_t('Prezent dla każdego','A present for everyone','人人有礼物'),_t('Wręcz 4 prezenty urodzinowe rodzinie','Give the family 4 birthday presents','给家人送 4 份生日礼物'),()=>achCnt('fbGift')>=4,'home',['red','gift'],()=>achCnt('fbGift')/4],
+ ['bkApart3','🔧',_t('Śrubokręt w dłoni','Screwdriver in hand','手握螺丝刀'),_t('Rozmontuj 3 modele z klocków','Take apart 3 brick models','拆掉 3 个积木模型'),()=>achCnt('bkApart')>=3,'home',['ice','brick'],()=>achCnt('bkApart')/3],
+ ['bkRebuild','♻️',_t('Jeszcze raz od początku','Once more from the start','从头再来'),_t('Złóż ponownie zestaw klocków, który wcześniej rozmontowałaś','Rebuild a brick set you took apart earlier','重新拼好之前拆掉的积木套装'),()=>achCnt('bkRebuild')>=1,'home',['green','brick']],
+ ['fuelTow','🚛',_t('Na oparach','Running on fumes','油箱见底'),_t('Wezwij pomoc drogową, gdy skończy się paliwo','Call roadside assistance when the fuel runs out','没油时叫道路救援'),()=>achCnt('fuelTow')>=1,'trips',['red','car']],
+ ['polNoLic','🙈',_t('Bez papierów','No papers','无证驾驶'),_t('Dostań mandat za jazdę bez prawa jazdy','Get a fine for driving without a licence','因无证驾驶被罚款'),()=>achCnt('polNoLic')>=1,'special',['night','hand']],
+ ['polRev','🪪',_t('Prawko do szuflady','Licence in the drawer','驾照进抽屉'),_t('Zbierz 24 punkty karne i strać prawo jazdy','Collect 24 penalty points and lose your licence','累积 24 罚分并被吊销驾照'),()=>achCnt('polRev')>=1,'special',['red','cross'],()=>(S.pol&&S.pol.pts||0)/24],
+ ['spdOk','🐢',_t('Przepisowa babcia','Law-abiding granny','守规矩的奶奶'),_t('Przejedź autem 2 km bez przekraczania ograniczeń prędkości','Drive 2 km without breaking the speed limit','开车 2 公里不超速'),()=>achCnt('spdOkM')>=2000,'trips',['green','car'],()=>achCnt('spdOkM')/2000],
+ ['spdZones','🚸',_t('Znawczyni znaków','Road-sign expert','路标专家'),_t('Jedź autem w strefach 10, 20, 30, 40 i 50 km/h','Drive in the 10, 20, 30, 40 and 50 km/h zones','在 10、20、30、40 和 50 公里/时区域开车'),()=>[10,20,30,40,50].every(v=>(S.spdZ||{})[v]),'trips',['sun','star'],()=>[10,20,30,40,50].filter(v=>(S.spdZ||{})[v]).length/5],
+ ['carSelf5','🏁',_t('Rajdowa babcia','Rally granny','拉力赛奶奶'),_t('Przejedź Wielki Most, kierując sama, 5 razy','Cross the Great Bridge driving yourself 5 times','自己开车穿过大桥 5 次'),()=>achCnt('carSelf')>=5,'trips',['ocean','car'],()=>achCnt('carSelf')/5],
+ ['wmCandy5','🍭',_t('Różowe chmurki','Pink clouds','粉红云朵'),_t('Zjedz 5 wat cukrowych w wesołym miasteczku','Eat 5 candyflosses at the funfair','在游乐园吃 5 个棉花糖'),()=>achCnt('wmCandy')>=5,'hobby',['pink','balloons'],()=>achCnt('wmCandy')/5],
+ ['wmAll','🎪',_t('Wesoły dzień','A merry day','欢乐的一天'),_t('Karuzela, diabelski młyn, strzelnica i wata cukrowa','Carousel, Ferris wheel, shooting gallery and candyfloss','旋转木马、摩天轮、射击摊和棉花糖'),()=>A200('wmRide','wmFerris','wmShoot','wmCandy')>=4,'hobby',['fest','star'],()=>A200('wmRide','wmFerris','wmShoot','wmCandy')/4],
+ ['trBaltic','🏖️',_t('Lato nad Bałtykiem','Summer by the Baltic','波罗的海之夏'),_t('W Sopotkach wykąp się w morzu, dojdź na koniec molo i zbuduj zamek z piasku','In Sopotki swim in the sea, walk to the end of the pier and build a sandcastle','在索波特基下海游泳、走到栈桥尽头并堆沙堡'),()=>A200('trSwim','trPier','trCastle')>=3,'trips',['ocean','anchor'],()=>A200('trSwim','trPier','trCastle')/3],
+ ['trGoral','🐑',_t('Góralska babcia','Highland granny','山地奶奶'),_t('W Zakopiątku zjedz oscypka, pogłaszcz owieczki i przejedź się wozem albo kuligiem','In Zakopiątko eat smoked cheese, pet the sheep and ride the wagon or sleigh','在扎科皮翁特科吃烟熏奶酪、摸小羊并坐马车或雪橇'),()=>A200('trOscypek','trSheep','trCart')>=3,'trips',['green','heart'],()=>A200('trOscypek','trSheep','trCart')/3],
+ ['trPass10','🎫',_t('Bilet miesięczny','Monthly ticket','月票'),_t('Pojedź pociągiem 10 razy do Sopotek albo Zakopiątka','Take the train to Sopotki or Zakopiątko 10 times','坐火车去索波特基或扎科皮翁特科 10 次'),()=>TR_N()>=10,'trips',['sun','suitcase'],()=>TR_N()/10],
+ ['vrAll','🥽',_t('Trzy światy VR','Three VR worlds','三个 VR 世界'),_t('Przeżyj wszystkie 3 przygody w salonie VR: rollercoaster, Księżyc i rafę','Try all 3 VR lounge adventures: rollercoaster, Moon and reef','体验 VR 馆全部 3 个冒险：过山车、月球和珊瑚礁'),()=>Object.keys(S.vrK||{}).length>=3,'city',['space','rocket'],()=>Object.keys(S.vrK||{}).length/3],
+ ['icAurora','🌌',_t('Zorza polarna','Northern lights','北极光'),_t('Obejrzyj zorzę polarną na Islandii','Watch the northern lights in Iceland','在冰岛看北极光'),()=>achCnt('icAurora')>=1,'trips',['night','star']],
+ ['muFun','🪖',_t('Żywy eksponat','Living exhibit','活展品'),_t('W Wielkim Muzeum: hieroglify, hełm rycerza, poza posągu i herbata w chińskim pawilonie','In the Great Museum: hieroglyphs, a knight\'s helmet, a statue pose and tea in the Chinese pavilion','在大博物馆：象形文字、骑士头盔、雕像姿势和中式亭子里喝茶'),()=>A200('muHiero','muHelm','muPose','muTea')>=4,'city',['gold','crown'],()=>A200('muHiero','muHelm','muPose','muTea')/4]
+].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;if(prog)ACH_PROG[id]=()=>Math.min(.99,prog())});
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
