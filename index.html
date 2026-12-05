@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='203';
+window.CG_VERSION='204';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -4742,12 +4742,13 @@ function drawOpen(){if(DRW)return;releaseLock();paused=true;artS();const st=$('s
     CO.querySelector('#drRnd').onclick=e=>{e.stopPropagation();if(DRW.tool==='eraser')return;DRW.h=Math.floor(Math.random()*101);DRW.s=55+Math.floor(Math.random()*46);DRW.v=65+Math.floor(Math.random()*36);DRW.col=hsv2hex(DRW.h,DRW.s,DRW.v);DRW.pick=false;S.cnt=S.cnt||{};S.cnt.dice=(S.cnt.dice||0)+1;sfx('pop');drColSync()}}
   const btn=(lab,on,dis,f,st2='')=>{const b=document.createElement('button');b.type='button';b.innerHTML=lab;b.disabled=!!dis;b.style.cssText=`font:inherit;font-weight:800;border:0;border-radius:10px;padding:7px 10px;cursor:${dis?'not-allowed':'pointer'};background:${on?'#ffd84a':'#3a3450'};color:${on?'#1a1a1a':'#fff'};opacity:${dis?.4:1};${st2}`;b.onclick=e=>{e.stopPropagation();f()};return b};
   const render=()=>{const T0=ov.querySelector('#drTools');T0.innerHTML='';[['markers','🖊️ '+_t('Flamaster','Marker','水彩笔')],['pencils','✏️ '+_t('Ołówek','Pencil','铅笔')],['eraser','🧽 '+_t('Gumka','Eraser','橡皮')]].forEach(([k,l])=>T0.appendChild(btn(l,DRW.tool===k,!(S.items[k]>0),()=>{DRW.tool=k;render()},'padding:5px 10px')));
-    const MD=ov.querySelector('#drModes');MD.innerHTML='';[['free','✍️',_t('Ręcznie','Freehand','手绘')],['line','╱',_t('Linia','Line','直线')],['rect','▭',_t('Prostokąt / kwadrat','Rectangle / square','矩形 / 正方形')],['tri','△',_t('Trójkąt','Triangle','三角形')],['oval','◯',_t('Owal / koło','Oval / circle','椭圆 / 圆')],['fill','🪣',_t('Wypełnij','Fill','填充')],['text','🔤',_t('Tekst','Text','文字')]].forEach(([k,ic,l])=>{const b=btn(ic,DRW.mode===k,false,()=>{if(DRW.txtCommit)DRW.txtCommit();DRW.mode=k;DRW.pick=false;render()},'flex:1 0 16px;padding:4px 0;font-size:12px;min-width:16px');b.title=l;MD.appendChild(b)});
-    ov.querySelector('#drModeHint').textContent=DRW.mode==='free'?_t('Rysuj ręcznie, jak ołówkiem po kartce.','Draw freehand, like on paper.','像在纸上一样随手画。'):DRW.mode==='fill'?_t('Kliknij w zamknięty kształt, aby go wypełnić kolorem.','Click inside a closed shape to fill it with colour.','点击封闭图形内部来填色。'):DRW.mode==='text'?_t('Kliknij na kartce i pisz. Enter = gotowe, Esc = anuluj. Grubość = wielkość liter.','Click on the paper and type. Enter = done, Esc = cancel. Size = letter size.','点击纸面开始输入。Enter = 完成，Esc = 取消。粗细 = 字号。'):(DRW.mode==='line'?_t('Przeciągnij od początku do końca linii. Shift = idealnie poziomo, pionowo lub po skosie.','Drag from the start to the end of the line. Shift = perfectly horizontal, vertical or diagonal.','从线的起点拖到终点。按住 Shift = 完全水平、垂直或 45° 斜线。'):_t('Przeciągnij po kartce. Shift = równe boki (kwadrat, koło).','Drag on the paper. Shift = equal sides (square, circle).','在纸上拖动。按住 Shift = 等边（正方形、圆）。'));
+    const MD=ov.querySelector('#drModes');MD.innerHTML='';[['free','✍️',_t('Ręcznie','Freehand','手绘')],['line','╱',_t('Linia','Line','直线')],['rect','▭',_t('Prostokąt / kwadrat','Rectangle / square','矩形 / 正方形')],['tri','△',_t('Trójkąt','Triangle','三角形')],['oval','◯',_t('Owal / koło','Oval / circle','椭圆 / 圆')],['fill','🪣',_t('Wypełnij','Fill','填充')],['text','🔤',_t('Tekst','Text','文字')],['sel','⬚',_t('Zaznacz i obróć','Select and rotate','选择并旋转')]].forEach(([k,ic,l])=>{const b=btn(ic,DRW.mode===k,false,()=>{if(DRW.txtCommit)DRW.txtCommit();if(DRW.flCommit)DRW.flCommit();DRW.mode=k;DRW.pick=false;render()},'flex:1 0 14px;padding:4px 0;font-size:12px;min-width:14px');b.title=l;MD.appendChild(b)});
+    ov.querySelector('#drModeHint').textContent=DRW.fl?_t('Złap żółte kółko ↻ i kręć, aby obrócić (Shift = co 15°, R = obrót o 15°). Przeciągnij środek, aby przesunąć. Kliknij obok albo ✔, gdy gotowe.','Grab the yellow ↻ circle and turn it to rotate (Shift = 15° steps, R = turn 15°). Drag the middle to move it. Click outside or ✔ when done.','抓住黄色的 ↻ 圆圈转动即可旋转（Shift = 每次 15°，R = 转 15°）。拖动中间可移动。完成后点外面或 ✔。'):DRW.mode==='sel'?_t('Zaznacz prostokątem fragment rysunku, a potem go obróć albo przesuń. Dwuklik = cały rysunek.','Drag a box around part of your picture, then rotate or move it. Double-click = the whole picture.','框选画的一部分，然后旋转或移动它。双击 = 整幅画。'):DRW.mode==='free'?_t('Rysuj ręcznie, jak ołówkiem po kartce.','Draw freehand, like on paper.','像在纸上一样随手画。'):DRW.mode==='fill'?_t('Kliknij w zamknięty kształt, aby go wypełnić kolorem.','Click inside a closed shape to fill it with colour.','点击封闭图形内部来填色。'):DRW.mode==='text'?_t('Kliknij na kartce i pisz. Enter = gotowe, Esc = anuluj. Grubość = wielkość liter.','Click on the paper and type. Enter = done, Esc = cancel. Size = letter size. Then you can rotate the text.','点击纸面开始输入。Enter = 完成，Esc = 取消。粗细 = 字号。之后可以旋转文字。'):(DRW.mode==='line'?_t('Przeciągnij od początku do końca linii. Shift = idealnie poziomo, pionowo lub po skosie. Potem linię można obrócić.','Drag from the start to the end of the line. Shift = perfectly horizontal, vertical or diagonal. Then you can rotate it.','从线的起点拖到终点。按住 Shift = 完全水平、垂直或 45° 斜线。之后可以旋转。'):_t('Przeciągnij po kartce. Shift = równe boki (kwadrat, koło). Potem figurę można obrócić.','Drag on the paper. Shift = equal sides (square, circle). Then you can rotate the shape.','在纸上拖动。按住 Shift = 等边（正方形、圆）。之后可以旋转图形。'));
     const SZ=ov.querySelector('#drSizes');SZ.innerHTML='';[0,1,2].forEach(i=>SZ.appendChild(btn(['•','●','⬤'][i],DRW.size===i,false,()=>{DRW.size=i;render()},'flex:1;padding:5px')));
     drColSync();
     ov.querySelector('#drSup').textContent=supTxt();
-    const B=ov.querySelector('#drBar');B.innerHTML='';B.appendChild(btn('↶ '+_t('Cofnij','Undo','撤销'),false,!DRW.undo.length,()=>{const u=DRW.undo.pop();if(u)x.putImageData(u,0,0);render()}));
+    const B=ov.querySelector('#drBar');B.innerHTML='';if(DRW.fl){B.appendChild(btn('⟲ 15°',false,false,()=>DRW.flRot(-15),'background:#855cd6'));B.appendChild(btn('⟳ 15°',false,false,()=>DRW.flRot(15),'background:#855cd6'));B.appendChild(btn('✔ '+_t('Gotowe','Done','完成'),true,false,()=>DRW.flCommit()))}
+    B.appendChild(btn('↶ '+_t('Cofnij','Undo','撤销'),false,!DRW.undo.length,()=>{DRW.fl=null;const u=DRW.undo.pop();if(u)x.putImageData(u,0,0);render()}));
     B.appendChild(btn('💾 '+_t('Zapisz obrazek','Save the picture','保存这幅画'),true,!DRW.drew,()=>drawSaveAsk()));B.appendChild(btn('🗑️ '+_t('Odrzuć','Discard','丢弃'),false,false,()=>drawClose(false)))};DRW.render=render;render();
   let down=false,last=null;const pos0=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*640,(e.clientY-r.top)/r.height*440]};
   cv.addEventListener('pointerdown',e=>{if(!DRW.pick)return;const[px,py]=pos0(e),d=x.getImageData(Math.max(0,Math.min(639,px|0)),Math.max(0,Math.min(439,py|0)),1,1).data,[h,s1,v]=rgb2hsv(d[0],d[1],d[2]);DRW.h=h;DRW.s=s1;DRW.v=v;DRW.col=hsv2hex(h,s1,v);DRW.pick=false;S.cnt=S.cnt||{};S.cnt.pipette=(S.cnt.pipette||0)+1;sfx('pop');drColSync();e.stopImmediatePropagation();e.preventDefault()});
@@ -4756,12 +4757,31 @@ function drawOpen(){if(DRW)return;releaseLock();paused=true;artS();const st=$('s
     if(t==='pencils'){x.globalAlpha=.75;x.strokeStyle=DRW.col;x.lineWidth=w;for(let k=0;k<2;k++){x.beginPath();x.moveTo(a[0]+rand(-.6,.6),a[1]+rand(-.6,.6));x.lineTo(b[0]+rand(-.6,.6),b[1]+rand(-.6,.6));x.stroke()}x.globalAlpha=1}
     else{x.strokeStyle=t==='eraser'?'#fffdf8':DRW.col;x.lineWidth=w;x.globalAlpha=t==='markers'?.92:1;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();x.globalAlpha=1}DRW.used[t]=1;if(t!=='eraser'){DRW.drew=true;if(DRW.s>=25&&DRW.v>=25)(DRW.hues||(DRW.hues={}))[Math.round(DRW.h/100*12)%12]=1}};
   const mark=()=>{const t=DRW.tool;DRW.used[t]=1;if(t!=='eraser'){DRW.drew=true;if(DRW.s>=25&&DRW.v>=25)(DRW.hues||(DRW.hues={}))[Math.round(DRW.h/100*12)%12]=1}};
-  const shape=(a,b,sq)=>{const t=DRW.tool,w=t==='eraser'?[10,22,40][DRW.size]:t==='markers'?[4,8,14][DRW.size]:[1.5,3,5][DRW.size];let dx=b[0]-a[0],dy=b[1]-a[1];if(sq){const m=Math.max(Math.abs(dx),Math.abs(dy));dx=Math.sign(dx||1)*m;dy=Math.sign(dy||1)*m}
-    const x0=a[0],y0=a[1],x1=a[0]+dx,y1=a[1]+dy;x.lineCap=x.lineJoin='round';x.strokeStyle=t==='eraser'?'#fffdf8':DRW.col;x.lineWidth=w;x.globalAlpha=t==='pencils'?.8:t==='markers'?.92:1;x.beginPath();
-    if(DRW.mode==='line'){let ex=b[0],ey=b[1];if(sq){const ang=Math.round(Math.atan2(ey-y0,ex-x0)/(Math.PI/4))*(Math.PI/4),L=Math.hypot(ex-x0,ey-y0);ex=x0+Math.cos(ang)*L;ey=y0+Math.sin(ang)*L}x.moveTo(x0,y0);x.lineTo(ex,ey)}
-    else if(DRW.mode==='rect')x.rect(Math.min(x0,x1),Math.min(y0,y1),Math.abs(dx),Math.abs(dy));
-    else if(DRW.mode==='tri'){const by=Math.max(y0,y1),ty=Math.min(y0,y1);x.moveTo((x0+x1)/2,ty);x.lineTo(Math.max(x0,x1),by);x.lineTo(Math.min(x0,x1),by);x.closePath()}
-    else x.ellipse((x0+x1)/2,(y0+y1)/2,Math.abs(dx)/2+.01,Math.abs(dy)/2+.01,0,0,Math.PI*2);x.stroke();x.globalAlpha=1};
+  const shape=(a,b,sq,X=x)=>{const t=DRW.tool,w=t==='eraser'?[10,22,40][DRW.size]:t==='markers'?[4,8,14][DRW.size]:[1.5,3,5][DRW.size];let dx=b[0]-a[0],dy=b[1]-a[1];if(sq){const m=Math.max(Math.abs(dx),Math.abs(dy));dx=Math.sign(dx||1)*m;dy=Math.sign(dy||1)*m}
+    const x0=a[0],y0=a[1],x1=a[0]+dx,y1=a[1]+dy;let bb=[Math.min(x0,x1),Math.min(y0,y1),Math.max(x0,x1),Math.max(y0,y1)];X.lineCap=X.lineJoin='round';X.strokeStyle=t==='eraser'?'#fffdf8':DRW.col;X.lineWidth=w;X.globalAlpha=t==='pencils'?.8:t==='markers'?.92:1;X.beginPath();
+    if(DRW.mode==='line'){let ex=b[0],ey=b[1];if(sq){const ang=Math.round(Math.atan2(ey-y0,ex-x0)/(Math.PI/4))*(Math.PI/4),L=Math.hypot(ex-x0,ey-y0);ex=x0+Math.cos(ang)*L;ey=y0+Math.sin(ang)*L}X.moveTo(x0,y0);X.lineTo(ex,ey);bb=[Math.min(x0,ex),Math.min(y0,ey),Math.max(x0,ex),Math.max(y0,ey)]}
+    else if(DRW.mode==='rect')X.rect(Math.min(x0,x1),Math.min(y0,y1),Math.abs(dx),Math.abs(dy));
+    else if(DRW.mode==='tri'){const by=Math.max(y0,y1),ty=Math.min(y0,y1);X.moveTo((x0+x1)/2,ty);X.lineTo(Math.max(x0,x1),by);X.lineTo(Math.min(x0,x1),by);X.closePath()}
+    else X.ellipse((x0+x1)/2,(y0+y1)/2,Math.abs(dx)/2+.01,Math.abs(dy)/2+.01,0,0,Math.PI*2);X.stroke();X.globalAlpha=1;const pd=w/2+2;return[bb[0]-pd,bb[1]-pd,bb[2]+pd,bb[3]+pd]};
+  // v204: floating piece (shape, text or selection) that can be rotated and moved before it lands on the paper
+  const offC=()=>{const o=document.createElement('canvas');o.width=640;o.height=440;return o};
+  const flMake=(img,base,bb,extra={})=>{const w=Math.max(4,bb[2]-bb[0]),h=Math.max(4,bb[3]-bb[1]),ox=(bb[0]+bb[2])/2,oy=(bb[1]+bb[3])/2;DRW.fl={img,base,ox,oy,cx:ox,cy:oy,w,h,ang:0,...extra};flDraw();render()};
+  const flHandle=F=>{const hh=F.h/2+6;for(const ly of [-(hh+30),hh+30]){const wx=F.cx-Math.sin(F.ang)*ly,wy=F.cy+Math.cos(F.ang)*ly;if(wx>10&&wx<630&&wy>10&&wy<430)return ly}return-(hh+30)};
+  const flDraw=clean=>{const F=DRW.fl;if(!F)return;x.putImageData(F.base,0,0);x.save();x.translate(F.cx,F.cy);x.rotate(F.ang);x.drawImage(F.img,-F.ox,-F.oy);
+    if(!clean){const hw=F.w/2+6,hh=F.h/2+6,ly=F.hly=flHandle(F),ey=ly<0?-hh:hh;x.globalAlpha=1;x.lineWidth=1.6;x.strokeStyle='#855cd6';x.setLineDash([6,5]);x.strokeRect(-hw,-hh,hw*2,hh*2);x.setLineDash([]);x.beginPath();x.moveTo(0,ey);x.lineTo(0,ly);x.stroke();
+      x.beginPath();x.arc(0,ly,12,0,Math.PI*2);x.fillStyle='#ffd84a';x.fill();x.lineWidth=2;x.stroke();x.fillStyle='#1a1a1a';x.font='900 16px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('↻',0,ly+1);x.textAlign='left';x.textBaseline='alphabetic'}
+    x.restore()};
+  const flLocal=(F,p)=>{const dx=p[0]-F.cx,dy=p[1]-F.cy,c0=Math.cos(F.ang),s0=Math.sin(F.ang);return[dx*c0+dy*s0,-dx*s0+dy*c0]};
+  DRW.flCommit=()=>{const F=DRW.fl;if(!F)return;flDraw(true);DRW.fl=null;const deg=Math.round(((F.ang*180/Math.PI)%360+360)%360);if(deg&&deg!==360){S.cnt=S.cnt||{};S.cnt.rotated=(S.cnt.rotated||0)+1}if(F.sel&&(deg||F.cx!==F.ox||F.cy!==F.oy))DRW.drew=DRW.drew||DRW.undo.length>0;render()};
+  DRW.flRot=d=>{const F=DRW.fl;if(!F)return;F.ang+=d*Math.PI/180;sfx('click');flDraw()};
+  let flDrag=null,shiftK=false,selA=null,selBase=null;
+  const mkSel=(a,b)=>{const x0=Math.max(0,Math.floor(Math.min(a[0],b[0]))),y0=Math.max(0,Math.floor(Math.min(a[1],b[1]))),x1=Math.min(640,Math.ceil(Math.max(a[0],b[0]))),y1=Math.min(440,Math.ceil(Math.max(a[1],b[1]))),w=x1-x0,h=y1-y0;if(w<6||h<6)return false;
+    const im=x.getImageData(x0,y0,w,h),d=im.data;let ink=0;for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b2=d[i+2];if(r>=226&&g>=216&&b2>=196&&r-b2<=52)d[i+3]=0;else ink++}if(!ink){say(_t('Tu nic nie ma do obracania — zaznacz kawałek rysunku.','There\'s nothing here to rotate — select a part of your drawing.','这里没有可旋转的东西——框选画的一部分吧。'),2.2);return false}
+    const o=offC();o.getContext('2d').putImageData(im,x0,y0);DRW.undo.push(x.getImageData(0,0,640,440));if(DRW.undo.length>15)DRW.undo.shift();
+    x.fillStyle='#fffdf8';x.fillRect(x0,y0,w,h);x.save();x.beginPath();x.rect(x0,y0,w,h);x.clip();x.strokeStyle='#e8e0d0';x.lineWidth=1;for(let y=40;y<440;y+=40){x.beginPath();x.moveTo(0,y);x.lineTo(640,y);x.stroke()}x.restore();
+    flMake(o,x.getImageData(0,0,640,440),[x0,y0,x1,y1],{sel:1});sfx('pop');return true};
+  cv.addEventListener('dblclick',e=>{if(DRW.mode!=='sel')return;e.preventDefault();if(DRW.fl)DRW.flCommit();mkSel([0,0],[640,440])});
+  cv.addEventListener('wheel',e=>{if(!DRW.fl)return;e.preventDefault();DRW.flRot(e.deltaY>0?5:-5)},{passive:false});
   const fill=(p)=>{const W0=640,H0=440,px=Math.max(0,Math.min(W0-1,p[0]|0)),py=Math.max(0,Math.min(H0-1,p[1]|0)),im=x.getImageData(0,0,W0,H0),d=im.data,i0=(py*W0+px)*4,r0=d[i0],g0=d[i0+1],b0=d[i0+2];
     const hx=DRW.tool==='eraser'?'#fffdf8':DRW.col,R1=parseInt(hx.slice(1,3),16),G1=parseInt(hx.slice(3,5),16),B1=parseInt(hx.slice(5,7),16);if(Math.abs(r0-R1)+Math.abs(g0-G1)+Math.abs(b0-B1)<6)return false;
     const TOL=60,seen=new Uint8Array(W0*H0),ok=j=>{const k=j*4;return Math.max(Math.abs(d[k]-r0),Math.abs(d[k+1]-g0),Math.abs(d[k+2]-b0))<=TOL},st=[py*W0+px];seen[py*W0+px]=1;const fillPx=[];
@@ -4772,25 +4792,35 @@ function drawOpen(){if(DRW)return;releaseLock();paused=true;artS();const st=$('s
   const textAt=p=>{const fs=[20,32,52][DRW.size],k=cv.getBoundingClientRect().width/640,cr=cv.getBoundingClientRect(),orc=ov.getBoundingClientRect(),inp=document.createElement('input');inp.type='text';inp.maxLength=40;inp.id='drTxt';inp.placeholder=_t('Pisz…','Type…','输入…');
     inp.style.cssText=`position:absolute;z-index:5;left:${cr.left-orc.left+p[0]*k}px;top:${cr.top-orc.top+p[1]*k-2}px;font:800 ${fs*k}px ${FB};color:${DRW.col};background:rgba(255,255,255,.55);border:1.5px dashed #855cd6;border-radius:4px;outline:none;padding:0 2px;margin:0;box-sizing:border-box;width:${Math.max(40,(640-p[0])*k)}px;line-height:1.15`;
     ov.appendChild(inp);setTimeout(()=>inp.focus(),0);let done=false;
-    const fin=ok=>{if(done)return;done=true;DRW.txtCommit=null;const v=inp.value.trim();inp.remove();if(!ok||!v||!DRW)return;DRW.undo.push(x.getImageData(0,0,640,440));if(DRW.undo.length>15)DRW.undo.shift();
-      let f2=fs;x.font=`800 ${f2}px ${FB}`;while(f2>10&&x.measureText(v).width>636-p[0]){f2-=2;x.font=`800 ${f2}px ${FB}`}x.textBaseline='top';x.fillStyle=DRW.col;x.globalAlpha=DRW.tool==='pencils'?.85:1;x.fillText(v,p[0]+2,p[1]);x.globalAlpha=1;mark();S.cnt=S.cnt||{};S.cnt.texts=(S.cnt.texts||0)+1;sfx('pop');render()};
+    const fin=ok=>{if(done)return;done=true;DRW.txtCommit=null;const v=inp.value.trim();inp.remove();if(!ok||!v||!DRW)return;if(DRW.fl)DRW.flCommit();DRW.undo.push(x.getImageData(0,0,640,440));if(DRW.undo.length>15)DRW.undo.shift();
+      const base=x.getImageData(0,0,640,440),o=offC(),X=o.getContext('2d');let f2=fs;X.font=`800 ${f2}px ${FB}`;while(f2>10&&X.measureText(v).width>636-p[0]){f2-=2;X.font=`800 ${f2}px ${FB}`}X.textBaseline='top';X.fillStyle=DRW.col;X.globalAlpha=DRW.tool==='pencils'?.85:1;X.fillText(v,p[0]+2,p[1]);X.globalAlpha=1;const tw=X.measureText(v).width;mark();S.cnt=S.cnt||{};S.cnt.texts=(S.cnt.texts||0)+1;sfx('pop');flMake(o,base,[p[0],p[1]-2,p[0]+4+tw,p[1]+f2*1.2])};
     DRW.txtCommit=()=>fin(true);DRW.txtCancel=()=>fin(false);
     inp.addEventListener('keydown',e=>{if(e.key==='Enter'){fin(true);e.preventDefault()}else if(e.key==='Escape'){fin(false);e.preventDefault()}e.stopPropagation()});inp.addEventListener('blur',()=>setTimeout(()=>fin(true),0));inp.addEventListener('pointerdown',e=>e.stopPropagation())};
   let base=null,start=null;
-  cv.addEventListener('pointerdown',e=>{if(DRW.mode==='text'){e.preventDefault();if(DRW.txtCommit)DRW.txtCommit();if(DRW.tool==='eraser'){say(_t('Gumką nie napiszę! Wybierz flamaster albo ołówek.','I can\'t write with an eraser! Pick a marker or a pencil.','橡皮可写不了字！选水彩笔或铅笔吧。'),2.2);return}textAt(pos(e));return}if(!(S.items[DRW.tool]>0))return;DRW.undo.push(x.getImageData(0,0,640,440));if(DRW.undo.length>15)DRW.undo.shift();const p=pos(e);e.preventDefault();
+  cv.addEventListener('pointerdown',e=>{if(DRW.fl){const F=DRW.fl,p=pos(e),[lx,ly]=flLocal(F,p);
+      if(F.hly!==undefined&&Math.hypot(lx,ly-F.hly)<17)flDrag={k:'rot',a0:Math.atan2(p[1]-F.cy,p[0]-F.cx),ang0:F.ang};else if(Math.abs(lx)<=F.w/2+8&&Math.abs(ly)<=F.h/2+8)flDrag={k:'mov',p0:p,c0:[F.cx,F.cy]};
+      if(flDrag){cv.setPointerCapture(e.pointerId);e.preventDefault();cv.style.cursor=flDrag.k==='rot'?'grabbing':'move';return}DRW.flCommit()}
+    if(DRW.mode==='sel'){e.preventDefault();if(e.detail>1)return;cv.setPointerCapture(e.pointerId);selA=pos(e);selBase=x.getImageData(0,0,640,440);return}
+    if(DRW.mode==='text'){e.preventDefault();if(DRW.txtCommit)DRW.txtCommit();if(DRW.tool==='eraser'){say(_t('Gumką nie napiszę! Wybierz flamaster albo ołówek.','I can\'t write with an eraser! Pick a marker or a pencil.','橡皮可写不了字！选水彩笔或铅笔吧。'),2.2);return}textAt(pos(e));return}if(!(S.items[DRW.tool]>0))return;DRW.undo.push(x.getImageData(0,0,640,440));if(DRW.undo.length>15)DRW.undo.shift();const p=pos(e);e.preventDefault();
     if(DRW.mode==='fill'){if(fill(p)){mark();S.cnt=S.cnt||{};S.cnt.fills=(S.cnt.fills||0)+1;sfx('pop')}else DRW.undo.pop();render();return}
     cv.setPointerCapture(e.pointerId);down=true;last=p;
     if(DRW.mode==='free'){stroke(last,[last[0]+.1,last[1]+.1])}else{base=DRW.undo[DRW.undo.length-1];start=p}render()});
-  cv.addEventListener('pointermove',e=>{if(!down)return;const p=pos(e);if(DRW.mode==='free'){stroke(last,p)}else if(base){x.putImageData(base,0,0);shape(start,p,e.shiftKey)}last=p;e.preventDefault()});
-  cv.addEventListener('pointerup',e=>{if(down&&base&&start){if(Math.hypot(last[0]-start[0],last[1]-start[1])>3){mark();S.cnt=S.cnt||{};S.cnt.shapes=(S.cnt.shapes||0)+1}else{x.putImageData(base,0,0);DRW.undo.pop()}base=null;start=null}},true);const up0=()=>{if(down){down=false;render()}};cv.addEventListener('pointerup',up0);cv.addEventListener('pointercancel',up0)}
+  cv.addEventListener('pointermove',e=>{shiftK=e.shiftKey;
+    if(flDrag){const F=DRW.fl,p=pos(e);if(!F){flDrag=null;return}if(flDrag.k==='rot'){let a1=flDrag.ang0+Math.atan2(p[1]-F.cy,p[0]-F.cx)-flDrag.a0;if(e.shiftKey)a1=Math.round(a1/(Math.PI/12))*(Math.PI/12);F.ang=a1}else{F.cx=clamp(flDrag.c0[0]+p[0]-flDrag.p0[0],0,640);F.cy=clamp(flDrag.c0[1]+p[1]-flDrag.p0[1],0,440)}flDraw();e.preventDefault();return}
+    if(selA){const p=pos(e);x.putImageData(selBase,0,0);x.save();x.setLineDash([6,5]);x.lineWidth=1.6;x.strokeStyle='#855cd6';x.fillStyle='rgba(133,92,214,.08)';x.fillRect(selA[0],selA[1],p[0]-selA[0],p[1]-selA[1]);x.strokeRect(selA[0],selA[1],p[0]-selA[0],p[1]-selA[1]);x.restore();last=p;e.preventDefault();return}
+    if(DRW.fl&&!down){const F=DRW.fl,[lx,ly]=flLocal(F,pos(e));cv.style.cursor=F.hly!==undefined&&Math.hypot(lx,ly-F.hly)<17?'grab':Math.abs(lx)<=F.w/2+8&&Math.abs(ly)<=F.h/2+8?'move':'crosshair'}
+    if(!down)return;const p=pos(e);if(DRW.mode==='free'){stroke(last,p)}else if(base){x.putImageData(base,0,0);shape(start,p,e.shiftKey)}last=p;e.preventDefault()});
+  cv.addEventListener('pointerup',e=>{if(flDrag){flDrag=null;drColSync();return}
+    if(selA){x.putImageData(selBase,0,0);const a0=selA;selA=null;if(last&&Math.hypot(last[0]-a0[0],last[1]-a0[1])>4)mkSel(a0,last);selBase=null;last=null;return}
+    if(down&&base&&start){x.putImageData(base,0,0);if(Math.hypot(last[0]-start[0],last[1]-start[1])>3){mark();S.cnt=S.cnt||{};S.cnt.shapes=(S.cnt.shapes||0)+1;const o=offC(),bb=shape(start,last,shiftK,o.getContext('2d'));down=false;flMake(o,base,bb)}else DRW.undo.pop();base=null;start=null}},true);const up0=()=>{if(down){down=false;render()}};cv.addEventListener('pointerup',up0);cv.addEventListener('pointercancel',up0)}
 function drColSync(){const D0=DRW;if(!D0)return;const ov=D0.ov,er=D0.tool==='eraser',H=D0.h,S1=D0.s,V=D0.v;
   const g=(k)=>k==='h'?`linear-gradient(90deg,${[0,10,20,30,40,50,60,70,80,90,100].map(i=>hsv2hex(i,S1,Math.max(V,20))).join(',')})`:k==='s'?`linear-gradient(90deg,${hsv2hex(H,0,V)},${hsv2hex(H,100,V)})`:`linear-gradient(90deg,#000,${hsv2hex(H,S1,100)})`;
   ['h','s','v'].forEach(k=>{const r=ov.querySelector('#drR_'+k);if(!r)return;r.style.background=g(k);r.disabled=er;if(+r.value!==D0[k])r.value=D0[k];ov.querySelector('#drV_'+k).textContent=D0[k]});
   const sw=ov.querySelector('#drSw');if(sw){sw.style.background=er?'repeating-conic-gradient(#ccc 0 25%,#fff 0 50%) 0/10px 10px':D0.col}const pk=ov.querySelector('#drPick');if(pk){pk.disabled=er;pk.style.opacity=er?.4:1;pk.style.background=D0.pick?'#ffd84a':'#3a3450';pk.style.color=D0.pick?'#1a1a1a':'#fff'}const rd=ov.querySelector('#drRnd');if(rd){rd.disabled=er;rd.style.opacity=er?.4:1}D0.cv.style.cursor=D0.pick?'copy':D0.mode==='fill'?'cell':'crosshair'}
-function drawSaveAsk(){if(DRW.txtCommit)DRW.txtCommit();const B=DRW.ov.querySelector('#drBar');B.innerHTML='';const full=S.fridgeArt.length>=3;
+function drawSaveAsk(){if(DRW.txtCommit)DRW.txtCommit();if(DRW.flCommit)DRW.flCommit();const B=DRW.ov.querySelector('#drBar');B.innerHTML='';const full=S.fridgeArt.length>=3;
   const mk=(lab,f,hl)=>{const b=document.createElement('button');b.type='button';b.innerHTML=lab;b.style.cssText=`font:inherit;font-weight:800;border:0;border-radius:10px;padding:8px 12px;cursor:pointer;background:${hl?'#ffd84a':'#3a3450'};color:${hl?'#1a1a1a':'#fff'}`;b.onclick=e=>{e.stopPropagation();f()};B.appendChild(b)};
   mk('📌 '+_t('Przypnij na lodówce','Pin it on the fridge','贴到冰箱上')+(full?_t(' (zamieni najstarszy)',' (replaces the oldest)','（替换最旧的）'):''),()=>drawClose(true,true),true);mk('📒 '+_t('Tylko do zeszytu prac','Just in the notebook of works','只存进作品本'),()=>drawClose(true,false),true);mk('↩ '+_t('Rysuję dalej','Keep drawing','继续画'),()=>DRW.render())}
-function drawClose(doSave,pin){const D0=DRW;if(!D0)return;if(D0.txtCancel&&D0.txtCommit)doSave?D0.txtCommit():D0.txtCancel();artS();
+function drawClose(doSave,pin){const D0=DRW;if(!D0)return;if(D0.txtCancel&&D0.txtCommit)doSave?D0.txtCommit():D0.txtCancel();if(D0.fl)doSave?D0.flCommit():D0.fl=null;artS();
   if(D0.drew||D0.used.eraser){S.items.paper=Math.max(0,(S.items.paper||0)-1);for(const k in D0.used){S.artUse[k]=(S.artUse[k]||0)+1;if(S.artUse[k]>=ART_LIFE[k]){S.artUse[k]=0;S.items[k]=Math.max(0,(S.items[k]||0)-1);
     setTimeout(()=>toast(k==='markers'?_t('🖊️ Flamastry się wypisały! Kup nowe u Zenka.','🖊️ The markers have run dry! Buy new ones at Zenek\'s.','🖊️ 水彩笔没水了！去泽内克那儿买新的。'):k==='pencils'?_t('✏️ Ołówki się stępiły do końca! Kup nowe u Zenka.','✏️ The pencils are worn down! Buy new ones at Zenek\'s.','✏️ 铅笔用完了！去泽内克那儿买新的。'):_t('🧽 Gumka się zużyła! Kup nową u Zenka.','🧽 The eraser is used up! Buy a new one at Zenek\'s.','🧽 橡皮用完了！去泽内克那儿买新的。'),4),600)}}}
   if(doSave){const t=document.createElement('canvas');t.width=320;t.height=220;t.getContext('2d').drawImage(D0.cv,0,0,320,220);const id='a'+Date.now().toString(36);S.artBook.push({id,img:t.toDataURL('image/jpeg',.72),day:S.day});if(S.artBook.length>24){const old=S.artBook.shift();S.fridgeArt=S.fridgeArt.filter(q=>q!==old.id)}
@@ -4809,7 +4839,7 @@ function artBookOpen(fridgeOnly){artS();const st=$('stage'),ov=document.createEl
   if(!list.length)G0.innerHTML=`<div style="opacity:.7">${_t('Pusto… czas coś narysować!','Empty… time to draw something!','空空的……该画点什么了！')}</div>`;
   const cl=document.createElement('button');cl.type='button';cl.textContent=_t('Zamknij','Close','关闭');cl.style.cssText='font:inherit;font-weight:900;border:0;border-radius:10px;padding:8px 18px;cursor:pointer;background:#3a3450;color:#fff';cl.onclick=e=>{e.stopPropagation();ov.remove();paused=false};ov.querySelector('#abB').appendChild(cl);DRW_BOOK=ov}
 let DRW_BOOK=null;
-addEventListener('keydown',e=>{if(DRW&&e.target&&e.target.id==='drTxt'){e.stopImmediatePropagation();if(e.code==='Escape'||e.code==='Enter'){e.preventDefault();e.code==='Escape'?DRW.txtCancel&&DRW.txtCancel():DRW.txtCommit&&DRW.txtCommit()}return}if(DRW||(DRW_BOOK&&DRW_BOOK.isConnected)){if(e.code==='Escape'){if(DRW)drawClose(false);else{DRW_BOOK.remove();paused=false}}e.stopImmediatePropagation();if(e.code!=='Tab')e.preventDefault()}},true);
+addEventListener('keydown',e=>{if(DRW&&e.target&&e.target.id==='drTxt'){e.stopImmediatePropagation();if(e.code==='Escape'||e.code==='Enter'){e.preventDefault();e.code==='Escape'?DRW.txtCancel&&DRW.txtCancel():DRW.txtCommit&&DRW.txtCommit()}return}if(DRW&&DRW.fl&&(e.code==='KeyR'||e.code==='Enter'||e.code==='NumpadEnter')){e.stopImmediatePropagation();e.preventDefault();if(!e.repeat||e.code==='KeyR')e.code==='KeyR'?DRW.flRot(e.shiftKey?-15:15):DRW.flCommit();return}if(DRW||(DRW_BOOK&&DRW_BOOK.isConnected)){if(e.code==='Escape'){if(DRW)drawClose(false);else{DRW_BOOK.remove();paused=false}}e.stopImmediatePropagation();if(e.code!=='Tab')e.preventDefault()}},true);
 
 /* ================= townsfolk ================= */
 var BLINKERS=window.BLINKERS||(window.BLINKERS=[]);
@@ -12566,6 +12596,80 @@ const SFX={
   blow:()=>noise(.6,{f:900,q:.5,v:.25,a:.05}),choo:()=>{tone(700,.5,{type:'square',v:.06,lp:1800,vib:6});tone(880,.5,{type:'square',v:.05,lp:1800,d:.55})},dice:()=>{for(let i=0;i<4;i++)noise(.03,{f:2500,q:2,v:.2,d:i*rr0(.06,.1)})},car:()=>noise(1.2,{f:400,fto:150,q:.8,v:.12,a:.4}),
 };
 function sfx(n,...a){if(!AU.ctx||!AU.on)return;try{SFX[n]&&SFX[n](...a)}catch(e){}}
+
+/* ---- v204: dream sounds — every dream has its own little sound script (DREAM_SND), played over the dream music ---- */
+const dMel=(notes,o={})=>{const sp=o.sp||.2,vv=o.v||1;let t=now()+(o.d||0);notes.forEach(([m,d])=>{const du=d*sp;if(m){const f=midi(m);
+  if(o.k==='piano'){tone(f,du+.6,{t,v:.16*vv,type:'triangle',a:.004,rev:1});tone(f*2,du+.2,{t,v:.05*vv,a:.004,rev:1});tone(f*3,du*.5+.05,{t,v:.02,a:.003})}
+  else if(o.k==='calliope'){tone(f,du*.9,{t,v:.07,type:'square',lp:2200,a:.005});tone(f*2,du*.6,{t,v:.03,type:'square',lp:3000,a:.005})}
+  else if(o.k==='brass')tone(f,du*1.05,{t,v:.11,type:'sawtooth',lp:1700,a:.03,vib:5,vibD:.008,rev:1});
+  else if(o.k==='meow'){const p0=f/560;setTimeout(()=>sfx('meow',p0),Math.max(0,(t-now())*1000))}
+  else tone(f,du+.5,{t,v:.1*vv,a:.004,rev:1,lp:o.lp})}t+=du})};
+Object.assign(SFX,{
+  dreamIn:()=>{[0,2,4,7,9,12,14,16,19,21,24].forEach((s0,i)=>tone(523*2**(s0/12),.9,{v:.07,type:'triangle',d:i*.045,rev:1}));noise(1.2,{f:7000,type:'highpass',v:.05,a:.4})},
+  dreamOut:()=>{[24,19,16,12,9,7,4,0].forEach((s0,i)=>tone(523*2**(s0/12),.8,{v:.05,type:'triangle',d:i*.06,rev:1}))},
+  fanfare:()=>dMel([[67,.15],[67,.1],[67,.1],[72,.5],[71,.15],[74,.15],[79,.7]],{k:'brass'}),
+  cosmic:()=>{tone(260,1.4,{to:1300,v:.08,vib:5,vibD:.05,rev:1});tone(1300,1.2,{to:240,v:.06,d:1.3,vib:7,vibD:.05,rev:1})},
+  disco:()=>{for(let i=0;i<4;i++){const d=i*.24;tone(120,.16,{to:45,v:.45,d});noise(.04,{f:8000,type:'highpass',v:.08,d:d+.12})}noise(.12,{f:1800,q:1,v:.14,d:.24});noise(.12,{f:1800,q:1,v:.14,d:.72});tone(midi(45+[0,3,5,7][Math.random()*4|0]),.4,{type:'sawtooth',lp:600,v:.12,d:.12})},
+  drumroll:()=>{for(let i=0;i<26;i++)noise(.05,{f:1600,q:.8,v:.05+i*.008,d:i*.05});noise(1.2,{f:5000,type:'highpass',v:.22,d:1.32,a:.002});tone(80,.3,{v:.35,d:1.32})},
+  circus:()=>dMel([[72,1],[71,1],[72,1],[67,1],[64,1],[67,1],[60,2],[0,1],[72,1],[74,1],[76,1],[77,1],[79,1],[77,1],[76,2]],{k:'calliope',sp:.14}),
+  burner:()=>{noise(1.1,{f:280,type:'lowpass',v:.55,a:.08,r:.4});noise(.9,{f:1200,q:.6,v:.12,a:.1})},
+  gloop:()=>{tone(rr0(140,200),.22,{to:rr0(70,100),v:.28,lp:500});tone(rr0(90,120),.3,{to:60,v:.15,d:.12,lp:300})},
+  dinoroar:()=>{noise(2,{f:160,fto:90,q:1.1,v:.75,a:.2,r:1});tone(58,1.9,{type:'sawtooth',to:38,lp:260,v:.35,a:.15,vib:9,vibD:.12});tone(116,1.4,{type:'sawtooth',to:70,bp:500,q:2,v:.12,a:.15})},
+  giantstep:()=>{tone(55,.4,{to:30,v:.6});noise(.3,{f:200,type:'lowpass',v:.5})},
+  snowball:()=>{noise(.2,{f:500,fto:2200,q:1.5,v:.18});noise(.18,{f:1600,q:.5,v:.35,d:.22})},
+  catorch:()=>dMel([[67,1],[69,1],[71,1],[72,2],[71,1],[69,1],[67,2],[72,1],[74,1],[76,2],[74,1],[72,1],[71,2]],{k:'meow',sp:.3}),
+  waltz:()=>dMel([[64,3],[67,1],[71,1],[69,3],[67,1],[64,1],[66,3],[69,1],[72,1],[71,4]],{lp:1400,v:.9,sp:.13}),
+  piano:()=>dMel([[60,1],[64,1],[67,1],[72,2],[71,1],[67,1],[69,2],[65,1],[69,1],[72,1],[77,2],[76,1],[72,1],[74,3]],{k:'piano',sp:.17}),
+  scooter:()=>{tone(150,1.8,{type:'sawtooth',to:240,glide:1,v:.1,lp:900,vib:38,vibD:.08,a:.1});tone(300,1.6,{type:'square',to:470,v:.03,lp:1200,vib:38,vibD:.08,a:.1})},
+  twinkle:()=>{const f=rr0(1800,3200);tone(f,.6,{v:.05,rev:1});tone(f*1.5,.4,{v:.025,d:.05,rev:1})},
+  clink:()=>{tone(2650,.35,{v:.09});tone(3320,.3,{v:.06,d:.01});tone(2650,.25,{v:.05,d:.18})},
+  bubpop:()=>{const f=rr0(500,900);tone(f,.06,{to:f*2.2,v:.12});noise(.03,{f:4000,q:2,v:.06,d:.05})},
+  rattle:()=>{for(let i=0;i<6;i++)noise(.03,{f:rr0(2500,4200),q:3,v:.07,d:i*rr0(.04,.07)})},
+  bingo:()=>{dMel([[72,.5],[76,.5],[79,.5],[84,2]],{k:'brass'});SFX.jingle()},
+  magic:()=>[0,3,7,10,14,17].forEach((s0,i)=>tone(700*2**(s0/12),.5,{v:.05,type:'triangle',d:i*.07,rev:1})),
+  owl:()=>{tone(420,.35,{to:380,v:.1,lp:900,a:.05});tone(420,.6,{to:360,v:.1,lp:900,d:.5,a:.05})},
+  slurp:()=>noise(.5,{f:500,fto:1800,q:3,v:.15,a:.05}),
+});
+const DREAM_SND={
+  fly:{bed:{wind:.45},ev:[[.4,'whoosh'],[1.5,'whee'],[2.6,'whoosh'],[3.4,'gull'],[4.6,'whoosh'],[5.4,'whee']]},
+  fish:{loop:['plop',.3],ev:[[1,'splash'],[2.2,'meow',1.15],[3.4,'splash'],[4.6,'mrrp',1.1]]},
+  hero:{ev:[[.2,'fanfare'],[2,'whoosh'],[3,'whoosh'],[4.3,'thump'],[5,'clap']]},
+  yarn:{loop:['knit',.4],ev:[[1.6,'purr'],[3.2,'mrrp',1.05],[4.8,'purr']]},
+  space:{ev:[[.3,'cosmic'],[2.2,'beep'],[2.6,'beep'],[3.4,'boing'],[4.8,'cosmic']],loop:['twinkle',.7]},
+  disco:{loop:['disco',.96],ev:[[3,'clap'],[5.2,'whee']]},
+  pierogi:{ev:[[.6,'munch'],[1.8,'step','snow'],[2.2,'step','snow'],[2.6,'step','snow'],[3.4,'munch'],[4.9,'fanfare']]},
+  synchro:{bed:{waves:.3},loop:['splash',1.3],ev:[[1.4,'meow',1.2],[3,'whee'],[4.4,'meow',.95],[5.6,'clap']]},
+  candy:{ev:[[.5,'sparkle'],[1.4,'crunch'],[2.3,'boing'],[3.3,'slurp'],[4.2,'sparkle'],[5.2,'crunch']],loop:['twinkle',.9]},
+  circus:{ev:[[.1,'drumroll'],[1.8,'circus'],[5.4,'clap']]},
+  balloon:{bed:{wind:.25},ev:[[.4,'burner'],[1.9,'bird'],[2.8,'burner'],[4,'gull'],[5.2,'bird']]},
+  queen:{ev:[[.2,'fanfare'],[2.2,'meow',1],[2.6,'meow',1.2],[3,'meow',.85],[3.6,'mrrp',1.1],[4.6,'clap']]},
+  lindor:{loop:['gloop',.6],ev:[[2.4,'munch'],[4,'sigh'],[5,'munch']]},
+  giantgarden:{loop:['bird',1.1],ev:[[.8,'giantstep'],[2.2,'giantstep'],[3.4,'crunch'],[4.6,'giantstep']]},
+  snowfight:{loop:['snowball',1.1],ev:[[2,'meow',1.25],[3.8,'mrrp',1.2],[5,'clap']]},
+  orchestra:{ev:[[.2,'tick'],[.45,'tick'],[.7,'tick'],[1,'catorch'],[5.4,'clap']]},
+  scarf:{loop:['knit',.35],ev:[[2.6,'chime'],[4.6,'sparkle']]},
+  underwater:{bed:{under:.55},loop:['bubbles',1.2],ev:[[.6,'waltz'],[4.6,'dolphin']]},
+  dinos:{ev:[[.6,'giantstep'],[1.4,'dinoroar'],[3.4,'giantstep'],[4,'giantstep'],[4.8,'dinoroar']],loop:['bird',1.6]},
+  pieroggitrain:{loop:['tick',.18],ev:[[.2,'choo'],[2.4,'munch'],[4.2,'choo']]},
+  rainbowslide:{ev:[[.4,'whee'],[1.6,'sparkle'],[2.8,'whee'],[4,'sparkle'],[5.4,'splash']]},
+  piano:{ev:[[.3,'piano'],[4.2,'clap']]},
+  kite:{bed:{wind:.45,waves:.3},ev:[[1,'gull'],[2.4,'whoosh'],[3.6,'gull'],[4.8,'whoosh']]},
+  donuts:{ev:[[.6,'munch'],[1.6,'boing'],[2.6,'munch'],[3.6,'boing'],[5,'fanfare']]},
+  walkerrace:{ev:[[.1,'beep'],[.6,'beep'],[1.1,'go'],[4.6,'whee'],[5.3,'clap']],loop:['rattle',.4]},
+  zbychgarden:{ev:[[.2,'scooter'],[2.4,'dig'],[3.6,'bird'],[4.4,'dig']]},
+  mushrooms:{loop:['twinkle',.8],ev:[[.6,'owl'],[2,'magic'],[3.4,'owl'],[4.6,'magic']]},
+  stars:{loop:['twinkle',.4],ev:[[1.5,'chime'],[3.5,'magic'],[5.2,'chime']]},
+  cloudtea:{bed:{wind:.2},ev:[[.8,'clink'],[2,'slurp'],[3.4,'clink'],[4.6,'sigh']]},
+  bubbles:{loop:['bubpop',.45],ev:[[2.2,'whee'],[4.4,'whee']]},
+  camel:{bed:{wind:.15},loop:['clop',.45],ev:[[.3,'camel'],[3.6,'camel']]},
+  bingo:{ev:[[.6,'dice'],[1.4,'beep'],[2.2,'beep'],[3,'beep'],[3.8,'bingo'],[4.6,'chaching'],[5.2,'clap']]},
+};
+function dreamSndTick(a,tg,dt){if(view==='dream'&&a&&a.dream&&DREAM_SND[a.dream]){const sc=DREAM_SND[a.dream],dS=a.dS??1.9,dE=a.dE??8.4,k=6.5/Math.max(1,dE-dS),td=(a.t-dS)*k;
+    if(AU.dRef!==a){AU.dRef=a;AU.dI=0;AU.dLoop=.5;sfx('dreamIn')}
+    const ev=sc.ev||[];while(AU.dI<ev.length&&td>=ev[AU.dI][0]){const e=ev[AU.dI++];sfx(e[1],e[2])}
+    if(sc.loop&&td>.3&&td<6.2){AU.dLoop-=dt*k;if(AU.dLoop<=0){AU.dLoop=sc.loop[1]*rr0(.85,1.15);sfx(sc.loop[0],sc.loop[2])}}
+    if(sc.bed)for(const b in sc.bed)tg[b]=sc.bed[b]}
+  else if(AU.dRef){AU.dRef=null;sfx('dreamOut')}}
 /* ---- per-activity sound scripts: [time, sound] events and looping sounds ---- */
 const ANIM_SND={
   sleep:{ev:[[.2,'yawn'],[1.4,'snore']]},wc:{ev:[[.5,'fart'],[2.6,'flush']]},bath:{ev:[[.2,'splash'],[1,'bubbles'],[2.5,'meow',.9],[3.5,'bubbles']]},gbath:{ev:[[.2,'splash'],[1,'bubbles'],[2.4,'bubbles'],[3.6,'sigh']]},
@@ -12636,6 +12740,7 @@ function auTick(){if(!AU.ctx||!AU.on||AU.ctx.state!=='running')return;const c=AU
   B.rain.fl.frequency.setTargetAtTime(inR?650:umb?1700:2600,t,.4);
   if(rainV>0&&!paused){const rate=(wNow()==='storm'?55:28)*(inR?.35:1);let n=rate*dt;while(n>0){if(Math.random()<n)rainDrop(inR,umb);n-=1}}
   const tg={rainHiss:inR?0:rainV*.35,rain:rainV*1.6,waves:['street','reef','park','lane2'].includes(view)&&!uw?(view==='reef'?.5:.22):0,wind:outW&&!LV[view].indoor&&['wind','storm','snow'].includes(wNow())?.55:view==='polar'?.5:view==='mars'?.45:view==='desert'?.18:view==='space'?0:0,under:uw?.7:0,rumble:sc&&sc.rumble?.35:0,engine:sc&&sc.engine?.4:P.drive&&mode==='play'&&!paused?(P.moving?.38:.2):0};
+  try{dreamSndTick(a,tg,dt)}catch(e){}
   for(const k in tg)B[k].g.gain.setTargetAtTime(tg[k],t,.4);B.wind.fl.frequency.setTargetAtTime(380+Math.sin(T*.3)*160,t,.5);B.waves.fl.frequency.setTargetAtTime(380+Math.sin(T*.6)*220,t,.3);
   if(sc&&sc.engine)B.engine.o.frequency.setTargetAtTime(view==='ride'?60:48,t,.3);else if(P.drive)B.engine.o.frequency.setTargetAtTime(P.moving?(P.run?92:74):44,t,.25);
   // activity events
