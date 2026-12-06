@@ -25,7 +25,7 @@ window.langMenu=function(show){var p=document.getElementById('langPanel');if(!p)
   LS.forEach(function(r){var on=r[0]===L;h+='<button type="button" data-lang="'+r[0]+'" style="font:inherit;font-size:18px;font-weight:800;text-align:left;padding:16px 14px;border-radius:14px;cursor:pointer;border:2px solid '+(on?'#ffd84a':'#3a4462')+';background:'+(on?'#3a3420':'#222a3e')+';color:#f3f1ea"><span style="margin-right:8px">'+fl[r[0]]+'</span>'+r[1]+(on?' ✓':'')+'</button>'});
   p.innerHTML=h+'</div></div>';
   document.body.appendChild(p);
-  p.addEventListener('click',function(e){var b=e.target.closest('[data-lang]');if(b){var c=b.getAttribute('data-lang');if(c===L){langMenu(false);return}try{window.__cgSave&&window.__cgSave()}catch(_){}try{localStorage.setItem('cgLang',c)}catch(_){}location.reload();return}if(e.target.id==='langClose'||e.target===p)langMenu(false)})}
+  p.addEventListener('click',function(e){var b=e.target.closest('[data-lang]');if(b){var c=b.getAttribute('data-lang');if(c===L){langMenu(false);return}try{window.__cgSave&&window.__cgSave()}catch(_){}try{localStorage.setItem('cgLang',c)}catch(_){}try{sessionStorage.setItem('cgLangSw','1')}catch(_){}location.reload();return}if(e.target.id==='langClose'||e.target===p)langMenu(false)})}
  window.langOpen=show;p.hidden=!show};
 addEventListener('keydown',function(e){var tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;
  if(e.code==='KeyL'&&!e.repeat){langMenu(!window.langOpen);e.preventDefault();e.stopImmediatePropagation();return}
@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='208';
+window.CG_VERSION='209';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -5496,7 +5496,10 @@ function openChoice(title,sub,opts){
 
 /* ================= start ================= */
 function skipIntro(){if(introT<6.6)introT=6.6}
-function showStart(){startEl.hidden=false;const sv=loadSave(),b=$('bCont');if(sv&&sv.day){b.hidden=false;b.textContent=(LANG==='pl'?`Kontynuuj · dzień ${sv.day}`:LANG==='zh'?`继续 · 第 ${sv.day} 天`:_x(`Continue · day ${sv.day}`))}$('bNew').focus()}
+function showStart(){startEl.hidden=false;const sv=loadSave(),b=$('bCont');if(sv&&sv.day){b.hidden=false;b.textContent=(LANG==='pl'?`Kontynuuj · dzień ${sv.day}`:LANG==='zh'?`继续 · 第 ${sv.day} 天`:_x(`Continue · day ${sv.day}`))}
+  // v209: po zmianie języka domyślny (wyróżniony i z fokusem) jest „Kontynuuj”, nie „Nowa gra”
+  let lsw=false;try{lsw=sessionStorage.getItem('cgLangSw')==='1';sessionStorage.removeItem('cgLangSw')}catch(e){}
+  if(lsw&&!b.hidden){b.classList.remove('ghost');$('bNew').classList.add('ghost');b.focus()}else $('bNew').focus()}
 $('bNew').onclick=()=>{S=DEF();begin('living','hall');setTimeout(()=>{toast(_t('Budka w salonie jest pusta… Trzeba znaleźć nowego pupila dla babci!','The cat house in the living room is empty… Grandma needs a new pet!','客厅的猫窝空了……奶奶需要一只新宠物！'),5);say(_t('Gdzie mój kotek? Trzeba poszukać na mieście!','Where\'s my kitty? I need to search the town!','我的小猫在哪儿？得去镇上找找！'),4)},450)};
 $('bCont').onclick=()=>{const sv=loadSave();S=Object.assign(DEF(),sv||{});S.cat=Object.assign(DEF().cat,S.cat);S.items=Object.assign(DEF().items,S.items);
   begin(LV[S.scene]&&!['ride','space'].includes(S.scene)?S.scene:'street','def');setTimeout(()=>toast((LANG==='pl'?`Witaj z powrotem! Dzień ${S.day}.`:LANG==='zh'?`欢迎回来！第 ${S.day} 天。`:_x(`Welcome back! Day ${S.day}.`))),450)};
