@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='209';
+window.CG_VERSION='210';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -12316,7 +12316,7 @@ function knfMenu(){exS();const v=v2S(),made=KNF_IT.map(it=>[it.e,v.knit.filter(q
 function knfWho(it){openChoice(L3(`${it.e} ${it.n} — dla kogo?`,`${it.e} ${it.n} — who is it for?`,`${it.e} ${it.n}——给谁？`),_t('Prezent z miłością, oczko po oczku.','A present made with love, stitch by stitch.','一针一线，满怀爱意的礼物。'),KNF_WHO.map(([id,e,n])=>({label:`${e} ${n}${v2S().knit.some(q=>q.who===id&&q.it===it.k)?' ✓':''}`,act:()=>setTimeout(()=>knfCol(it,id),60)})))}
 function knfCol(it,who){openChoice(_t('🎨 Kolory włóczki','🎨 Yarn colours','🎨 毛线颜色'),_t('Pani Krysia: „Do twarzy będzie w każdym!”','Mrs Krysia: „Any of them will suit!”','克丽霞太太：“哪个颜色都好看！”'),KNF_COL.map((cl,i)=>({label:`🧶 ${cl[2]}`,act:()=>setTimeout(()=>knfGame(it,who,i),60)})))}
 function knfGame(it,who,ci){const W=640,H=360,cl=KNF_COL[ci],{ov,cv,help}=MG_OVL(L3(`${it.e} ${it.n} dla: ${KNF_WHO.find(q=>q[0]===who)[2]}`,`${it.e} ${it.n} for ${KNF_WHO.find(q=>q[0]===who)[2]}`,`${it.e} 给${KNF_WHO.find(q=>q[0]===who)[2]}的${it.n}`),W,H),x=cv.getContext('2d');S.yarn-=it.y;
-  help.textContent=_t('Spacja / klik, gdy druty są nad zieloną kreską — każde trafienie to rząd oczek. 6 pomyłek i włóczka się plącze · Esc — przerwij','Space / click when the needles are over the green line — each hit is a row of stitches. 6 misses and the yarn tangles · Esc — stop','针在绿线上方时按空格/点击——每次命中织一行。失误6次毛线就缠住了 · Esc——停止');
+  help.textContent=_t('Spacja / klik, gdy druty są nad zieloną kreską — każde trafienie to rząd oczek. 10 pomyłek i włóczka się plącze · Esc — przerwij','Space / click when the needles are over the green line — each hit is a row of stitches. 10 misses and the yarn tangles · Esc — stop','针在绿线上方时按空格/点击——每次命中织一行。失误10次毛线就缠住了 · Esc——停止');
   const G={rows:0,need:it.rows,miss:0,pos:0,dir:1,sp:.9,zone:.18,fl:0,flc:'#5ccf7a',done:0};
   const close=()=>{ov.remove();paused=false;removeEventListener('keydown',kd,true)};
   const fin=ok=>{G.done=1;setTimeout(()=>{close();if(!ok){toast(_t('🧶 Włóczka się splątała jak Mruczek w firance… Spróbuj jeszcze raz!','🧶 The yarn got tangled like Mruczek in the curtain… Try again!','🧶 毛线缠得像米鲁切克缠在窗帘里……再试一次！'),4);save();return}
@@ -12324,7 +12324,7 @@ function knfGame(it,who,ci){const W=640,H=360,cl=KNF_COL[ci],{ov,cv,help}=MG_OVL
     toast(L3(`${it.e} Gotowe! ${it.n} (${cl[2]}) czeka na prezent.`,`${it.e} Done! The ${it.n} (${cl[2]}) is ready to give.`,`${it.e} 织好了！${it.n}（${cl[2]}）可以送人了。`),4.5);
     try{diaryAdd(it.e,L3(`${it.n} dla: ${KNF_WHO.find(q=>q[0]===who)[2]}`,`A ${it.n} for ${KNF_WHO.find(q=>q[0]===who)[2]}`,`给${KNF_WHO.find(q=>q[0]===who)[2]}的${it.n}`),L3(`Wydziergane w klubie „Jesienne Róże”, kolor: ${cl[2]}. Pani Krysia mówi, że lepszego nie widziała od 1974 roku.`,`Knitted at the „Autumn Roses” club, colour: ${cl[2]}. Mrs Krysia says she hasn\'t seen a better one since 1974.`,`在“秋玫瑰”俱乐部织的，颜色：${cl[2]}。克丽霞太太说这是1974年以来她见过最好的。`))}catch(e){}
     setTimeout(()=>telSend(who,KNF_THX[who]),12000);save()},700)};
-  const hit=()=>{if(G.done)return;if(Math.abs(G.pos-.5)<G.zone/2){G.rows++;G.sp+=.07;G.zone=Math.max(.1,G.zone-.008);G.fl=1;G.flc='#5ccf7a';sfx('knit');if(G.rows>=G.need)fin(true)}else{G.miss++;G.fl=1;G.flc='#e8306a';sfx('sigh');if(G.miss>=6)fin(false)}};
+  const hit=()=>{if(G.done)return;if(Math.abs(G.pos-.5)<G.zone/2){G.rows++;G.sp+=.07;G.zone=Math.max(.1,G.zone-.008);G.fl=1;G.flc='#5ccf7a';sfx('knit');if(G.rows>=G.need)fin(true)}else{G.miss++;G.fl=1;G.flc='#e8306a';sfx('sigh');if(G.miss>=10)fin(false)}};// v210: limit 10 pomyłek, jak przy sweterkach dla kotów
   const kd=e=>{e.stopImmediatePropagation();e.preventDefault();if(e.code==='Escape'){close();save()}else if((e.code==='Space'||e.code==='Enter')&&!e.repeat)hit()};addEventListener('keydown',kd,true);cv.addEventListener('pointerdown',e=>{e.preventDefault();hit()});
   let last=performance.now();const fr=now=>{if(!ov.isConnected)return;const dt=Math.min(.033,(now-last)/1000);last=now;if(!G.done){G.pos+=G.dir*G.sp*dt;if(G.pos>1){G.pos=1;G.dir=-1}if(G.pos<0){G.pos=0;G.dir=1}}G.fl=Math.max(0,G.fl-dt*3);
     withCtx(x,()=>{R(0,0,W,H,'#fff4ec');// robótka rośnie rząd po rzędzie
@@ -12332,7 +12332,7 @@ function knfGame(it,who,ci){const W=640,H=360,cl=KNF_COL[ci],{ov,cv,help}=MG_OVL
       if(it.k==='hat'&&G.rows>=G.need)circ(W/2,by-G.rows*rh-6,16,cl[1]);
       R(40,40,W-80,10,'#e8d8cc');R(40+(W-80)*(.5-G.zone/2),36,(W-80)*G.zone,18,'#5ccf7a');const nx=40+(W-80)*G.pos;x.strokeStyle='#8a5a3a';x.lineWidth=5;x.beginPath();x.moveTo(nx-14,20);x.lineTo(nx+4,70);x.moveTo(nx+14,20);x.lineTo(nx-4,70);x.stroke();
       if(G.fl>0){x.globalAlpha=G.fl*.3;R(0,0,W,H,G.flc);x.globalAlpha=1}
-      txt(L3(`Rzędy: ${G.rows}/${G.need} · pomyłki: ${G.miss}/6`,`Rows: ${G.rows}/${G.need} · misses: ${G.miss}/6`,`行数：${G.rows}/${G.need} · 失误：${G.miss}/6`),W/2,94,18,'#7a3a5a','center',900,FB)});
+      txt(L3(`Rzędy: ${G.rows}/${G.need} · pomyłki: ${G.miss}/10`,`Rows: ${G.rows}/${G.need} · misses: ${G.miss}/10`,`行数：${G.rows}/${G.need} · 失误：${G.miss}/10`),W/2,94,18,'#7a3a5a','center',900,FB)});
     requestAnimationFrame(fr)};requestAnimationFrame(fr)}
 {const s0=CLB.spots;CLB.spots=()=>s0().concat([sp3(-1.8,-1.6,L3(`🧣 Robótki dla rodziny — szaliki, czapki, swetry (włóczka: ${S.yarn||0})`,`🧣 Knitting for the family — scarves, hats, jumpers (yarn: ${S.yarn||0})`,`🧣 给家人织毛线——围巾、帽子、毛衣（毛线：${S.yarn||0}）`),knfMenu,1.2)])}
 /* ---------- KONKURS NA NAJŁADNIEJSZY OGRÓD NA OSIEDLU (ogródek babci) ---------- */
