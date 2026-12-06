@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='207';
+window.CG_VERSION='208';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -12616,6 +12616,44 @@ function rescueGrandma(){try{anim=null;mapOpen=false;paused=false;forcing=false;
     enter('bed','wake');snapCam=true;try{if(S.hasCat&&C.state!=='nap'){C.x=P.x+.6;C.z=P.z+.4}}catch(e){}
     hud();save();toast(_t('🛟 Ratunek! Babcia jest bezpieczna w sypialni. Gra zapisana.','🛟 Rescue! Grandma is safe in the bedroom. Game saved.','🛟 救援！奶奶安全回到卧室了。游戏已保存。'),4);say(_t('Oj, coś mi się pomieszało… dobrze, że jestem w domu.','Oh, I got a bit confused… good thing I\'m at home.','哎呀，我有点糊涂了……幸好我在家。'),3)}catch(e){console.error(e);toast(_t('Ratunek nie pomógł — odśwież stronę (F5). Zapis gry zostaje.','The rescue didn\'t help — refresh the page (F5). Your save stays.','救援没起作用 — 请刷新页面（F5）。存档不会丢失。'),6)}}
 document.getElementById('hRescue').addEventListener('click',e=>{e.stopPropagation();auInit&&auInit();rescueGrandma()});
+/* ===== v208: ZAPISZ · WCZYTAJ (osobny slot zapisu) ===== */
+// Slot w localStorage[SVL.KEY] = {v, at, S, pos:{scene,x,z,yaw,pitch}} — niezależny od autozapisu (KEY), więc „Nowa gra” go nie kasuje.
+// „Wczytaj” działa tylko, gdy bieżąca gra w tej karcie zaczęła się od „Nowa gra” (sessionStorage SVL.NG). Wczytanie = zapis slotu do KEY + przeładowanie strony + auto-„Kontynuuj”.
+const SVL={KEY:'crazyGrandma.v2.slot',NG:'crazyGrandma.v2.ng',GO:'crazyGrandma.v2.loadSlot',lock:false};
+function svlGet(){try{const s=localStorage.getItem(SVL.KEY);return s?JSON.parse(s):null}catch(e){return null}}
+function svlNg(){try{return sessionStorage.getItem(SVL.NG)==='1'}catch(e){return false}}
+function svlWhen(sl){const d=sl.S.day||1,t=sl.S.time||0,hh=String(Math.floor(t/60)%24).padStart(2,'0'),mm=String(Math.floor(t%60)).padStart(2,'0');return (LANG==='pl'?`dzień ${d} · ${hh}:${mm}`:LANG==='zh'?`第 ${d} 天 · ${hh}:${mm}`:_x(`day ${d} · ${hh}:${mm}`))}
+function svlBtns(){const b=$('hLoad');if(!b)return;const ok=svlNg()&&!!svlGet();b.style.opacity=ok?1:.5;
+  b.title=!svlNg()?_t('Wczytaj działa tylko po kliknięciu „Nowa gra”','Load only works after clicking „New game”','只有点击“新游戏”后才能读取'):svlGet()?_t('Wczytaj zapisany moment: ','Load the saved moment: ','读取保存的时刻：')+svlWhen(svlGet()):_t('Nie ma jeszcze zapisu','There is no save yet','还没有存档')}
+function svlSave(){if(mode!=='play'||!startEl.hidden)return toast(_t('Najpierw zacznij grę.','Start the game first.','请先开始游戏。'),2.6);
+  if(view==='dream')return toast(_t('Babcia śpi i śni… zapisz grę po przebudzeniu.','Grandma is dreaming… save after she wakes up.','奶奶正在做梦……醒来后再存档吧。'),3);
+  try{const sl={v:+window.CG_VERSION,at:Date.now(),S:JSON.parse(JSON.stringify(S)),pos:{scene:view,x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch}};
+    localStorage.setItem(SVL.KEY,JSON.stringify(sl));save();sfx&&sfx('coin');svlBtns();
+    toast(_t('💾 Gra zapisana — ','💾 Game saved — ','💾 游戏已保存 — ')+svlWhen(sl)+_t('. „Wczytaj” wróci do tego momentu po „Nowej grze”.','. „Load” brings this moment back after a „New game”.','。点击“新游戏”后，“读取”可以回到这个时刻。'),4.5)}
+  catch(e){console.error(e);toast(_t('Nie udało się zapisać gry (brak miejsca w przeglądarce?).','Could not save the game (browser storage full?).','无法保存游戏（浏览器存储空间已满？）。'),4)}}
+function svlLoad(){if(mode!=='play'||!startEl.hidden)return;
+  if(!svlNg())return toast(_t('„Wczytaj” działa tylko po kliknięciu „Nowa gra”.','„Load” only works after clicking „New game”.','只有点击“新游戏”后才能使用“读取”。'),3.4);
+  const sl=svlGet();if(!sl||!sl.S)return toast(_t('Nie ma jeszcze zapisu — najpierw kliknij „Zapisz”.','There is no save yet — click „Save” first.','还没有存档 — 请先点击“保存”。'),3.4);
+  for(const k in keys)keys[k]=false;
+  openChoice(_t('Wczytać grę?','Load the game?','读取游戏？'),_t('Wrócisz do zapisanego momentu: ','You will go back to the saved moment: ','你将回到保存的时刻：')+svlWhen(sl)+_t('. Postęp obecnej gry zostanie zastąpiony.','. Progress in the current game will be replaced.','。当前游戏的进度将被替换。'),
+    [{label:_t('Tak, wczytaj','Yes, load','是的，读取'),desc:svlWhen(sl),act:()=>{try{SVL.lock=true;localStorage.setItem(KEY,JSON.stringify(sl.S));sessionStorage.setItem(SVL.GO,JSON.stringify(sl.pos||{}));location.reload()}catch(e){SVL.lock=false;console.error(e)}}},
+     {label:_t('Nie, gram dalej','No, keep playing','不，继续玩'),desc:_t('Wracamy do zabawy.','Back to the fun.','回到游戏。'),act:()=>{}}]);$('pClose').textContent=_t('Anuluj','Cancel','取消')}
+// w trakcie wczytywania autozapis nie może nadpisać skopiowanego slotu
+{const _s=save;save=function(){if(SVL.lock)return;return _s.apply(this,arguments)}}
+// „Nowa gra” odblokowuje „Wczytaj” w tej karcie, ręczne „Kontynuuj” je blokuje
+{const nb=$('bNew'),_n=nb.onclick;nb.onclick=function(){try{sessionStorage.setItem(SVL.NG,'1')}catch(e){}const r=_n.apply(this,arguments);svlBtns();return r}
+ const cb=$('bCont'),_c=cb.onclick;cb.onclick=function(){if(!SVL.auto)try{sessionStorage.removeItem(SVL.NG)}catch(e){}const r=_c.apply(this,arguments);svlBtns();return r}}
+// przyciski w pasku HUD (przed „Ratunek”)
+try{const rb=$('hRescue'),mk=(id,txt,fn)=>{const b=document.createElement('button');b.className='chip';b.id=id;b.type='button';b.style.cssText='cursor:pointer;font:inherit';b.textContent=txt;
+    b.addEventListener('click',e=>{e.stopPropagation();auInit&&auInit();fn();b.blur()});rb.parentNode.insertBefore(b,rb);return b};
+  mk('hSave','💾 '+_t('Zapisz','Save','保存'),svlSave).title=_t('Zapisz grę w tym momencie','Save the game at this moment','保存此刻的游戏');mk('hLoad','📂 '+_t('Wczytaj','Load','读取'),svlLoad);svlBtns()}catch(e){window.__cgErr=e.stack}
+// po przeładowaniu z „Wczytaj”: pomiń intro, kliknij „Kontynuuj” i postaw babcię tam, gdzie była
+{let go0=null;try{const g=sessionStorage.getItem(SVL.GO);if(g){sessionStorage.removeItem(SVL.GO);go0=JSON.parse(g)}}catch(e){}
+ if(go0){const _ss=showStart;showStart=function(){const r=_ss.apply(this,arguments);if(!go0)return r;const pos=go0;go0=null;
+   try{SVL.auto=true;$('bCont').onclick();SVL.auto=false;const f=fade.cb;fade.cb=()=>{f&&f();try{if(pos.scene===view&&isFinite(pos.x)&&isFinite(pos.z)){[P.x,P.z]=collide(LV[view],pos.x,pos.z);P.yaw=pos.yaw||0;P.pitch=pos.pitch||0;snapCam=true;try{if(S.hasCat&&C.state==='follow'){C.x=P.x+.6;C.z=P.z+.4}}catch(e){}}}catch(e){window.__cgErr=e.stack}
+     setTimeout(()=>toast(_t('📂 Wczytano zapisany moment: ','📂 Loaded the saved moment: ','📂 已读取保存的时刻：')+svlWhen({S}),4),900)}}catch(e){SVL.auto=false;window.__cgErr=e.stack}return r};
+   try{skipIntro()}catch(e){}}}
+
 /* ================= loop ================= */
 let last=performance.now();
 let loopErr=0,loopErrT=0;
