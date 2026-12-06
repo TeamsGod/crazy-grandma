@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='210';
+window.CG_VERSION='211';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -3154,7 +3154,7 @@ const bp=box(TYF.body||TYF.g,.28,.32,.14,'#d0443a',0,.62,-.14);
 function tymPlace(near){const L=LV[view];if(!L)return;if(TYF.g.parent!==L.g)L.g.add(TYF.g);if(near){TYF.x=P.x+Math.sin(P.yaw)*1.1;TYF.z=P.z+Math.cos(P.yaw)*1.1}}
 /* ---------- DZIADEK HENRYK (Crazy Grandpa) ---------- */
 const GP=makePerson({s:1.02,old:1,shirt:'#7a8a4a',pants:'#5a4a3a',shoes:'#3a2a20',skin:'#f1c0a0',hair:'#e8e8ee',hairType:'bald',glasses:1,glassCol:'#bfe4ff',belly:1,bigBeard:'#f4f4f6',mustache:'#f4f4f6',extra:'cane'});GP.x=0;GP.z=0;GP.g.visible=false;
-{const hat=new THREE.Group();hat.position.set(0,.12,0);GP.head.add(hat);cyl(hat,.2,.2,.02,'#5a4a3a',0,0,0,14);cyl(hat,.12,.13,.12,'#5a4a3a',0,.01,0,14);cyl(hat,.131,.131,.03,'#c84a3a',0,.03,0,14)}
+{const hat=new THREE.Group();hat.name='famHat';hat.position.set(0,.12,0);GP.head.add(hat);cyl(hat,.2,.2,.02,'#5a4a3a',0,0,0,14);cyl(hat,.12,.13,.12,'#5a4a3a',0,.01,0,14);cyl(hat,.131,.131,.03,'#c84a3a',0,.03,0,14)}
 const GPHOME=[2.6,-.4];
 function gpHere(){return GP.g.visible&&!!GP.g.parent&&LV[view]&&GP.g.parent===LV[view].g}
 function gpSpots(){if(!gpHere())return[];return[sp3(GP.x,GP.z,_t('👴 Dziadek Henryk','👴 Grandpa Henryk','👴 亨里克爷爷'),gpMenu,1.3)]}
@@ -4881,7 +4881,7 @@ function makePerson(n){
   if(n.extra==='briefcase')box(arms[1],.32,.24,.09,'#2a2a2a',0,-1.0,0);
   if(n.extra==='guitar'){const gt=new THREE.Group();gt.position.set(.22,1.05,0);gt.rotation.x=.9;torso.add(gt);const b=sph(gt,.2,'#a8743a',0,0,0,10);b.scale.set(.5,1,1.3);boxC(gt,.05,.06,.75,'#5a3a1a',0,0,.5)}
   if(n.extra==='camera')box(torso,.1,.12,.18,'#222222',.2,1.22,0);
-  g.scale.setScalar(n.s);return o;
+  g.scale.setScalar(n.s);try{famTag(o,n)}catch(e){}return o;
 }
 const SCOOTER_ARM=1.1;
 const NPCS={choco:[{id:'pralinka',name:_t('Pani Pralinka Kakaowska','Mrs Pralinka Cocoaby','普拉琳卡·可可夫人'),desc:_t('wynalazczyni i właścicielka fabryki, gogle na czole','inventor and owner of the factory, goggles on her forehead','发明家兼工厂主人，额头上戴着护目镜'),s:1,shirt:'#ffffff',pants:'#8a4a6a',shoes:'#5a2e14',skin:'#f1c7a6',hair:'#ff8ab0',hairType:'perm',glasses:1,glassCol:'#d08a3a',x1:-6,x2:10,z:-4.5,v:.4,topics:[
@@ -12321,7 +12321,7 @@ function knfGame(it,who,ci){const W=640,H=360,cl=KNF_COL[ci],{ov,cv,help}=MG_OVL
   const close=()=>{ov.remove();paused=false;removeEventListener('keydown',kd,true)};
   const fin=ok=>{G.done=1;setTimeout(()=>{close();if(!ok){toast(_t('🧶 Włóczka się splątała jak Mruczek w firance… Spróbuj jeszcze raz!','🧶 The yarn got tangled like Mruczek in the curtain… Try again!','🧶 毛线缠得像米鲁切克缠在窗帘里……再试一次！'),4);save();return}
     const v=v2S();v.knit.push({it:it.k,who,c:ci,d:S.day});achBump('knitFam');if(new Set(v.knit.map(q=>q.who)).size>=5)achBump('knitAll');up('ghappy',14);sfx('sparkle');
-    toast(L3(`${it.e} Gotowe! ${it.n} (${cl[2]}) czeka na prezent.`,`${it.e} Done! The ${it.n} (${cl[2]}) is ready to give.`,`${it.e} 织好了！${it.n}（${cl[2]}）可以送人了。`),4.5);
+    toast(L3(`${it.e} Gotowe! ${it.n} (${cl[2]}) — ${KNF_WHO.find(q=>q[0]===who)[2]} od razu to zakłada!`,`${it.e} Done! The ${it.n} (${cl[2]}) — ${KNF_WHO.find(q=>q[0]===who)[2]} puts it on straight away!`,`${it.e} 织好了！${it.n}（${cl[2]}）——${KNF_WHO.find(q=>q[0]===who)[2]}马上就穿上了！`),4.5);
     try{diaryAdd(it.e,L3(`${it.n} dla: ${KNF_WHO.find(q=>q[0]===who)[2]}`,`A ${it.n} for ${KNF_WHO.find(q=>q[0]===who)[2]}`,`给${KNF_WHO.find(q=>q[0]===who)[2]}的${it.n}`),L3(`Wydziergane w klubie „Jesienne Róże”, kolor: ${cl[2]}. Pani Krysia mówi, że lepszego nie widziała od 1974 roku.`,`Knitted at the „Autumn Roses” club, colour: ${cl[2]}. Mrs Krysia says she hasn\'t seen a better one since 1974.`,`在“秋玫瑰”俱乐部织的，颜色：${cl[2]}。克丽霞太太说这是1974年以来她见过最好的。`))}catch(e){}
     setTimeout(()=>telSend(who,KNF_THX[who]),12000);save()},700)};
   const hit=()=>{if(G.done)return;if(Math.abs(G.pos-.5)<G.zone/2){G.rows++;G.sp+=.07;G.zone=Math.max(.1,G.zone-.008);G.fl=1;G.flc='#5ccf7a';sfx('knit');if(G.rows>=G.need)fin(true)}else{G.miss++;G.fl=1;G.flc='#e8306a';sfx('sigh');if(G.miss>=10)fin(false)}};// v210: limit 10 pomyłek, jak przy sweterkach dla kotów
@@ -12335,6 +12335,31 @@ function knfGame(it,who,ci){const W=640,H=360,cl=KNF_COL[ci],{ov,cv,help}=MG_OVL
       txt(L3(`Rzędy: ${G.rows}/${G.need} · pomyłki: ${G.miss}/10`,`Rows: ${G.rows}/${G.need} · misses: ${G.miss}/10`,`行数：${G.rows}/${G.need} · 失误：${G.miss}/10`),W/2,94,18,'#7a3a5a','center',900,FB)});
     requestAnimationFrame(fr)};requestAnimationFrame(fr)}
 {const s0=CLB.spots;CLB.spots=()=>s0().concat([sp3(-1.8,-1.6,L3(`🧣 Robótki dla rodziny — szaliki, czapki, swetry (włóczka: ${S.yarn||0})`,`🧣 Knitting for the family — scarves, hats, jumpers (yarn: ${S.yarn||0})`,`🧣 给家人织毛线——围巾、帽子、毛衣（毛线：${S.yarn||0}）`),knfMenu,1.2)])}
+
+/* ---------- v211: WYDZIERGANE UBRANIA NA RODZINIE (szalik, czapka, rękawiczki, skarpety, sweter widać na modelach) ---------- */
+// famTag jest deklaracją funkcji (hoisting), bo makePerson woła ją też dla modeli tworzonych przed tą sekcją — używa tylko window.
+function famTag(o,n){let id=null;
+  if(n.shirt==='#5ccf7a'&&n.hair==='#c8a060')id='tymek';else if(n.hair==='#a85aff'&&n.hairType==='pony')id='kasia';
+  else if(n.shirt==='#ff6b9a'&&n.hair==='#6a3a1a')id='ola';else if(n.shirt==='#3a7ad0'&&n.hair==='#c88a3a'&&n.s===.58)id='stas';
+  else if(n.bigBeard==='#f4f4f6'&&n.belly&&n.hairType==='bald')id='henryk';
+  if(!id)return;o.fam=id;o.famN={belly:!!n.belly,skirt:!!n.skirt};o.famW=[];o.famSig='';(window.__famReg=window.__famReg||[]).push(o)}
+function knfWearSig(){const v=S.v201&&S.v201.knit;const r={};if(!v)return r;for(const q of v){(r[q.who]=r[q.who]||{})[q.it]=q.c}return r}
+function knfWear(o,w){o.famW.forEach(g=>{if(g.parent)g.parent.remove(g)});o.famW=[];o.head.children.forEach(c=>{if(c.name==='famHat')c.visible=!(w&&w.hat!=null)});if(!w)return;// v211: czapka z pomponem zamiast kapelusza dziadka
+  const torso=o.head.parent,grp=p=>{const g=new THREE.Group();p.add(g);o.famW.push(g);return g},C=i=>KNF_COL[w[i]]||KNF_COL[0];
+  if(w.sweater!=null){const[a,b]=C('sweater'),g=grp(torso);box(g,.35,.66,.49,a,0,.84,0);box(g,.355,.09,.495,b,0,1.24,0);box(g,.355,.05,.495,b,0,1.0,0);
+    [[1.12,0],[1.16,.1],[1.16,-.1]].forEach(([y,z])=>{const s=sph(g,.025,'#ffffff',.18,y,z,6);s.scale.x=.4});sph(g,.03,'#e83a3a',.18,1.07,0,6);
+    if(o.famN.belly){const bl=sph(g,.31,a,.12,.72,0,14);bl.scale.set(1,1.1,1.25)}
+    o.arms.forEach(ar=>{const s=grp(ar);box(s,.145,.56,.145,a,0,-.6,0);box(s,.15,.06,.15,b,0,-.6,0)})}
+  if(w.scarf!=null){const[a,b]=C('scarf'),g=grp(torso);box(g,.38,.11,.52,a,0,1.43,0);box(g,.385,.04,.525,b,0,1.46,0);
+    for(let i=0;i<4;i++)box(g,.04,.1,.11,i%2?b:a,.2,1.33-i*.1,.1);const t=box(g,.04,.32,.1,a,.21,.98,-.06);t.rotation.x=.12;box(g,.045,.05,.11,b,.21,1.05,-.05)}
+  if(w.hat!=null){const[a,b]=C('hat'),g=grp(o.head),cap=new THREE.Mesh(new THREE.SphereGeometry(.17,14,8,0,Math.PI*2,0,Math.PI/2),M(a));cap.position.set(-.03,.03,0);cap.scale.y=1.05;cap.rotation.z=.18;g.add(cap);
+    const rim=cyl(g,.172,.172,.055,b,-.03,0,0,14);rim.rotation.z=.18;sph(g,.055,b,-.07,.21,0,8)}
+  if(w.mitt!=null){const[a,b]=C('mitt');o.arms.forEach(ar=>{const g=grp(ar);const m=sph(g,.078,a,0,-.69,0,8);m.scale.y=1.2;cyl(g,.07,.07,.05,b,0,-.64,0,8);sph(g,.03,a,.06,-.66,0,6)})}
+  if(w.socks!=null){const[a,b]=C('socks');o.legs.forEach(lg=>{const g=grp(lg);box(g,.17,.24,.17,a,0,-.76,0);box(g,.175,.05,.175,b,0,-.58,0);box(g,.175,.04,.175,b,0,-.68,0)})}}
+function knfWearTick(dt){KNW.t-=dt;if(KNW.t>0)return;KNW.t=.5;const reg=window.__famReg;if(!reg||!reg.length)return;const sig=knfWearSig();
+  for(const o of reg){const w=sig[o.fam],k=w?JSON.stringify(w):'';if(o.famSig===k)continue;o.famSig=k;try{knfWear(o,w)}catch(e){window.__cgErr=e.stack}}}
+const KNW={t:0};
+{const _et=extTick;extTick=function(dt){_et(dt);try{knfWearTick(dt)}catch(e){}}}
 /* ---------- KONKURS NA NAJŁADNIEJSZY OGRÓD NA OSIEDLU (ogródek babci) ---------- */
 const GC_DECO=[{k:'gnome',e:'🧙',n:_t('Krasnale ogrodowe','Garden gnomes','花园小矮人'),p:12,pts:10},{k:'pond',e:'🐸',n:_t('Oczko wodne z żabką','A little pond with a frog','有青蛙的小池塘'),p:20,pts:15},{k:'feeder',e:'🐦',n:_t('Karmnik dla ptaków','A bird feeder','喂鸟器'),p:8,pts:6},
   {k:'pergola',e:'🌹',n:_t('Pergola z różami','A rose pergola','玫瑰花架'),p:25,pts:16},{k:'lamps',e:'🏮',n:_t('Lampki solarne przy ścieżce','Solar lamps along the path','小路边的太阳能灯'),p:10,pts:8},{k:'pots',e:'🪴',n:_t('Donice z pelargoniami','Pots of geraniums','天竺葵花盆'),p:9,pts:8}];
