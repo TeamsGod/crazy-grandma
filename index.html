@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='211';
+window.CG_VERSION='212';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -12633,6 +12633,267 @@ try{const G=LR.hol&&LR.hol.xmas;if(G){LR.xdeco=new THREE.Group();LR.xdeco.positi
   if(view==='polar'&&S.xmas)r.push(sp3(-1.2,-11.6,_t('🎄 Przestrój choinkę','🎄 Redecorate the tree','🎄 重新装饰圣诞树'),()=>xtGame('polar',ok=>ok&&say(_t('Pingwiny biją brawo skrzydełkami!','The penguins are clapping their flippers!','企鹅们拍着翅膀鼓掌！'),2.6)),1.2))}}catch(e){window.__cgErr=e.stack}return r}}
 // Wigilia: tradycja „Ubierz choinkę” najpierw otwiera mini-grę
 try{const q=(HOLX.wigilia||[]).find(q=>q.k==='tree');if(q){const a0=q.act;q.act=()=>xtGame('home',ok=>{if(ok)a0()})}}catch(e){window.__cgErr=e.stack}
+
+
+/* ===== v212: LINIA 7 — SIEĆ AUTOBUSU I TRAMWAJU · TELEFON 2.0 =====
+   L7_ST: przystanki {id,sc,x,z,yaw,n,m} (m: 'b' autobus, 't' tramwaj), kolejność na trasie w L7_LINE.b / L7_LINE.t.
+   Spawn po przyjeździe: LV[sc].spawn['l7_'+id]. Przejazd: poziom l7_in (wnętrze autobusu/tramwaju), anim 'l7ride', E pomija.
+   Stan: S.l7 = {seen:{id:1}, n}. Autobus 6–23, tramwaj 5–24. Seniorzy jeżdżą za darmo (wycieczki przez most dalej 8 zł).
+   Telefon: nowe kontakty w TEL_C, dodatkowe wiadomości TEL_P2 (wpis = tekst albo [tekst, dopisek]), kontekst telCtx(),
+   odpowiedzi TEL_RG (ogólne) + TEL_RC[kontakt], reakcje TEL_EMO, własne wiadomości TEL_MINE, rozmowy telCall. */
+const L7_ST=[
+  {id:'lip',sc:'lane1',x:40,z:-2.85,yaw:Math.PI,m:'b',n:_t("ul. Lipowa (biblioteka)","Linden Street (library)","椴树街（图书馆）")},
+  {id:'dom',sc:'street',x:17,z:-2.95,yaw:Math.PI,m:'b',n:_t("Dom Babci","Granny's House","奶奶家")},
+  {id:'mor',sc:'street',x:68,z:-1.6,yaw:Math.PI,m:'b',ex:1,sp:[68,-.5,Math.PI],n:_t("ul. Morska (wycieczki przez most)","Sea Street (trips over the bridge)","海洋街（过桥旅行）")},
+  {id:'park',sc:'park',x:6,z:3.6,yaw:0,m:'b',n:_t("Park Kasztanowy","Chestnut Park","栗树公园")},
+  {id:'sta',sc:'park',x:83,z:3.6,yaw:0,m:'b',n:_t("Stadion","Stadium","体育场")},
+  {id:'w',sc:'downtown',x:4.5,z:4.3,yaw:0,m:'bt',ex:1,sp:'tram_w',n:_t("Brama Zachodnia (przesiadka)","West Gate (change here)","西门（换乘）")},
+  {id:'kol',sc:'kolej',x:-50,z:5.4,yaw:0,m:'bt',n:_t("Dworzec · ul. Kolejowa","Station · Railway Street","火车站 · 铁路街")},
+  {id:'bul',sc:'bulwar',x:-50,z:5.4,yaw:0,m:'t',n:_t("Bulwar · Aquapark","Boulevard · Aquapark","大道 · 水上乐园")},
+  {id:'kaw',sc:'downtown',x:31.2,z:4.5,yaw:0,m:'t',n:_t("Kawiarnie · Kocia Kawiarnia","Cafés · Cat Café","咖啡馆 · 猫咖")},
+  {id:'tan',sc:'downtown',x:40,z:44.2,yaw:0,m:'t',ex:1,sp:'tram_tan',n:_t("Ulica Taneczna (dancingi)","Dance Street (dance halls)","舞蹈街（舞厅）")},
+  {id:'ds',sc:'downtown',x:74,z:44.1,yaw:0,m:'t',n:_t("Szkoła Jazdy","Driving School","驾校")},
+  {id:'ft',sc:'downtown',x:86.5,z:4.3,yaw:0,m:'t',ex:1,sp:'tram_ft',n:_t("Plac Food Trucków","Food Truck Square","美食车广场")},
+  {id:'sk',sc:'downtown',x:140,z:4.3,yaw:0,m:'t',ex:1,sp:'tram_sk',n:_t("Skwer Kasztanowy","Chestnut Square","栗树广场")},
+  {id:'fun',sc:'downtown',x:141,z:-4.3,yaw:Math.PI,m:'t',ex:1,sp:'tram_fun',n:_t("Centrum Rozrywki","Entertainment Centre","娱乐中心")},
+  {id:'mu',sc:'downtown',x:72,z:-44.1,yaw:Math.PI,m:'t',n:_t("Muzeum · Arkada","Museum · Arkada","博物馆 · 拱廊")},
+  {id:'sl',sc:'downtown',x:98,z:-44.2,yaw:Math.PI,m:'t',ex:1,sp:'tram_sl',n:_t("Ulica Słoneczna (butiki)","Sunny Street (boutiques)","阳光街（精品店）")},
+  {id:'osd',sc:'osiedle',x:6,z:-4.2,yaw:Math.PI,m:'t',n:_t("Osiedle Tęczowe","Rainbow Estate","彩虹小区")},
+  {id:'osz',sc:'osz_ul',x:29,z:-5.2,yaw:Math.PI,m:'t',n:_t("Aleja Osiedli","Estates Avenue","小区大道")}];
+const L7_LINE={b:['lip','dom','mor','park','sta','w','kol'],t:['bul','kol','w','kaw','tan','ds','ft','sk','fun','mu','sl','osd','osz']};
+const L7_BY={};L7_ST.forEach(s=>L7_BY[s.id]=s);
+function l7S(){const o=S.l7=S.l7||{};o.seen=o.seen||{};o.n=o.n||0;return o}
+/* przystanki w świecie (tylko nowe — stare zostają: wiata na Morskiej i wiaty tramwaju) */
+L7_ST.forEach(s=>{const L=LV[s.sc];if(!L)return;
+  if(s.sp)L.spawn['l7_'+s.id]=typeof s.sp==='string'?(L.spawn[s.sp]||[s.x,s.z,s.yaw]).slice():s.sp;
+  if(s.ex)return;const g=new THREE.Group();g.position.set(s.x,0,s.z);g.rotation.y=s.yaw+Math.PI;L.g.add(g);
+  const bus=s.m.includes('b'),tram=s.m.includes('t'),col=tram&&!bus?'#2a3a5a':'#2f6e8f';
+  cyl(g,.06,.06,2.7,col,0,0,0,6);
+  sign(g,(bus&&tram?'🚌🚋 7':bus?'🚌 7':'🚋 7'),.7,.36,'#ffcf5a','#1a1a1a',0,2.72,.05);
+  sign(g,s.n,2.5,.34,col,'#ffffff',0,2.3,.05);
+  sign(g,_t("rozkład · co 10 min","timetable · every 10 min","时刻表 · 每10分钟"),.7,.5,'#ffffff','#2a2a2a',0,1.35,.08);
+  box(g,1.6,.08,.42,'#8a5a3a',1.4,.45,0);[-.6,.6].forEach(dx=>box(g,.06,.45,.3,'#3a3a44',1.4+dx,0,0));
+  L.circs.push({x:s.x,z:s.z,r:.16});
+  L.spawn['l7_'+s.id]=[s.x-Math.sin(s.yaw)*.9,s.z-Math.cos(s.yaw)*.9,s.yaw]});
+/* spoty przystanków */
+function l7SpotsFor(sc){return L7_ST.filter(s=>s.sc===sc&&s.id!=='mor').map(s=>sp3(s.x,s.z,L3(`🚏 Linia 7 · „${s.n}” — ${s.m==='bt'?'autobus i tramwaj':s.m==='b'?'autobus':'tramwaj'}`,`🚏 Line 7 · „${s.n}” — ${s.m==='bt'?'bus and tram':s.m==='b'?'bus':'tram'}`,`🚏 7路 · “${s.n}” — ${s.m==='bt'?'公交和电车':s.m==='b'?'公交':'电车'}`),()=>l7Menu(s),1.5))}
+['street','lane1','park','kolej','bulwar','osiedle','osz_ul'].forEach(sc=>{const L=LV[sc];if(!L)return;const s0=L.spots;L.spots=()=>s0().concat(l7SpotsFor(sc))});
+/* tramwaj w Nowym Mieście: nowe przystanki dopisane do NM_STOPS (spot rysuje istniejąca pętla), menu → sieć linii 7 */
+L7_ST.filter(s=>s.sc==='downtown'&&!s.ex).forEach(s=>{NM_STOPS.push({k:s.id,x:s.x,z:s.z,n:s.n,l7:1});NM.spawn['tram_'+s.id]=LV.downtown.spawn['l7_'+s.id]});
+nmTram=function(s0){const s=L7_BY[s0.k]||L7_BY.w;l7Menu(s)};
+function l7Hours(m){const h=S.time/60;return m==='b'?(h>=6&&h<23):(h>=5)}
+function l7Menu(s){
+  if(S.sick)return say(_t("Najpierw do lekarza… w takim stanie nie pojadę.","Doctor first… I'm not riding anywhere in this state.","先看医生……这个样子我哪儿也不去。"));
+  const opts=[];
+  ['b','t'].forEach(m=>{if(!s.m.includes(m))return;const ln=L7_LINE[m],i=ln.indexOf(s.id),ok=l7Hours(m);
+    ln.forEach((id,j)=>{if(j===i)return;const d=L7_BY[id],hops=Math.abs(j-i),seen=l7S().seen[id];
+      opts.push({label:(m==='b'?'🚌 ':'🚋 ')+d.n+(seen?'':' ✨'),desc:ok?L3(`${hops} ${hops===1?'przystanek':hops<5?'przystanki':'przystanków'} · ok. ${hops*3} min · bilet seniora: 0 zł${seen?'':' · jeszcze tam nie byłaś'}`,`${hops} ${hops===1?'stop':'stops'} · about ${hops*3} min · senior ticket: 0 zł${seen?'':' · you have never been there'}`,`${hops} 站 · 约 ${hops*3} 分钟 · 老年票：0 兹罗提${seen?'':' · 还没去过'}`):(m==='b'?_t("autobus jeździ od 6:00 do 23:00","the bus runs from 6:00 to 23:00","公交车 6:00 到 23:00 运营"):_t("tramwaj jeździ od 5:00 do północy","the tram runs from 5:00 to midnight","电车 5:00 到午夜运营")),disabled:!ok,act:()=>l7Ride(s,d,m,hops)})})});
+  if(s.m.includes('b')&&s.id!=='mor'){const ok=l7Hours('b');opts.push({label:_t("🌉 Wycieczki przez Wielki Most","🌉 Trips over the Great Bridge","🌉 过大桥旅行"),desc:_t("dojazd do ul. Morskiej, tam przesiadka na wycieczkę (8 zł)","ride to Sea Street and change there for a trip (8 zł)","坐到海洋街，在那里换乘旅行车（8 兹罗提）"),disabled:!ok||S.time/60>=19||S.time/60<8,act:()=>{const i=L7_LINE.b.indexOf(s.id),j=L7_LINE.b.indexOf('mor');l7Ride(s,L7_BY.mor,'b',Math.abs(i-j),()=>{ST.busOn=true;ST.busX=70;chooseDest()})}})}
+  openChoice(L3(`🚏 Linia 7 · ${s.n}`,`🚏 Line 7 · ${s.n}`,`🚏 7路 · ${s.n}`),s.m==='bt'?_t("Tu zatrzymuje się i autobus, i tramwaj siódemka. Dokąd jedziemy, szanowna pani?","Both the number 7 bus and tram stop here. Where to, madam?","7路公交车和电车都在这里停。夫人，您去哪儿？"):s.m==='b'?_t("Kierowca autobusu kiwa głową: „Seniorzy po mieście za darmo!”","The bus driver nods: „Seniors ride free around town!”","公交司机点点头：“老年人市内免费！”"):_t("Pan motorniczy: „Seniorzy jeżdżą za darmo! Dokąd jedziemy?”","The driver: „Seniors ride for free! Where to?”","司机：“老年人免费乘车！去哪儿？”"),opts);
+  $('pClose').textContent=_t("Pójdę pieszo","I'll walk","我走路去")}
+/* ---------- wnętrze pojazdu ---------- */
+const L7I=mkLevel('l7_in',true);SC.l7_in={indoor:1,name:_t("Linia 7","Line 7","7路")};
+L7I.bounds={x1:-6,x2:6,z1:-1,z2:1};L7I.spawn={def:[0,0,0]};L7I.spots=()=>[];
+{const g=L7I.g;L7I.hemi=new THREE.HemisphereLight('#fff6e8','#6a5a4a',1);g.add(L7I.hemi);L7I.lamp=new THREE.PointLight('#fff0d0',.4,20);L7I.lamp.position.set(0,2.3,0);g.add(L7I.lamp);
+  const fl=plane(g,14,3.2,mat('#4a4a52'),0,0,0);fl.rotation.x=-Math.PI/2;const ce=plane(g,14,3.2,mat('#f0f0ec'),0,2.5,0);ce.rotation.x=Math.PI/2;
+  L7I.wallM=mat('#e8e8e0');L7I.seatM=mat('#2a6ab0');L7I.poleM=mat('#ffcf3a');
+  const bx=(w,h,d,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y+h/2,z);g.add(o);return o};
+  bx(14,2.5,.1,L7I.wallM,0,0,-1.6);[-7,7].forEach(x=>bx(.1,2.5,3.2,L7I.wallM,x,0,0));
+  bx(14,.9,.1,L7I.wallM,0,0,1.6);bx(14,.45,.1,L7I.wallM,0,2.05,1.6);for(let x=-7;x<=7;x+=2.8)bx(.35,1.2,.1,L7I.wallM,x,.9,1.6);
+  for(let x=-5.6;x<6;x+=2.8)[-.55,.55].forEach(dx=>{bx(.8,.42,.75,L7I.seatM,x+dx,0,1.05);bx(.8,.75,.12,L7I.seatM,x+dx,.42,1.42)});
+  for(let x=-4.2;x<5;x+=2.8){const p=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,2.5,8),L7I.poleM);p.position.set(x,1.25,.35);g.add(p)}
+  const hr=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,14,8),L7I.poleM);hr.rotation.z=Math.PI/2;hr.position.set(0,2.15,.35);g.add(hr);
+  for(let x=-5;x<6;x+=1.4){const st=new THREE.Mesh(new THREE.TorusGeometry(.08,.015,6,12),mat('#ffffff'));st.position.set(x,1.95,.35);g.add(st);const s2=box(g,.02,.18,.02,'#888888',x,2.03,.35)}
+  // tablica LED
+  const cv=document.createElement('canvas');cv.width=1024;cv.height=96;L7I.led={cv,ctx:cv.getContext('2d'),tex:new THREE.CanvasTexture(cv),txt:''};
+  const led=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.24),new THREE.MeshBasicMaterial({map:L7I.led.tex}));led.position.set(.6,2.16,1.48);led.rotation.y=Math.PI;g.add(led);bx(2.7,.3,.06,mat('#1a1a1a'),.6,2.01,1.53);
+  // widok za oknem
+  const mk=kind=>{const t=canvasTex(1024,256,(w,h)=>{const gr=c.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#8fcaf0');gr.addColorStop(1,'#e8f4ff');c.fillStyle=gr;c.fillRect(0,0,w,h);
+      const cols=kind==='old'?['#e8b860','#d87050','#f0d8a0','#9ac0d8','#e89aa8','#b8d890']:['#8aa8c8','#b8c8d8','#6a88a8','#d8e0e8','#a0b8a0','#c8a888'];
+      for(let i=0;i<22;i++){const x=i*48-10,bw=44,bh=kind==='old'?60+(i*29)%40:80+(i*41)%110,y=200-bh;c.fillStyle=cols[i%cols.length];c.fillRect(x,y,bw,bh);
+        if(kind==='old'){c.fillStyle='#a04a3a';c.beginPath();c.moveTo(x-3,y);c.lineTo(x+bw/2,y-22);c.lineTo(x+bw+3,y);c.fill()}
+        c.fillStyle=kind==='old'?'#fff8e0':'#dff0ff';for(let yy=y+8;yy<196;yy+=16)for(let xx=x+6;xx<x+bw-8;xx+=12)c.fillRect(xx,yy,7,9)}
+      c.fillStyle='#5a5a60';c.fillRect(0,200,w,56);c.fillStyle='#f0e6c8';for(let x=0;x<w;x+=64)c.fillRect(x,226,32,4);
+      for(let i=0;i<9;i++){const x=(i*117)%w;c.fillStyle='#7a5230';c.fillRect(x+10,170,6,32);c.fillStyle='#4f8f45';c.beginPath();c.arc(x+13,164,16,0,7);c.fill()}});
+    t.wrapS=THREE.RepeatWrapping;t.repeat.set(1.5,1);t.needsUpdate=true;return t};
+  L7I.tex={old:mk('old'),new:mk('new')};L7I.view=new THREE.Mesh(new THREE.PlaneGeometry(90,22),new THREE.MeshBasicMaterial({map:L7I.tex.old}));L7I.view.position.set(0,1,26);L7I.view.rotation.y=Math.PI;g.add(L7I.view);
+  L7I.poles=[];for(let i=0;i<6;i++){const p=box(g,.12,4.5,.12,'#3a3a44',-15+i*6,-1,6);L7I.poles.push(p)}
+  // współpasażerowie
+  L7I.pax=[{s:.95,old:1,shirt:'#a85a8a',pants:'#3a3a4a',skin:'#f1c7a6',hair:'#dddddd',hairType:'perm',glasses:1,extra:'bag'},{s:.95,shirt:'#3a8a5a',pants:'#2a2a3a',skin:'#c8946a',hair:'#1a1a1a',hairType:'short',extra:'headphones'},{s:.62,shirt:'#ffcf3a',pants:'#3a5a8a',skin:'#f0d0a8',hair:'#8a5a2a',hairType:'pony'}].map((d,i)=>{const p=makePerson(d);sitPose(p,.18);p.g.position.set([-5.05,3.35,-2.25][i],.18,1.02);p.g.rotation.y=Math.PI;g.add(p.g);return p})}
+function l7Led(t){const L=L7I.led;if(L.txt===t)return;L.txt=t;const x=L.ctx;x.fillStyle='#120a04';x.fillRect(0,0,1024,96);x.fillStyle='#ffb020';x.font=`900 46px ${FB}`;x.textAlign='center';x.textBaseline='middle';let s=46;while(s>20&&x.measureText(t).width>990){s-=2;x.font=`900 ${s}px ${FB}`}x.fillText(t,512,50);
+  x.fillStyle='rgba(0,0,0,.35)';for(let i=0;i<1024;i+=4)x.fillRect(i,0,1,96);L.tex.needsUpdate=true}
+function l7Ride(from,to,m,hops,after){const o=l7S(),bus=m==='b',ln=L7_LINE[m],i=ln.indexOf(from.id),j=ln.indexOf(to.id),dir=j>i?1:-1;
+  if(!l7Hours(m))return;
+  L7I.wallM.color.set(bus?'#e8ecef':'#efe4d0');L7I.seatM.color.set(bus?'#2a6ab0':'#b0383a');L7I.poleM.color.set(bus?'#ffcf3a':'#c8c8c8');
+  const vw=L7I.view.material;vw.map=L7I.tex[['street','lane1','park'].includes(to.sc)&&(['street','lane1','park'].includes(from.sc))?'old':'new'];vw.needsUpdate=true;
+  const dur=Math.min(16,3.2+hops*1.6),pre=bus?'🚌':'🚋';let last=-1;
+  sfx(bus?'beepbeep':'bell');
+  go('l7_in','def',()=>{P.x=0;P.z=0;P.yaw=Math.PI;snapCam=true;l7Led(L3(`Linia 7 → ${to.n}`,`Line 7 → ${to.n}`,`7路 → ${to.n}`));
+    startAnim('l7ride',dur,()=>{o.n++;o.seen[to.id]=1;o.seen[from.id]=1;cntUp(bus?'busCity':'tramRides');S.time=Math.min(1439,S.time+hops*3);sfx(bus?'door':'bell');
+      go(to.sc,'l7_'+to.id,()=>{toast(L3(`${pre} Przystanek „${to.n}”. Uwaga, drzwi się otwierają!`,`${pre} „${to.n}” stop. Mind the doors!`,`${pre} “${to.n}”站到了。注意，车门开启！`),3);if(after)after()})},null,
+      {hideVM:true,title:L3(`${pre} Linia 7 → ${to.n} · E — wysiądź`,`${pre} Line 7 → ${to.n} · E — get off`,`${pre} 7路 → ${to.n} · E — 下车`),cam:[-.3,1.5,-1.25],look:[1.2,1.4,6],path:(a,dt)=>{
+        const u=Math.min(1,a.t/a.dur),stop=Math.min(hops,Math.floor(u*hops+.15)),nx=ln[i+dir*Math.min(hops,stop+1)],cur=ln[i+dir*stop];
+        const sl=(Math.sin(u*hops*Math.PI)),spd=a.t<.8||a.t>a.dur-.8?.3:.6+Math.abs(sl)*.4;vw.map.offset.x+=dt*.07*spd;L7I.poles.forEach(p=>{p.position.x+=dt*30*spd;if(p.position.x>18)p.position.x-=36});
+        if(stop!==last){last=stop;if(stop>0&&stop<hops){sfx('tick');}const nn=L7_BY[stop>=hops?to.id:nx];l7Led(stop>=hops?L3(`Przystanek: ${to.n}`,`This stop: ${to.n}`,`本站：${to.n}`):L3(`Następny przystanek: ${nn.n}`,`Next stop: ${nn.n}`,`下一站：${nn.n}`))}
+        a.cam=[-.3+Math.sin(T*7)*.008*spd,1.5+Math.sin(T*11)*.01*spd,-1.25];L7I.pax.forEach((p,k)=>{p.head&&(p.head.rotation.y=Math.sin(T*.6+k*2)*.5)})}})})}
+addEventListener('keydown',e=>{if(!anim||anim.type!=='l7ride')return;if(e.code==='KeyE'||e.code==='Escape'||e.code==='Space'){e.preventDefault();e.stopImmediatePropagation();if(anim.t<anim.dur-.3)anim.t=anim.dur-.3}},true);
+/* przystanek na Morskiej: autobus przyjeżdża → menu z miastem i wycieczkami */
+{const f0=chooseDest;chooseDest=function(from){if(from)return f0(from);const s=L7_BY.mor,i=L7_LINE.b.indexOf('mor');
+  const hh=S.time/60,trOk=hh>=8&&hh<19;const opts=[{label:_t("🌉 Wycieczki przez Wielki Most","🌉 Trips over the Great Bridge","🌉 过大桥旅行"),desc:trOk?_t("bilet w obie strony 8 zł — świat, biegun, rafa…","return ticket 8 zł — the world, the Pole, the reef…","往返票 8 兹罗提——世界、极地、珊瑚礁……"):_t("wycieczki tylko od 8:00 do 19:00","trips only from 8:00 to 19:00","旅行车仅 8:00 至 19:00"),disabled:!trOk,act:()=>{ST.busOn=true;f0()}}];
+  L7_LINE.b.forEach((id,j)=>{if(id==='mor')return;const d=L7_BY[id],hops=Math.abs(j-i);opts.push({label:'🚌 '+d.n+(l7S().seen[id]?'':' ✨'),desc:L3(`po mieście · ${hops} przyst. · ok. ${hops*3} min · 0 zł`,`around town · ${hops} stops · about ${hops*3} min · 0 zł`,`市内 · ${hops} 站 · 约 ${hops*3} 分钟 · 0 兹罗提`),act:()=>{ST.busOn=false;l7Ride(s,d,'b',hops)}})});
+  openChoice(_t("🚌 Linia 7 · ul. Morska","🚌 Line 7 · Sea Street","🚌 7路 · 海洋街"),_t("Kierowca macha do babci: „Po mieście seniorzy za darmo, a za most — 8 zł!”","The driver waves at Grandma: „Around town seniors ride free, over the bridge it's 8 zł!”","司机向奶奶招手：“市内老年人免费，过桥8兹罗提！”"),opts);
+  pKind='bus';$('pClose').textContent=_t("Nie dziś, dziękuję","Not today, thank you","今天不了，谢谢")}}
+{const h0=waitBus;waitBus=function(){const h=S.time/60;if(((h>=6&&h<8)||(h>=19&&h<23))&&!S.sick){P.x=68;P.z=-.5;P.yaw=Math.PI;return chooseDest()}return h0()}}
+/* waypointy: przejazdy linią 7 łączą sceny */
+{const f0=wpGraph;wpGraph=function(){const G=f0();['b','t'].forEach(m=>{const ln=L7_LINE[m];ln.forEach(a=>ln.forEach(b=>{const A=L7_BY[a],B=L7_BY[b];if(A.sc===B.sc||!G[A.sc]||!G[B.sc])return;if(!G[A.sc][B.sc])G[A.sc][B.sc]={x:A.x,z:A.z}}))});return G}}
+
+/* ---------- TELEFON 2.0 ---------- */
+Object.assign(TEL_C,{zenek:{n:_t("Zenek (sklep)","Zenek (shop)","泽内克（小店）"),e:'🛒',c:'#e8a040'},wiesia:{n:_t("Pani Wiesia (dancing)","Mrs Wiesia (dancing)","维霞太太（舞厅）"),e:'💃',c:'#e85a6a'},vet:{n:_t("dr Kowalska (weterynarz)","Dr Kowalska (vet)","科瓦尔斯卡医生（兽医）"),e:'🩺',c:'#4ab08a'},bibl:{n:_t("Biblioteka Miejska","Town Library","市立图书馆"),e:'📚',c:'#8a5a3a'},mpk:{n:_t("Linia 7 · info","Line 7 · info","7路 · 信息"),e:'🚋',c:'#2a3a5a'}});
+const TEL_P2={
+  kasia:[_t("Mamo, czy ty wiesz, że w Nowym Mieście tramwaj jeździ już aż na Osiedle Tęczowe? 🚋","Mum, did you know the tram in New Town now goes all the way to the Rainbow Estate? 🚋","妈，你知道新城的电车现在一直开到彩虹小区了吗？🚋"),
+    [_t("Upiekłam ciasto według twojego przepisu!","I baked a cake from your recipe!","我照你的配方烤了蛋糕！"),_t("…wyszło jak cegła. Ale smaczna cegła 🧱😂","…it came out like a brick. A tasty brick though 🧱😂","……烤得像块砖。不过是块好吃的砖 🧱😂")],
+    _t("Mamo, nie karm Mruczka pierogami, weterynarz mówił!","Mum, don't feed Mruczek pierogi, the vet said so!","妈，别喂米鲁切克饺子，兽医说了！"),_t("Szef dał mi premię! Zabieram cię na lody 🍦","My boss gave me a bonus! I'm taking you out for ice cream 🍦","老板给我发奖金了！带你去吃冰淇淋 🍦"),
+    _t("Ola znowu pyta, kiedy nauczysz ją robić na drutach 🧶","Ola is asking again when you'll teach her to knit 🧶","奥拉又在问你什么时候教她织毛线 🧶"),_t("Mamo, zadzwoń jak będziesz miała chwilkę 📞","Mum, give me a ring when you have a minute 📞","妈，有空给我打个电话 📞"),
+    [_t("Widziałam cię w gazecie!","I saw you in the paper!","我在报纸上看到你了！"),_t("„Babcia na trampolinie podbija Nowe Miasto” 🤸‍♀️ MAMO?!","„Granny on a trampoline takes New Town by storm” 🤸‍♀️ MUM?!","“蹦床奶奶征服新城”🤸‍♀️ 妈？！")],
+    _t("Kupiłam ci nowy szalik, różowy jak flaming 🦩","I bought you a new scarf, pink as a flamingo 🦩","给你买了条新围巾，粉得像火烈鸟 🦩"),_t("Pamiętaj o czapce, wieje!","Remember your hat, it's windy!","记得戴帽子，风大！")],
+  henryk:[_t("Alice, pilot od telewizora jest w lodówce. Nie pytaj.","Alice, the TV remote is in the fridge. Don't ask.","爱丽丝，电视遥控器在冰箱里。别问。"),
+    [_t("gggggggggggggggggggg🐟🐟🐟🐟","gggggggggggggggggggg🐟🐟🐟🐟","gggggggggggggggggggg🐟🐟🐟🐟"),_t("Przepraszam, to Mruczek chodził po telefonie 🐈","Sorry, that was Mruczek walking on the phone 🐈","抱歉，是米鲁切克在手机上走来走去 🐈")],
+    _t("Zrobiłem obiad! Kanapki. Z dżemem i ogórkiem.","I made dinner! Sandwiches. With jam and gherkin.","我做好饭了！三明治。夹果酱和黄瓜。"),_t("Pan Mietek mówi, że jesteś najładniejsza w całym klubie 😊","Mr Mietek says you're the prettiest in the whole club 😊","米耶泰克先生说你是全俱乐部最漂亮的 😊"),
+    _t("Znalazłem w szafie nasze zdjęcie ze ślubu. Ale byliśmy młodzi! 💍","I found our wedding photo in the wardrobe. We were so young! 💍","我在衣柜里找到了我们的结婚照。那时候我们好年轻！💍"),_t("Kostka zjadła mi kapeć. Prawy. Lewy się boi.","Kostka ate my slipper. The right one. The left one is scared.","科斯特卡吃了我的拖鞋。右脚那只。左脚那只吓坏了。"),
+    [_t("Jak się robi buźkę z serduszkiem?","How do you make the face with hearts?","怎么打出带爱心的笑脸？"),_t("🥰 O! Udało się! 🥰🥰🥰","🥰 Oh! It worked! 🥰🥰🥰","🥰 哦！成功了！🥰🥰🥰")],
+    _t("Kupiłem bilet na siódemkę. Kierowca mówi, że seniorzy za darmo. Mogę go oddać?","I bought a ticket for the number 7. The driver says seniors ride free. Can I return it?","我买了7路车票。司机说老年人免费。能退吗？")],
+  ola:[_t("Babciu, w szkole mamy konkurs na najśmieszniejszą babcię. Zgłosiłam cię! 🏆","Granny, there's a funniest-granny contest at school. I entered you! 🏆","奶奶，学校有最搞笑奶奶比赛。我给你报名了！🏆"),_t("Babciu, narysowałam ci kota w kapeluszu 🎩🐈","Granny, I drew you a cat in a hat 🎩🐈","奶奶，我给你画了只戴帽子的猫 🎩🐈"),
+    _t("Czy mogę u ciebie nocować w sobotę? Proszę proszę proszę 🥺","Can I sleep over at yours on Saturday? Please please please 🥺","周六我能在你家过夜吗？求求你求求你 🥺"),_t("Babciu, jak się nazywał ten taniec, co tańczyłaś z dziadkiem? Twist?","Granny, what was the dance you did with Grandpa called? The twist?","奶奶，你和爷爷跳的那个舞叫什么？扭扭舞？"),
+    _t("Pani od biologii mówi, że koty śpią 16 godzin. Mruczek śpi 20 😴","My biology teacher says cats sleep 16 hours. Mruczek sleeps 20 😴","生物老师说猫每天睡16个小时。米鲁切克睡20个 😴"),_t("Kocham cię najbardziej na świecie! (po mamie, tacie i Mruczku) 💛","I love you most in the world! (after Mum, Dad and Mruczek) 💛","我最爱你了！（排在妈妈、爸爸和米鲁切克后面）💛")],
+  stas:[_t("babciu czy dinozaury jeździły tramwajem","granny did dinosaurs ride the tram","奶奶恐龙坐电车吗"),_t("ZGADNIJ KTO STRZELIŁ GOLA!!! JA!!! ⚽⚽⚽","GUESS WHO SCORED A GOAL!!! ME!!! ⚽⚽⚽","猜猜谁进球了！！！我！！！⚽⚽⚽"),
+    [_t("babciu","granny","奶奶"),_t("babciu","granny","奶奶"),_t("nic, tak tylko piszę 😁","nothing, just texting 😁","没事，就是发发消息 😁")],
+    _t("Zbudowałem z klocków rakietę. Poleci na Marsa w piątek 🚀","I built a rocket out of bricks. It's flying to Mars on Friday 🚀","我用积木搭了个火箭。周五飞火星 🚀"),_t("czy mruczek lubi lody waniliowe? pytam bo zjadłem jego","does mruczek like vanilla ice cream? asking because I ate his","米鲁切克喜欢香草冰淇淋吗？我问是因为我把他的吃了"),
+    _t("Babciu wygrałem w kręgle z tatą 🎳 tata mówi że dał mi fory ale to nieprawda","Granny I beat Dad at bowling 🎳 Dad says he let me win but that's not true","奶奶我打保龄球赢了爸爸 🎳 爸爸说他让着我其实不是"),_t("🦖🦖🦖 RAAAAWR","🦖🦖🦖 RAAAAWR","🦖🦖🦖 嗷呜呜呜")],
+  tymek:[_t("Babcia, wrzuciłem twoje zdjęcie z karuzeli. 2 tysiące lajków 🔥","Gran, I posted your merry-go-round photo. 2 thousand likes 🔥","奶奶，我发了你坐旋转木马的照片。两千个赞 🔥"),_t("Mam prawo jazdy na hulajnogę. Żartuję, nie ma czegoś takiego 😅","I've got a scooter licence. Kidding, there's no such thing 😅","我拿到滑板车驾照了。开玩笑的，没这种东西 😅"),
+    _t("Babcia, nie odpisuj CAPSLOCKIEM, to wygląda jakbyś krzyczała 😂","Gran, don't reply in CAPS LOCK, it looks like you're shouting 😂","奶奶，别用大写回消息，看起来像在吼 😂"),[_t("Jestem w siódemce","I'm on the number 7","我在7路车上"),_t("…i obok mnie siedzi twoja koleżanka z klubu i pyta czy jem warzywa 🥦","…and your friend from the club is sitting next to me asking if I eat my veg 🥦","……旁边坐着你俱乐部的朋友，问我吃不吃蔬菜 🥦")],
+    _t("Babcia, pożyczysz mi auto? Jeszcze nie mam prawka, ale pytam na zapas","Gran, can I borrow the car? I don't have a licence yet, but asking in advance","奶奶，能借我车吗？我还没驾照，先问着"),_t("Ugotowałem rosół według twojego przepisu. Mama płakała. Ze wzruszenia, chyba.","I made chicken soup from your recipe. Mum cried. From emotion, I think.","我照你的配方炖了鸡汤。妈妈哭了。我猜是感动的。")],
+  krysia:[_t("Alicjo, kółko brydżowe przeniesione na piątek. Pani Halinka ma wnuki.","Alice, bridge club moved to Friday. Mrs Halinka has the grandchildren.","爱丽丝，桥牌俱乐部改到周五了。哈琳卡太太要带孙子。"),_t("Słyszałaś, że w Arkadzie otworzyli sklep z samymi skarpetkami? 🧦","Have you heard they opened a shop with nothing but socks in the Arkada? 🧦","你听说拱廊开了家只卖袜子的店吗？🧦"),
+    _t("Pan Zbyszek zaprasza nas na dancing. Biorę nowe buty, ty bierz humor 💃","Mr Zbyszek is inviting us dancing. I'm bringing new shoes, you bring the jokes 💃","兹比谢克先生请我们去跳舞。我穿新鞋，你负责逗乐 💃"),[_t("Alicjo, ważna sprawa!","Alice, important matter!","爱丽丝，要紧事！"),_t("Zapomniałam jaka. Odezwę się 🌹","I've forgotten what. I'll be in touch 🌹","我忘了是什么了。回头再说 🌹")]],
+  zenek:[_t("Pani Alice, przyszła dostawa sernika! Odłożyłem dla pani kawałek 🍰","Mrs Alice, the cheesecake delivery is in! I put a slice aside for you 🍰","爱丽丝夫人，芝士蛋糕到货了！给你留了一块 🍰"),_t("Promocja na karmę dla kotów: druga paczka gratis! 🐟","Cat food offer: second pack free! 🐟","猫粮促销：第二包免费！🐟"),
+    _t("Ktoś zostawił w sklepie laskę z dzwoneczkiem. To nie pani?","Someone left a cane with a little bell in the shop. Isn't it yours?","有人把带小铃铛的拐杖落在店里了。是你的吗？"),_t("Jutro świeże bułki od 6:00. Dla pani zawsze najchrupiąższe 🥖","Fresh rolls from 6:00 tomorrow. Always the crunchiest ones for you 🥖","明天6点有新鲜面包。给你留最脆的 🥖"),
+    [_t("Pani Alice, kot!","Mrs Alice, a cat!","爱丽丝夫人，有猫！"),_t("Siedzi na skrzynce z jabłkami i patrzy na mnie z wyższością 🐈🍎","It's sitting on a crate of apples looking down on me 🐈🍎","它坐在苹果箱上居高临下地看着我 🐈🍎")]],
+  wiesia:[_t("Alice! W „Złotym Jeleniu” dziś wieczór walczyk! Szykuj obcasy! 👠","Alice! Waltz night at the „Golden Stag” tonight! Get your heels ready! 👠","爱丽丝！“金鹿”今晚跳华尔兹！准备好高跟鞋！👠"),_t("Nauczyłam się nowego kroku. Nazywa się „babcia-tornado” 🌪️","I learnt a new step. It's called „granny tornado” 🌪️","我学了个新舞步。叫“奶奶龙卷风”🌪️"),
+    _t("Pan Zdzisio pytał o ciebie. Ten od burrito. Ma oko! 😉","Mr Zdzisio asked about you. The burrito one. He's got an eye for you! 😉","兹季肖先生问起你了。就是吃卷饼的那位。他看上你了！😉"),_t("Kula dyskotekowa w „Pod Gwiazdami” spadła. Nikomu nic się nie stało, tylko się kręci po podłodze 🪩","The disco ball at „Under the Stars” fell down. Nobody hurt, it's just spinning on the floor 🪩","“星空下”的迪斯科球掉下来了。没人受伤，它就在地板上转 🪩")],
+  vet:[_t("Przypominam o odrobaczeniu Mruczka. Zapraszam na ul. Morską 🩺","A reminder about Mruczek's deworming. See you on Sea Street 🩺","提醒您给米鲁切克驱虫。欢迎来海洋街 🩺"),_t("Dziękujemy za wizytę! Mruczek był bardzo dzielny (tylko trochę gryzł) 🐾","Thank you for your visit! Mruczek was very brave (only bit a little) 🐾","感谢您的光临！米鲁切克很勇敢（只咬了一点点）🐾"),
+    _t("Porada dnia: koty nie powinny pić mleka. Ani kawy. Ani kompotu, pani Alice.","Tip of the day: cats shouldn't drink milk. Or coffee. Or fruit squash, Mrs Alice.","今日提示：猫不应该喝牛奶。也不能喝咖啡。也不能喝果汁，爱丽丝夫人。")],
+  bibl:[_t("Nowości na półce: „Kot, który jeździł tramwajem”. Odłożyć dla pani? 📖","New on the shelf: „The Cat Who Rode the Tram”. Shall we set it aside for you? 📖","新书上架：《坐电车的猫》。给您留一本吗？📖"),_t("W czwartek głośne czytanie dla seniorów. Herbata i ciasteczka gratis ☕","Thursday: reading aloud for seniors. Free tea and biscuits ☕","周四有老年人朗读会。免费茶和饼干 ☕"),
+    _t("Ktoś oddał książkę z kocią sierścią między stronami. Czy to Mruczek czytał? 🐈","Someone returned a book with cat hair between the pages. Was Mruczek reading? 🐈","有人还的书里夹着猫毛。是米鲁切克在看书吗？🐈")],
+  mpk:[_t("🚋 Nowe przystanki siódemki: Muzeum, Szkoła Jazdy, Dworzec, Bulwar i osiedla. Seniorzy za darmo!","🚋 New number 7 stops: Museum, Driving School, Station, Boulevard and the estates. Seniors ride free!","🚋 7路新站：博物馆、驾校、火车站、大道和小区。老年人免费！"),_t("🚌 Autobus 7 kursuje po mieście od 6:00 do 23:00. Miłej podróży!","🚌 Bus 7 runs around town from 6:00 to 23:00. Have a nice trip!","🚌 7路公交市内运营 6:00 至 23:00。旅途愉快！"),
+    _t("🚋 Uwaga: w tramwaju zgubiono różowy kapelusz z kwiatkiem. Do odbioru w zajezdni.","🚋 Notice: a pink hat with a flower was lost on the tram. Collect it at the depot.","🚋 注意：电车上有人丢了一顶带花的粉色帽子。请到车场领取。")]};
+const TEL_SAY=[_t("Oho, ktoś do mnie pisze! 📱","Oh, someone's texting me! 📱","哦，有人给我发消息了！📱"),_t("Bzz bzz! Gdzie ja mam okulary…","Bzz bzz! Where are my glasses…","嗡嗡！我的眼镜呢……"),_t("Telefon brzęczy w torebce jak trzmiel 🐝","The phone is buzzing in my handbag like a bumblebee 🐝","手机在包里嗡嗡响，像只熊蜂 🐝"),_t("Kto tam znowu? Przeczytam za chwilkę (T)","Who's that now? I'll read it in a moment (T)","又是谁呀？待会儿再看（T）"),_t("SMS! Jestem taką nowoczesną babcią 😎","A text! I'm such a modern granny 😎","短信！我可真是个时髦奶奶 😎")];
+function telCtx(){const r=[],h=S.time/60,w=wday(),W=wNow(),add=(f,pl,en,zh)=>r.push({f,t:_t(pl,en,zh)});
+  if(h<9.5){add('henryk',"Dzień dobry, słoneczko ☀️ Kawa już się parzy.","Good morning, sunshine ☀️ The coffee is brewing.","早上好，阳光 ☀️ 咖啡正在煮。");add('kasia',"Dzień dobry, mamo! Zjadłaś śniadanie? 🍳","Good morning, Mum! Have you had breakfast? 🍳","早上好，妈！吃早饭了吗？🍳")}
+  if(h>=21){add('ola',"Dobranoc, babciu 🌙 Śpij jak Mruczek!","Good night, Granny 🌙 Sleep like Mruczek!","晚安，奶奶 🌙 像米鲁切克一样睡个好觉！");if(S.scene!=='bed'&&!HOME.has(S.scene))add('henryk',"Wracasz już? Zostawiłem światło w korytarzu 💡","Are you coming home? I've left the hall light on 💡","你回来了吗？我给你留了走廊的灯 💡")}
+  if(w===4){add('tymek',"Jutro wpadamy! Naleśniki gotowe? 🥞","We're coming tomorrow! Pancakes ready? 🥞","明天我们来！煎饼准备好了吗？🥞");add('kasia',"Mamo, jutro rano przywożę dzieci 🚗 Dasz radę?","Mum, I'm bringing the kids tomorrow morning 🚗 Can you manage?","妈，明天早上我把孩子们送来 🚗 你行吗？")}
+  if(w===6&&S.gkLast&&S.day-S.gkLast<=1)add('kasia',"Dzięki za weekend z dziećmi! Wróciły szczęśliwe i… lepkie od lizaków ❤️","Thanks for the weekend with the kids! They came back happy and… sticky with lollipops ❤️","谢谢你帮忙带孩子过周末！他们回来很开心……还被棒棒糖粘得黏糊糊的 ❤️");
+  if(W==='rain'||W==='storm'){add('henryk',"Pada! Weź parasol, bo zmokniesz jak kura 🐔☔","It's raining! Take an umbrella or you'll get soaked like a hen 🐔☔","下雨了！带伞，不然会淋成落汤鸡 🐔☔");add('kasia',"Mamo, kalosze! Nie te w kwiatki, te nieprzemakalne 🥾","Mum, wellies! Not the flowery ones, the waterproof ones 🥾","妈，穿雨靴！不是那双带花的，是防水的那双 🥾")}
+  if(W==='storm')add('ola',"Babciu, burza! Przytul Mruczka, on się boi ⛈️","Granny, a storm! Hug Mruczek, he's scared ⛈️","奶奶，打雷了！抱抱米鲁切克，他害怕 ⛈️");
+  if(W==='snow'){add('stas',"BABCIU ŚNIEG!!! ☃️ Lepimy bałwana?!","GRANNY SNOW!!! ☃️ Shall we build a snowman?!","奶奶下雪了！！！☃️ 我们堆雪人吧？！");add('henryk',"Odśnieżyłem chodnik. Kostka go zaraz zasypała z powrotem 🐕❄️","I cleared the pavement. Kostka buried it again straight away 🐕❄️","我铲了人行道的雪。科斯特卡马上又刨回去了 🐕❄️")}
+  if(W==='sun'||W==='rainbow')add('kasia',"Piękne słońce! Idź na spacer do parku 🌞","Lovely sunshine! Go for a walk in the park 🌞","阳光真好！去公园散散步吧 🌞");
+  if((typeof TRIP_LV!=='undefined'&&TRIP_LV.has(S.scene))||(typeof CB_LV!=='undefined'&&CB_LV.has(S.scene))||S.scene==='tr_sea'||S.scene==='tr_mount'){add('kasia',"Mamo, przyślij zdjęcie z podróży! 📸","Mum, send me a photo from your trip! 📸","妈，旅途中发张照片给我！📸");add('stas',"Przywieź mi magnes na lodówkę! I krokodyla.","Bring me a fridge magnet! And a crocodile.","给我带个冰箱贴！还有一条鳄鱼。")}
+  if(S.scene==='downtown'||String(S.scene).startsWith('mall'))add('krysia',"Widziałam cię w Nowym Mieście! Machałam, ale pędziłaś jak torpeda 🚀","I saw you in New Town! I waved but you were zooming like a torpedo 🚀","我在新城看到你了！我挥手了，可你像鱼雷一样冲过去了 🚀");
+  if(S.money<10)add('henryk',"Zostawiłem ci 20 zł w cukiernicy 😉","I left you 20 zł in the sugar bowl 😉","我在糖罐里给你留了20兹罗提 😉");
+  try{if(S.cat&&S.cat.health<45)add('vet',"Dzień dobry, czy Mruczek dobrze się czuje? Zapraszam na kontrolę 🩺","Good morning, is Mruczek feeling well? Do come in for a check-up 🩺","您好，米鲁切克身体还好吗？欢迎来复查 🩺")}catch(e){}
+  try{const lb=S.lib&&S.lib.loans;if(lb&&lb.some(l=>S.day-l.day>=11))add('bibl',"Przypominamy o zwrocie wypożyczonej książki 📚 Termin mija już niedługo!","A reminder to return your borrowed book 📚 It's due very soon!","提醒您归还借阅的书 📚 很快就到期了！")}catch(e){}
+  try{if(S.v201&&S.v201.cold&&S.v201.cold.st>=1)add('kasia',"Jak się czuje nasz mały chorowitek? Ugotujesz rosołek? 🤧🍲","How's our little patient? Will you make some chicken soup? 🤧🍲","我们的小病号怎么样了？你会熬鸡汤吗？🤧🍲")}catch(e){}
+  if(season()===3)add('krysia',"W klubie robimy kiermasz świąteczny. Przynieś pierniczki! 🎄","We're holding a Christmas fair at the club. Bring gingerbread! 🎄","俱乐部要办圣诞集市。带姜饼来！🎄");
+  if(l7S().n===0&&h>=8)add('mpk',"🚋 Seniorko! Autobus i tramwaj 7 mają nowe przystanki. Zajrzyj na mapę i jedź za darmo!","🚋 Dear senior! Bus and tram 7 have new stops. Check the map and ride for free!","🚋 老年朋友！7路公交和电车有新站点了。看看地图，免费乘车！");
+  return r}
+function telPick(){const v=v2S(),recent=new Set(v.sms.slice(-14).map(m=>m.t));
+  if(Math.random()<.35){const ctx=telCtx().filter(q=>!recent.has(q.t));if(ctx.length){const q=ctx[Math.random()*ctx.length|0];return{f:q.f,t:q.t}}}
+  const W={kasia:5,henryk:5,ola:4,stas:4,tymek:4,krysia:2,zenek:2,wiesia:2,vet:1,bibl:1,mpk:1};let tot=0;for(const k in W)tot+=W[k];
+  for(let tries=0;tries<12;tries++){let r=Math.random()*tot,f='kasia';for(const k in W){r-=W[k];if(r<0){f=k;break}}
+    const pool=(TEL_POOL[f]||[]).concat(TEL_P2[f]||[]);if(!pool.length)continue;const it=pool[Math.random()*pool.length|0],t=Array.isArray(it)?it[0]:it;if(recent.has(t)&&tries<11)continue;return{f,t,fu:Array.isArray(it)?it.slice(1):null}}
+  return{f:'kasia',t:TEL_POOL.kasia[0]}}
+telTick=function(){if(mode!=='play'||paused)return;const v=v2S(),now=S.day*1440+S.time;if(!v.smsNext||v.smsNext-now>200){v.smsNext=now+30;return}if(now<v.smsNext)return;const h=S.time/60;
+  if(h<7||h>=23){v.smsNext=now+40;return}v.smsNext=now+55+Math.random()*95|0;
+  const p=telPick();telSend(p.f,p.t);if(p.fu)p.fu.forEach((t,i)=>setTimeout(()=>{if(S.v201)telSend(p.f,t)},2600+i*2400+Math.random()*1200));
+  if(Math.random()<.2)setTimeout(()=>{if(!S.v201||mode!=='play')return;const q=telPick();if(q.f!==p.f)telSend(q.f,q.t)},7000+Math.random()*7000);
+  if(Math.random()<.45&&!anim)setTimeout(()=>{if(!anim&&mode==='play')say(TEL_SAY[Math.random()*TEL_SAY.length|0],2.6)},900)};
+/* odpowiedzi: ogólne + dla kontaktu; każda ma swoje odpowiedzi zwrotne */
+const TELR=(t,...a)=>({t,a});
+const TEL_RG=[
+  TELR(_t("❤️ Kocham Was!","❤️ Love you all!","❤️ 爱你们！"),_t("Też Cię kocham! ❤️","Love you too! ❤️","我也爱你！❤️"),_t("😘😘😘","😘😘😘","😘😘😘"),_t("Najbardziej na świecie! 💕","More than anything! 💕","最最爱你！💕")),
+  TELR(_t("😂 Hahaha!","😂 Hahaha!","😂 哈哈哈！"),_t("Ty to masz poczucie humoru 😂","You really have a sense of humour 😂","你真有幽默感 😂"),_t("Hihi 🙈","Hee hee 🙈","嘻嘻 🙈")),
+  TELR(_t("👍 Dobrze, kochanie","👍 All right, dear","👍 好的，亲爱的"),_t("Dzięki! 😊","Thanks! 😊","谢谢！😊"),_t("Jesteś najlepsza 👌","You're the best 👌","你最棒了 👌")),
+  TELR(_t("🥧 Wpadnij na ciasto!","🥧 Come round for cake!","🥧 来吃蛋糕吧！"),_t("Już się cieszę! 🥰","I'm already looking forward to it! 🥰","好期待！🥰"),_t("Biegnę! Zostaw mi największy kawałek 🍰","On my way! Save me the biggest slice 🍰","马上来！给我留最大块 🍰")),
+  TELR(_t("🐈 Mruczek przesyła mrrr","🐈 Mruczek sends a purr","🐈 米鲁切克发来呼噜声"),_t("Pogłaszcz go ode mnie 🐾","Give him a stroke from me 🐾","替我摸摸他 🐾"),_t("Mrrr z powrotem! 😺","Purr right back! 😺","回他一声呼噜！😺")),
+  TELR(_t("😮 No coś takiego!","😮 Well I never!","😮 真没想到！"),_t("No właśnie! 😲","I know, right! 😲","就是嘛！😲"),_t("Też nie mogłam uwierzyć!","I couldn't believe it either!","我也不敢相信！")),
+  TELR(_t("🙈 Oj, nie pytaj…","🙈 Oh, don't ask…","🙈 哎，别问了……"),_t("Teraz MUSZĘ wiedzieć! 👀","Now I HAVE to know! 👀","现在我非知道不可了！👀"),_t("Babcia ma tajemnice! 🤭","Granny has secrets! 🤭","奶奶有秘密！🤭")),
+  TELR(_t("🧶 Zrobię ci na drutach sweterek","🧶 I'll knit you a jumper","🧶 我给你织件毛衣"),_t("Tylko nie z reniferem! …albo dobra, z reniferem 🦌","Just not with a reindeer! …oh fine, with a reindeer 🦌","别织驯鹿！……好吧，就织驯鹿 🦌"),_t("Hura! Najcieplejszy na świecie 🧣","Hooray! The warmest in the world 🧣","太好了！世界上最暖和的 🧣")),
+  TELR(_t("📞 Zadzwonię wieczorem","📞 I'll ring you tonight","📞 我晚上给你打电话"),_t("Czekam! 📱","I'll be waiting! 📱","等你哦！📱"),_t("Tylko nie po 22, bo śpię 😴","Just not after 10, I'm asleep then 😴","别超过10点，我睡了 😴")),
+  TELR(_t("🤔 A co na to dziadek?","🤔 And what does Grandpa say?","🤔 爷爷怎么说？"),_t("Dziadek mówi „hmm” i czyta gazetę 📰","Grandpa says „hmm” and reads the paper 📰","爷爷说“嗯”然后看报纸 📰"),_t("Dziadek się zgadza. Chyba. Spał 😂","Grandpa agrees. I think. He was asleep 😂","爷爷同意了。大概吧。他在睡觉 😂")),
+  TELR(_t("💃 Jestem na mieście, szaleję!","💃 I'm out on the town, having a blast!","💃 我在城里，玩得正嗨！"),_t("Babcia imprezowiczka! 🎉","Party granny! 🎉","派对奶奶！🎉"),_t("Tylko uważaj na biodro! 😅","Just mind your hip! 😅","小心你的髋关节！😅")),
+  TELR(_t("🍲 Zjadłeś coś ciepłego?","🍲 Have you had something hot to eat?","🍲 吃热乎的东西了吗？"),_t("Tak, babciu… zupkę chińską 🙊","Yes, Granny… instant noodles 🙊","吃了，奶奶……泡面 🙊"),_t("Zaraz zjem, obiecuję! 🥄","I'll eat soon, I promise! 🥄","马上吃，保证！🥄")),
+  TELR(_t("🌈 Miłego dnia, skarbie!","🌈 Have a lovely day, treasure!","🌈 祝你今天愉快，宝贝！"),_t("Nawzajem! 🌸","You too! 🌸","你也是！🌸"),_t("Teraz na pewno będzie miły ☀️","Now it definitely will be ☀️","现在肯定会很愉快 ☀️")),
+  TELR(_t("🚋 Jadę siódemką, nie mogę gadać!","🚋 I'm on the number 7, can't talk!","🚋 我在7路车上，不能聊！"),_t("Babcia w trasie! Uważaj na zakrętach 😄","Granny on the road! Careful on the bends 😄","奶奶在路上！转弯时小心 😄"),_t("Pozdrów motorniczego 👋","Say hi to the driver 👋","替我向司机问好 👋")),
+  TELR(_t("👓 Nie widzę bez okularów, napisz większymi literami","👓 I can't see without my glasses, write in bigger letters","👓 没眼镜看不见，写大点"),_t("DOBRZE BABCIU 😂","OKAY GRANNY 😂","好的奶奶 😂"),_t("🔍 tak lepiej? 🔍","🔍 is this better? 🔍","🔍 这样好点吗？🔍")),
+  TELR(_t("🍀 Trzymam kciuki!","🍀 Fingers crossed!","🍀 祝你好运！"),_t("Dzięki, to pomaga! 🤞","Thanks, that helps! 🤞","谢谢，这很管用！🤞"),_t("Z babcią się uda na pewno 💪","With Granny's luck it'll work for sure 💪","有奶奶的祝福肯定行 💪"))];
+const TEL_RC={
+  kasia:[TELR(_t("Kasiu, nie martw się o mnie 😎","Kasia, don't worry about me 😎","卡霞，别担心我 😎"),_t("Mamo, ja się zawsze martwię. Taka praca córki 😅","Mum, I always worry. That's a daughter's job 😅","妈，我总是担心。这是女儿的工作 😅")),TELR(_t("Przywieź dzieci w sobotę!","Bring the kids on Saturday!","周六把孩子们带来！"),_t("Przywiozę! Już się pakują od środy 🎒","I will! They've been packing since Wednesday 🎒","会的！他们从周三就开始收拾了 🎒")),TELR(_t("Moja krew! 🛼","That's my girl! 🛼","不愧是我女儿！🛼"),_t("Wiadomo po kim to mam! 😄","We know who I get it from! 😄","我随谁大家都知道！😄"))],
+  henryk:[TELR(_t("Henio, sprawdź w lodówce 🙄","Henio, check the fridge 🙄","亨尼奥，看看冰箱 🙄"),_t("Sprawdziłem. Są tam też moje kapcie. Ciekawe.","I checked. My slippers are in there too. Interesting.","看了。我的拖鞋也在里面。真有意思。")),TELR(_t("Kocham Cię, staruszku 💕","Love you, old man 💕","爱你，老头子 💕"),_t("A ja Ciebie, staruszko. Od 50 lat tak samo 💍","And I you, old girl. Just the same for 50 years 💍","我也爱你，老太婆。50年没变过 💍")),TELR(_t("Nakarm Mruczka i Kostkę!","Feed Mruczek and Kostka!","喂米鲁切克和科斯特卡！"),_t("Nakarmiłem. Mruczek zjadł też obiad Kostki 🐈🐕","Done. Mruczek ate Kostka's dinner as well 🐈🐕","喂了。米鲁切克把科斯特卡的饭也吃了 🐈🐕"))],
+  ola:[TELR(_t("Jesteś moją małą artystką 🎨","You're my little artist 🎨","你是我的小艺术家 🎨"),_t("Narysuję ci jeszcze sto kotów! 🐈🐈🐈","I'll draw you a hundred more cats! 🐈🐈🐈","我还要给你画一百只猫！🐈🐈🐈")),TELR(_t("Nauczę cię wszystkiego w sobotę","I'll teach you everything on Saturday","周六我教你所有的"),_t("Juhuuu! Nawet fikołka? 🤸","Yippee! Even a cartwheel? 🤸","耶！连翻跟头也教吗？🤸"))],
+  stas:[TELR(_t("Brawo, mistrzu! 🏆","Well done, champ! 🏆","好样的，冠军！🏆"),_t("Babciu jesteś najfajniejsza na świecie 🦖","Granny you're the coolest in the world 🦖","奶奶你是世界上最酷的 🦖")),TELR(_t("Umyj zęby! 🪥","Brush your teeth! 🪥","去刷牙！🪥"),_t("Już myję. Prawie. Za chwilę. 😬","Brushing now. Nearly. In a minute. 😬","正在刷。快了。马上。😬"))],
+  tymek:[TELR(_t("Babcia też umie w internety 😎","Granny can do the internet too 😎","奶奶也会上网 😎"),_t("Szacun, babcia 🤘","Respect, Gran 🤘","佩服，奶奶 🤘")),TELR(_t("Odrób lekcje, łobuzie!","Do your homework, you rascal!","去写作业，小坏蛋！"),_t("Już odrobione. Prawie wszystkie. Jedna. 😅","Already done. Almost all of it. One bit. 😅","已经写完了。差不多全写完了。写了一点。😅"))],
+  krysia:[TELR(_t("Opowiadaj wszystko! 🤫","Tell me everything! 🤫","全都告诉我！🤫"),_t("Przy herbatce, kochana. Ściany mają uszy 👂","Over tea, darling. The walls have ears 👂","喝茶时说，亲爱的。隔墙有耳 👂"))],
+  zenek:[TELR(_t("Już biegnę, panie Zenku!","On my way, Mr Zenek!","马上来，泽内克先生！"),_t("Czekam z kawałkiem sernika 🍰","I'll be waiting with a slice of cheesecake 🍰","我拿着芝士蛋糕等你 🍰"))],
+  wiesia:[TELR(_t("Szykuję obcasy! 👠","Getting my heels ready! 👠","正在准备高跟鞋！👠"),_t("I sztuczne rzęsy, kochana! 💃","And false eyelashes, darling! 💃","还有假睫毛，亲爱的！💃"))],
+  vet:[TELR(_t("Dziękuję, pani doktor!","Thank you, doctor!","谢谢医生！"),_t("Do usług! Mruczek ma u nas kartę stałego klienta 🐾","At your service! Mruczek has a loyalty card with us 🐾","随时为您服务！米鲁切克是我们的会员 🐾"))],
+  bibl:[TELR(_t("Proszę odłożyć! 📖","Please set it aside! 📖","请给我留一本！📖"),_t("Odłożone na pani nazwisko ✅","Set aside under your name ✅","已用您的名字预留 ✅"))],
+  mpk:[TELR(_t("🚋 Dziękuję, przejadę się!","🚋 Thank you, I'll take a ride!","🚋 谢谢，我去坐一坐！"),_t("🚋 Do zobaczenia na przystanku!","🚋 See you at the stop!","🚋 车站见！"))]};
+const TEL_EMO=['❤️','😂','😮','😢','👍','🐈'];
+const TEL_EMOA={'❤️':_t("🥰","🥰","🥰"),'😂':_t("Wiedziałam, że cię rozbawię 😄","I knew I'd make you laugh 😄","就知道你会笑 😄"),'😮':_t("Prawda?! 😲","Right?! 😲","对吧？！😲"),'😢':_t("Nie smuć się, babciu 🤗","Don't be sad, Granny 🤗","别难过，奶奶 🤗"),'👍':_t("👍","👍","👍"),'🐈':_t("Mrrr 🐾","Purr 🐾","呼噜 🐾")};
+/* własne wiadomości babci (gdy nic nie czeka na odpowiedź) */
+const TEL_MINE=[[_t("Kupiłam sobie kask rowerowy w panterkę 🐆","I bought myself a leopard-print bike helmet 🐆","我给自己买了个豹纹自行车头盔 🐆"),_t("Babciu, jesteś legendą 😂","Granny, you're a legend 😂","奶奶，你是传奇 😂")],[_t("Mruczek nauczył się otwierać lodówkę. Mamy problem 🐈🧀","Mruczek has learnt to open the fridge. We have a problem 🐈🧀","米鲁切克学会开冰箱了。麻烦大了 🐈🧀"),_t("Hahaha, zamknij ją na kłódkę! 🔒","Hahaha, put a padlock on it! 🔒","哈哈哈，给它上把锁！🔒")],
+  [_t("Jadę siódemką przez całe miasto, a pan motorniczy macha do mnie na każdym przystanku 🚋","I'm riding the number 7 across town and the driver waves to me at every stop 🚋","我坐7路穿过整个城市，司机每站都向我招手 🚋"),_t("Babcia gwiazda komunikacji miejskiej! 🌟","Granny, star of public transport! 🌟","奶奶是公共交通明星！🌟")],[_t("Upiekłam szarlotkę. Kto pierwszy, ten lepszy 🍎","I baked an apple pie. First come, first served 🍎","我烤了苹果派。先到先得 🍎"),_t("JUŻ JADĘ 🏃","ON MY WAY 🏃","马上来 🏃")],
+  [_t("Widziałam dziś kota w kapeluszu. Prawdziwego!","I saw a cat in a hat today. A real one!","今天看到一只戴帽子的猫。真的！"),_t("Zrób zdjęcie następnym razem! 📸","Take a photo next time! 📸","下次拍张照！📸")],[_t("Zgadnij, kto wygrał w bingo w klubie? 🎉","Guess who won bingo at the club? 🎉","猜猜谁在俱乐部赢了宾果？🎉"),_t("Babcia! Bo kto inny? 🏆","Granny! Who else? 🏆","奶奶！还能有谁？🏆")],
+  [_t("Tęsknię za tobą, skarbie 💛","I miss you, treasure 💛","想你了，宝贝 💛"),_t("Ja za tobą bardziej! Przytulasy 🤗","I miss you more! Hugs 🤗","我更想你！抱抱 🤗")],[_t("Nauczyłam się wysyłać emotki: 🐸🍕🚀💃","I've learnt to send emojis: 🐸🍕🚀💃","我学会发表情了：🐸🍕🚀💃"),_t("Babcia, co ta żaba robi z pizzą? 😂","Gran, what is the frog doing with the pizza? 😂","奶奶，这青蛙拿披萨干嘛？😂")]];
+const TEL_CALL=[[_t("Halo? Słychać mnie? HALO?","Hello? Can you hear me? HELLO?","喂？听得到吗？喂？"),_t("Słychać, słychać! Nie musisz krzyczeć 😄","Yes, I can hear you! No need to shout 😄","听得到，听得到！不用喊 😄")],[_t("Dzwonię tylko powiedzieć, że cię kocham","I'm just ringing to say I love you","我打电话只是想说我爱你"),_t("Oooo… ja ciebie też! Najbardziej! 💕","Aww… I love you too! The most! 💕","哦……我也爱你！最爱你！💕")],
+  [_t("Wiesz, co dziś zrobił Mruczek?","Do you know what Mruczek did today?","你知道米鲁切克今天干了什么吗？"),_t("Nie mów… znowu spał w garnku? 😂","Don't tell me… slept in a saucepan again? 😂","别说……又睡在锅里了？😂")],[_t("Co słychać, kochanie?","How are things, dear?","最近怎么样，亲爱的？"),_t("Wszystko dobrze! A u ciebie? Opowiadaj!","All good! And you? Tell me everything!","都挺好！你呢？说来听听！")],
+  [_t("Przepraszam, chyba się pomyliłam… a nie, to ty!","Sorry, I think I dialled wrong… oh no, it's you!","抱歉，好像打错了……哦不，是你！"),_t("To ja, babciu! Dobrze, że dzwonisz 🥰","It's me, Granny! Glad you rang 🥰","是我，奶奶！你打来真好 🥰")]];
+function telRe(m){return m.re?`<span style="position:absolute;right:-6px;bottom:-10px;background:#fff;border-radius:10px;padding:0 4px;font-size:13px;box-shadow:0 1px 3px rgba(0,0,0,.2)">${m.re}</span>`:''}
+function telAfter(k,t,dly){setTimeout(()=>{if(!S.v201)return;const v=v2S();v.sms.push({f:k,t,d:S.day,h:S.time|0,me:0,r:1});if(v.sms.length>80)v.sms.splice(0,v.sms.length-80);sfx('beepbeep');if(TEL_OV&&TEL_TH===k)telRender();else telChip()},dly)}
+function telCall(k){const v=v2S();v.calls=v.calls||{};if(v.calls[k]===S.day)return;v.calls[k]=S.day;const C=TEL_C[k],cl=TEL_CALL[Math.random()*TEL_CALL.length|0],bd=TEL_OV&&TEL_OV.querySelector('#telBody');if(!bd)return;
+  achBump('telCall');up('ghappy',4);sfx('beepbeep');
+  bd.innerHTML=`<div style="text-align:center;margin-top:30px"><div style="width:90px;height:90px;border-radius:50%;background:${C.c};margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:48px">${C.e}</div><div style="font-weight:900;color:#3a2a4a;margin-top:10px">${C.n}</div><div id="telCs" style="color:#9a8aaa;font-size:13px;margin-top:4px">${_t("📞 Dzwonię…","📞 Calling…","📞 正在拨打……")}</div><div id="telCl" style="margin-top:18px;text-align:left"></div></div>`;
+  TEL_OV.querySelector('#telFoot').innerHTML='';
+  const ln=(t,me)=>`<div style="display:flex;justify-content:${me?'flex-end':'flex-start'};margin:6px 0"><div style="max-width:80%;padding:8px 11px;border-radius:16px;background:${me?'#ff7aa8':'#ffffff'};color:${me?'#fff':'#3a2a4a'};font-weight:700;font-size:14px">${me?'👵 ':C.e+' '}${t}</div></div>`;
+  setTimeout(()=>{if(!TEL_OV)return;const cs=TEL_OV.querySelector('#telCs'),cl0=TEL_OV.querySelector('#telCl');if(!cs)return;cs.textContent=_t("🟢 Rozmowa trwa","🟢 Call in progress","🟢 通话中");cl0.innerHTML=ln(cl[0],1);
+    setTimeout(()=>{if(!TEL_OV||!TEL_OV.querySelector('#telCl'))return;TEL_OV.querySelector('#telCl').innerHTML+=ln(cl[1],0);const ft=TEL_OV.querySelector('#telFoot'),b=document.createElement('button');b.textContent=_t("🔴 Rozłącz się","🔴 Hang up","🔴 挂断");b.style.cssText='border:0;border-radius:14px;padding:8px 14px;background:#e84a5a;color:#fff;font-weight:900;cursor:pointer;font-family:inherit';b.addEventListener('click',()=>{sfx('pop');telRender()});ft.appendChild(b)},1500)},1100)}
+telRender=function(){if(!TEL_OV)return;const v=v2S(),hd=TEL_OV.querySelector('#telHead'),bd=TEL_OV.querySelector('#telBody'),ft=TEL_OV.querySelector('#telFoot');ft.innerHTML='';
+  const tm=m=>`${String((m.h/60)|0).padStart(2,'0')}:${String(m.h%60).padStart(2,'0')}`,esc=s=>String(s).replace(/[&<>]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch]));
+  const btn=(t,st,fn)=>{const b=document.createElement('button');b.textContent=t;b.style.cssText='border:0;border-radius:14px;padding:6px 9px;font-size:13px;font-weight:900;cursor:pointer;font-family:inherit;'+st;b.addEventListener('click',fn);ft.appendChild(b);return b};
+  if(!TEL_TH){hd.innerHTML=`📱 ${_t("Wiadomości","Messages","消息")}<span style="margin-left:auto;font-size:12px">${L3(`dzień ${S.day}`,`day ${S.day}`,`第 ${S.day} 天`)}</span>`;v.unread=0;
+    const last={};v.sms.forEach(m=>{if(TEL_C[m.f])last[m.f]=m});const ks=Object.keys(last).sort((a,b)=>(last[b].d*1440+last[b].h)-(last[a].d*1440+last[a].h));
+    bd.innerHTML=ks.length?ks.map(k=>{const m=last[k],C=TEL_C[k],un=v.sms.some(x=>x.f===k&&!x.me&&!x.r);return`<div data-k="${k}" style="display:flex;gap:10px;align-items:center;padding:9px;border-radius:14px;background:${un?'#ffe8f2':'#ffffff'};margin-bottom:6px;cursor:pointer"><div style="width:38px;height:38px;border-radius:50%;background:${C.c};display:flex;align-items:center;justify-content:center;font-size:20px;flex:none">${C.e}</div><div style="flex:1;min-width:0"><div style="font-weight:900;color:#3a2a4a">${esc(C.n)}${un?' 🔴':''}</div><div style="font-size:12px;color:#7a6a8a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${m.me?'↩ ':''}${esc(m.t)}</div></div><div style="font-size:11px;color:#9a8aaa">${tm(m)}</div></div>`}).join(''):`<div style="text-align:center;color:#9a8aaa;margin-top:40px">${_t("Brak wiadomości. Rodzina na pewno zaraz napisze!","No messages. The family will surely text soon!","没有消息。家人肯定很快就会发消息！")}</div>`;
+    bd.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('click',()=>{TEL_TH=el.dataset.k;sfx('click');telRender()}));
+    btn(_t("👪 Napisz do rodziny","👪 Text the family","👪 给家人发消息"),'background:#ffe0ee;color:#a03a6a',()=>{const fam=['kasia','henryk','ola','stas','tymek'];TEL_TH=fam[Math.random()*5|0];sfx('click');telRender()});telChip();return}
+  const k=TEL_TH,C=TEL_C[k],ms=v.sms.filter(m=>m.f===k);v.calls=v.calls||{};const canCall=v.calls[k]!==S.day&&k!=='mpk';
+  hd.innerHTML=`<span data-back style="cursor:pointer">◀</span> ${C.e} ${esc(C.n)}${canCall?`<span data-call style="margin-left:auto;cursor:pointer;background:rgba(255,255,255,.25);border-radius:12px;padding:2px 8px" title="${_t("Zadzwoń","Call","打电话")}">📞</span>`:''}`;
+  hd.querySelector('[data-back]').addEventListener('click',()=>{TEL_TH=null;telRender()});if(canCall)hd.querySelector('[data-call]').addEventListener('click',()=>telCall(k));
+  bd.innerHTML=ms.map(m=>`<div style="display:flex;justify-content:${m.me?'flex-end':'flex-start'};margin:6px 0 ${m.re?14:6}px"><div style="position:relative;max-width:78%;padding:8px 11px;border-radius:16px;background:${m.me?'#ff7aa8':'#ffffff'};color:${m.me?'#fff':'#3a2a4a'};font-size:14px;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)">${esc(m.t)}<div style="font-size:10px;opacity:.7;text-align:right;margin-top:2px">${L3(`dz. ${m.d}`,`d. ${m.d}`,`第${m.d}天`)} · ${tm(m)}</div>${telRe(m)}</div></div>`).join('')||`<div style="text-align:center;color:#9a8aaa;margin-top:40px">${_t("Jeszcze nie pisałyście. Zacznij rozmowę!","No messages yet. Start the conversation!","还没聊过。开始聊天吧！")}</div>`;bd.scrollTop=bd.scrollHeight;
+  const pend=ms.filter(m=>!m.me&&!m.r).pop();
+  if(pend){const row=document.createElement('div');row.style.cssText='display:flex;gap:4px;width:100%;justify-content:center;margin-bottom:2px';
+    TEL_EMO.forEach(e=>{const b=document.createElement('button');b.textContent=e;b.title=_t("reakcja","reaction","表情回应");b.style.cssText='border:0;border-radius:50%;width:34px;height:34px;background:#fff;font-size:18px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)';
+      b.addEventListener('click',()=>{ms.filter(m=>!m.me).forEach(m=>m.r=1);pend.re=e;achBump('smsReact');achBump('smsSent');sfx('pop');telRender();if(Math.random()<.6)telAfter(k,TEL_EMOA[e],1400+Math.random()*1600)});row.appendChild(b)});ft.appendChild(row);
+    const own=(TEL_RC[k]||[]).slice().sort(()=>Math.random()-.5).slice(0,2),gen=TEL_RG.slice().sort(()=>Math.random()-.5).slice(0,5-own.length);
+    own.concat(gen).forEach(r=>btn(r.t,'background:#ffe0ee;color:#a03a6a',()=>{ms.filter(m=>!m.me).forEach(m=>m.r=1);v.sms.push({f:k,t:r.t,d:S.day,h:S.time|0,me:1,r:1});achBump('smsSent');sfx('pop');telRender();
+      telAfter(k,r.a[Math.random()*r.a.length|0],1800+Math.random()*1800);if(Math.random()<.18){const p=telPick();if(p.f===k)telAfter(k,p.t,5200+Math.random()*2000)}}))}
+  else{v.mine=v.mine||{};const now=S.day*1440+S.time,cd=(v.mine[k]||-9999)+60-now;
+    if(k!=='mpk')btn(cd>0?L3(`✍️ Napisz coś (za ${Math.ceil(cd)} min)`,`✍️ Write something (in ${Math.ceil(cd)} min)`,`✍️ 写点什么（${Math.ceil(cd)} 分钟后）`):_t("✍️ Napisz coś od siebie","✍️ Write something yourself","✍️ 自己写点什么"),'background:#ffe0ee;color:#a03a6a',()=>{if(cd>0)return;const used=new Set(ms.filter(m=>m.me).map(m=>m.t)),pool=TEL_MINE.filter(q=>!used.has(q[0])),q=(pool.length?pool:TEL_MINE)[Math.random()*(pool.length||TEL_MINE.length)|0];
+      v.mine[k]=now;v.sms.push({f:k,t:q[0],d:S.day,h:S.time|0,me:1,r:1});achBump('smsOwn');achBump('smsSent');sfx('pop');telRender();telAfter(k,q[1],2000+Math.random()*2000)}).disabled=cd>0;
+    const st=document.createElement('div');st.style.cssText='font-size:12px;color:#9a8aaa;width:100%;text-align:center';st.textContent=_t("Wszystko przeczytane ✓","All read ✓","全部已读 ✓");ft.appendChild(st)}
+  v.unread=0};
+/* osiągnięcia */
+[['l7all','🚏',_t("Siódemka bez tajemnic","Number 7 inside out","7路了如指掌"),_t("Odwiedź wszystkie przystanki linii 7 — autobusu i tramwaju","Visit every stop of line 7 — bus and tram","去遍7路公交和电车的所有车站"),()=>Object.keys(l7S().seen).length>=L7_ST.length,'trips',['sun','suitcase'],()=>Object.keys(l7S().seen).length/L7_ST.length],
+ ['bus10','🚌',_t("Pasażerka z kartą seniora","Senior pass passenger","持老年卡的乘客"),_t("Przejedź się autobusem 7 po mieście 10 razy","Ride bus 7 around town 10 times","在市内坐10次7路公交"),()=>achCnt('busCity')>=10,'trips',['ocean','car'],()=>achCnt('busCity')/10],
+ ['telChat','📞',_t("Babcia na linii","Granny on the line","电话奶奶"),_t("Zadzwoń 5 razy i napisz 10 własnych wiadomości","Make 5 calls and write 10 messages of your own","打5次电话，自己发10条消息"),()=>achCnt('telCall')>=5&&achCnt('smsOwn')>=10,'home',['pink','heart'],()=>(Math.min(5,achCnt('telCall'))+Math.min(10,achCnt('smsOwn')))/15]
+].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;if(prog)ACH_PROG[id]=()=>Math.min(.99,prog())});
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
