@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='212';
+window.CG_VERSION='213';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -12691,51 +12691,80 @@ function l7Menu(s){
   if(s.m.includes('b')&&s.id!=='mor'){const ok=l7Hours('b');opts.push({label:_t("🌉 Wycieczki przez Wielki Most","🌉 Trips over the Great Bridge","🌉 过大桥旅行"),desc:_t("dojazd do ul. Morskiej, tam przesiadka na wycieczkę (8 zł)","ride to Sea Street and change there for a trip (8 zł)","坐到海洋街，在那里换乘旅行车（8 兹罗提）"),disabled:!ok||S.time/60>=19||S.time/60<8,act:()=>{const i=L7_LINE.b.indexOf(s.id),j=L7_LINE.b.indexOf('mor');l7Ride(s,L7_BY.mor,'b',Math.abs(i-j),()=>{ST.busOn=true;ST.busX=70;chooseDest()})}})}
   openChoice(L3(`🚏 Linia 7 · ${s.n}`,`🚏 Line 7 · ${s.n}`,`🚏 7路 · ${s.n}`),s.m==='bt'?_t("Tu zatrzymuje się i autobus, i tramwaj siódemka. Dokąd jedziemy, szanowna pani?","Both the number 7 bus and tram stop here. Where to, madam?","7路公交车和电车都在这里停。夫人，您去哪儿？"):s.m==='b'?_t("Kierowca autobusu kiwa głową: „Seniorzy po mieście za darmo!”","The bus driver nods: „Seniors ride free around town!”","公交司机点点头：“老年人市内免费！”"):_t("Pan motorniczy: „Seniorzy jeżdżą za darmo! Dokąd jedziemy?”","The driver: „Seniors ride for free! Where to?”","司机：“老年人免费乘车！去哪儿？”"),opts);
   $('pClose').textContent=_t("Pójdę pieszo","I'll walk","我走路去")}
-/* ---------- wnętrze pojazdu ---------- */
-const L7I=mkLevel('l7_in',true);SC.l7_in={indoor:1,name:_t("Linia 7","Line 7","7路")};
-L7I.bounds={x1:-6,x2:6,z1:-1,z2:1};L7I.spawn={def:[0,0,0]};L7I.spots=()=>[];
-{const g=L7I.g;L7I.hemi=new THREE.HemisphereLight('#fff6e8','#6a5a4a',1);g.add(L7I.hemi);L7I.lamp=new THREE.PointLight('#fff0d0',.4,20);L7I.lamp.position.set(0,2.3,0);g.add(L7I.lamp);
-  const fl=plane(g,14,3.2,mat('#4a4a52'),0,0,0);fl.rotation.x=-Math.PI/2;const ce=plane(g,14,3.2,mat('#f0f0ec'),0,2.5,0);ce.rotation.x=Math.PI/2;
-  L7I.wallM=mat('#e8e8e0');L7I.seatM=mat('#2a6ab0');L7I.poleM=mat('#ffcf3a');
-  const bx=(w,h,d,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y+h/2,z);g.add(o);return o};
-  bx(14,2.5,.1,L7I.wallM,0,0,-1.6);[-7,7].forEach(x=>bx(.1,2.5,3.2,L7I.wallM,x,0,0));
-  bx(14,.9,.1,L7I.wallM,0,0,1.6);bx(14,.45,.1,L7I.wallM,0,2.05,1.6);for(let x=-7;x<=7;x+=2.8)bx(.35,1.2,.1,L7I.wallM,x,.9,1.6);
-  for(let x=-5.6;x<6;x+=2.8)[-.55,.55].forEach(dx=>{bx(.8,.42,.75,L7I.seatM,x+dx,0,1.05);bx(.8,.75,.12,L7I.seatM,x+dx,.42,1.42)});
-  for(let x=-4.2;x<5;x+=2.8){const p=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,2.5,8),L7I.poleM);p.position.set(x,1.25,.35);g.add(p)}
-  const hr=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,14,8),L7I.poleM);hr.rotation.z=Math.PI/2;hr.position.set(0,2.15,.35);g.add(hr);
-  for(let x=-5;x<6;x+=1.4){const st=new THREE.Mesh(new THREE.TorusGeometry(.08,.015,6,12),mat('#ffffff'));st.position.set(x,1.95,.35);g.add(st);const s2=box(g,.02,.18,.02,'#888888',x,2.03,.35)}
-  // tablica LED
-  const cv=document.createElement('canvas');cv.width=1024;cv.height=96;L7I.led={cv,ctx:cv.getContext('2d'),tex:new THREE.CanvasTexture(cv),txt:''};
-  const led=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.24),new THREE.MeshBasicMaterial({map:L7I.led.tex}));led.position.set(.6,2.16,1.48);led.rotation.y=Math.PI;g.add(led);bx(2.7,.3,.06,mat('#1a1a1a'),.6,2.01,1.53);
-  // widok za oknem
-  const mk=kind=>{const t=canvasTex(1024,256,(w,h)=>{const gr=c.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#8fcaf0');gr.addColorStop(1,'#e8f4ff');c.fillStyle=gr;c.fillRect(0,0,w,h);
-      const cols=kind==='old'?['#e8b860','#d87050','#f0d8a0','#9ac0d8','#e89aa8','#b8d890']:['#8aa8c8','#b8c8d8','#6a88a8','#d8e0e8','#a0b8a0','#c8a888'];
-      for(let i=0;i<22;i++){const x=i*48-10,bw=44,bh=kind==='old'?60+(i*29)%40:80+(i*41)%110,y=200-bh;c.fillStyle=cols[i%cols.length];c.fillRect(x,y,bw,bh);
-        if(kind==='old'){c.fillStyle='#a04a3a';c.beginPath();c.moveTo(x-3,y);c.lineTo(x+bw/2,y-22);c.lineTo(x+bw+3,y);c.fill()}
-        c.fillStyle=kind==='old'?'#fff8e0':'#dff0ff';for(let yy=y+8;yy<196;yy+=16)for(let xx=x+6;xx<x+bw-8;xx+=12)c.fillRect(xx,yy,7,9)}
-      c.fillStyle='#5a5a60';c.fillRect(0,200,w,56);c.fillStyle='#f0e6c8';for(let x=0;x<w;x+=64)c.fillRect(x,226,32,4);
-      for(let i=0;i<9;i++){const x=(i*117)%w;c.fillStyle='#7a5230';c.fillRect(x+10,170,6,32);c.fillStyle='#4f8f45';c.beginPath();c.arc(x+13,164,16,0,7);c.fill()}});
-    t.wrapS=THREE.RepeatWrapping;t.repeat.set(1.5,1);t.needsUpdate=true;return t};
-  L7I.tex={old:mk('old'),new:mk('new')};L7I.view=new THREE.Mesh(new THREE.PlaneGeometry(90,22),new THREE.MeshBasicMaterial({map:L7I.tex.old}));L7I.view.position.set(0,1,26);L7I.view.rotation.y=Math.PI;g.add(L7I.view);
-  L7I.poles=[];for(let i=0;i<6;i++){const p=box(g,.12,4.5,.12,'#3a3a44',-15+i*6,-1,6);L7I.poles.push(p)}
-  // współpasażerowie
-  L7I.pax=[{s:.95,old:1,shirt:'#a85a8a',pants:'#3a3a4a',skin:'#f1c7a6',hair:'#dddddd',hairType:'perm',glasses:1,extra:'bag'},{s:.95,shirt:'#3a8a5a',pants:'#2a2a3a',skin:'#c8946a',hair:'#1a1a1a',hairType:'short',extra:'headphones'},{s:.62,shirt:'#ffcf3a',pants:'#3a5a8a',skin:'#f0d0a8',hair:'#8a5a2a',hairType:'pony'}].map((d,i)=>{const p=makePerson(d);sitPose(p,.18);p.g.position.set([-5.05,3.35,-2.25][i],.18,1.02);p.g.rotation.y=Math.PI;g.add(p.g);return p})}
-function l7Led(t){const L=L7I.led;if(L.txt===t)return;L.txt=t;const x=L.ctx;x.fillStyle='#120a04';x.fillRect(0,0,1024,96);x.fillStyle='#ffb020';x.font=`900 46px ${FB}`;x.textAlign='center';x.textBaseline='middle';let s=46;while(s>20&&x.measureText(t).width>990){s-=2;x.font=`900 ${s}px ${FB}`}x.fillText(t,512,50);
+/* ---------- przejazd linią 7 (v213): prawdziwa trasa 3D, ok. 30 s, kamera we wnętrzu tramwaju albo autobusu ----------
+   Poziom l7_route (L7R): ulica x -60…620, torowisko z=0, pojazd na z=L7R_Z. Przystanki (wiaty L7R.st) ustawiane na każdy przejazd
+   co D = 520/przystanki; tramwaj makeTram7() z wnętrzem, autobus = makeBus(true). Tablica LED l7Led (canvas L7LED). */
+const L7_DUR=30,L7R_Z=1.2,L7R_X0=0,L7R_X1=520;
+const L7LED=(()=>{const cv=document.createElement('canvas');cv.width=1024;cv.height=96;return{cv,ctx:cv.getContext('2d'),tex:new THREE.CanvasTexture(cv),txt:''}})();
+function l7Led(t){const L=L7LED;if(L.txt===t)return;L.txt=t;const x=L.ctx;x.fillStyle='#120a04';x.fillRect(0,0,1024,96);x.fillStyle='#ffb020';x.font=`900 46px ${FB}`;x.textAlign='center';x.textBaseline='middle';let s=46;while(s>20&&x.measureText(t).width>990){s-=2;x.font=`900 ${s}px ${FB}`}x.fillText(t,512,50);
   x.fillStyle='rgba(0,0,0,.35)';for(let i=0;i<1024;i+=4)x.fillRect(i,0,1,96);L.tex.needsUpdate=true}
+const L7R=mkLevel('l7_route',false);SC.l7_route={name:_t("Linia 7 — w drodze","Line 7 — on the way","7路 — 途中")};outdoorLights(L7R,280);
+L7R.bounds={x1:-60,x2:620,z1:-6,z2:6};L7R.spawn={def:[0,L7R_Z,-Math.PI/2]};L7R.spots=()=>[];
+{const g=L7R.g;
+  const gr=plane(g,900,200,mat('#7ab05a'),280,-.02,0);gr.rotation.x=-Math.PI/2;
+  const rd=plane(g,700,10,mat('#55585e'),280,0,0);rd.rotation.x=-Math.PI/2;
+  [-6,6].forEach(z=>box(g,700,.15,2.2,'#d8d4cc',280,0,z));
+  [-.72,.72].forEach(dz=>box(g,700,.06,.08,'#b8bcc4',280,.01,dz));for(let x=-60;x<620;x+=1.2)box(g,.25,.03,1.9,'#6a5a4a',x,.005,0);
+  for(let x=-60;x<620;x+=12)box(g,3,.02,.15,'#f0e6c8',x,.01,3.4);
+  // trakcja
+  for(let x=-60;x<620;x+=30){cyl(g,.08,.08,6.2,'#5a5a64',x,0,-5,6);boxC(g,.08,.08,5.4,'#5a5a64',x,6.1,-2.3)}box(g,700,.03,.03,'#2a2a2a',280,5.6,0);
+  // pierzeje
+  const facs=['#e8b860','#d87050','#f0d8a0','#9ac0d8','#e89aa8','#b8d890','#8aa8c8','#d8e0e8','#c8a888','#f4ecd8'].map((col,k)=>{const t=canvasTex(128,256,(w,h)=>{c.fillStyle=col;c.fillRect(0,0,w,h);
+    for(let y=12;y<h-30;y+=34)for(let x=12;x<w-10;x+=38){c.fillStyle='#fff6dc';c.fillRect(x,y,24,22);c.fillStyle='#7ab0d8';c.fillRect(x+2,y+2,20,18);c.fillStyle='rgba(255,255,255,.5)';c.fillRect(x+3,y+3,6,16)}
+    c.fillStyle=k%2?'#8a4a3a':'#5a5a6a';c.fillRect(0,h-34,w,34);c.fillStyle='#bfe3f5';c.fillRect(14,h-28,40,24);c.fillStyle='#6a3a2a';c.fillRect(74,h-30,30,30)});return new THREE.MeshLambertMaterial({map:t})});
+  let rnd=7;const rr=()=>(rnd=(rnd*9301+49297)%233280)/233280;
+  [-1,1].forEach(sd=>{for(let x=-60;x<620;){const w=8+rr()*8,h=7+rr()*16,d=8,m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),facs[(rr()*10)|0]);m.position.set(x+w/2,h/2,sd*(7.2+d/2));g.add(m);
+      if(rr()<.5){const r=boxC(g,w+.4,.5,d+.4,'#8a4a3a',x+w/2,h,sd*(7.2+d/2))}x+=w+.3}
+    for(let x=-50;x<620;x+=16+rr()*8){cyl(g,.15,.2,2.2,'#7a5230',x,0,sd*5.4,7);sph(g,1.1,['#4f8f45','#5fa052','#e8a8c0'][(rr()*3)|0],x,2.8,sd*5.4,9)}});
+  // przystanki (ustawiane przy każdym przejeździe)
+  L7R.st=[];for(let k=0;k<14;k++){const s=new THREE.Group();g.add(s);box(s,3.2,.1,1.3,'#2a3a5a',0,2.5,4.55);const gl=plane(s,3.2,2.3,mat('#bfe4ff',{transparent:true,opacity:.35,side:THREE.DoubleSide}),0,1.25,5.2);
+    box(s,2.2,.45,.45,'#8a5a3a',0,0,4.9);cyl(s,.06,.06,2.8,'#2a3a5a',-2,0,4.1,6);
+    const cv=document.createElement('canvas');cv.width=512;cv.height=64;const tx=new THREE.CanvasTexture(cv),sg=new THREE.Mesh(new THREE.PlaneGeometry(3,.38),new THREE.MeshBasicMaterial({map:tx,side:THREE.DoubleSide}));sg.position.set(0,2.85,4.1);s.add(sg);
+    s.userData={cv,tx};s.visible=false;L7R.st.push(s)}
+  // pojazdy
+  L7R.tram=makeTram7();g.add(L7R.tram.g);L7R.bus=makeBus(true);g.add(L7R.bus.g);
+  {const led=new THREE.Mesh(new THREE.PlaneGeometry(1.6,.15),new THREE.MeshBasicMaterial({map:L7LED.tex}));led.position.set(4.85,2.3,0);led.rotation.y=-Math.PI/2;L7R.bus.g.add(led)}
+  // współpasażerowie w autobusie
+  [{s:.9,old:1,shirt:'#a85a8a',pants:'#3a3a4a',skin:'#f1c7a6',hair:'#dddddd',hairType:'perm',glasses:1},{s:.9,shirt:'#3a8a5a',pants:'#2a2a3a',skin:'#c8946a',hair:'#1a1a1a',hairType:'short',extra:'headphones'}].forEach((d,k)=>{const p=makePerson(d);sitPose(p,.62);p.g.position.set(1.1+k*1.55,.62,-.68);p.g.rotation.y=Math.PI/2;L7R.bus.g.add(p.g)})}
+function l7StopSign(s,t){const {cv,tx}=s.userData,x=cv.getContext('2d');x.fillStyle='#2a3a5a';x.fillRect(0,0,512,64);x.fillStyle='#ffd84a';x.font=`900 30px ${FB}`;x.textAlign='center';x.textBaseline='middle';let z=30;while(z>14&&x.measureText(t).width>490){z-=2;x.font=`900 ${z}px ${FB}`}x.fillText(t,256,34);tx.needsUpdate=true}
+function makeTram7(){const g=new THREE.Group(),Rd='#c8302a',Cr='#f4ecd8',Yl='#ffd84a',H=.38;
+  box(g,16,.35,2.5,'#2a2a30',0,.05,0);box(g,15.6,.02,2.3,'#5a5a62',0,H,0);
+  [-1.24,1.24].forEach(z=>{box(g,16,.85,.1,Rd,0,H,z);box(g,16,.18,.11,Cr,0,H+.85,z);box(g,16,.35,.1,Rd,0,2.55,z)});
+  for(let i=0;i<=8;i++){const x=-7.95+i*15.9/8;[-1.24,1.24].forEach(z=>box(g,.14,1.35,.1,Rd,x,H+1.03,z))}
+  box(g,16.1,.14,2.6,Cr,0,2.88,0);box(g,15.6,.04,2.3,'#f0f0ea',0,2.82,0);
+  [-8,8].forEach(x=>{box(g,.1,1.05,2.5,Rd,x,H,0);[-1.2,1.2].forEach(z=>box(g,.1,1.5,.12,Rd,x,H+1.03,z));box(g,.1,.4,2.5,Rd,x,2.5,0)});
+  box(g,.1,.32,1.6,'#1a1a1a',7.93,2.48,0);
+  const led=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.24),new THREE.MeshBasicMaterial({map:L7LED.tex}));led.position.set(7.85,2.48,0);led.rotation.y=-Math.PI/2;g.add(led);
+  const sgn=sign(g,'7',.45,.45,Yl,'#1a1a1a',8.06,2.45,0,Math.PI/2);
+  // pantograf
+  const pg=boxC(g,.05,1,.05,'#333',0,3.4,0);pg.rotation.z=.5;boxC(g,.08,.06,1.4,'#333',.25,3.85,0);box(g,1.2,.12,.8,'#4a4a52',0,2.95,0);
+  // wnętrze
+  for(let i=0;i<7;i++){const x=-6.6+i*2.05;[-.72,.72].forEach(z=>{if(i===3&&z>0)return;box(g,.55,.12,.85,'#b0383a',x,H+.42,z);box(g,.12,.55,.85,'#b0383a',x-.27,H+.5,z);box(g,.5,.42,.6,'#3a3a44',x,H,z)})}
+  for(let i=0;i<6;i++){cyl(g,.03,.03,2.45,'#c8c8c8',-5.6+i*2.2,H,0,8)}
+  [-.55,.55].forEach(z=>{const r=cyl(g,.022,.022,15,'#c8c8c8',0,2.45,z,8);r.rotation.z=Math.PI/2;r.position.set(0,2.45,z);
+    for(let x=-7;x<7.5;x+=1.1){const st=new THREE.Mesh(new THREE.TorusGeometry(.07,.014,6,12),mat('#f4f4f4'));st.position.set(x,2.22,z);g.add(st);box(g,.02,.16,.02,'#999999',x,2.28,z)}});
+  // pasażerowie
+  [[{s:.9,old:1,shirt:'#5a6a9a',pants:'#3a3a4a',skin:'#f1c7a6',hair:'#dddddd',hairType:'bald',glasses:1},-6.6,-.72],[{s:.9,shirt:'#ff5ab0',pants:'#2a2a3a',skin:'#f1c7a6',hair:'#f4d080',hairType:'long'},-2.5,-.72],[{s:.6,shirt:'#ffcf3a',pants:'#3a5a8a',skin:'#f0d0a8',hair:'#8a5a2a',hairType:'pony'},1.6,-.72],[{s:.9,old:1,shirt:'#7a7a5a',pants:'#4a4a3a',skin:'#e6b892',hair:'#cccccc',hairType:'cap',extra:'bread'},3.65,.72]].forEach(([d,x,z])=>{const p=makePerson(d);sitPose(p,H+.12);p.g.position.set(x,H+.12,z);p.g.rotation.y=Math.PI/2;g.add(p.g)});
+  {const p=makePerson({s:.95,shirt:'#3a8a5a',pants:'#2a2a3a',skin:'#c8946a',hair:'#1a1a1a',hairType:'short',extra:'headphones'});p.g.position.set(5.6,H,.1);p.g.rotation.y=Math.PI;g.add(p.g);p.arms&&p.arms.forEach(a=>a.rotation.z=2.6)}
+  return{g}}
 function l7Ride(from,to,m,hops,after){const o=l7S(),bus=m==='b',ln=L7_LINE[m],i=ln.indexOf(from.id),j=ln.indexOf(to.id),dir=j>i?1:-1;
   if(!l7Hours(m))return;
-  L7I.wallM.color.set(bus?'#e8ecef':'#efe4d0');L7I.seatM.color.set(bus?'#2a6ab0':'#b0383a');L7I.poleM.color.set(bus?'#ffcf3a':'#c8c8c8');
-  const vw=L7I.view.material;vw.map=L7I.tex[['street','lane1','park'].includes(to.sc)&&(['street','lane1','park'].includes(from.sc))?'old':'new'];vw.needsUpdate=true;
-  const dur=Math.min(16,3.2+hops*1.6),pre=bus?'🚌':'🚋';let last=-1;
+  const D=(L7R_X1-L7R_X0)/hops,dwell=1.7,T0=.8,Ts=(L7_DUR-T0-.4-(hops-1)*dwell)/hops,pre=bus?'🚌':'🚋',V=bus?L7R.bus:L7R.tram,nm=k=>L7_BY[ln[i+dir*k]].n;
+  L7R.tram.g.visible=!bus;L7R.bus.g.visible=bus;
+  L7R.st.forEach((s,k)=>{s.visible=k<=hops;if(k<=hops){s.position.set(L7R_X0+k*D+(bus?-1.5:-2),0,0);l7StopSign(s,(bus?'🚌 7 · ':'🚋 7 · ')+nm(k))}});
   sfx(bus?'beepbeep':'bell');
-  go('l7_in','def',()=>{P.x=0;P.z=0;P.yaw=Math.PI;snapCam=true;l7Led(L3(`Linia 7 → ${to.n}`,`Line 7 → ${to.n}`,`7路 → ${to.n}`));
-    startAnim('l7ride',dur,()=>{o.n++;o.seen[to.id]=1;o.seen[from.id]=1;cntUp(bus?'busCity':'tramRides');S.time=Math.min(1439,S.time+hops*3);sfx(bus?'door':'bell');
+  go('l7_route','def',()=>{P.x=L7R_X0;P.z=L7R_Z;P.yaw=-Math.PI/2-.6;P.pitch=-.06;snapCam=true;l7Led(L3(`Następny przystanek: ${nm(1)}`,`Next stop: ${nm(1)}`,`下一站：${nm(1)}`));let last=-1,px=L7R_X0;
+    startAnim('l7ride',L7_DUR,()=>{o.n++;o.seen[to.id]=1;o.seen[from.id]=1;cntUp(bus?'busCity':'tramRides');S.time=Math.min(1439,S.time+hops*3);sfx(bus?'door':'bell');
       go(to.sc,'l7_'+to.id,()=>{toast(L3(`${pre} Przystanek „${to.n}”. Uwaga, drzwi się otwierają!`,`${pre} „${to.n}” stop. Mind the doors!`,`${pre} “${to.n}”站到了。注意，车门开启！`),3);if(after)after()})},null,
-      {hideVM:true,title:L3(`${pre} Linia 7 → ${to.n} · E — wysiądź`,`${pre} Line 7 → ${to.n} · E — get off`,`${pre} 7路 → ${to.n} · E — 下车`),cam:[-.3,1.5,-1.25],look:[1.2,1.4,6],path:(a,dt)=>{
-        const u=Math.min(1,a.t/a.dur),stop=Math.min(hops,Math.floor(u*hops+.15)),nx=ln[i+dir*Math.min(hops,stop+1)],cur=ln[i+dir*stop];
-        const sl=(Math.sin(u*hops*Math.PI)),spd=a.t<.8||a.t>a.dur-.8?.3:.6+Math.abs(sl)*.4;vw.map.offset.x+=dt*.07*spd;L7I.poles.forEach(p=>{p.position.x+=dt*30*spd;if(p.position.x>18)p.position.x-=36});
-        if(stop!==last){last=stop;if(stop>0&&stop<hops){sfx('tick');}const nn=L7_BY[stop>=hops?to.id:nx];l7Led(stop>=hops?L3(`Przystanek: ${to.n}`,`This stop: ${to.n}`,`本站：${to.n}`):L3(`Następny przystanek: ${nn.n}`,`Next stop: ${nn.n}`,`下一站：${nn.n}`))}
-        a.cam=[-.3+Math.sin(T*7)*.008*spd,1.5+Math.sin(T*11)*.01*spd,-1.25];L7I.pax.forEach((p,k)=>{p.head&&(p.head.rotation.y=Math.sin(T*.6+k*2)*.5)})}})})}
+      {hideVM:true,camRate:40,cam:[L7R_X0+(bus?.85:-3.2),bus?1.72:1.95,L7R_Z+(bus?.75:.15)],label:L3(`${pre} Linia 7 · ${from.n} → ${to.n}`,`${pre} Line 7 · ${from.n} → ${to.n}`,`${pre} 7路 · ${from.n} → ${to.n}`),title:L3(`${pre} Linia 7 → ${to.n} · E — wysiądź`,`${pre} Line 7 → ${to.n} · E — get off`,`${pre} 7路 → ${to.n} · E — 下车`),path:(a,dt)=>{
+        const t=a.t-T0;let x=L7R_X0,k=0,dw=false;
+        if(t>0){k=Math.floor(t/(Ts+dwell));const w=t-k*(Ts+dwell);if(k>=hops){k=hops;x=L7R_X1}else if(w<Ts){const u=w/Ts,s=u*u*(3-2*u);x=L7R_X0+D*(k+s)}else{x=L7R_X0+D*(k+1);dw=true}}
+        const st=dw||k>=hops?k+1:k;if(st!==last&&(dw||k>=hops)){last=st;sfx(bus?'beepbeep':'bell');const n=Math.min(hops,k+1);l7Led(n>=hops?L3(`Przystanek: ${to.n}`,`This stop: ${to.n}`,`本站：${to.n}`):L3(`Przystanek: ${nm(n)}`,`This stop: ${nm(n)}`,`本站：${nm(n)}`));if(n<hops)toast(L3(`${pre} „${nm(n)}”`,`${pre} „${nm(n)}”`,`${pre} “${nm(n)}”`),1.6)}
+        else if(!dw&&k<hops&&last!==-(k+2)&&t>0){last=-(k+2);l7Led(L3(`Następny przystanek: ${nm(k+1)}`,`Next stop: ${nm(k+1)}`,`下一站：${nm(k+1)}`))}
+        const v=(x-px)/Math.max(dt,1e-4);px=x;
+        if(bus){V.wheels.forEach(w=>w.rotation.z-=v*dt/.45);V.g.position.set(x,Math.sin(T*15)*.012*Math.min(1,v/8),L7R_Z)}else V.g.position.set(x,Math.sin(T*11)*.006*Math.min(1,v/8),0);
+        a.cam=bus?[x+.85,1.72+Math.sin(T*15)*.01*Math.min(1,v/8),L7R_Z+.75]:[x-3.2,1.95+Math.sin(T*9)*.008*Math.min(1,v/8),.15];P.x=x;
+        if(!a.m0&&a.t>1.5){a.m0=1;toast(bus?_t("Kierowca: „Proszę usiąść wygodnie, ruszamy!”","Driver: „Please take a seat, we're off!”","司机：“请坐好，出发了！”"):_t("Motorniczy: „Proszę trzymać się poręczy, ruszamy!”","Driver: „Please hold on to the rail, we're off!”","司机：“请扶好扶手，出发了！”"),3.5)}}})})}
 addEventListener('keydown',e=>{if(!anim||anim.type!=='l7ride')return;if(e.code==='KeyE'||e.code==='Escape'||e.code==='Space'){e.preventDefault();e.stopImmediatePropagation();if(anim.t<anim.dur-.3)anim.t=anim.dur-.3}},true);
 /* przystanek na Morskiej: autobus przyjeżdża → menu z miastem i wycieczkami */
 {const f0=chooseDest;chooseDest=function(from){if(from)return f0(from);const s=L7_BY.mor,i=L7_LINE.b.indexOf('mor');
