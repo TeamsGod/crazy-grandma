@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='213';
+window.CG_VERSION='214';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -1006,7 +1006,7 @@ function startRide(dest){
   const from=DEST[S.scene]?DEST[S.scene].name:_t('Bridgestone','Bridgestone','布里奇斯通'),toName=dest?DEST[dest].name:_t('Bridgestone','Bridgestone','布里奇斯通'),target=dest||'street',cat=catHere();
   go('ride','def',()=>{if(cat)C.state='ride';RD.setDest(dest);RD.bx=-60;P.yaw=-Math.PI/2-.95;P.pitch=-.08;snapCam=true;
     startAnim('ride',60,()=>go(target,dest?'bus':'busstop',()=>{toast(dest?(LANG==='pl'?`Przystanek: ${toName}!`:LANG==='zh'?`到站：${toName}！`:_x(`Stop: ${toName}!`)):'Z powrotem w Bridgestone!',3.5);say(dest?DEST[dest].hello:_t('Dobrze być w domu… ale co to była za wycieczka!','Good to be home… but what a trip it was!','回家真好……不过这趟旅行真棒！'))}),null,
-      {cam:[-59.15,7.62,2.85],camRate:40,hideVM:true,toName,label:(LANG==='pl'?`Linia 7 · ${from} → ${toName}`:LANG==='zh'?`7路 · ${from} → ${toName}`:_x(`Line 7 · ${from} → ${toName}`)),path:(a,dt)=>{
+      {cam:[-59.15,7.62,2.85],camRate:40,ride:RD.bus.g,seat:[.85,1.72,.75],hideVM:true,toName,label:(LANG==='pl'?`Linia 7 · ${from} → ${toName}`:LANG==='zh'?`7路 · ${from} → ${toName}`:_x(`Line 7 · ${from} → ${toName}`)),path:(a,dt)=>{
         const u=Math.min(1,a.t/a.dur),s=u*u*(3-2*u),nx=lerp(-60,960,s),v=(nx-RD.bx)/Math.max(dt,1e-4);RD.bus.wheels.forEach(w=>w.rotation.z-=(nx-RD.bx)/.45);RD.bx=nx;
         RD.bus.g.position.set(nx,6+Math.sin(T*15)*.012*Math.min(1,v/8),2.1);a.cam=[nx+.85,7.72,2.85];
         [[3,_t('Kierowca: „Proszę usiąść wygodnie, jedziemy przez Wielki Most!”','Driver: „Please make yourself comfortable, we\'re crossing the Great Bridge!”','司机：“请坐好，我们正在过大桥！”')],[28,_t('Kierowca: „Połowa drogi! Najdłuższy most na całym morzu.”','Driver: „Halfway there! The longest bridge on the whole sea.”','司机：“已经走了一半！这是整片海上最长的桥。”')],[53,(LANG==='pl'?`Kierowca: „Za chwilę przystanek: ${toName}!”`:LANG==='zh'?`司机：“下一站：${toName}！”`:_x(`Driver: „Next stop: ${toName}!”`))]].forEach(([tt,m],i)=>{if(!a['m'+i]&&a.t>=tt){a['m'+i]=1;toast(m,4.5)}});
@@ -5829,6 +5829,11 @@ function updateCamera(dt){
   camera.position.copy(camPos);if(anim&&anim.type==='knit')camera.position.addScaledVector(tmpV.set(1,.35,0),Math.sin(T*2.2)*.06);if(shake>0){camera.position.x+=(Math.random()-.5)*shake*.15;camera.position.y+=(Math.random()-.5)*shake*.1}
   camera.rotation.set(P.pitch,P.yaw,isCold()&&!P.moving&&!P.aggro&&!anim?Math.sin(T*50)*.004:0);
 }
+/* v214: babcia „przypięta” do pojazdu — kamera liczona z macierzy pojazdu tuż przed renderem (bez wygładzania), więc wnętrze autobusu/tramwaju/auta nie drży.
+   Użycie: startAnim(…, {ride: obiekt3D pojazdu, seat:[x,y,z] w układzie pojazdu, cam:[…] jako zapas}). */
+const rideV=new THREE.Vector3();
+function rideCam(){const a=anim;if(!a||!a.ride||!a.seat||!a.ride.parent)return;const o=a.ride;o.updateMatrixWorld(true);
+  rideV.set(a.seat[0],a.seat[1],a.seat[2]).applyMatrix4(o.matrixWorld);camPos.copy(rideV);camTgt.copy(rideV);camera.position.copy(rideV)}
 let TP=false,tpNear=false;try{TP=localStorage.getItem('crazyGrandma.v2.cam')==='3'}catch(e){}
 function brandSub(){const el=document.getElementById('brandSub');if(el)el.textContent=TP?_t('Bridgestone · z babcią Alice','Bridgestone · with Grandma Alice','布里奇斯通 · 和爱丽丝奶奶一起'):_t('Bridgestone · oczami babci Alice','Bridgestone · through Grandma Alice\'s eyes','布里奇斯通 · 透过爱丽丝奶奶的眼睛')}brandSub();
 let GM=null;
@@ -11079,7 +11084,7 @@ function carRide(dest,manual){const from=DEST[S.scene]?DEST[S.scene].name:_t('Br
   go('ride','def',()=>{P.drive=true;RD.setDest(dest);RD.bus.g.visible=false;RD.cx=-60;RD.cz=2.1;RD.bx=-60;P.x=-60;P.z=2.1;P.yaw=-Math.PI/2;P.pitch=-.05;snapCam=true;
     RD.cars2.forEach((c2,i)=>{c2.x=80+i*90;c2.z=-2.1;c2.hit=0;c2.honk=0});
     startAnim('ride',9999,()=>{RD.bus.g.visible=true;RD.cx=null;RD.cz=null;RD.bx=-60;go(target,'bridgecar',()=>{P.drive=true;toast(dest?(LANG==='pl'?`Dojechałaś: ${toName}!`:LANG==='zh'?`到达：${toName}！`:_x(`You\'ve arrived: ${toName}!`)):_t('Z powrotem w Bridgestone!','Back in Bridgestone!','回到布里奇斯通了！'),3.5);say(dest?DEST[dest].hello:_t('Dobrze być w domu… a auto spisało się na medal!','Good to be home… and the car did brilliantly!','回家真好……车子表现太棒了！'))})},null,
-      {cam:[-60,7.25,2.1],camRate:40,hideVM:true,car:1,toName,x:-60,z:2.1,v:0,auto:!manual,bumps:0,label:(LANG==='pl'?`🚗 Autem · ${from} → ${toName}`:LANG==='zh'?`🚗 开车 · ${from} → ${toName}`:_x(`🚗 By car · ${from} → ${toName}`)),path:carRidePath});
+      {cam:[-60,7.25,2.1],camRate:40,ride:CARM,seat:[0,1.25,.1],hideVM:true,car:1,toName,x:-60,z:2.1,v:0,auto:!manual,bumps:0,label:(LANG==='pl'?`🚗 Autem · ${from} → ${toName}`:LANG==='zh'?`🚗 开车 · ${from} → ${toName}`:_x(`🚗 By car · ${from} → ${toName}`)),path:carRidePath});
     toast(manual?_t('Babcia: „Pasy zapięte, lusterka ustawione — prowadzę sama!”','Grandma: „Seatbelts on, mirrors set — I\'m driving!”','奶奶：“安全带系好，后视镜调好——我自己开！”'):_t('Babcia: „Autopilot włączony. Mruczku, podziwiamy widoki!”','Grandma: „Autopilot on. Mruczek, let\'s enjoy the view!”','奶奶：“自动驾驶已打开。米鲁切克，我们看风景吧！”'),4);
     if(manual)achBump('carSelf');S.cnt.ride=Math.max(0,(S.cnt.ride||1)-1);achBump('carBridge')})}
 function carRidePath(a,dt){dt=Math.min(dt,.1);const left=CR_END-a.x;
@@ -11100,7 +11105,7 @@ function carRidePath(a,dt){dt=Math.min(dt,.1);const left=CR_END-a.x;
       part('spark',a.x+2,6.5,(a.z+(c2.z??-2.1))/2,0,1.2,0,.6);toast([_t('Babcia: „Bęc! Przepraszam bardzo! Nic się nie stało?”','Grandma: „Bump! I\'m so sorry! Is everyone all right?”','奶奶：“砰！真对不起！没事吧？”'),_t('Kierowca z naprzeciwka: „Proszę jechać swoim pasem, pani Alice!”','Oncoming driver: „Please keep to your lane, Mrs Alice!”','对面司机：“爱丽丝夫人，请走自己的车道！”'),_t('Babcia: „Ups! Mruczek, nie patrz — to się nie liczy!”','Grandma: „Oops! Mruczek, don\'t look — that one doesn\'t count!”','奶奶：“哎呀！米鲁切克，别看——这次不算！”')][a.bumps%3],3.5)}});
   RD.cx=a.x;RD.cz=a.z;P.x=a.x;P.z=a.z;P.yaw=-Math.PI/2;P.moving=Math.abs(a.v)>.3;P.run=a.v>28;
   a.ry=Math.atan2(-Math.max(Math.abs(a.v),2),-(a.v<0?-vz:vz));
-  a.cam=[a.x-.1,7.25+Math.sin(T*22)*.01*Math.min(1,Math.abs(a.v)/8),a.z];a.look=[a.x+40,6.6,a.z-.2+vz*2.5+(a.auto?Math.sin(a.t*.3)*3:0)];
+  a.cam=[a.x-.1,7.25,a.z];a.look=[a.x+40,6.6,a.z-.2+vz*2.5+(a.auto?Math.sin(a.t*.3)*3:0)];
   const u=(a.x+60)/(CR_END+60);[[.05,_t('Babcia: „Ale widok z mostu! Mruczku, nie wychylaj się przez okno.”','Grandma: „What a view from the bridge! Mruczek, don\'t lean out of the window.”','奶奶：“桥上的风景真美！米鲁切克，别把头伸出窗外。”')],[.5,_t('Babcia: „Połowa mostu! Najdłuższy most na całym morzu.”','Grandma: „Halfway across! The longest bridge on the whole sea.”','奶奶：“桥已经过了一半！这是整片海上最长的桥。”')],[.9,(LANG==='pl'?`Babcia: „Zjazd z mostu: ${a.toName}!”`:LANG==='zh'?`奶奶：“下桥：${a.toName}！”`:_x(`Grandma: „Bridge exit: ${a.toName}!”`))]].forEach(([uu,m],i)=>{if(!a['m'+i]&&u>=uu){a['m'+i]=1;toast(m,4)}});
   if(a.v>30&&!a.fast&&!a.auto){a.fast=1;toast(_t('Babcia: „Gaz do dechy! Za moich czasów tak się nie jeździło…”','Grandma: „Pedal to the metal! We didn\'t drive like this in my day…”','奶奶：“油门踩到底！我年轻时可不这么开……”'),3)}
   if(a.x>=CR_END){if(!a.auto&&!a.bumps)achBump('carClean');a.t=a.dur}}
@@ -12756,14 +12761,14 @@ function l7Ride(from,to,m,hops,after){const o=l7S(),bus=m==='b',ln=L7_LINE[m],i=
   go('l7_route','def',()=>{P.x=L7R_X0;P.z=L7R_Z;P.yaw=-Math.PI/2-.6;P.pitch=-.06;snapCam=true;l7Led(L3(`Następny przystanek: ${nm(1)}`,`Next stop: ${nm(1)}`,`下一站：${nm(1)}`));let last=-1,px=L7R_X0;
     startAnim('l7ride',L7_DUR,()=>{o.n++;o.seen[to.id]=1;o.seen[from.id]=1;cntUp(bus?'busCity':'tramRides');S.time=Math.min(1439,S.time+hops*3);sfx(bus?'door':'bell');
       go(to.sc,'l7_'+to.id,()=>{toast(L3(`${pre} Przystanek „${to.n}”. Uwaga, drzwi się otwierają!`,`${pre} „${to.n}” stop. Mind the doors!`,`${pre} “${to.n}”站到了。注意，车门开启！`),3);if(after)after()})},null,
-      {hideVM:true,camRate:40,cam:[L7R_X0+(bus?.85:-3.2),bus?1.72:1.95,L7R_Z+(bus?.75:.15)],label:L3(`${pre} Linia 7 · ${from.n} → ${to.n}`,`${pre} Line 7 · ${from.n} → ${to.n}`,`${pre} 7路 · ${from.n} → ${to.n}`),title:L3(`${pre} Linia 7 → ${to.n} · E — wysiądź`,`${pre} Line 7 → ${to.n} · E — get off`,`${pre} 7路 → ${to.n} · E — 下车`),path:(a,dt)=>{
+      {hideVM:true,camRate:40,ride:V.g,seat:bus?[.85,1.72,.75]:[-3.2,1.95,.15],cam:[L7R_X0+(bus?.85:-3.2),bus?1.72:1.95,L7R_Z+(bus?.75:.15)],label:L3(`${pre} Linia 7 · ${from.n} → ${to.n}`,`${pre} Line 7 · ${from.n} → ${to.n}`,`${pre} 7路 · ${from.n} → ${to.n}`),title:L3(`${pre} Linia 7 → ${to.n} · E — wysiądź`,`${pre} Line 7 → ${to.n} · E — get off`,`${pre} 7路 → ${to.n} · E — 下车`),path:(a,dt)=>{
         const t=a.t-T0;let x=L7R_X0,k=0,dw=false;
         if(t>0){k=Math.floor(t/(Ts+dwell));const w=t-k*(Ts+dwell);if(k>=hops){k=hops;x=L7R_X1}else if(w<Ts){const u=w/Ts,s=u*u*(3-2*u);x=L7R_X0+D*(k+s)}else{x=L7R_X0+D*(k+1);dw=true}}
         const st=dw||k>=hops?k+1:k;if(st!==last&&(dw||k>=hops)){last=st;sfx(bus?'beepbeep':'bell');const n=Math.min(hops,k+1);l7Led(n>=hops?L3(`Przystanek: ${to.n}`,`This stop: ${to.n}`,`本站：${to.n}`):L3(`Przystanek: ${nm(n)}`,`This stop: ${nm(n)}`,`本站：${nm(n)}`));if(n<hops)toast(L3(`${pre} „${nm(n)}”`,`${pre} „${nm(n)}”`,`${pre} “${nm(n)}”`),1.6)}
         else if(!dw&&k<hops&&last!==-(k+2)&&t>0){last=-(k+2);l7Led(L3(`Następny przystanek: ${nm(k+1)}`,`Next stop: ${nm(k+1)}`,`下一站：${nm(k+1)}`))}
         const v=(x-px)/Math.max(dt,1e-4);px=x;
         if(bus){V.wheels.forEach(w=>w.rotation.z-=v*dt/.45);V.g.position.set(x,Math.sin(T*15)*.012*Math.min(1,v/8),L7R_Z)}else V.g.position.set(x,Math.sin(T*11)*.006*Math.min(1,v/8),0);
-        a.cam=bus?[x+.85,1.72+Math.sin(T*15)*.01*Math.min(1,v/8),L7R_Z+.75]:[x-3.2,1.95+Math.sin(T*9)*.008*Math.min(1,v/8),.15];P.x=x;
+        a.cam=bus?[x+.85,1.72,L7R_Z+.75]:[x-3.2,1.95,.15];P.x=x;
         if(!a.m0&&a.t>1.5){a.m0=1;toast(bus?_t("Kierowca: „Proszę usiąść wygodnie, ruszamy!”","Driver: „Please take a seat, we're off!”","司机：“请坐好，出发了！”"):_t("Motorniczy: „Proszę trzymać się poręczy, ruszamy!”","Driver: „Please hold on to the rail, we're off!”","司机：“请扶好扶手，出发了！”"),3.5)}}})})}
 addEventListener('keydown',e=>{if(!anim||anim.type!=='l7ride')return;if(e.code==='KeyE'||e.code==='Escape'||e.code==='Space'){e.preventDefault();e.stopImmediatePropagation();if(anim.t<anim.dur-.3)anim.t=anim.dur-.3}},true);
 /* przystanek na Morskiej: autobus przyjeżdża → menu z miastem i wycieczkami */
@@ -12977,7 +12982,7 @@ let last=performance.now();
 let loopErr=0,loopErrT=0;
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;try{
   if(anim&&(anim.type==='nap'||anim.type==='sleep')&&now-anim.real0>(anim.dur+12)*1000)wakeNow();
-  update(dt);if(!paused&&LV[view].cars)updateCars(LV[view],dt);if(!paused)updateNPCs(dt);if(!paused)try{tickTourists(dt)}catch(e){};if(!paused&&LV[view].tick)LV[view].tick(dt);nailTick();updateWeather(dt);updateUmbrella();updateCamera(dt);syncCreatures();if(!paused)updateExtras(dt);updateVM();updateGM();carTick(dt);blinkTick(dt);holTick(dt);try{jTick(dt)}catch(e){};try{bkTick(dt)}catch(e){};achTick(dt);tymTick(dt);gpTick(dt);try{extTick(dt)}catch(e){window.__cgErr=e.stack}updateEnv();renderer.render(scene,camera);if(window.CG_DIARY&&window.CG_DIARY.grab)try{diaryGrab()}catch(e){window.CG_DIARY.grab=false}if(PHOTO.req)try{photoGrab()}catch(e){PHOTO.req=false;window.__cgErr=e.stack}drawUI();photoFlashDraw();loopErr=0}catch(e){window.__cgErr=String(e&&e.stack||e);console.error(e);loopErr++;if(loopErr===30&&now-loopErrT>20000){loopErrT=now;try{toast(_t('Coś się zacięło… Kliknij „🛟 Ratunek”, a babcia wróci do sypialni.','Something got stuck… Click „🛟 Rescue” and Grandma will return to the bedroom.','好像卡住了……点击“🛟 救援”，奶奶会回到卧室。'),6)}catch(_){}}
+  update(dt);if(!paused&&LV[view].cars)updateCars(LV[view],dt);if(!paused)updateNPCs(dt);if(!paused)try{tickTourists(dt)}catch(e){};if(!paused&&LV[view].tick)LV[view].tick(dt);nailTick();updateWeather(dt);updateUmbrella();updateCamera(dt);syncCreatures();if(!paused)updateExtras(dt);updateVM();updateGM();carTick(dt);blinkTick(dt);holTick(dt);try{jTick(dt)}catch(e){};try{bkTick(dt)}catch(e){};achTick(dt);tymTick(dt);gpTick(dt);try{extTick(dt)}catch(e){window.__cgErr=e.stack}try{rideCam()}catch(e){window.__cgErr=e.stack}updateEnv();renderer.render(scene,camera);if(window.CG_DIARY&&window.CG_DIARY.grab)try{diaryGrab()}catch(e){window.CG_DIARY.grab=false}if(PHOTO.req)try{photoGrab()}catch(e){PHOTO.req=false;window.__cgErr=e.stack}drawUI();photoFlashDraw();loopErr=0}catch(e){window.__cgErr=String(e&&e.stack||e);console.error(e);loopErr++;if(loopErr===30&&now-loopErrT>20000){loopErrT=now;try{toast(_t('Coś się zacięło… Kliknij „🛟 Ratunek”, a babcia wróci do sypialni.','Something got stuck… Click „🛟 Rescue” and Grandma will return to the bedroom.','好像卡住了……点击“🛟 救援”，奶奶会回到卧室。'),6)}catch(_){}}
   try{drawUI()}catch(_){}}}
 
 /* ================= AUDIO: synthesised music, voices, animals & objects ================= */
