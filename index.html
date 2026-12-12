@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='214';
+window.CG_VERSION='215';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -10744,8 +10744,10 @@ const CF_BUB={};function cfBub(e){if(CF_BUB[e])return CF_BUB[e];const t=canvasTe
 CFL.cust=[0,1,2,3,4,5].map(i=>{const p=makePerson({s:1,shirt:['#3a7ad0','#e0a020','#6aa84f','#c49bff','#d0443a','#2a8a8a'][i],pants:['#2a3a5a','#5a3a2a','#2a2a36'][i%3],skin:['#f1c7a6','#c89a72','#e8b896','#a8724a'][i%4],hair:['#3a2a1a','#1a1a1a','#d8b048','#a8a8a8','#8a4a2a'][i%5],noTalk:1});p.g.visible=false;CFL.g.add(p.g);const sp=new THREE.Sprite(cfBub('☕'));sp.scale.set(.6,.6,1);sp.position.set(0,2.35,0);sp.visible=false;p.g.add(sp);return{p,sp,st:'off',x:0,z:4,tb:-1,it:null,pat:0,t:0}});
 CFL.nextT=8;
 function cfSync(){const o=cfS();CFL.base.visible=!!o.own;CFL.dusty.visible=!o.own;CFL.tbl.forEach((t,i)=>t.visible=i<o.tables);for(const k in CFL.up)CFL.up[k].visible=!!o.up[k];
-  CFL.cats.forEach((c0,i)=>{const nm=o.cats[i],e=nm&&(S.extra||[]).find(q=>q.name===nm);if(!e){c0.k.g.visible=false;return}if(c0.col!==e.col){CFL.g.remove(c0.k.g);c0.k=makeCat(e.col,false);CFL.g.add(c0.k.g);c0.col=e.col}c0.k.g.visible=true;const b=CFL.beds[i];c0.k.g.position.set(b[0],.12,b[1])});
+  CFL.cats.forEach((c0,i)=>{const nm=o.cats[i],e=nm&&(S.extra||[]).find(q=>q.name===nm);if(!e){c0.k.g.visible=false;return}if(c0.col!==e.col){CFL.g.remove(c0.k.g);c0.k=makeCat(e.col,false);CFL.g.add(c0.k.g);c0.col=e.col}c0.k.g.visible=true;const b=CFL.beds[i];c0.k.g.position.set(b[0],.12,b[1]);cfDress(c0.k,e)});
   o.cats=o.cats.filter(n=>(S.extra||[]).some(q=>q.name===n))}
+// v215: kot w kawiarni nosi swój prawdziwy sweterek z klubu seniora (S.sweat[imię]); widać go wtedy, gdy koty są ubrane (S.catCoat), tak jak w domu
+function cfDress(k,e){const co=k.coat;if(!co.userData.m0)co.userData.m0=co.material;const sw=S.sweat&&S.sweat[e.name];co.visible=!!S.catCoat;co.material=sw?swMat(sw):co.userData.m0;if(k.dirt)k.dirt.visible=(e.clean??70)<40}
 const cfOpenH=()=>{const h=S.time/60;return h>=9&&h<17};
 function cfTick(dt){if(view!=='nm_kotek')return;const o=cfS();cfSync();CFL.cats.forEach((c0,i)=>{if(c0.k.g.visible){c0.k.g.rotation.y=Math.sin(T*.3+i)*.8;c0.k.head&&(c0.k.head.rotation.z=Math.sin(T*.8+i)*.1)}});
   const live=o.own&&o.open&&cfOpenH()&&!paused;const pat0=60+Math.min(3,o.cats.length)*12+(o.up.plants?6:0)+(o.up.art?6:0)+(o.up.tree?6:0);
