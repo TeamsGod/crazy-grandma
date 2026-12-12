@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='215';
+window.CG_VERSION='216';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -1944,9 +1944,9 @@ const mapCam=new THREE.OrthographicCamera(-1,1,1,-1,.05,300);
 function mapSnap(L,cx,cz,ww,hh,pw,ph){if(!renderer)return null;const key=[view,cx.toFixed(2),cz.toFixed(2),ww.toFixed(2),S.day,Math.floor(S.time/30)].join('|');if(key===mapKey&&mapCv)return mapCv;
   try{const w=pw*2|0,h=ph*2|0,rt=new THREE.WebGLRenderTarget(w,h);mapCam.left=-ww/2;mapCam.right=ww/2;mapCam.top=hh/2;mapCam.bottom=-hh/2;
     const y=L.indoor?(L.roomH||2.7)-.02:90;mapCam.position.set(cx,y,cz);mapCam.up.set(0,0,-1);mapCam.lookAt(cx,0,cz);mapCam.near=.05;mapCam.far=y+20;mapCam.updateProjectionMatrix();
-    const fg=scene.fog,vm=VM.visible,gm=GM&&GM.g?GM.g.visible:false;scene.fog=null;VM.visible=false;if(GM&&GM.g)GM.g.visible=false;if(mapZoom>1.2&&view!=='dream'){const a0=TP,b0=tpNear,m0=mode;TP=true;tpNear=false;mode='play';try{updateGM0()}catch(e){}TP=a0;tpNear=b0;mode=m0}
+    const fg=scene.fog,vm=VM.visible,wkv=WK.visible,lhv=LH.visible,gm=GM&&GM.g?GM.g.visible:false;scene.fog=null;VM.visible=false;WK.visible=false;LH.visible=false;if(GM&&GM.g)GM.g.visible=false;if(mapZoom>1.2&&view!=='dream'){const a0=TP,b0=tpNear,m0=mode;TP=true;tpNear=false;mode='play';try{updateGM0()}catch(e){}TP=a0;tpNear=b0;mode=m0}
     renderer.setRenderTarget(rt);renderer.render(scene,mapCam);const buf=new Uint8Array(w*h*4);renderer.readRenderTargetPixels(rt,0,0,w,h,buf);renderer.setRenderTarget(null);
-    scene.fog=fg;VM.visible=vm;if(GM&&GM.g)GM.g.visible=gm;rt.dispose();
+    scene.fog=fg;VM.visible=vm;WK.visible=wkv;LH.visible=lhv;if(GM&&GM.g)GM.g.visible=gm;rt.dispose();
     if(!mapCv)mapCv=document.createElement('canvas');mapCv.width=w;mapCv.height=h;const cc=mapCv.getContext('2d'),img=cc.createImageData(w,h);
     for(let r0=0;r0<h;r0++)img.data.set(buf.subarray((h-1-r0)*w*4,(h-r0)*w*4),r0*w*4);cc.putImageData(img,0,0);mapKey=key;return mapCv}catch(e){return null}}
 function toggleMap(){if(mapOpen){mapOpen=false;paused=false;return}mapKey='';mapZoom=1;mapC=null;
@@ -2890,8 +2890,8 @@ function makeMirror(w,h,mmode,tint='#f2f6ff'){const rt=new THREE.WebGLRenderTarg
     PL.setFromNormalAndCoplanarPoint(N,RP).applyMatrix4(vc.matrixWorldInverse);CL.set(PL.normal.x,PL.normal.y,PL.normal.z,PL.constant);const pm=vc.projectionMatrix;
     Q.x=(Math.sign(CL.x)+pm.elements[8])/pm.elements[0];Q.y=(Math.sign(CL.y)+pm.elements[9])/pm.elements[5];Q.z=-1;Q.w=(1+pm.elements[10])/pm.elements[14];CL.multiplyScalar(2/CL.dot(Q));
     pm.elements[2]=CL.x;pm.elements[6]=CL.y;pm.elements[10]=CL.z+1-.003;pm.elements[14]=CL.w;
-    const cur=r.getRenderTarget(),gv=GM?GM.g.visible:false,vv=VM.visible;mirrorBusy=true;m.visible=false;if(GM&&MIRROR_VIEWS.includes(view)&&mode==='play')GM.g.visible=true;VM.visible=false;
-    try{r.setRenderTarget(rt);r.clear();r.render(sc,vc)}finally{r.setRenderTarget(cur);m.visible=true;if(GM)GM.g.visible=gv;VM.visible=vv;mirrorBusy=false}};
+    const cur=r.getRenderTarget(),gv=GM?GM.g.visible:false,vv=VM.visible,wv=WK.visible,lv=LH.visible;mirrorBusy=true;m.visible=false;if(GM&&MIRROR_VIEWS.includes(view)&&mode==='play')GM.g.visible=true;VM.visible=false;WK.visible=false;LH.visible=false;
+    try{r.setRenderTarget(rt);r.clear();r.render(sc,vc)}finally{r.setRenderTarget(cur);m.visible=true;if(GM)GM.g.visible=gv;VM.visible=vv;WK.visible=wv;LH.visible=lv;mirrorBusy=false}};
   return m}
 [BT,TB].forEach(B=>{const m=makeMirror(.66,.76,0);m.position.set(-2.965,1.6,-.6);m.rotation.y=Math.PI/2;B.g.add(m)});
 const MIRROR_VIEWS=['mirrors','bath','tbath','vbath'];
