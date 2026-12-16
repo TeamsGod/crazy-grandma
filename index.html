@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='216';
+window.CG_VERSION='217';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -12930,6 +12930,119 @@ telRender=function(){if(!TEL_OV)return;const v=v2S(),hd=TEL_OV.querySelector('#t
  ['bus10','🚌',_t("Pasażerka z kartą seniora","Senior pass passenger","持老年卡的乘客"),_t("Przejedź się autobusem 7 po mieście 10 razy","Ride bus 7 around town 10 times","在市内坐10次7路公交"),()=>achCnt('busCity')>=10,'trips',['ocean','car'],()=>achCnt('busCity')/10],
  ['telChat','📞',_t("Babcia na linii","Granny on the line","电话奶奶"),_t("Zadzwoń 5 razy i napisz 10 własnych wiadomości","Make 5 calls and write 10 messages of your own","打5次电话，自己发10条消息"),()=>achCnt('telCall')>=5&&achCnt('smsOwn')>=10,'home',['pink','heart'],()=>(Math.min(5,achCnt('telCall'))+Math.min(10,achCnt('smsOwn')))/15]
 ].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;if(prog)ACH_PROG[id]=()=>Math.min(.99,prog())});
+
+
+/* ===== v217: KOCIE SPRAWY — PAPIER TOALETOWY · KUWETA · KOTEK EXTRA SZAŁ TIME =====
+   Papier: S.tp = {pts:[[x,z]…]} (rozwinięta wstęga w łazience BT, siatki w TPM, tpSync), zabawa tpPlay(fast).
+   Kuweta: S.litter = {pee,poo} w łazience BT (KWT), potrzeba kota CPT (w pamięci: ph walk/away/do, t, next).
+   Szał: CRG (w pamięci: on, t, next, esc, aq, dig), czerwona otoczka cat.rage (w cat.g), baner w lindorDraw.
+   Własne stany kota: 'potty', 'away' (ukryty), 'litter', 'tp', 'rage' — updateCat działa tylko dla 'follow'. */
+function tpS(){S.tp=S.tp||{pts:[]};return S.tp}
+function ltS(){S.litter=S.litter||{pee:0,poo:0};return S.litter}
+const TPM=new THREE.Group();BT.g.add(TPM);
+const KWT=new THREE.Group();KWT.position.set(1.3,0,2.02);BT.g.add(KWT);
+{box(KWT,.8,.16,.52,'#4a8ad0',0,0,0);box(KWT,.7,.02,.42,'#e8d8a8',0,.13,0);box(KWT,.84,.04,.56,'#3a7ac0',0,.16,0);
+  KWT.pee=plane(KWT,.26,.2,mat('#c8b04a',{transparent:true,opacity:.85}),-.15,.152,.02);KWT.pee.rotation.x=-Math.PI/2;
+  KWT.poo=new THREE.Group();KWT.add(KWT.poo);[[.12,.05,.06],[.2,-.06,.05],[.16,.02,.045]].forEach(([x,z,r])=>{const m=sph(KWT.poo,r,'#6a4022',x,.17,z,8);m.scale.y=.7});
+  KWT.smell=0;const sc=box(KWT,.18,.05,.14,'#ff9a3a',-.62,0,.12);sign(KWT,_t('KUWETA','LITTER','猫砂盆'),.42,.12,'#4a8ad0','#ffffff',0,.33,-.27,Math.PI);
+  BT.cols.push({x1:.88,x2:1.72,z1:1.74,z2:2.5})}
+function tpSync(){const o=tpS();if(TPM.sig===o.pts.length)return;TPM.sig=o.pts.length;while(TPM.children.length)TPM.remove(TPM.children[0]);if(!o.pts.length)return;
+  const m=mat('#fbfbf6'),dr=new THREE.Mesh(new THREE.BoxGeometry(.01,.85,.1),m);dr.position.set(2.9,.43,-.85);TPM.add(dr);
+  let px=2.88,pz=-.85;o.pts.forEach(([x,z],i)=>{const dx=x-px,dz=z-pz,l=Math.hypot(dx,dz);if(l>.02){const s=new THREE.Mesh(new THREE.BoxGeometry(l+.04,.006,.1),m);s.position.set((x+px)/2,.006+(i%3)*.002,(z+pz)/2);s.rotation.y=Math.atan2(-dz,dx);TPM.add(s);
+      if(i%4===2){const k=new THREE.Mesh(new THREE.BoxGeometry(.16,.05,.14),m);k.position.set(x,.03,z);k.rotation.y=i;TPM.add(k)}}px=x;pz=z})}
+function ltSync(){const o=ltS();KWT.pee.visible=o.pee>0;KWT.poo.visible=o.poo>0}
+const CPT={ph:null,t:0,next:150,kind:'pee'},CRG={on:false,t:0,next:200,esc:false,aq:false,tgt:null,dig:0,fx:0};
+/* czerwona otoczka szału */
+{const g=new THREE.Group();cat.g.add(g);cat.rage=g;g.visible=false;
+  const rg=new THREE.Mesh(new THREE.TorusGeometry(.42,.035,8,28),new THREE.MeshBasicMaterial({color:'#ff2020',transparent:true,opacity:.85}));rg.rotation.x=Math.PI/2;rg.position.y=.03;g.add(rg);g.ring=rg;
+  const sp=new THREE.Mesh(new THREE.SphereGeometry(.5,16,12),new THREE.MeshBasicMaterial({color:'#ff1a1a',transparent:true,opacity:.22,depthWrite:false,blending:THREE.AdditiveBlending}));sp.position.y=.22;sp.scale.set(1.15,.85,.9);g.add(sp);g.sph=sp}
+/* ---- papier toaletowy ---- */
+function tpPlay(fast){if(view!=='bath'||!S.hasCat)return false;const o=tpS();CPT.tp={t:fast?5:7,tgt:null,add:0,fast};C.state='tp';if(!o.pts.length){C.x=2.6;C.z=-.85}
+  sfx('mrrp');float(_t('*szur szur*','*rustle rustle*','*沙沙*'),2.7,.8,-.8,'#ffffff',16);
+  if(!fast)toast(_t('🧻 Mruczek dobrał się do papieru toaletowego! Zaraz będzie cała łazienka na biało…','🧻 Mruczek has got hold of the toilet roll! The whole bathroom will be white in a minute…','🧻 米鲁切克盯上了卫生纸！整个浴室马上要变白了……'),4);return true}
+function tpTick(dt){const q=CPT.tp;if(!q)return;if(view!=='bath'||C.state!=='tp'){CPT.tp=null;return}const o=tpS();q.t-=dt;
+  if(!q.tgt||catMove(q.tgt[0],q.tgt[1],q.fast?4:2.2,dt)<.12)q.tgt=[rand(-2.3,2.2),rand(-1.3,1.5)];
+  q.add-=dt;if(q.add<=0&&o.pts.length<70){q.add=.12;o.pts.push([+C.x.toFixed(2),+C.z.toFixed(2)]);tpSync()}
+  if(Math.random()<dt*1.6)float(['*pac*','*szur*','mrrr!','🧻'][Math.random()*4|0],C.x,.6,C.z,'#ffffff',14);
+  if(q.t<=0){CPT.tp=null;C.state=CRG.on?'rage':'follow';cntUp('catTp');if(!CRG.on)say(_t('Mruczku! Kto to teraz posprząta?!','Mruczek! Who\'s going to clean this up now?!','米鲁切克！这下谁来收拾？！'),2.6);save()}}
+function tpClean(){activity('tpclean',2.6,{title:_t('Zwijanie papieru toaletowego','Rolling the toilet paper back up','把卫生纸卷回去'),joy:1,mins:10,look:[1.5,.2,0],done:()=>{tpS().pts=[];tpSync();cntUp('tpClean');save()},after:_t('Zwinięte! Trochę pomięte, ale jeszcze się przyda.','Rolled up! A bit crumpled, but still usable.','卷好了！有点皱，但还能用。')})}
+/* ---- kuweta ---- */
+function ltClean(){const o=ltS();activity('litclean',3,{title:_t('Sprzątanie kuwety','Cleaning the litter box','清理猫砂盆'),joy:2,mins:10,look:[1.3,.1,2.02],done:()=>{o.pee=0;o.poo=0;ltSync();cntUp('litterClean');if(S.hasCat)S.cat.happy=Math.min(100,S.cat.happy+6);save()},
+  after:_t('Czyściutko! Świeży żwirek dla Mruczka.','Spick and span! Fresh litter for Mruczek.','干干净净！给米鲁切克换上新猫砂。')})}
+function cptExit(){if(view==='hall')return[-.8,-1.6];if(view==='living'||view==='bed')return[-2.8,2.2];return null}
+function cptStart(){CPT.kind=Math.random()<.5?'pee':'poo';CPT.ph='walk';C.state='potty';sfx('mrrp');
+  float(_t('*miau…*','*meow…*','*喵……*'),C.x,.7,C.z,'#ffffff',16);say(_t('Mruczek gdzieś się wybiera… chyba do łazienki.','Mruczek is off somewhere… to the bathroom, I think.','米鲁切克要去哪儿……大概是去浴室。'),2.4)}
+function cptDone(){const o=ltS();if(CPT.kind==='poo')o.poo++;else o.pee++;ltSync();cntUp('catPotty');CPT.ph=null;CPT.next=rand(160,320);
+  toast(_t('🐾 Kotek zostawił prezent — idź posprzątaj kuwetę!','🐾 The kitty left a present — go and clean the litter box!','🐾 小猫留下了“礼物”——快去清理猫砂盆！'),5);sfx('pop');save()}
+function cptTick(dt){if(!S.hasCat)return;
+  if(CPT.ph==='walk'){if(C.state!=='potty'){CPT.ph=null;return}
+    if(view==='bath'){if(catMove(1.3,1.35,1.8,dt)<.1){CPT.ph='do';CPT.t=3.2;C.state='litter'}return}
+    const e=cptExit();if(!e){CPT.ph=null;C.state='follow';return}if(catMove(e[0],e[1],2,dt)<.15){CPT.ph='away';CPT.t=6;C.state='away'}return}
+  if(CPT.ph==='away'){CPT.t-=dt;if(view==='bath'){CPT.ph='do';CPT.t=3;C.state='litter';return}if(CPT.t<=0){cptDone();C.state='follow';const e=cptExit()||[P.x,P.z];C.x=e[0];C.z=e[1]}return}
+  if(CPT.ph==='do'){CPT.t-=dt;C.state='litter';if(Math.random()<dt*1.2)float(CPT.kind==='poo'?'💩':'💧',1.3,.55,2.02,'#ffffff',16);if(Math.random()<dt*3)part('dust',1.3,.2,2.02,rand(-.4,.4),rand(.3,.8),rand(-.4,.4),.5,'#e8d8a8');
+    if(CPT.t<=0){cptDone();C.state='follow';C.x=1.3;C.z=1.2;float(_t('*drap drap*','*scratch scratch*','*刨刨*'),1.3,.6,2,'#ffe2a0',15)}return}
+  // potrzeba — tylko w domu, gdy kot idzie za babcią
+  if(!HOME.has(view)||C.state!=='follow'||anim||CRG.on)return;CPT.next-=dt;if(CPT.next>0)return;CPT.next=rand(160,320);
+  const o=ltS();if(o.pee+o.poo>=4){say(_t('Mruczek patrzy na mnie z wyrzutem… Kuweta jest pełna!','Mruczek is giving me a reproachful look… The litter box is full!','米鲁切克责怪地看着我……猫砂盆满了！'),3);if(S.cat)S.cat.happy=Math.max(0,S.cat.happy-5);return}
+  cptStart()}
+/* ---- KOTEK EXTRA SZAŁ TIME ---- */
+function rageStart(){if(!S.hasCat||CRG.on)return;CRG.on=true;CRG.t=30;CRG.aq=false;CRG.esc=false;CRG.dig=0;CRG.tgt=null;CPT.ph=null;C.state='rage';cntUp('catRage');shake=.2;sfx('hiss');
+  float(_t('MRRRAAAU!!!','MRRRAAOW!!!','喵嗷嗷嗷！！！'),C.x,.9,C.z,'#ff3030',24);
+  toast(_t('😼 KOTEK EXTRA SZAŁ TIME! Mruczek wpadł w totalny szał! Złap go (podejdź i E) albo przeczekaj.','😼 KITTY EXTRA FRENZY TIME! Mruczek has gone totally wild! Catch him (get close and press E) or wait it out.','😼 小猫超级发疯时间！米鲁切克彻底疯了！抓住它（靠近按 E）或者等它平静。'),5);
+  say(_t('O nie… znowu się zaczyna!','Oh no… here we go again!','哦不……又开始了！'),2.4);rageScene()}
+function rageScene(){const v=view;
+  if(v==='bath'){tpPlay(true);return}
+  if(v==='living'&&!CRG.aq&&aqS().fish+aqS().shr>0){CRG.aq=true;AQR.hunt={ph:'go',t:3.5};C.state='hunt';toast(_t('🐟 Szał! Mruczek rzuca się na akwarium!','🐟 Frenzy! Mruczek pounces on the aquarium!','🐟 发疯了！米鲁切克扑向鱼缸！'),3.5);return}
+  if(v==='hall'||v==='bed'){CRG.fx='tp';CRG.tgt=null;return}
+  if(v==='nm_kotek'){CRG.fx='esc';return}
+  if(v==='garden'){CRG.fx='dig';return}
+  CRG.fx=0}
+function rageEnd(caught){if(!CRG.on)return;CRG.on=false;CRG.esc=false;CRG.fx=0;AQR.hunt=null;GDIG.on=null;CPT.tp=null;C.state='follow';CRG.next=rand(360,720);
+  if(caught){cntUp('rageCatch');hearts(C.x,.6,C.z,6);sfx('purr'in SFX?'purr':'chime');say(_t('Mam cię, łobuzie! Już dobrze, już spokojnie…','Got you, you rascal! There, there, calm down…','抓住你了，小坏蛋！好了好了，冷静……'),3);up('ghappy',4)}
+  else{float('Zzz',C.x,.7,C.z,'#ffffff',18);toast(_t('😮‍💨 Szał minął. Mruczek padł ze zmęczenia i mruczy jak gdyby nigdy nic.','😮‍💨 The frenzy is over. Mruczek has collapsed, exhausted, and purrs as if nothing happened.','😮‍💨 发疯结束了。米鲁切克累趴下了，若无其事地打着呼噜。'),4)}
+  if(S.cat)S.cat.happy=Math.min(100,S.cat.happy+8);save()}
+function rageTick(dt){if(!S.hasCat)return;
+  if(!CRG.on){if(C.state!=='follow'||anim||S.cat.sick||!catHere()||['ride','l7_route','space','ap_cabin','tr_ride'].includes(view))return;CRG.next-=dt;if(CRG.next<=0)rageStart();return}
+  CRG.t-=dt;if(CRG.t<=0)return rageEnd(false);
+  if(C.state==='hunt'||C.state==='tp'||(GDIG.on&&view==='garden'))return;
+  if(C.state==='follow')C.state='rage';if(C.state==='away'){if(CRG.esc&&view==='downtown'){C.state='rage'}else return}
+  const L=LV[view],b=L.bounds;
+  if(CRG.fx==='tp'){const e=cptExit();if(e&&catMove(e[0],e[1],6,dt)<.2){C.state='away';CRG.fx=0;const o=tpS();if(o.pts.length<10){for(let i=0;i<40;i++)o.pts.push([+rand(-2.3,2.2).toFixed(2),+rand(-1.3,1.5).toFixed(2)]);tpSync()}
+      toast(_t('🧻 Z łazienki dochodzi podejrzane szuranie… Mruczek rozwija papier toaletowy!','🧻 Suspicious rustling from the bathroom… Mruczek is unrolling the toilet paper!','🧻 浴室里传来可疑的沙沙声……米鲁切克在扯卫生纸！'),4);setTimeout(()=>{if(CRG.on&&C.state==='away'&&view!=='bath'){C.state='rage';const e2=cptExit();if(e2){C.x=e2[0];C.z=e2[1]}}},5000)}return}
+  if(CRG.fx==='esc'){if(catMove(0,4.4,6,dt)<.2){C.state='away';CRG.esc=true;CRG.fx=0;CRG.t=Math.max(CRG.t,22);sfx('hiss');toast(_t('🚪 Mruczek uciekł z kawiarni na ulicę! Biegnij za nim!','🚪 Mruczek has escaped from the café into the street! Run after him!','🚪 米鲁切克从咖啡馆逃到街上了！快追！'),4.5)}return}
+  if(CRG.fx==='dig'){const G=exS(),ok=G.beds.map((d,i)=>i).filter(i=>!G.beds[i].dug&&G.beds[i].p&&G.beds[i].p!=='dead');if(ok.length&&CRG.dig<3){CRG.dig++;const i=ok[Math.random()*ok.length|0];GDIG.on={i,t:1.6};C.state='dig';toast(_t('🌱 Szał! Mruczek rozkopuje grządki!','🌱 Frenzy! Mruczek is digging up the beds!','🌱 发疯了！米鲁切克在刨菜畦！'),2.5);return}CRG.fx=0}
+  // szalone gonitwy wokół babci
+  if(!CRG.tgt||catMove(CRG.tgt[0],CRG.tgt[1],6.5,dt)<.25){const a=rand(0,6.28),r=rand(1.2,SC[view].indoor?2.6:4.5);let[x,z]=collide(L,P.x+Math.cos(a)*r,P.z+Math.sin(a)*r);if(b){x=clamp(x,b.x1+.3,b.x2-.3);z=clamp(z,b.z1+.3,b.z2-.3)}CRG.tgt=[x,z];
+    if(Math.random()<.45)float(['ZIUUU!','*BUM*','MRAU!','*drap*','💥','😼'][Math.random()*6|0],C.x,.8,C.z,'#ff5050',16);if(Math.random()<.3)sfx('mrrp')}
+  if(Math.random()<dt*6)part('dust',C.x,.1,C.z,rand(-.6,.6),rand(.2,.6),rand(-.6,.6),.5,'#ffb0a0')}
+function rageCatch(){if(!CRG.on)return;const d=Math.hypot(P.x-C.x,P.z-C.z);if(d<1.6){P.swing=.3;rageEnd(true)}else{float(_t('*wymyk!*','*slip!*','*溜走！*'),C.x,.7,C.z,'#ff8080',16);say(_t('Za daleko! Muszę podejść bliżej…','Too far! I need to get closer…','太远了！得再靠近点……'),1.6)}}
+/* ---- podpięcia ---- */
+{const s0=BT.spots;BT.spots=()=>{const r=s0();try{if(tpS().pts.length)r.push(sp3(0,.2,_t('🧻 Zwiń rozwinięty papier toaletowy','🧻 Roll up the unravelled toilet paper','🧻 把扯开的卫生纸卷回去'),tpClean,1.6));const o=ltS();if(o.pee+o.poo>0)r.push(sp3(1.3,1.45,L3(`🧹 Posprzątaj kuwetę (${o.pee+o.poo})`,`🧹 Clean the litter box (${o.pee+o.poo})`,`🧹 清理猫砂盆（${o.pee+o.poo}）`),ltClean,1.1));
+  else r.push(sp3(1.3,1.45,_t('🐾 Kuweta Mruczka — czysta','🐾 Mruczek\'s litter box — clean','🐾 米鲁切克的猫砂盆 — 干净'),()=>say(_t('Czysto i pachnąco. Mruczek może korzystać!','Clean and fresh. Mruczek can use it!','干净又清新。米鲁切克可以用了！'),2),1.1))}catch(e){window.__cgErr=e.stack}return r}}
+{const _h=holSpots;holSpots=function(){let r=_h.apply(this,arguments)||[];try{if(CRG.on&&S.hasCat&&C.state!=='away')r=r.concat([sp3(C.x,C.z,_t('😼 Złap rozszalałego Mruczka!','😼 Catch the frenzied Mruczek!','😼 抓住发疯的米鲁切克！'),rageCatch,1.6)])}catch(e){window.__cgErr=e.stack}return r}}
+{const c0=catCmd;catCmd=function(){if(CRG.on)return rageCatch();return c0.apply(this,arguments)}}
+{const e0=enter;enter=function(name,entry){const r=e0(name,entry);try{
+  if(CPT.ph==='away'||CPT.ph==='walk'){if(name==='bath'){CPT.ph='do';CPT.t=3;C.state='litter';C.x=1.3;C.z=2.02}else if(HOME.has(name)){if(CPT.ph==='away')C.state='away'}else{CPT.ph=null}}
+  if(CRG.on){if(CRG.esc){if(name==='downtown'){C.state='rage';const s=LV.downtown.spawn.nm_kotek;if(s){C.x=s[0]+2.5;C.z=s[1]-1.5}toast(_t('Tam jest! Mruczek szaleje przed kawiarnią — złap go!','There he is! Mruczek is running wild outside the café — catch him!','在那儿！米鲁切克在咖啡馆门口疯跑——快抓住它！'),3.5)}else if(name!=='nm_kotek'){CRG.esc=false;C.state='rage'}}else{C.state='rage';CRG.tgt=null;rageScene()}}
+  if(name==='bath'){tpSync();ltSync();const o=ltS();if(o.pee+o.poo>0&&!CPT.ph)setTimeout(()=>say(_t('Fuj… trzeba posprzątać kuwetę.','Ugh… the litter box needs cleaning.','呃……该清理猫砂盆了。'),2.4),900)}
+ }catch(e){window.__cgErr=e.stack}return r}}
+{const f0=syncCreatures;syncCreatures=function(){f0();try{if(!S.hasCat)return;const st=C.state;
+  if(st==='away')cat.g.visible=false;
+  if(st==='litter'&&view==='bath'){cat.g.position.set(1.3,.15,2.02);cat.g.rotation.y=Math.PI/2+Math.sin(T*2)*.15}
+  const r=cat.rage;r.visible=CRG.on&&st!=='away';if(r.visible){const k=1+Math.sin(T*10)*.12;r.ring.scale.set(k,k,k);r.sph.material.opacity=.18+Math.sin(T*8)*.08;r.ring.rotation.z=T*3}}catch(e){window.__cgErr=e.stack}}}
+{const ld=lindorDraw;lindorDraw=function(){ld();try{if(!CRG.on||mode!=='play'||mapOpen||achOpen)return;const s=Math.ceil(CRG.t),p=1+Math.sin(T*9)*.04,w=380;
+  c.save();c.translate(480,92);c.scale(p,p);rr(-w/2,-26,w,52,16,'rgba(150,0,0,.88)');c.strokeStyle='#ffdd55';c.lineWidth=3;c.beginPath();c.roundRect(-w/2,-26,w,52,16);c.stroke();
+  txt(_t('😼 KOTEK EXTRA SZAŁ TIME!','😼 KITTY EXTRA FRENZY TIME!','😼 小猫超级发疯时间！'),0,-6,22,'#ffffff');txt(L3(`jeszcze ${s} s · podejdź i E — złap go!`,`${s} s left · get close and press E to catch him!`,`还剩 ${s} 秒 · 靠近按 E 抓住它！`),0,15,13,'#ffdd55','center',800,FB);c.restore()}catch(e){window.__cgErr=e.stack}}}
+{const _et=extTick;extTick=function(dt){_et(dt);try{if(mode!=='play'||paused)return;cptTick(dt);tpTick(dt);rageTick(dt);
+  if(view==='bath'){const o=ltS();if(o.pee+o.poo>0&&Math.random()<dt*(o.pee+o.poo)*1.5)part('fartg',1.3+rand(-.25,.25),.25,2.02+rand(-.15,.15),rand(-.08,.08),rand(.25,.5),rand(-.08,.08),1.4,'#9ac060');
+    if(S.hasCat&&C.state==='follow'&&!anim&&!CRG.on&&!CPT.ph&&tpS().pts.length<60){CPT.tpc=(CPT.tpc==null?25:CPT.tpc)-dt;if(CPT.tpc<=0){CPT.tpc=rand(30,55);if(Math.random()<.4)tpPlay(false)}}}
+ }catch(e){window.__cgErr=e.stack}}}
+window.catRage=rageStart;window.catPotty=()=>{CPT.next=0};
+/* osiągnięcia */
+[['litter10','🧹',_t('Królowa kuwety','Queen of the Litter Box','猫砂盆女王'),_t('Posprzątaj kuwetę Mruczka 10 razy','Clean Mruczek\'s litter box 10 times','清理米鲁切克的猫砂盆10次'),()=>achCnt('litterClean')>=10,'home',['pink','cat'],()=>achCnt('litterClean')/10],
+ ['tpMess','🧻',_t('Biała łazienka','The White Bathroom','白色浴室'),_t('Zwiń papier toaletowy rozwinięty przez Mruczka 3 razy','Roll up the toilet paper Mruczek unravelled 3 times','把米鲁切克扯开的卫生纸卷回去3次'),()=>achCnt('tpClean')>=3,'home',['ocean','cat'],()=>achCnt('tpClean')/3],
+ ['rage5','😼',_t('Pogromczyni szału','Frenzy Tamer','驯服疯猫的人'),_t('Złap Mruczka podczas „kotek extra szał time” 5 razy','Catch Mruczek during „kitty extra frenzy time” 5 times','在“小猫超级发疯时间”抓住米鲁切克5次'),()=>achCnt('rageCatch')>=5,'home',['sun','cat'],()=>achCnt('rageCatch')/5]
+].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
