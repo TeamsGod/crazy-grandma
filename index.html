@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='217';
+window.CG_VERSION='218';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -630,7 +630,7 @@ const clockTex=canvasTex(128,128,()=>{});LR.clockTex=clockTex;
 sph(LR.g,.25,'#4f8f45',-1.85,.8,-2.65);cyl(LR.g,.18,.14,.35,'#c96a3a',-1.85,0,-2.65);
 LR.cols=[{x1:-1.35,x2:1.35,z1:-3,z2:-2.02},{x1:-.1,x2:1.3,z1:2.45,z2:3},{x1:3.24,x2:4,z1:-1.62,z2:1.02},{x1:3.2,x2:4,z1:1.2,z2:2},{x1:-4,x2:-3.02,z1:-2.1,z2:-1.1},{x1:-2.1,x2:-1.6,z1:-2.95,z2:-2.4}];
 LR.spawn={hall:[-2.8,2.2,0],def:[0,0,0]};
-LR.spots=()=>[...deskSpots(),...aqSpots(),...chSpots(),...bkSpots(),...jSpots(),...(holNow()&&!isGB()?[sp3(-1.3,1.5,holSpotLabel(),holMenu,1.3)]:[]),sp3(-2.8,2.4,_t('Korytarz','Hallway','走廊'),()=>go('hall','living')),sp3(-2.75,.5,_t('🎸 Zagraj rocka!','🎸 Play some rock!','🎸 来段摇滚！'),startRock,1.1),sp3(3.05,-1.25,guestsIn()&&!S.vCoffee?_t('Ekspres — zaparz kawę dla gości ☕','Coffee machine — brew coffee for guests ☕','咖啡机 — 给客人煮咖啡 ☕'):_t('Ekspres do kawy','Coffee machine','咖啡机'),brewCoffee,1.1),sp3(2.95,1.6,guestsIn()&&!S.vCake?(LANG==='pl'?`Lodówka — wyjmij sernik dla gości 🍰 (${S.fridgeCake||0})`:LANG==='zh'?`冰箱 — 给客人拿芝士蛋糕 🍰 (${S.fridgeCake||0})`:_x(`Fridge — take out cheesecake for guests 🍰 (${S.fridgeCake||0})`)):_t('Lodówka','Fridge','冰箱'),openFridge,1),
+LR.spots=()=>[...deskSpots(),...aqSpots(),...chSpots(),...bkSpots(),...jSpots(),...(holNow()&&!isGB()?[sp3(-1.3,1.5,holSpotLabel(),holMenu,1.3)]:[]),sp3(-2.8,2.4,_t('Korytarz','Hallway','走廊'),()=>go('hall','living')),sp3(-2.75,.5,_t('🎸 Zagraj rocka!','🎸 Play some rock!','🎸 来段摇滚！'),startRock,1.1),sp3(3.05,-1.25,guestsIn()&&!S.vCoffee?_t('Ekspres — zaparz kawę dla gości ☕','Coffee machine — brew coffee for guests ☕','咖啡机 — 给客人煮咖啡 ☕'):_t('☕ Napoje — kawa, herbata, sok','☕ Drinks — coffee, tea, juice','☕ 饮品——咖啡、茶、果汁'),brewCoffee,1.1),sp3(2.95,1.6,guestsIn()&&!S.vCake?(LANG==='pl'?`Lodówka — wyjmij sernik dla gości 🍰 (${S.fridgeCake||0})`:LANG==='zh'?`冰箱 — 给客人拿芝士蛋糕 🍰 (${S.fridgeCake||0})`:_x(`Fridge — take out cheesecake for guests 🍰 (${S.fridgeCake||0})`)):_t('Lodówka','Fridge','冰箱'),openFridge,1),
   ...(guestsIn()?[sp3(0,-.7,S.vCoffee||S.vCake?_t('Usiądź z sąsiadkami — kawka i plotki','Sit with the neighbours — coffee and gossip','和邻居们坐坐 — 喝咖啡聊八卦'):_t('Usiądź z sąsiadkami (bez kawy i ciasta?)','Sit with the neighbours (without coffee and cake?)','和邻居们坐坐（没有咖啡和蛋糕？）'),visitParty,1.3)]:[]),...(isGB()?[sp3(-1.3,1.25,S.gbCake===S.day?_t('Tort (świeczki zdmuchnięte)','Cake (candles blown out)','蛋糕（蜡烛已吹灭）'):_t('Zdmuchnij świeczki na urodzinowym torcie','Blow out the candles on the birthday cake','吹灭生日蛋糕上的蜡烛'),aliceCake,1.2),sp3(1.3,1.35,S.gbGift===S.day?_t('Tymek','Tymek','蒂梅克'):_t('Prezent od Tymka','Gift from Tymek','蒂梅克的礼物'),tymekGift,1.2)]:[]),
   sp3(-2.6,-1.6,!S.hasCat?_t('Pusta budka','Empty cat house','空猫窝'):C.state==='nap'?_t('Obudź Mruczka','Wake Mruczek','叫醒米鲁切克'):_t('Mruczek idzie na drzemkę','Mruczek is going for a nap','米鲁切克去打盹了'),budka),
   sp3(0,-1.6,catHere()?_t('Sofa — odpocznij z Mruczkiem przy TV','Sofa — relax with Mruczek by the TV','沙发 — 和米鲁切克一起看电视放松'):_t('Sofa — odpocznij przy TV','Sofa — relax by the TV','沙发 — 看电视放松'),watchTv),
@@ -13042,6 +13042,241 @@ window.catRage=rageStart;window.catPotty=()=>{CPT.next=0};
 [['litter10','🧹',_t('Królowa kuwety','Queen of the Litter Box','猫砂盆女王'),_t('Posprzątaj kuwetę Mruczka 10 razy','Clean Mruczek\'s litter box 10 times','清理米鲁切克的猫砂盆10次'),()=>achCnt('litterClean')>=10,'home',['pink','cat'],()=>achCnt('litterClean')/10],
  ['tpMess','🧻',_t('Biała łazienka','The White Bathroom','白色浴室'),_t('Zwiń papier toaletowy rozwinięty przez Mruczka 3 razy','Roll up the toilet paper Mruczek unravelled 3 times','把米鲁切克扯开的卫生纸卷回去3次'),()=>achCnt('tpClean')>=3,'home',['ocean','cat'],()=>achCnt('tpClean')/3],
  ['rage5','😼',_t('Pogromczyni szału','Frenzy Tamer','驯服疯猫的人'),_t('Złap Mruczka podczas „kotek extra szał time” 5 razy','Catch Mruczek during „kitty extra frenzy time” 5 times','在“小猫超级发疯时间”抓住米鲁切克5次'),()=>achCnt('rageCatch')>=5,'home',['sun','cat'],()=>achCnt('rageCatch')/5]
+].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
+
+
+/* ===== v218: MYCIE ZĘBÓW · DRUKARKA 3D · PRAGNIENIE I NAPOJE =====
+   Zęby: tbGame() (nakładka MG_OVL) — spot w łazience BT. Licznik 'teeth', S.tbLast (pora ostatniego mycia).
+   Druk 3D: S.p3d = {figs:[{n,p:[[typ,kolor,x,y,z,s,hy,r]…]}], n}; studio p3Studio() (nakładka DOM z osobnym WebGLRenderer, druk = płaszczyzna przycięcia),
+     drukarka i półka w sypialni BD (P3W), figurki na półce p3Sync(). Typy brył P3_T, kolory filamentu P3_COL, szablony P3_TPL.
+   Pragnienie: S.gthirst (0–100, pełny pasek = babcia napojona), dopisane do GBARS; spadek w thTick (minuty gry), thUp(n).
+     Napoje: menu drinkMenu() przy ekspresie (opakowany brewCoffee bez gości), torebka drinkBag() (chip #hDrink): butelka wody S.bottle (łyki), soki S.juiceB.
+     Wyciskarka jcGame() — owoce S.fruit (+ owoce z działki v2S().rod.fruit), stragan u Zenka. Napoje z innych miejsc: opakowane activity (DRINK_T). */
+/* ---------- PRAGNIENIE ---------- */
+GBARS.splice(2,0,['gthirst',_t('Pragnienie','Hydration','水分')]);$('gbars').innerHTML=barHTML(GBARS,'g');
+{const h0=hud;hud=function(){if(S.gthirst==null)S.gthirst=80;h0();try{drinkChip()}catch(e){}}}
+function thUp(n){S.gthirst=clamp((S.gthirst==null?80:S.gthirst)+n,0,100);float(`💧 +${n}`,P.x+fwdV()[0],1.5,P.z+fwdV()[1],'#7ad0ff',20);hud()}
+const DRINK_T={cbdrink:30,clubtea:30,coffee:25,drink:30,ghtea:30,juice:40,milk:30,mtea:30,muroofbar:30,mutea:30,tea:30,trtea:30};
+{const a0=activity;activity=function(type,dur,o){if(DRINK_T[type]&&o){o=Object.assign({},o);const d0=o.done;o.done=function(){thUp(DRINK_T[type]);cntUp('drinks');if(d0)return d0.apply(this,arguments)}}return a0(type,dur,o)}}
+const TH={last:null,say:60};
+function thTick(dt){if(S.gthirst==null)S.gthirst=80;const now=S.day*1440+S.time;if(TH.last==null){TH.last=now;return}let d=now-TH.last;TH.last=now;if(d<=0)return;
+  if(d>180){S.gthirst=Math.max(10,S.gthirst-15);return}
+  const k=(P.run&&P.moving?1.8:1)*(season()===1?1.4:1)*(typeof WARM!=='undefined'&&WARM.has(S.scene)?1.5:1)*(S.sick?1.2:1);S.gthirst=clamp(S.gthirst-.07*k*d,0,100);
+  if(S.gthirst<20){S.ghappy=Math.max(0,S.ghappy-.03*d);TH.say-=dt;if(TH.say<=0&&!anim&&mode==='play'){TH.say=rand(70,120);say([_t('Ale mi się chce pić… Herbatka by się przydała.','I\'m so thirsty… A cup of tea would be lovely.','好渴啊……来杯茶就好了。'),_t('W gardle sucho jak na pustyni! Muszę się czegoś napić.','My throat is as dry as a desert! I need a drink.','嗓子干得像沙漠！我得喝点东西。'),_t('Wody! Królestwo za szklankę wody!','Water! My kingdom for a glass of water!','水！一杯水换我的王国！')][Math.random()*3|0],3);
+    if(S.gthirst<8)toast(_t('💧 Babcia jest bardzo spragniona! Napij się — ekspres i wyciskarka w salonie, kran w łazience albo butelka w torebce (🥤).','💧 Grandma is very thirsty! Have a drink — coffee machine and juicer in the living room, the bathroom tap or the bottle in the handbag (🥤).','💧 奶奶非常渴！喝点东西——客厅有咖啡机和榨汁机，浴室有水龙头，手提包里有水瓶（🥤）。'),5)}}}
+function bagS(){if(S.bottle==null)S.bottle=3;S.juiceB=S.juiceB||[];return S}
+function drinkChip(){let b=$('hDrink');if(!b){const s=$('hSnd');if(!s)return;b=document.createElement('button');b.className='chip';b.id='hDrink';b.type='button';b.style.cssText='cursor:pointer;font:inherit';b.title=_t('Napoje w torebce','Drinks in the handbag','手提包里的饮料');b.addEventListener('click',e=>{e.stopPropagation();if(mode==='play'&&!anim)drinkBag()});s.parentNode.insertBefore(b,s)}
+  const t=Math.round(S.gthirst==null?80:S.gthirst);b.textContent=`🥤 ${t}`;b.style.color=t<20?'#ff7a7a':''}
+function sip(n,joy,title,after,fn){activity('gsip',1.4,{title,joy,mins:5,done:()=>{thUp(n);cntUp('drinks');if(fn)fn();save()},after})}
+function drinkBag(){const o=bagS(),home=HOME.has(S.scene),opts=[];
+  opts.push({label:L3(`💧 Łyk wody z butelki (${o.bottle}/5)`,`💧 A sip of water from the bottle (${o.bottle}/5)`,`💧 喝一口瓶装水（${o.bottle}/5）`),desc:_t('pragnienie +15','hydration +15','水分 +15'),disabled:o.bottle<=0,act:()=>{o.bottle--;sip(15,1,_t('Łyk wody','A sip of water','喝口水'),_t('Ach, od razu lepiej!','Ah, much better!','啊，好多了！'))}});
+  o.juiceB.forEach((j,i)=>{if(i<4)opts.push({label:'🧃 '+j.n,desc:_t('butelka domowego soku · pragnienie +45, radość +6','a bottle of homemade juice · hydration +45, joy +6','一瓶自制果汁 · 水分 +45，快乐 +6'),act:()=>{o.juiceB.splice(i,1);sip(45,6,_t('Domowy sok','Homemade juice','自制果汁'),_t('Pyszny! Same witaminy!','Delicious! Pure vitamins!','好喝！满满的维生素！'))}})});
+  if(!home)opts.push({label:_t('🛒 Kup wodę w kiosku (2 zł)','🛒 Buy water at the kiosk (2 zł)','🛒 在报亭买水（2 兹罗提）'),desc:_t('pełna butelka: 5 łyków','a full bottle: 5 sips','一整瓶：5 口'),disabled:S.money<2||o.bottle>=5,act:()=>{S.money-=2;o.bottle=5;sfx('coin');toast(_t('💧 Butelka pełna!','💧 The bottle is full!','💧 水瓶满了！'),2);hud();save()}});
+  else opts.push({label:_t('🚰 Napełnij butelkę w kranie','🚰 Fill the bottle at the tap','🚰 在水龙头灌满水瓶'),desc:_t('za darmo, w domu','free, at home','免费，在家'),disabled:o.bottle>=5,act:()=>{o.bottle=5;sfx('splash');toast(_t('💧 Butelka pełna!','💧 The bottle is full!','💧 水瓶满了！'),2);save()}});
+  openChoice(_t('🥤 Napoje w torebce','🥤 Drinks in the handbag','🥤 手提包里的饮料'),L3(`Pragnienie: ${Math.round(S.gthirst)}/100. Herbatę, kawę i sok zrobisz w salonie przy ekspresie.`,`Hydration: ${Math.round(S.gthirst)}/100. Make tea, coffee and juice by the coffee machine in the living room.`,`水分：${Math.round(S.gthirst)}/100。在客厅咖啡机旁可以泡茶、煮咖啡、榨果汁。`),opts)}
+function drinkMenu(){const o=bagS();openChoice(_t('☕ Kącik z napojami','☕ The drinks corner','☕ 饮品角'),L3(`Pragnienie: ${Math.round(S.gthirst)}/100. Co dziś pijemy, Alice?`,`Hydration: ${Math.round(S.gthirst)}/100. What are we drinking today, Alice?`,`水分：${Math.round(S.gthirst)}/100。爱丽丝，今天喝什么？`),[
+  {label:_t('☕ Kawka z ekspresu','☕ Coffee from the machine','☕ 咖啡机煮咖啡'),desc:_t('pragnienie +25, radość +5','hydration +25, joy +5','水分 +25，快乐 +5'),act:()=>activity('coffee',3.2,{title:_t('Kawka dla babci','Coffee for Grandma','奶奶的咖啡'),joy:5,look:[3.62,1.1,-1.25],after:_t('Mmm, kawka z ekspresu. Teraz mogę góry przenosić!','Mmm, coffee from the machine. Now I can move mountains!','嗯，咖啡机煮的咖啡。现在我能移山了！')})},
+  {label:_t('🍵 Herbatka z cytrynką','🍵 Tea with lemon','🍵 柠檬茶'),desc:_t('pragnienie +30, radość +4','hydration +30, joy +4','水分 +30，快乐 +4'),act:()=>activity('tea',3.4,{title:_t('Herbatka z cytrynką','Tea with lemon','柠檬茶'),joy:4,look:[3.62,1.1,-1.25],after:_t('Nic tak nie rozgrzewa jak herbatka. Mruczek też by chciał, ale nie dostanie.','Nothing warms you up like a cup of tea. Mruczek would like some too, but he\'s not getting any.','没有什么比一杯茶更暖人了。米鲁切克也想喝，但不给它。')})},
+  {label:_t('🧃 Wyciśnij świeży sok','🧃 Squeeze fresh juice','🧃 现榨果汁'),desc:L3(`wyciskarka · owoce: ${jcCount()}`,`juicer · fruit: ${jcCount()}`,`榨汁机 · 水果：${jcCount()}`),act:jcGame},
+  {label:_t('💧 Szklanka wody','💧 A glass of water','💧 一杯水'),desc:_t('pragnienie +35','hydration +35','水分 +35'),act:()=>sip(35,0,_t('Szklanka wody','A glass of water','一杯水'),_t('Woda — najlepsza na wszystko.','Water — the best thing for everything.','水——万能的好东西。'))},
+  ...o.juiceB.slice(0,3).map((j,i)=>({label:'🧊 '+j.n,desc:_t('z lodówki · pragnienie +45, radość +6','from the fridge · hydration +45, joy +6','冰箱里的 · 水分 +45，快乐 +6'),act:()=>{o.juiceB.splice(i,1);sip(45,6,_t('Sok z lodówki','Juice from the fridge','冰箱里的果汁'),_t('Zimniutki! Pycha.','Ice cold! Yummy.','冰凉！好喝。'))}}))]);
+  $('pClose').textContent=_t('Nie teraz','Not now','现在不用')}
+{const b0=brewCoffee;brewCoffee=function(){if(guestsIn()&&!S.vCoffee)return b0.apply(this,arguments);drinkMenu()}}
+/* ---------- OWOCE I WYCISKARKA ---------- */
+const FRT={apple:['🍎','#f4d060',_t('jabłko','apple','苹果'),'jabłkowo','jabłkowy',_t('Apple','Apple','苹果')],orange:['🍊','#ffa020',_t('pomarańcza','orange','橙子'),'pomarańczowo','pomarańczowy',_t('Orange','Orange','橙子')],
+  straw:['🍓','#ff3a5a',_t('truskawka','strawberry','草莓'),'truskawkowo','truskawkowy',_t('Strawberry','Strawberry','草莓')],lemon:['🍋','#fff060',_t('cytryna','lemon','柠檬'),'cytrynowo','cytrynowy',_t('Lemon','Lemon','柠檬')],
+  carrot:['🥕','#ff8a20',_t('marchewka','carrot','胡萝卜'),'marchewkowo','marchewkowy',_t('Carrot','Carrot','胡萝卜')],banana:['🍌','#ffe8a0',_t('banan','banana','香蕉'),'bananowo','bananowy',_t('Banana','Banana','香蕉')],
+  pear:['🍐','#e0e890',_t('gruszka','pear','梨'),'gruszkowo','gruszkowy',_t('Pear','Pear','梨')],grape:['🍇','#8a3aa0',_t('winogrona','grapes','葡萄'),'winogronowo','winogronowy',_t('Grape','Grape','葡萄')],
+  kiwi:['🥝','#8ac040',_t('kiwi','kiwi','猕猴桃'),'kiwiowo','kiwiowy',_t('Kiwi','Kiwi','猕猴桃')]};
+function frS(){S.fruit=S.fruit||{apple:3,orange:2,straw:2,lemon:1,carrot:2,banana:1};return S.fruit}
+function frHave(k){const r=(S.v201&&S.v201.rod&&S.v201.rod.fruit)||{};return (frS()[k]||0)+(r[k]||0)}
+function frTake(k){const f=frS();if(f[k]>0){f[k]--;return true}const r=S.v201&&S.v201.rod&&S.v201.rod.fruit;if(r&&r[k]>0){r[k]--;return true}return false}
+function jcCount(){return Object.keys(FRT).reduce((a,k)=>a+frHave(k),0)}
+function jcName(list){const cnt={};list.forEach(k=>cnt[k]=(cnt[k]||0)+1);const ks=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
+  if(ks.length>3)return _t('Sok multiwitamina','Multivitamin juice','多维果汁');
+  if(LANG==='pl')return 'Sok '+(ks.length===1?FRT[ks[0]][4]:ks.slice(0,-1).map(k=>FRT[k][3]).join('-')+'-'+FRT[ks[ks.length-1]][4]);
+  if(LANG==='zh')return ks.map(k=>FRT[k][5]).join('')+'汁';return ks.map(k=>FRT[k][5]).join(' & ')+' juice'}
+function jcMix(list){let r=0,g=0,b=0;list.forEach(k=>{const[a,c2,d]=hx(FRT[k][1]);r+=a;g+=c2;b+=d});const n=list.length||1;return`rgb(${r/n|0},${g/n|0},${b/n|0})`}
+function fruitStall(){const f=frS();openChoice(_t('🍊 Owoce u Zenka','🍊 Fruit at Zenek\'s','🍊 泽内克的水果'),L3(`Świeże owoce do wyciskarki. W domu: ${jcCount()} szt.`,`Fresh fruit for the juicer. At home: ${jcCount()}.`,`榨汁用的新鲜水果。家里有：${jcCount()} 个。`),[
+  {label:_t('🧺 Mieszana skrzynka — 6 owoców (8 zł)','🧺 Mixed crate — 6 pieces of fruit (8 zł)','🧺 混合水果箱——6个（8 兹罗提）'),disabled:S.money<8,act:()=>{S.money-=8;const ks=Object.keys(FRT).filter(k=>k!=='pear');let s='';for(let i=0;i<6;i++){const k=ks[Math.random()*ks.length|0];f[k]=(f[k]||0)+1;s+=FRT[k][0]}sfx('coin');toast(_t('Kupione: ','Bought: ','买到：')+s,3);hud();save()}},
+  ...['apple','orange','straw','lemon','carrot','banana','grape','kiwi'].map(k=>({label:L3(`${FRT[k][0]} ${FRT[k][2]} (2 zł) · w domu: ${frHave(k)}`,`${FRT[k][0]} ${FRT[k][2]} (2 zł) · at home: ${frHave(k)}`,`${FRT[k][0]} ${FRT[k][2]}（2 兹罗提）· 家里：${frHave(k)}`),disabled:S.money<2,act:()=>{S.money-=2;f[k]=(f[k]||0)+1;sfx('coin');hud();save();fruitStall()}}))])}
+{const s0=ST.spots;ST.spots=()=>s0().concat([sp3(50.3,-2.7,_t('🍊 Skrzynki z owocami u Zenka','🍊 Zenek\'s fruit crates','🍊 泽内克的水果箱'),fruitStall,1.1)])}
+{const g=new THREE.Group();g.position.set(50.3,0,-3.05);ST.g.add(g);box(g,1.2,.55,.5,'#a8743a',0,0,0);['#e8303a','#ffa020','#ffe040','#8ac040'].forEach((col,i)=>{for(let j=0;j<4;j++)sph(g,.07,col,-.45+i*.3+(j%2)*.08,.6+(j>>1)*.06,-.1+(j%3)*.08,8)})}
+function jcGame(){if(jcCount()<=0)return say(_t('Nie mam owoców… Kupię skrzynkę u Zenka na ulicy Morskiej albo zerwę coś na działce.','I have no fruit… I\'ll buy a crate at Zenek\'s on Sea Street or pick some at the allotment.','我没有水果……去海洋街泽内克那儿买一箱，或者去菜园摘点。'),3);
+  const W=800,H=450,{ov,cv,help}=MG_OVL(_t('🧃 Wyciskarka do soku','🧃 The juicer','🧃 榨汁机'),W,H),x=cv.getContext('2d');
+  help.textContent=_t('Kliknij owoce (do 4), potem „Wyciskaj!” i klikaj szybko (albo spacja) · Esc — wyjdź','Click the fruit (up to 4), then „Squeeze!” and click fast (or space) · Esc — quit','点击水果（最多4个），然后点“榨汁！”并快速点击（或空格）· Esc — 退出');
+  const G={ph:'pick',in:[],prog:0,drops:[],t:0,shake:0,btn:[],res:null};let raf=0,last=performance.now();
+  const close=()=>{cancelAnimationFrame(raf);ov.remove();paused=false;removeEventListener('keydown',kd,true)};
+  const press=()=>{if(G.ph!=='press')return;G.prog=Math.min(100,G.prog+7+Math.random()*3);G.shake=.15;sfx('pop');for(let i=0;i<3;i++)G.drops.push({x:400+rand(-6,6),y:300,vy:rand(60,140),col:jcMix(G.in)});if(G.prog>=100){G.ph='done';sfx('sparkle');G.res={n:jcName(G.in),col:jcMix(G.in)};cntUp('juiceMade')}};
+  const kd=e=>{e.stopImmediatePropagation();e.preventDefault();if(e.type!=='keydown')return;if(e.code==='Escape')close();if(e.code==='Space'&&!e.repeat)press()};addEventListener('keydown',kd,true);
+  const keys=Object.keys(FRT);
+  cv.addEventListener('pointerdown',e=>{const[mx,my]=MG_PT(cv,e);for(const b of G.btn)if(mx>b.x&&mx<b.x+b.w&&my>b.y&&my<b.y+b.h&&!b.off){b.fn();return}if(G.ph==='press')press()});
+  const frame=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;G.t+=dt;G.shake=Math.max(0,G.shake-dt);G.btn=[];
+    const B=(bx,by,w,h,label,fn,off,col)=>{G.btn.push({x:bx,y:by,w,h,fn,off});x.fillStyle=off?'#5a6070':col||'#ff7aa8';x.beginPath();x.roundRect(bx,by,w,h,12);x.fill();x.fillStyle='#fff';x.font=`900 17px ${FB}`;x.textAlign='center';x.textBaseline='middle';x.fillText(label,bx+w/2,by+h/2+1)};
+    x.fillStyle='#fff4e8';x.fillRect(0,0,W,H);x.fillStyle='#f0d8c0';x.fillRect(0,330,W,120);
+    // owoce
+    x.textAlign='left';x.font=`900 15px ${FB}`;x.fillStyle='#5a3a4a';x.fillText(_t('Twoje owoce:','Your fruit:','你的水果：'),20,24);
+    keys.forEach((k,i)=>{const n=frHave(k)-G.in.filter(q=>q===k).length,bx=20+(i%3)*62,by=40+(i/3|0)*62;G.btn.push({x:bx,y:by,w:56,h:56,off:n<=0||G.ph!=='pick'||G.in.length>=4,fn:()=>{G.in.push(k);sfx('pop')}});
+      x.globalAlpha=n>0?1:.3;x.fillStyle='#ffffff';x.beginPath();x.roundRect(bx,by,56,56,12);x.fill();x.font='32px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(FRT[k][0],bx+28,by+27);x.font=`900 13px ${FB}`;x.fillStyle='#5a3a4a';x.fillText('×'+Math.max(0,n),bx+44,by+48);x.globalAlpha=1});
+    // wyciskarka
+    const sx=G.shake>0?rand(-3,3):0;x.save();x.translate(sx,0);
+    x.fillStyle='#d8dde4';x.beginPath();x.moveTo(330,70);x.lineTo(470,70);x.lineTo(440,140);x.lineTo(360,140);x.fill();
+    x.fillStyle='#ff7aa8';x.beginPath();x.roundRect(345,140,110,150,20);x.fill();x.fillStyle='#ffffff';x.font=`900 14px ${FB}`;x.textAlign='center';x.fillText('JUICE-O-MAT',400,215);
+    x.fillStyle='#8a8a92';x.fillRect(390,290,20,18);
+    const sh=1-(G.ph==='pick'?0:G.prog/100);G.in.forEach((k,i)=>{x.font=`${Math.max(8,34*sh)}px serif`;x.fillText(FRT[k][0],370+i*20,100+(i%2)*14)});
+    if(G.ph==='press'){x.fillStyle='#3a3a44';x.fillRect(395,48,10,40-G.shake*80)}
+    x.restore();
+    // szklanka
+    const gx=560,gy=200,gh=150,lev=G.ph==='pick'?0:G.prog/100;x.fillStyle='rgba(200,230,255,.5)';x.beginPath();x.moveTo(gx,gy);x.lineTo(gx+90,gy);x.lineTo(gx+80,gy+gh);x.lineTo(gx+10,gy+gh);x.fill();
+    if(lev>0){x.fillStyle=jcMix(G.in);const top=gy+gh-gh*lev*.92;x.beginPath();x.moveTo(gx+10+(1-((top-gy)/gh))*0,top);x.lineTo(gx+90-((top-gy)/gh)*10,top);x.lineTo(gx+80,gy+gh);x.lineTo(gx+10,gy+gh);x.lineTo(gx+(top-gy)/gh*10,top);x.fill()}
+    x.strokeStyle='#8ab0d0';x.lineWidth=3;x.beginPath();x.moveTo(gx,gy);x.lineTo(gx+10,gy+gh);x.lineTo(gx+80,gy+gh);x.lineTo(gx+90,gy);x.stroke();
+    if(G.ph!=='pick'&&G.ph!=='done'){x.strokeStyle=jcMix(G.in);x.lineWidth=5;x.beginPath();x.moveTo(400,308);x.quadraticCurveTo(480,300,gx+45,gy+20);x.stroke()}
+    G.drops=G.drops.filter(d=>{d.y+=d.vy*dt;d.vy+=400*dt;x.fillStyle=d.col;x.beginPath();x.arc(d.x+(d.y-300)*1.2,d.y,4,0,7);x.fill();return d.y<gy+40});
+    // pasek i przyciski
+    x.textAlign='center';x.font=`900 18px ${FB}`;x.fillStyle='#5a3a4a';
+    if(G.ph==='pick'){x.fillText(G.in.length?G.in.map(k=>FRT[k][0]).join(' ')+'  →  '+jcName(G.in):_t('Wybierz owoce do soku','Pick fruit for the juice','选择榨汁的水果'),400,370);B(310,395,180,44,_t('⚙️ Wyciskaj!','⚙️ Squeeze!','⚙️ 榨汁！'),()=>{G.in.forEach(k=>frTake(k));G.ph='press';sfx('whoosh')},!G.in.length);if(G.in.length)B(500,395,130,44,_t('↩ Cofnij','↩ Undo','↩ 撤销'),()=>G.in.pop(),false,'#8a7aa0')}
+    else if(G.ph==='press'){x.fillText(_t('Klikaj szybko albo wciskaj spację!','Click fast or press space!','快速点击或按空格！'),400,370);x.fillStyle='#e0c8b0';x.fillRect(250,392,300,20);x.fillStyle=jcMix(G.in);x.fillRect(250,392,3*G.prog,20);G.prog=Math.max(0,G.prog-dt*4)}
+    else{x.fillText('🥤 '+G.res.n+'!',400,360);const full=bagS().juiceB.length>=4;
+      B(200,385,190,48,_t('😋 Wypij teraz','😋 Drink it now','😋 现在喝'),()=>{close();sip(45,6+Math.min(6,new Set(G.in).size*2),G.res.n,_t('Własnoręcznie wyciśnięty — smakuje najlepiej!','Squeezed with my own hands — it tastes the best!','亲手榨的——最好喝！'));cntUp('juiceDrunk')});
+      B(410,385,190,48,full?_t('Lodówka pełna','Fridge full','冰箱满了'):_t('🧊 Do lodówki','🧊 Into the fridge','🧊 放进冰箱'),()=>{bagS().juiceB.push({n:G.res.n,col:G.res.col});close();toast(_t('🧊 Butelka soku czeka w lodówce (i w torebce: 🥤).','🧊 A bottle of juice is waiting in the fridge (and in the handbag: 🥤).','🧊 一瓶果汁放在冰箱里了（手提包里也能拿：🥤）。'),3.5);save()},full,'#4ab0d0')}
+    raf=requestAnimationFrame(frame)};raf=requestAnimationFrame(frame)}
+/* ---------- MYCIE ZĘBÓW ---------- */
+function tbGame(){const W=800,H=450,{ov,cv,help}=MG_OVL(_t('🪥 Mycie zębów','🪥 Brushing teeth','🪥 刷牙'),W,H),x=cv.getContext('2d');
+  help.textContent=_t('Kliknij tubkę, żeby nałożyć pastę · przytrzymaj przycisk myszy i szoruj zęby szczoteczką · Esc — wyjdź','Click the tube to put on toothpaste · hold the mouse button and scrub the teeth · Esc — quit','点击牙膏挤上牙膏 · 按住鼠标刷牙 · Esc — 退出');
+  const T0=[];for(let r=0;r<2;r++)for(let i=0;i<8;i++){const w=i===0||i===7?40:i<3||i>4?44:50;T0.push({r,i,x:186+i*54,y:r?250:146,w:48,h:r?62:72,d:rand(.5,1),sp:[0,1,2].map(()=>[rand(.15,.85),rand(.2,.8),rand(3,7)]),food:Math.random()<.22})}
+  const G={t:35,paste:0,mx:W/2,my:H/2,down:false,lx:0,ly:0,foam:[],end:0,res:0,btn:null};let raf=0,last=performance.now();
+  const close=()=>{cancelAnimationFrame(raf);ov.remove();paused=false;removeEventListener('keydown',kd,true)};
+  const kd=e=>{e.stopImmediatePropagation();e.preventDefault();if(e.type==='keydown'&&e.code==='Escape')close()};addEventListener('keydown',kd,true);
+  const finish=()=>{if(G.end)return;const avg=T0.reduce((a,t)=>a+t.d,0)/T0.length;G.res=Math.round(100-avg*100);G.end=1;sfx(G.res>=80?'sparkle':'pop');
+    const h=S.time/60,slot=h<12?'am':'pm',fresh=S.tbLast!==S.day+slot;S.tbLast=S.day+slot;cntUp('teeth');if(G.res>=90)cntUp('teethPerfect');
+    S.gclean=Math.min(100,S.gclean+(fresh?10:4));up('ghappy',fresh?Math.round(G.res/12):1);save()};
+  cv.addEventListener('pointerdown',e=>{const[mx,my]=MG_PT(cv,e);if(G.end){if(G.btn&&mx>G.btn.x&&mx<G.btn.x+G.btn.w&&my>G.btn.y&&my<G.btn.y+G.btn.h){close();say(G.res>=90?_t('Uśmiech jak z Hollywood! Mruczek aż mrużył oczy.','A Hollywood smile! Even Mruczek squinted.','好莱坞式微笑！连米鲁切克都眯起了眼。'):G.res>=60?_t('Ząbki czyste, dentysta będzie zadowolony.','Teeth clean, the dentist will be pleased.','牙齿干净了，牙医会满意的。'):_t('Hmm… chyba trzeba było szorować dłużej.','Hmm… I should have brushed for longer.','嗯……好像应该多刷一会儿。'),3)}return}
+    if(mx>650&&mx<770&&my>350&&my<420){G.paste=1;sfx('pop');return}G.down=true;G.lx=mx;G.ly=my;cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointerup',()=>G.down=false);
+  cv.addEventListener('pointermove',e=>{const[mx,my]=MG_PT(cv,e);G.mx=mx;G.my=my;if(!G.down||G.end)return;const v=Math.hypot(mx-G.lx,my-G.ly);G.lx=mx;G.ly=my;if(v<1)return;
+    T0.forEach(t=>{if(mx+30>t.x&&mx-30<t.x+t.w&&my+12>t.y&&my-12<t.y+t.h){t.d=Math.max(0,t.d-v*.0022*(G.paste?1:.3));if(t.d<.35)t.food=false;if(G.paste&&Math.random()<.5)G.foam.push({x:mx+rand(-25,25),y:my+rand(-12,12),r:rand(4,10),t:1.2})}});
+    if(Math.random()<.08)sfx('tick')});
+  const frame=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;if(!G.end){G.t-=dt;if(G.t<=0||T0.every(t=>t.d<.04))finish()}
+    x.fillStyle='#cfe9ee';x.fillRect(0,0,W,H);x.fillStyle='#b4d8df';for(let i=0;i<W;i+=40)for(let j=0;j<H;j+=40)if((i+j)/40%2)x.fillRect(i,j,40,40);
+    // usta
+    x.fillStyle='#f1c7a6';x.beginPath();x.ellipse(400,225,300,170,0,0,7);x.fill();
+    x.fillStyle='#d0506a';x.beginPath();x.ellipse(400,228,262,130,0,0,7);x.fill();x.fillStyle='#5a1a2a';x.beginPath();x.ellipse(400,228,236,104,0,0,7);x.fill();
+    x.fillStyle='#ff8aa0';x.fillRect(170,118,460,30);x.fillRect(170,306,460,30);x.fillStyle='#e0607a';x.beginPath();x.ellipse(400,268,120,24,0,0,7);x.fill();
+    T0.forEach(t=>{x.fillStyle='#fffdf6';x.beginPath();x.roundRect(t.x,t.y,t.w,t.h,t.r?[4,4,14,14]:[14,14,4,4]);x.fill();
+      x.fillStyle=`rgba(214,186,90,${t.d*.75})`;x.beginPath();x.roundRect(t.x,t.y,t.w,t.h,8);x.fill();
+      t.sp.forEach(([a,b,r])=>{x.fillStyle=`rgba(120,80,40,${Math.max(0,t.d-.3)*.9})`;x.beginPath();x.arc(t.x+a*t.w,t.y+b*t.h,r,0,7);x.fill()});
+      if(t.food){x.fillStyle='#4ab84a';x.beginPath();x.ellipse(t.x+t.w*.5,t.r?t.y+6:t.y+t.h-6,10,5,.4,0,7);x.fill()}
+      if(t.d<.04){x.fillStyle='rgba(255,255,255,.9)';x.font='14px serif';x.textAlign='center';x.fillText('✨',t.x+t.w-8,t.y+12)}});
+    G.foam=G.foam.filter(f=>{f.t-=dt;x.fillStyle=`rgba(255,255,255,${Math.min(1,f.t)})`;x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill();return f.t>0});
+    // tubka
+    x.fillStyle=G.paste?'#c8d8e8':'#4a8ad0';x.beginPath();x.roundRect(660,360,100,48,10);x.fill();x.fillStyle='#ffffff';x.font=`900 13px ${FB}`;x.textAlign='center';x.fillText(G.paste?_t('pasta ✓','paste ✓','牙膏 ✓'):_t('PASTA — klik!','PASTE — click!','牙膏——点我！'),710,385);x.fillStyle='#e8f0f8';x.fillRect(650,375,12,18);
+    // szczoteczka
+    if(!G.end){x.save();x.translate(G.mx,G.my);x.rotate(.5);x.fillStyle='#3ab8a0';x.beginPath();x.roundRect(28,-7,170,14,7);x.fill();x.fillStyle='#ffffff';x.fillRect(-30,-9,60,14);x.fillStyle='#8ad0ff';for(let i=-28;i<28;i+=5)x.fillRect(i,-22,3,14);
+      if(G.paste){x.fillStyle='#f4fbff';x.beginPath();x.ellipse(0,-26,26,8,0,0,7);x.fill();x.fillStyle='#ff5a7a';x.fillRect(-20,-28,40,3)}x.restore()}
+    // HUD
+    const avg=T0.reduce((a,t)=>a+t.d,0)/T0.length,cl=Math.round(100-avg*100);x.fillStyle='rgba(20,30,40,.75)';x.beginPath();x.roundRect(20,14,260,40,12);x.fill();x.fillStyle='#fff';x.font=`900 17px ${FB}`;x.textAlign='left';x.fillText(`⏱ ${Math.max(0,Math.ceil(G.t))} s   ✨ ${cl}%`,36,35);
+    if(G.end){x.fillStyle='rgba(20,30,40,.85)';x.beginPath();x.roundRect(220,150,360,160,18);x.fill();x.fillStyle='#fff';x.textAlign='center';x.font=`900 26px ${FD}`;x.fillText(G.res>=90?'😁 '+_t('Śnieżnobiałe!','Snow white!','洁白如雪！'):G.res>=60?'🙂 '+_t('Czyste!','Clean!','干净！'):'😬 '+_t('Prawie…','Almost…','差一点……'),400,195);
+      x.font=`900 18px ${FB}`;x.fillText(L3(`Czystość zębów: ${G.res}%`,`Teeth cleanliness: ${G.res}%`,`牙齿清洁度：${G.res}%`),400,230);G.btn={x:320,y:255,w:160,h:40};x.fillStyle='#ff7aa8';x.beginPath();x.roundRect(320,255,160,40,12);x.fill();x.fillStyle='#fff';x.fillText(_t('💦 Wypłucz!','💦 Rinse!','💦 漱口！'),400,276)}
+    raf=requestAnimationFrame(frame)};raf=requestAnimationFrame(frame)}
+{const s0=BT.spots;BT.spots=()=>s0().concat([sp3(-2.05,.35,_t('🪥 Umyj zęby','🪥 Brush your teeth','🪥 刷牙'),tbGame,.9),sp3(-2.05,-1.4,_t('🚰 Napij się wody z kranu','🚰 Drink water from the tap','🚰 喝自来水'),()=>{bagS().bottle=5;sip(35,0,_t('Woda z kranu','Tap water','自来水'),_t('Kranówka w Bridgestone jest najlepsza! Butelkę w torebce też napełniłam.','Bridgestone tap water is the best! I filled the bottle in my handbag too.','布里奇斯通的自来水最棒！我还把包里的水瓶灌满了。'))},.9)])}
+{const g=new THREE.Group();g.position.set(-2.72,.95,-.25);BT.g.add(g);cyl(g,.05,.04,.14,'#ff9ab8',0,0,0,10);box(g,.012,.2,.012,'#3ab8a0',.01,.1,0);box(g,.012,.2,.012,'#ffd84a',-.015,.1,.01)}
+/* ---------- DRUKARKA 3D ---------- */
+const P3_COL=['#e8303a','#ff9a20','#f8d840','#4ab84a','#3a8ad0','#9a5ad0','#f4f4f4','#2a2a2e','#ff8ab0','#8a5a3a'];
+const P3_T={box:['🟥',_t('Sześcian','Cube','立方体')],sph:['⚪',_t('Kula','Sphere','球')],cyl:['🥫',_t('Walec','Cylinder','圆柱')],cone:['🔺',_t('Stożek','Cone','圆锥')],pyr:['🔼',_t('Ostrosłup','Pyramid','棱锥')],tor:['🍩',_t('Obwarzanek','Ring','圆环')]};
+const P3_TPL=[[_t('Kotek','Kitty','小猫'),[['sph',1,0,1.4,0,3,.85,0],['sph',1,1.3,3,0,2.2,1,0],['cone',1,1.0,4.2,-.5,.7,1,0],['cone',1,1.0,4.2,.5,.7,1,0],['cyl',1,-1.8,2.2,0,.4,4,0],['sph',7,2.35,3.2,-.4,.3,1,0],['sph',7,2.35,3.2,.4,.3,1,0]]],
+  [_t('Bałwanek','Snowman','雪人'),[['sph',6,0,1.8,0,3.6,1,0],['sph',6,0,4.6,0,2.6,1,0],['sph',6,0,6.6,0,1.8,1,0],['cyl',7,0,7.9,0,1.4,.8,0],['cyl',7,0,7.45,0,2,.08,0],['cone',1,.95,6.6,0,.35,1.6,0]]],
+  [_t('Rakieta','Rocket','火箭'),[['cyl',6,0,3.4,0,2,2.4,0],['cone',0,0,6.6,0,2,.8,0],['box',0,1.1,1.2,0,.6,2.2,0],['box',0,-1.1,1.2,0,.6,2.2,0],['sph',4,0,4.2,1,.7,1,0]]],
+  [_t('Domek','Little house','小房子'),[['box',2,0,1.4,0,4,.7,0],['pyr',0,0,3.8,0,5.4,.45,45],['box',9,0,.9,2,1,1.1,0],['box',4,1.2,1.8,2,.7,1,0]]],
+  [_t('Grzybek','Mushroom','蘑菇'),[['cyl',6,0,1,0,1.4,1.4,0],['sph',0,0,2.6,0,4,.45,0],['sph',6,1,3.3,.6,.5,1,0],['sph',6,-.8,3.2,-.7,.5,1,0],['sph',6,0,3.5,-1,.45,1,0]]],
+  [_t('Kubek','Mug','杯子'),[['cyl',4,0,1.8,0,3,1.2,0],['tor',4,1.7,1.9,0,1.6,1,0]]],
+  [_t('Pusty projekt','Empty design','空白设计'),[]]];
+function p3S(){S.p3d=S.p3d||{figs:[],n:0};return S.p3d}
+function p3Geo(t,s,hy){switch(t){case'box':return new THREE.BoxGeometry(s,s*hy,s);case'sph':{const g=new THREE.SphereGeometry(s/2,20,14);g.scale(1,hy,1);return g}
+  case'cyl':return new THREE.CylinderGeometry(s/2,s/2,s*hy,20);case'cone':return new THREE.ConeGeometry(s/2,s*hy,20);case'pyr':return new THREE.ConeGeometry(s/2,s*hy,4);
+  case'tor':{const g=new THREE.TorusGeometry(s*.35,s*.15,10,24);g.scale(1,hy,1);return g}}return new THREE.BoxGeometry(1,1,1)}
+function p3Build(parts,mf){const g=new THREE.Group();parts.forEach((p,i)=>{const[t,c0,px,py,pz,s,hy,r]=p,m=new THREE.Mesh(p3Geo(t,s,hy),mf?mf(c0,i):new THREE.MeshLambertMaterial({color:P3_COL[c0]}));m.position.set(px,py,pz);m.rotation.y=r*Math.PI/180;g.add(m)});return g}
+/* sypialnia: biurko z drukarką i półka z figurkami (przednia ściana, z≈2.6) */
+const P3W={};
+{const g=new THREE.Group();BD.g.add(g);P3W.g=g;
+  box(g,1.3,.75,.6,'#c8a070',2.35,0,2.62);box(g,1.36,.05,.66,'#b08858',2.35,.75,2.62);
+  const pr=new THREE.Group();pr.position.set(2.35,.8,2.62);g.add(pr);P3W.pr=pr;
+  box(pr,.5,.06,.46,'#2a2a2e',0,0,0);[-.22,.22].forEach(x0=>box(pr,.04,.62,.04,'#3a3a44',x0,.06,-.18));box(pr,.48,.04,.04,'#3a3a44',0,.66,-.18);
+  box(pr,.36,.015,.36,'#d0d4da',0,.06,0);P3W.noz=new THREE.Group();pr.add(P3W.noz);box(P3W.noz,.08,.07,.08,'#ff7a20',0,0,0);cone(P3W.noz,.015,.04,'#c8c8c8',0,-.02,0);P3W.noz.position.set(0,.35,0);
+  box(pr,.12,.06,.04,'#1a1a1a',.12,0,.23);P3W.scr=box(pr,.08,.04,.005,'#4ab0ff',.12,.01,.252);
+  const sp=cyl(pr,.07,.07,.05,'#ff8ab0',-.3,.25,-.1,16);sp.rotation.x=Math.PI/2;
+  // półka z figurkami: stolik + dwa piętra
+  box(g,1.5,.6,.45,'#e8d8c0',.55,0,2.7);box(g,1.56,.04,.5,'#d8c0a0',.55,.6,2.7);box(g,1.5,.04,.36,'#d8c0a0',.55,1.02,2.8);[-.2,1.3].forEach(x0=>box(g,.04,.42,.36,'#d8c0a0',x0,.62,2.8));
+  sign(g,_t('🗿 MOJE WYDRUKI','🗿 MY PRINTS','🗿 我的打印作品'),.9,.14,'#9a5ad0','#ffffff',.55,1.2,2.97,Math.PI);
+  P3W.figs=new THREE.Group();g.add(P3W.figs);P3W.sig=-1;
+  BD.cols.push({x1:1.65,x2:3.05,z1:2.28,z2:3},{x1:-.25,x2:1.35,z1:2.42,z2:3})}
+function p3Sync(){const o=p3S();const sig=o.figs.length+':'+o.n;if(P3W.sig===sig)return;P3W.sig=sig;while(P3W.figs.children.length)P3W.figs.remove(P3W.figs.children[0]);
+  o.figs.slice(-10).forEach((f,i)=>{const m=p3Build(f.p),bb=new THREE.Box3().setFromObject(m),sz=new THREE.Vector3();bb.getSize(sz);const k=Math.min(.24/Math.max(sz.y,.1),.24/Math.max(sz.x,sz.z,.1));
+    m.scale.setScalar(k);const row=i<5?0:1,col=i%5;m.position.set(-.0+col*.28,(row?1.065:.645)-bb.min.y*k,2.7+(row?.08:-.02));m.rotation.y=Math.PI*1.5+.3;P3W.figs.add(m)})}
+{const s0=BD.spots;BD.spots=()=>s0().concat([sp3(2.35,2.0,_t('🖨️ Drukarka 3D — zaprojektuj i wydrukuj figurkę','🖨️ 3D printer — design and print a figure','🖨️ 3D打印机 — 设计并打印手办'),()=>p3Studio(),1),
+  sp3(.55,2.05,L3(`🗿 Półka z figurkami (${p3S().figs.length})`,`🗿 Figure shelf (${p3S().figs.length})`,`🗿 手办架（${p3S().figs.length}）`),p3Shelf,1)])}
+function p3Shelf(){const o=p3S();if(!o.figs.length)return say(_t('Półka jeszcze pusta. Czas coś wydrukować!','The shelf is still empty. Time to print something!','架子还是空的。该打印点什么了！'),2.4);
+  openChoice(_t('🗿 Moje wydruki 3D','🗿 My 3D prints','🗿 我的3D打印作品'),L3(`Wydrukowano już ${o.n} figurek. Na półce mieści się 10 ostatnich.`,`${o.n} figures printed so far. The shelf holds the last 10.`,`已经打印了 ${o.n} 个手办。架子上能放最近的10个。`),[
+    {label:_t('😍 Podziwiaj kolekcję','😍 Admire the collection','😍 欣赏收藏'),act:()=>activity('p3admire',2.4,{title:_t('Podziwianie figurek','Admiring the figures','欣赏手办'),joy:4,mins:10,look:[.55,.9,2.7],after:_t('Sama to zaprojektowałam! Babcia-inżynierka.','I designed it all myself! Grandma the engineer.','全是我自己设计的！工程师奶奶。')})},
+    ...o.figs.slice(-10).reverse().slice(0,5).map(f=>({label:'🗑️ '+L3(`Zdejmij z półki: ${f.n}`,`Take off the shelf: ${f.n}`,`从架子上取下：${f.n}`),act:()=>{o.figs.splice(o.figs.indexOf(f),1);P3W.sig=-1;p3Sync();save()}}))])}
+/* studio projektowe */
+function p3Studio(tplIdx){const st=$('stage'),ov=document.createElement('div');releaseLock();paused=true;
+  ov.style.cssText='position:absolute;inset:0;z-index:40;background:rgba(24,20,40,.96);display:flex;flex-direction:column;color:#fff;font:800 13px '+FB+';padding:8px;gap:6px';
+  const bst='border:0;border-radius:10px;padding:6px 8px;margin:2px;font:inherit;cursor:pointer;background:#3a3060;color:#fff';
+  ov.innerHTML=`<div style="display:flex;align-items:center;gap:8px;font-size:17px"><span>🖨️ ${_t('Studio druku 3D babci Alice','Grandma Alice\'s 3D print studio','爱丽丝奶奶的3D打印工作室')}</span><span id="p3Info" style="margin-left:auto;font-size:12px;opacity:.8"></span></div>
+  <div style="display:flex;gap:8px;flex:1;min-height:0"><div id="p3L" style="width:150px;overflow:auto"></div><div style="flex:1;position:relative;min-width:0"><canvas id="p3C" style="position:relative;width:100%;height:100%;border-radius:12px;background:#e8e4f4"></canvas><div id="p3Pr" style="position:absolute;left:10px;bottom:10px;font-size:15px"></div></div><div id="p3R" style="width:190px;overflow:auto"></div></div>
+  <div id="p3B" style="display:flex;gap:6px;justify-content:center"></div>`;st.appendChild(ov);
+  const cv=ov.querySelector('#p3C'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.localClippingEnabled=true;
+  const sc=new THREE.Scene();sc.background=new THREE.Color('#e8e4f4');sc.add(new THREE.HemisphereLight('#ffffff','#8a80a0',.9));const dl=new THREE.DirectionalLight('#ffffff',.6);dl.position.set(5,10,7);sc.add(dl);
+  const cam=new THREE.PerspectiveCamera(40,1,.1,200);const plate=new THREE.Mesh(new THREE.BoxGeometry(11,.3,11),new THREE.MeshLambertMaterial({color:'#b8bcc8'}));plate.position.y=-.15;sc.add(plate);
+  const grid=new THREE.GridHelper(10,10,'#8a80a0','#a8a0c0');grid.position.y=.01;sc.add(grid);
+  const S0={parts:[],sel:-1,yaw:.6,pitch:.35,drag:null,ph:'design',name:'',prog:0,fast:1,done:false};
+  const load=i=>{S0.parts=P3_TPL[i][1].map(p=>p.slice());S0.name=i<P3_TPL.length-1?P3_TPL[i][0]:'';S0.sel=S0.parts.length?0:-1;rebuild()};
+  let model=new THREE.Group();sc.add(model);const clip=new THREE.Plane(new THREE.Vector3(0,-1,0),100);
+  const frame=new THREE.Group();sc.add(frame);frame.visible=false;{const M=new THREE.MeshLambertMaterial({color:'#3a3a44'});[[-5.6,-5.6],[5.6,-5.6]].forEach(([x0,z0])=>{const p=new THREE.Mesh(new THREE.BoxGeometry(.4,12,.4),M);p.position.set(x0,6,z0);frame.add(p)});const bar=new THREE.Mesh(new THREE.BoxGeometry(11.6,.4,.4),M);bar.position.set(0,12,-5.6);frame.add(bar)}
+  const noz=new THREE.Group();sc.add(noz);noz.visible=false;{const a=new THREE.Mesh(new THREE.BoxGeometry(1,.8,1),new THREE.MeshLambertMaterial({color:'#ff7a20'}));noz.add(a);const b=new THREE.Mesh(new THREE.ConeGeometry(.25,.5,10),new THREE.MeshLambertMaterial({color:'#c8c8c8'}));b.rotation.x=Math.PI;b.position.y=-.6;noz.add(b)}
+  function rebuild(){sc.remove(model);model=p3Build(S0.parts,(c0,i)=>new THREE.MeshLambertMaterial({color:P3_COL[c0],emissive:i===S0.sel&&S0.ph==='design'?'#3a2a00':'#000000',clippingPlanes:S0.ph==='design'?[]:[clip]}));sc.add(model);ui()}
+  const L=ov.querySelector('#p3L'),Rt=ov.querySelector('#p3R'),Bt=ov.querySelector('#p3B'),info=ov.querySelector('#p3Info'),prE=ov.querySelector('#p3Pr');
+  const mk=(par,lbl,fn,extra='')=>{const b=document.createElement('button');b.style.cssText=bst+extra;b.textContent=lbl;b.addEventListener('click',e=>{e.stopPropagation();fn();sfx('pop')});par.appendChild(b);return b};
+  const selP=()=>S0.parts[S0.sel];const mod=(i,d,lo,hi)=>{const p=selP();if(!p)return;p[i]=Math.round(clamp(p[i]+d,lo,hi)*10)/10;rebuild()};
+  function ui(){L.innerHTML='';Rt.innerHTML='';Bt.innerHTML='';info.textContent=L3(`Części: ${S0.parts.length}/14 · wydrukowane figurki: ${p3S().n}`,`Parts: ${S0.parts.length}/14 · figures printed: ${p3S().n}`,`部件：${S0.parts.length}/14 · 已打印手办：${p3S().n}`);
+    if(S0.ph!=='design'){mk(Bt,S0.fast>1?_t('⏩ Szybki druk ✓','⏩ Fast print ✓','⏩ 快速打印 ✓'):_t('⏩ Przyspiesz druk','⏩ Speed up printing','⏩ 加速打印'),()=>{S0.fast=6;ui()});if(S0.done)mk(Bt,_t('🗿 Postaw na półce','🗿 Put it on the shelf','🗿 放到架子上'),finish,';background:#4ab84a');return}
+    const h=document.createElement('div');h.textContent=_t('Szablony:','Templates:','模板：');L.appendChild(h);P3_TPL.forEach((t,i)=>mk(L,t[0],()=>load(i),';display:block;width:94%'));
+    const h2=document.createElement('div');h2.textContent=_t('Dodaj bryłę:','Add a shape:','添加形状：');h2.style.marginTop='8px';L.appendChild(h2);
+    Object.entries(P3_T).forEach(([k,v])=>mk(L,v[0]+' '+v[1],()=>{if(S0.parts.length>=14)return;const top=S0.parts.reduce((a,p)=>Math.max(a,p[3]+p[5]*p[6]/2),0);S0.parts.push([k,(S0.parts.length*3)%10,0,Math.min(9,top+1),0,2,1,0]);S0.sel=S0.parts.length-1;rebuild()},';display:block;width:94%'));
+    const h3=document.createElement('div');h3.textContent=_t('Części (kliknij, by wybrać):','Parts (click to select):','部件（点击选择）：');Rt.appendChild(h3);
+    S0.parts.forEach((p,i)=>mk(Rt,P3_T[p[0]][0]+' '+(i+1),()=>{S0.sel=i;rebuild()},i===S0.sel?';background:#ff7aa8':''));
+    const p=selP();if(p){const r2=document.createElement('div');r2.style.marginTop='6px';Rt.appendChild(r2);const ln2=t0=>{const d=document.createElement('div');d.style.marginTop='4px';d.textContent=t0;r2.appendChild(d);return d};
+      ln2(_t('Przesuń:','Move:','移动：'));mk(r2,'⬅',()=>mod(2,-.5,-5,5));mk(r2,'➡',()=>mod(2,.5,-5,5));mk(r2,'⬆',()=>mod(4,-.5,-5,5));mk(r2,'⬇',()=>mod(4,.5,-5,5));
+      ln2(_t('Wysokość:','Height:','高度：'));mk(r2,_t('▲ w górę','▲ up','▲ 上'),()=>mod(3,.5,0,12));mk(r2,_t('▼ w dół','▼ down','▼ 下'),()=>mod(3,-.5,0,12));
+      ln2(_t('Rozmiar:','Size:','大小：'));mk(r2,'➕',()=>mod(5,.2,.2,6));mk(r2,'➖',()=>mod(5,-.2,.2,6));mk(r2,_t('↕ wyższy','↕ taller','↕ 更高'),()=>mod(6,.1,.1,5));mk(r2,_t('↕ niższy','↕ shorter','↕ 更矮'),()=>mod(6,-.1,.1,5));
+      ln2(_t('Obrót i kolor:','Rotation and colour:','旋转和颜色：'));mk(r2,'⟳ 15°',()=>{p[7]=(p[7]+15)%360;rebuild()});
+      const cr=document.createElement('div');r2.appendChild(cr);P3_COL.forEach((col,ci)=>{const b=mk(cr,' ',()=>{p[1]=ci;rebuild()},`;width:22px;height:22px;padding:0;background:${col};border:${p[1]===ci?'3px solid #fff':'1px solid #888'}`)});
+      mk(r2,_t('📄 Duplikuj','📄 Duplicate','📄 复制'),()=>{if(S0.parts.length>=14)return;const q=p.slice();q[2]=clamp(q[2]+1,-5,5);S0.parts.push(q);S0.sel=S0.parts.length-1;rebuild()});mk(r2,_t('🗑️ Usuń','🗑️ Delete','🗑️ 删除'),()=>{S0.parts.splice(S0.sel,1);S0.sel=Math.min(S0.sel,S0.parts.length-1);rebuild()},';background:#a03a4a')}
+    mk(Bt,_t('🖨️ Drukuj!','🖨️ Print!','🖨️ 打印！'),startPrint,';background:#4ab84a;font-size:15px;padding:8px 16px').disabled=!S0.parts.length;mk(Bt,_t('✖ Zamknij','✖ Close','✖ 关闭'),close,';background:#6a6080')}
+  function startPrint(){if(!S0.parts.length)return;S0.ph='print';S0.done=false;S0.prog=0;frame.visible=true;noz.visible=true;const bb=new THREE.Box3().setFromObject(model);S0.y0=Math.max(0,bb.min.y);S0.y1=Math.max(S0.y0+.5,bb.max.y);rebuild();sfx('whirr');
+    say(_t('Bzzz… drukarka rusza! Warstwa po warstwie.','Bzzz… the printer starts! Layer by layer.','嗡嗡……打印机启动了！一层一层地打。'),2)}
+  function finish(){const o=p3S();o.n++;o.figs.push({n:S0.name||L3(`Projekt babci nr ${o.n}`,`Grandma's design no. ${o.n}`,`奶奶的设计 ${o.n} 号`),p:S0.parts.map(p=>p.slice())});if(o.figs.length>30)o.figs.shift();cntUp('p3Print');up('ghappy',8);P3W.sig=-1;p3Sync();save();close();
+    toast(_t('🗿 Nowa figurka stoi na półce w sypialni!','🗿 A new figure is standing on the bedroom shelf!','🗿 新手办放在卧室架子上了！'),3.5);hearts(P.x,1.5,P.z,5)}
+  function close(){cancelAnimationFrame(raf);try{R.dispose();R.forceContextLoss()}catch(e){}ov.remove();paused=false;removeEventListener('keydown',kd,true)}
+  const kd=e=>{if(e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(S0.ph==='design')close();return}e.stopImmediatePropagation();if(S0.ph!=='design')return;
+    const m={ArrowLeft:[2,-.5,-5,5],ArrowRight:[2,.5,-5,5],ArrowUp:[4,-.5,-5,5],ArrowDown:[4,.5,-5,5],PageUp:[3,.5,0,12],PageDown:[3,-.5,0,12]}[e.code];if(m){e.preventDefault();mod(...m)}};addEventListener('keydown',kd,true);
+  cv.addEventListener('pointerdown',e=>{S0.drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointerup',()=>S0.drag=null);
+  cv.addEventListener('pointermove',e=>{if(!S0.drag)return;S0.yaw-=(e.clientX-S0.drag[0])*.01;S0.pitch=clamp(S0.pitch+(e.clientY-S0.drag[1])*.006,.05,1.2);S0.drag=[e.clientX,e.clientY]});
+  cv.addEventListener('wheel',e=>{e.preventDefault();S0.zoom=clamp((S0.zoom||22)+e.deltaY*.01,12,40)},{passive:false});
+  let raf=0,last=performance.now();
+  const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;const w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==w||cv.height!==h){R.setSize(w,h,false);cam.aspect=w/Math.max(1,h);cam.updateProjectionMatrix()}
+    if(!S0.drag&&S0.ph==='design')S0.yaw+=dt*.15;const z=S0.zoom||22;cam.position.set(Math.sin(S0.yaw)*Math.cos(S0.pitch)*z,4+Math.sin(S0.pitch)*z,Math.cos(S0.yaw)*Math.cos(S0.pitch)*z);cam.lookAt(0,3.5,0);
+    if(S0.ph==='print'&&!S0.done){S0.prog=Math.min(1,S0.prog+dt*S0.fast/14);const hgt=S0.y0+(S0.y1-S0.y0)*S0.prog;clip.constant=hgt;noz.position.set(Math.sin(now*.013)*3,hgt+.9,Math.cos(now*.009)*3);
+      prE.textContent=L3(`🖨️ Drukowanie… ${Math.round(S0.prog*100)}% · warstwa ${Math.round(hgt*10)}`,`🖨️ Printing… ${Math.round(S0.prog*100)}% · layer ${Math.round(hgt*10)}`,`🖨️ 打印中…… ${Math.round(S0.prog*100)}% · 第 ${Math.round(hgt*10)} 层`);if(Math.random()<dt*6)sfx('tick');
+      if(S0.prog>=1){S0.done=true;clip.constant=100;noz.position.y=S0.y1+3;prE.textContent=_t('✅ Gotowe! Figurka wydrukowana.','✅ Done! The figure is printed.','✅ 完成！手办打印好了。');sfx('sparkle');ui()}}
+    else if(S0.ph==='design')prE.textContent=_t('Przeciągnij myszą, by obrócić · kółko — przybliż · strzałki/PgUp/PgDn — przesuń część','Drag to rotate · wheel to zoom · arrows/PgUp/PgDn move the part','拖动旋转 · 滚轮缩放 · 方向键/PgUp/PgDn 移动部件');
+    R.render(sc,cam);raf=requestAnimationFrame(loop)};
+  load(tplIdx==null?0:tplIdx);raf=requestAnimationFrame(loop);return S0}
+/* ---------- tick i osiągnięcia ---------- */
+{const _et=extTick;extTick=function(dt){_et(dt);try{if(mode!=='play')return;if(!paused)thTick(dt);if(view==='bed'){p3Sync();if(P3W.noz)P3W.noz.position.x=Math.sin(T*1.3)*.12}}catch(e){window.__cgErr=e.stack}}}
+[['teeth10','🪥',_t('Hollywoodzki uśmiech','Hollywood Smile','好莱坞微笑'),_t('Umyj zęby 10 razy','Brush your teeth 10 times','刷牙10次'),()=>achCnt('teeth')>=10,'home',['pink','heart'],()=>achCnt('teeth')/10],
+ ['p3d5','🖨️',_t('Babcia-makerka','Maker Granny','创客奶奶'),_t('Wydrukuj 5 figurek na drukarce 3D','Print 5 figures on the 3D printer','用3D打印机打印5个手办'),()=>achCnt('p3Print')>=5,'home',['ocean','cat'],()=>achCnt('p3Print')/5],
+ ['juice5','🧃',_t('Mistrzyni wyciskarki','Juicer Champion','榨汁大师'),_t('Wyciśnij 5 świeżych soków','Squeeze 5 fresh juices','榨5杯鲜果汁'),()=>achCnt('juiceMade')>=5,'home',['sun','cat'],()=>achCnt('juiceMade')/5]
 ].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
 
 /* ================= rescue button ================= */
