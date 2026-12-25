@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='222';
+window.CG_VERSION='223';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -13234,12 +13234,35 @@ function p3Studio(tplIdx){const st=$('stage'),ov=document.createElement('div');r
   let model=new THREE.Group();sc.add(model);const clip=new THREE.Plane(new THREE.Vector3(0,-1,0),100);
   const frame=new THREE.Group();sc.add(frame);frame.visible=false;{const M=new THREE.MeshLambertMaterial({color:'#3a3a44'});[[-5.6,-5.6],[5.6,-5.6]].forEach(([x0,z0])=>{const p=new THREE.Mesh(new THREE.BoxGeometry(.4,12,.4),M);p.position.set(x0,6,z0);frame.add(p)});const bar=new THREE.Mesh(new THREE.BoxGeometry(11.6,.4,.4),M);bar.position.set(0,12,-5.6);frame.add(bar)}
   const noz=new THREE.Group();sc.add(noz);noz.visible=false;{const a=new THREE.Mesh(new THREE.BoxGeometry(1,.8,1),new THREE.MeshLambertMaterial({color:'#ff7a20'}));noz.add(a);const b=new THREE.Mesh(new THREE.ConeGeometry(.25,.5,10),new THREE.MeshLambertMaterial({color:'#c8c8c8'}));b.rotation.x=Math.PI;b.position.y=-.6;noz.add(b)}
+  /* v223: drzewka podporowe pod lewitującymi częściami i odrywanie ich po druku */
+  S0.cam=cam;const supG=new THREE.Group();sc.add(supG);const supM=new THREE.MeshLambertMaterial({color:'#dff2ff',emissive:'#24384a',clippingPlanes:[clip]});S0.trees=[];
+  const rod=(par,a0,b0,r)=>{const d=new THREE.Vector3().subVectors(b0,a0),l=d.length();const m=new THREE.Mesh(new THREE.CylinderGeometry(r*.75,r,l,7),supM);m.position.copy(a0).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());par.add(m);return m};
+  function floatParts(){const bx=model.children.map(m=>new THREE.Box3().setFromObject(m));return bx.map((b,i)=>{if(b.min.y<.15)return null;const cx=(b.min.x+b.max.x)/2,cz=(b.min.z+b.max.z)/2;
+    const rest=bx.some((o,j)=>j!==i&&o.min.y<b.min.y-.01&&o.max.y>=b.min.y-.25&&cx>=o.min.x-.1&&cx<=o.max.x+.1&&cz>=o.min.z-.1&&cz<=o.max.z+.1);return rest?null:b}).filter(Boolean)}
+  function buildSup(){while(supG.children.length)supG.remove(supG.children[0]);S0.trees=[];S0.peeled=false;
+    floatParts().forEach(b=>{const t=new THREE.Group();t.userData={hp:3,sh:0};supG.add(t);S0.trees.push(t);
+      const cx=(b.min.x+b.max.x)/2,cz=(b.min.z+b.max.z)/2,hx=(b.max.x-b.min.x)*.28,hz=(b.max.z-b.min.z)*.28,top=b.min.y,big=hx+hz>.45,tips=big?[[0,0],[hx,hz*.5],[-hx,hz*.4],[hx*.2,-hz]]:[[0,0]];
+      const ty=Math.max(.25,top-Math.min(1.5,top*.45)),base=new THREE.Vector3(cx,0,cz),mid=new THREE.Vector3(cx,ty,cz);rod(t,base,mid,.2);
+      const foot=new THREE.Mesh(new THREE.CylinderGeometry(.38,.44,.08,12),supM);foot.position.set(cx,.04,cz);t.add(foot);
+      tips.forEach(([dx,dz])=>{const p2=new THREE.Vector3(cx+dx,top+(Math.abs(dx)+Math.abs(dz))*.35-.02,cz+dz);rod(t,mid,p2,big?.09:.13)})});return S0.trees.length}
+  const ray=new THREE.Raycaster();let pd=null;
+  cv.addEventListener('pointerdown',e=>{pd=[e.clientX,e.clientY]});
+  cv.addEventListener('pointerup',e=>{if(!pd||S0.ph!=='peel')return;if(Math.hypot(e.clientX-pd[0],e.clientY-pd[1])>6)return;const r=cv.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),cam);
+    const live=S0.trees.filter(t=>!t.userData.gone),h1=ray.intersectObjects(live,true)[0],h2=ray.intersectObjects(model.children,true)[0];
+    if(h1){let t=h1.object;while(t.parent!==supG)t=t.parent;const u=t.userData;u.hp--;u.sh=.3;sfx('crack');
+      if(u.hp<=0){u.gone=1;u.v=new THREE.Vector3(rand(-3,3),rand(4,7),rand(-3,3));u.w=rand(-2,2);sfx('pop');cntUp('p3Peel');prE.textContent=_t('Trach! Drzewko oderwane.','Snap! A support tree is off.','咔嚓！支撑树掰下来了。');
+        if(S0.trees.every(q=>q.userData.gone)){S0.peeled=true;sfx('sparkle');setTimeout(()=>{prE.textContent=_t('✨ Figurka czysta, bez drzewek! Można stawiać na półce.','✨ The figure is clean, no supports left! Ready for the shelf.','✨ 手办干净了，没有支撑了！可以放上架子了。')},600);ui()}else ui()}
+      else prE.textContent=u.hp===2?_t('Krrr… drzewko się chwieje.','Krrr… the tree is wobbling.','嘎吱……支撑树在晃。'):_t('Jeszcze raz — prawie odpada!','Once more — it\'s nearly off!','再来一下——快掉了！')}
+    else if(h2){prE.textContent=_t('Ostrożnie, to figurka! Odrywaj tylko białe drzewka.','Careful, that\'s the figure! Only snap off the white trees.','小心，那是手办！只掰白色的支撑树。');sfx('boing')}});
   function rebuild(){sc.remove(model);model=p3Build(S0.parts,(c0,i)=>new THREE.MeshLambertMaterial({color:P3_COL[c0],emissive:i===S0.sel&&S0.ph==='design'?'#3a2a00':'#000000',clippingPlanes:S0.ph==='design'?[]:[clip]}));sc.add(model);ui()}
   const L=ov.querySelector('#p3L'),Rt=ov.querySelector('#p3R'),Bt=ov.querySelector('#p3B'),info=ov.querySelector('#p3Info'),prE=ov.querySelector('#p3Pr');
   const mk=(par,lbl,fn,extra='')=>{const b=document.createElement('button');b.style.cssText=bst+extra;b.textContent=lbl;b.addEventListener('click',e=>{e.stopPropagation();fn();sfx('pop')});par.appendChild(b);return b};
   const selP=()=>S0.parts[S0.sel];const mod=(i,d,lo,hi)=>{const p=selP();if(!p)return;p[i]=Math.round(clamp(p[i]+d,lo,hi)*10)/10;rebuild()};
   function ui(){L.innerHTML='';Rt.innerHTML='';Bt.innerHTML='';info.textContent=L3(`Części: ${S0.parts.length}/14 · wydrukowane figurki: ${p3S().n}`,`Parts: ${S0.parts.length}/14 · figures printed: ${p3S().n}`,`部件：${S0.parts.length}/14 · 已打印手办：${p3S().n}`);
-    if(S0.ph!=='design'){mk(Bt,S0.fast>1?_t('⏩ Szybki druk ✓','⏩ Fast print ✓','⏩ 快速打印 ✓'):_t('⏩ Przyspiesz druk','⏩ Speed up printing','⏩ 加速打印'),()=>{S0.fast=6;ui()});if(S0.done)mk(Bt,_t('🗿 Postaw na półce','🗿 Put it on the shelf','🗿 放到架子上'),finish,';background:#4ab84a');return}
+    if(S0.ph!=='design'){if(!S0.done)mk(Bt,S0.fast>1?_t('⏩ Szybki druk ✓','⏩ Fast print ✓','⏩ 快速打印 ✓'):_t('⏩ Przyspiesz druk','⏩ Speed up printing','⏩ 加速打印'),()=>{S0.fast=6;ui()});
+      if(S0.ph==='peel'&&!S0.peeled){const n=S0.trees.length,k=S0.trees.filter(t=>t.userData.gone).length,d=document.createElement('span');d.style.cssText='align-self:center;font-size:15px';d.textContent=L3(`🌲 Oderwane drzewka: ${k}/${n} — klikaj białe podpory (każdą 3 razy)`,`🌲 Supports removed: ${k}/${n} — click the white supports (3 times each)`,`🌲 已掰下支撑：${k}/${n} — 点击白色支撑（每个3次）`);Bt.appendChild(d)}
+      else if(S0.done)mk(Bt,_t('🗿 Postaw na półce','🗿 Put it on the shelf','🗿 放到架子上'),finish,';background:#4ab84a');return}
+    {const nf=floatParts().length;if(nf)info.textContent+=' · '+L3(`⚠️ lewitujące części: ${nf} — drukarka doda drzewka`,`⚠️ floating parts: ${nf} — the printer will add support trees`,`⚠️ 悬空部件：${nf} — 打印机会加支撑树`)}
     const h=document.createElement('div');h.textContent=_t('Szablony:','Templates:','模板：');L.appendChild(h);P3_TPL.forEach((t,i)=>mk(L,t[0],()=>load(i),';display:block;width:94%'));
     const h2=document.createElement('div');h2.textContent=_t('Dodaj bryłę:','Add a shape:','添加形状：');h2.style.marginTop='8px';L.appendChild(h2);
     Object.entries(P3_T).forEach(([k,v])=>mk(L,v[0]+' '+v[1],()=>{if(S0.parts.length>=14)return;const top=S0.parts.reduce((a,p)=>Math.max(a,p[3]+p[5]*p[6]/2),0);S0.parts.push([k,(S0.parts.length*3)%10,0,Math.min(9,top+1),0,2,1,0]);S0.sel=S0.parts.length-1;rebuild()},';display:block;width:94%'));
@@ -13253,7 +13276,7 @@ function p3Studio(tplIdx){const st=$('stage'),ov=document.createElement('div');r
       const cr=document.createElement('div');r2.appendChild(cr);P3_COL.forEach((col,ci)=>{const b=mk(cr,' ',()=>{p[1]=ci;rebuild()},`;width:22px;height:22px;padding:0;background:${col};border:${p[1]===ci?'3px solid #fff':'1px solid #888'}`)});
       mk(r2,_t('📄 Duplikuj','📄 Duplicate','📄 复制'),()=>{if(S0.parts.length>=14)return;const q=p.slice();q[2]=clamp(q[2]+1,-5,5);S0.parts.push(q);S0.sel=S0.parts.length-1;rebuild()});mk(r2,_t('🗑️ Usuń','🗑️ Delete','🗑️ 删除'),()=>{S0.parts.splice(S0.sel,1);S0.sel=Math.min(S0.sel,S0.parts.length-1);rebuild()},';background:#a03a4a')}
     mk(Bt,_t('🖨️ Drukuj!','🖨️ Print!','🖨️ 打印！'),startPrint,';background:#4ab84a;font-size:15px;padding:8px 16px').disabled=!S0.parts.length;mk(Bt,_t('✖ Zamknij','✖ Close','✖ 关闭'),close,';background:#6a6080')}
-  function startPrint(){if(!S0.parts.length)return;S0.ph='print';S0.done=false;S0.prog=0;frame.visible=true;noz.visible=true;const bb=new THREE.Box3().setFromObject(model);S0.y0=Math.max(0,bb.min.y);S0.y1=Math.max(S0.y0+.5,bb.max.y);rebuild();sfx('whirr');
+  function startPrint(){if(!S0.parts.length)return;S0.ph='print';S0.done=false;S0.prog=0;frame.visible=true;noz.visible=true;const bb=new THREE.Box3().setFromObject(model),ns=buildSup();S0.y0=ns?0:Math.max(0,bb.min.y);S0.y1=Math.max(S0.y0+.5,bb.max.y);rebuild();sfx('whirr');if(ns)setTimeout(()=>toast(L3(`🌲 ${ns} ${ns===1?'część lewituje':'części lewitują'} — drukarka dodaje drzewka podporowe.`,`🌲 ${ns} floating part${ns===1?'':'s'} — the printer is adding support trees.`,`🌲 ${ns} 个部件悬空——打印机正在添加支撑树。`),3.5),400);
     say(_t('Bzzz… drukarka rusza! Warstwa po warstwie.','Bzzz… the printer starts! Layer by layer.','嗡嗡……打印机启动了！一层一层地打。'),2)}
   function finish(){const o=p3S();o.n++;o.figs.push({n:S0.name||L3(`Projekt babci nr ${o.n}`,`Grandma's design no. ${o.n}`,`奶奶的设计 ${o.n} 号`),p:S0.parts.map(p=>p.slice())});if(o.figs.length>30)o.figs.shift();cntUp('p3Print');up('ghappy',8);P3W.sig=-1;p3Sync();save();close();
     toast(_t('🗿 Nowa figurka stoi na półce w sypialni!','🗿 A new figure is standing on the bedroom shelf!','🗿 新手办放在卧室架子上了！'),3.5);hearts(P.x,1.5,P.z,5)}
@@ -13265,11 +13288,12 @@ function p3Studio(tplIdx){const st=$('stage'),ov=document.createElement('div');r
   cv.addEventListener('wheel',e=>{e.preventDefault();S0.zoom=clamp((S0.zoom||22)+e.deltaY*.01,12,40)},{passive:false});
   let raf=0,last=performance.now();
   const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;const w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==w||cv.height!==h){R.setSize(w,h,false);cam.aspect=w/Math.max(1,h);cam.updateProjectionMatrix()}
-    if(!S0.drag&&S0.ph==='design')S0.yaw+=dt*.15;const z=S0.zoom||22;cam.position.set(Math.sin(S0.yaw)*Math.cos(S0.pitch)*z,4+Math.sin(S0.pitch)*z,Math.cos(S0.yaw)*Math.cos(S0.pitch)*z);cam.lookAt(0,3.5,0);
+    if(!S0.drag&&(S0.ph==='design'||(S0.ph==='peel'&&!S0.peeled)))S0.yaw+=dt*(S0.ph==='peel'?.3:.15);if(S0.ph==='peel')supM.emissive.setRGB(.14+Math.sin(now*.006)*.12,.22+Math.sin(now*.006)*.12,.3);const z=S0.zoom||22;cam.position.set(Math.sin(S0.yaw)*Math.cos(S0.pitch)*z,4+Math.sin(S0.pitch)*z,Math.cos(S0.yaw)*Math.cos(S0.pitch)*z);cam.lookAt(0,3.5,0);
     if(S0.ph==='print'&&!S0.done){S0.prog=Math.min(1,S0.prog+dt*S0.fast/14);const hgt=S0.y0+(S0.y1-S0.y0)*S0.prog;clip.constant=hgt;noz.position.set(Math.sin(now*.013)*3,hgt+.9,Math.cos(now*.009)*3);
       prE.textContent=L3(`🖨️ Drukowanie… ${Math.round(S0.prog*100)}% · warstwa ${Math.round(hgt*10)}`,`🖨️ Printing… ${Math.round(S0.prog*100)}% · layer ${Math.round(hgt*10)}`,`🖨️ 打印中…… ${Math.round(S0.prog*100)}% · 第 ${Math.round(hgt*10)} 层`);if(Math.random()<dt*6)sfx('tick');
-      if(S0.prog>=1){S0.done=true;clip.constant=100;noz.position.y=S0.y1+3;prE.textContent=_t('✅ Gotowe! Figurka wydrukowana.','✅ Done! The figure is printed.','✅ 完成！手办打印好了。');sfx('sparkle');ui()}}
+      if(S0.prog>=1){S0.done=true;clip.constant=100;noz.position.y=S0.y1+3;if(S0.trees.length){S0.ph='peel';prE.textContent=_t('✅ Wydrukowane! Teraz oderwij drzewka podporowe — klikaj je.','✅ Printed! Now snap off the support trees — click them.','✅ 打印完成！现在把支撑树掰下来——点击它们。')}else prE.textContent=_t('✅ Gotowe! Figurka wydrukowana.','✅ Done! The figure is printed.','✅ 完成！手办打印好了。');sfx('sparkle');ui()}}
     else if(S0.ph==='design')prE.textContent=_t('Przeciągnij myszą, by obrócić · kółko — przybliż · strzałki/PgUp/PgDn — przesuń część','Drag to rotate · wheel to zoom · arrows/PgUp/PgDn move the part','拖动旋转 · 滚轮缩放 · 方向键/PgUp/PgDn 移动部件');
+    S0.trees.forEach(t=>{const u=t.userData;if(u.gone){if(t.visible){t.position.addScaledVector(u.v,dt);u.v.y-=14*dt;t.rotation.z+=u.w*dt;if(t.position.y<-14)t.visible=false}}else if(u.sh>0){u.sh-=dt;t.position.x=Math.sin(now*.09)*.08*(u.sh/.3);t.position.z=Math.cos(now*.07)*.05*(u.sh/.3)}else t.position.set(0,0,0)});
     R.render(sc,cam);raf=requestAnimationFrame(loop)};
   load(tplIdx==null?0:tplIdx);raf=requestAnimationFrame(loop);return S0}
 /* ---------- tick i osiągnięcia ---------- */
@@ -13686,6 +13710,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+ ['223',"Drzewka podporowe w druku 3D: lewitujące części dostają podpory, które babcia odrywa po druku.","Support trees in 3D printing: floating parts get supports that Grandma snaps off after printing.","3D打印支撑树：悬空部件会加上支撑，打印后由奶奶掰掉。"],
  ['222',"Luminowie z B675 podarowali babci Księgę Życia — tę, którą właśnie czytasz.","The Lumins of B675 gave Grandma the Book of Life — the one you are reading now.","B675的流明族送给奶奶《生命之书》——就是你正在读的这本。"],
  ['221',"Pas planetoid w hologramie obserwatorium.","An asteroid belt in the observatory hologram.","天文台全息图中加入了小行星带。"],
  ['220',"Uran, Neptun, Pluton i Pas Kuipera w hologramie Układu Słonecznego.","Uranus, Neptune, Pluto and the Kuiper Belt in the Solar System hologram.","太阳系全息图加入天王星、海王星、冥王星和柯伊伯带。"],
