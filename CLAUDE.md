@@ -6,6 +6,7 @@
 - Odpowiedzi i opisy zmian dla autora: krótko, po polsku, z listą tego, co dodano.
 - **Numer wersji:** przy każdej nowej wersji podbij `window.CG_VERSION` (na początku skryptu ekranu ładowania) — ten sam numer co w commicie i w README (zapis liczbą, np. `'159'`; loader i HUD nad porą roku pokazują go jako „v 1.59”).
 - Po każdej zmianie sprawdź konsolę przeglądarki (zero błędów) i zrób zrzut ekranu nowej funkcji.
+- **Księga Życia (v222):** przy każdej nowej wersji dopisz wpis NA POCZĄTKU `LIFE_LOG` (`[wersja, pl, en, zh]`). Resztę księgi (miejsca, spoty, osiągnięcia, wydarzenia, kolekcje) gra generuje sama z danych — nowe poziomy muszą mieć `SC[id].name`, a nowe regiony można dopisać w `LIFE_REG`.
 
 ## Technologia
 - Three.js **r128** z cdnjs (globalny `THREE`); fonty Google: Grandstander (`FD`), Nunito (`FB`), Gochi Hand.
@@ -78,6 +79,8 @@
 - v219 (sekcja `/* ===== v219: OBSERWATORIUM KOSMICZNE · PLANETA B675 …` przed „rescue button”): budynek przy Agencji (`OB_XZ`), wnętrze `obs_in` (`OBI`). Teleskop `obsTele()` (nakładka `MG_OVL` przez `obOverlay`, 800×450; stany `sky` → `focus` → `spec`/`ring`/`curve` → `card`, `atlas`), obiekty `OB_O` (nowe dopisuj na końcu; `k`: g/b/s/o, `z` = przesunięcie), stan `S.obs.seen`. B675: `S.b6={con,fr,tp,vis,ex,org,gift}`, rozmowy `b6Call({who,remote})`, tematy `B6_T`, rozmówcy `B6_W`; lot `AG.dest='b675'` → `b6Fly('to'|'home')` w `b6warp` (anim `b6fly`), planeta `b675` (`B6P`), kosmita `b6Alien()`, organy `b6Organ()`. Szyldy sekcji: `obSign`. Nowy poziom bez ziemskiej pogody trzeba dopisać do list `['desert','reef',…,'mars','b675','b6warp','space']`.
 
 - Obserwatorium v220: hologram w `OBI` (środek 5.4, 1.7, -3) — planety w `OBI.pl` (0 Merkury … 7 Neptun), Pluton `OBI.plu` (orbita eliptyczna `a0`, `e`, `inc`), Pas Kuipera `OBI.kui` (Points, r 1.95–2.5), pas planetoid `OBI.astb` (v221, r 0.89–0.99; `OBI.ast` to pani astronom), podpisy `OBI.lbl` widoczne tylko w animacji `obholo`.
+
+- Księga Życia v222 (sekcja `/* ===== v222: KSIĘGA ŻYCIA …` przed „rescue button”): temat `book` w `B6_T` (getter-y `q`/`a` zależne od sceny), wręczenie w `lifeTick` tylko gdy `S.scene==='b675'` (`S.lifeBook` = dzień), czytnik `lifeOpen(tab)` (klawisz I, chip `#hLife`; L to menu języka). Treść: `lifePlaces` (LV + SC + `L.spots()`, regiony `LIFE_REG`), osiągnięcia z `ACH`/`ACH_CATS`, `lifeEvents` (woła `calEvents` dla każdego dnia roku z podmienionym `toast` i `setTimeout`, potem przywraca `S`), `lifeColl` (kolekcje z tablic danych), kronika `LIFE_LOG`.
 
 ## Pułapki
 - **Kolizje nazw globalnych.** Dotyczy też deklaracji `function` — późniejsza po cichu zastępuje wcześniejszą w całym pliku (v202: `bkSpots` osiedli wyłączyło stolik do klocków; teraz wejścia do bloków to `bkEntSpots(lv)`). Sprawdzaj: `grep -o "function [A-Za-z_$][A-Za-z0-9_$]*(" index.html | sort | uniq -d`. Krótkie nazwy już istnieją. Wcześniej trzeba było zmienić `BK→BKG`, `BS→KLS`, `AQ→AQR`, `HX→HLX`, `WD→WLD`. Przed dodaniem globala zrób grep.

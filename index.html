@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='221';
+window.CG_VERSION='222';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -13676,6 +13676,113 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
  ['b6fr','💜',_t('Honorowa Babcia B675','Honorary Grandma of B675','B675荣誉奶奶'),_t('Zdobądź 5 serc przyjaźni z Luminami','Earn 5 hearts of friendship with the Lumins','与流明族的友谊达到5颗心'),()=>b6S().fr>=35,['pink','heart'],()=>b6S().fr/35],
  ['b6org','🎼',_t('Organistka galaktyczna','Galactic Organist','银河风琴手'),_t('Zagraj bezbłędnie całą melodię na kryształowych organach','Play the full crystal organ melody without a mistake','在水晶管风琴上完美演奏整首旋律'),()=>achCnt('b6organ')>=1,['fest','atom'],()=>0]
 ].forEach(([id,e,n,d,cond,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]='trips';ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
+
+
+/* ===== v222: KSIĘGA ŻYCIA OD LUMINÓW Z B675 =====
+   Zdobycie: temat 'book' w B6_T (getter-y q/a zależą od sceny). Gdy babcia zapyta OSOBIŚCIE na 'b675' (S.scene==='b675'),
+   po zamknięciu rozmowy lifeTick daje S.lifeBook = dzień; zapytanie przez łączność (obs_in) nic nie daje i jest kasowane.
+   Czytnik lifeOpen(tab) (nakładka DOM, chip #hLife, klawisz I) — treść generowana z danych gry przy każdym otwarciu:
+   miejsca = wszystkie poziomy z LV/SC + ich spoty (L.spots()), rzeczy do zrobienia = ACH (+ACH_CATS), wydarzenia = calEvents()
+   dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
+   Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
+const LIFE_LOG=[
+ ['222',"Luminowie z B675 podarowali babci Księgę Życia — tę, którą właśnie czytasz.","The Lumins of B675 gave Grandma the Book of Life — the one you are reading now.","B675的流明族送给奶奶《生命之书》——就是你正在读的这本。"],
+ ['221',"Pas planetoid w hologramie obserwatorium.","An asteroid belt in the observatory hologram.","天文台全息图中加入了小行星带。"],
+ ['220',"Uran, Neptun, Pluton i Pas Kuipera w hologramie Układu Słonecznego.","Uranus, Neptune, Pluto and the Kuiper Belt in the Solar System hologram.","太阳系全息图加入天王星、海王星、冥王星和柯伊伯带。"],
+ ['219',"Obserwatorium kosmiczne z wielkim teleskopem i pierwszy kontakt z planetą B675.","A space observatory with a great telescope and first contact with planet B675.","带大型望远镜的太空天文台，与B675行星的第一次接触。"],
+ ['218',"Mycie zębów, drukarka 3D z projektowaniem figurek, pasek pragnienia, napoje i wyciskarka.","Teeth brushing, a 3D printer with figure design, a hydration bar, drinks and a juicer.","刷牙、可设计手办的3D打印机、水分条、饮料和榨汁机。"],
+ ['217',"Kocie sprawy: papier toaletowy, kuweta i „kotek extra szał time”.","Cat business: toilet paper, the litter box and „kitty extra frenzy time”.","猫咪的事：卫生纸、猫砂盆和“小猫超级发疯时间”。"],
+ ['213',"Przejazd linią 7 prawdziwą trasą przez miasto, z wnętrzem tramwaju.","Line 7 rides along a real route through town, with a tram interior.","7路沿着真实的城市路线行驶，可以看到电车车厢。"],
+ ['212',"Sieć linii 7: 18 przystanków autobusu i tramwaju oraz Telefon 2.0.","The line 7 network: 18 bus and tram stops, and Phone 2.0.","7路线网：18个公交和电车站，以及手机2.0。"]];
+function lifeOwned(){return !!S.lifeBook}
+/* temat rozmowy z Luminami */
+B6_T.push({id:'book',w:['zyra','ommo','pip'],t:_t('📖 Czy macie jakąś mądrą księgę?','📖 Do you have a book of wisdom?','📖 你们有智慧之书吗？'),
+  get q(){if(S.lifeBook)return _t('Księga Życia już jest u ciebie, Alice. Sama się dopisuje, gdy twój świat rośnie. Zajrzyj do niej klawiszem I.','The Book of Life is already yours, Alice. It writes itself as your world grows. Open it with the I key.','《生命之书》已经是你的了，爱丽丝。你的世界长大时，它会自己续写。按I键打开。');
+    return S.scene==='b675'?_t('Mamy Księgę Życia. Zapisuje wszystko, co może się wydarzyć w twoim świecie: każde miejsce, każde święto, każdą rzecz do zrobienia. Dajemy ją tylko komuś, kto przyleciał do nas osobiście. Ty przyleciałaś.','We have the Book of Life. It records everything that can happen in your world: every place, every holiday, every thing to do. We give it only to someone who has come to us in person. You have come.','我们有《生命之书》。它记录了你的世界里可能发生的一切：每个地方、每个节日、每件可做的事。我们只把它送给亲自来访的人。你来了。')
+      :_t('Mamy Księgę Życia, ale takiej rzeczy nie wysyła się przez antenę. Przyleć na B675 i zapytaj nas osobiście, stojąc na naszej planecie.','We have the Book of Life, but such a thing is not sent through an antenna. Fly to B675 and ask us in person, standing on our planet.','我们有《生命之书》，但这种东西不能用天线传送。飞到B675来，站在我们的星球上亲自问我们。')},
+  get a(){if(S.lifeBook)return[[_t('Czytam ją co wieczór!','I read it every evening!','我每天晚上都读！'),_t('Wiemy. Księga nam mówi. Żartujemy. Trochę.','We know. The book tells us. Just joking. A little.','我们知道。书告诉我们的。开玩笑的。有一点点。'),0]];
+    return S.scene==='b675'?[[_t('Będę ją szanować jak przepis na sernik.','I will treasure it like a cheesecake recipe.','我会像珍惜芝士蛋糕配方一样珍惜它。'),_t('Weź ją. Gdy twój świat się powiększy, przybędzie w niej stron. Tak działa życie.','Take it. When your world grows, it will gain pages. That is how life works.','拿去吧。你的世界变大时，它会多出新的页。生命就是这样。'),3],
+      [_t('A Mruczek może ją też czytać?','Can Mruczek read it too?','米鲁切克也能读吗？'),_t('Koty czytają ją od dawna. Udają tylko, że śpią na niej.','Cats have been reading it for ages. They only pretend to sleep on it.','猫读它很久了。它们只是假装在上面睡觉。'),3]]
+      :[[_t('Dobrze, przylecę!','All right, I\'ll fly over!','好的，我会飞过来！'),_t('Czekamy. Weź ciepły sweter, nasze noce są fioletowe.','We are waiting. Bring a warm jumper, our nights are violet.','我们等你。带件暖和的毛衣，我们的夜晚是紫色的。'),0]]}});
+/* wręczenie po rozmowie na planecie */
+const LIFE={chk:0};
+function lifeGive(){S.lifeBook=S.day;cntUp('lifeBook');up('ghappy',12);sfx('fanfare');hearts(P.x,1.6,P.z,10);save();lifeChip();
+  toast(_t('📖 Otrzymujesz Księgę Życia od Luminów! Otwórz ją klawiszem I albo przyciskiem 📖.','📖 You receive the Book of Life from the Lumins! Open it with the I key or the 📖 button.','📖 你从流明族那里得到了《生命之书》！按I键或📖按钮打开。'),6);
+  try{diaryAdd('📖',_t('Księga Życia','The Book of Life','生命之书'),_t('Luminowie dali mi księgę, w której zapisane jest wszystko, co można zrobić w naszym świecie. Strony świecą na fioletowo i pachną lawendą.','The Lumins gave me a book that records everything one can do in our world. The pages glow violet and smell of lavender.','流明族送我一本书，里面记载着在我们的世界里能做的一切。书页发着紫光，有薰衣草的香味。'),{photo:false,quiet:1})}catch(e){}}
+function lifeTick(dt){if(S.lifeBook){return}const b=S.b6;if(!b||!b.tp||!b.tp.book)return;if(paused)return;if(S.scene==='b675')lifeGive();else delete b.tp.book}
+function lifeChip(){if(!S.lifeBook)return;let b=$('hLife');if(!b){const s=$('hSnd');if(!s)return;b=document.createElement('button');b.className='chip';b.id='hLife';b.type='button';b.style.cssText='cursor:pointer;font:inherit';b.title=_t('I — Księga Życia','I — Book of Life','I — 生命之书');b.textContent='📖';b.addEventListener('click',e=>{e.stopPropagation();if(mode==='play'&&!anim)lifeOpen()});s.parentNode.insertBefore(b,s)}}
+addEventListener('keydown',e=>{if(e.code!=='KeyI'||e.repeat||mode!=='play'||anim||paused||!S.lifeBook)return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;if(!$('panel').hidden)return;lifeOpen()});
+/* ---------- treść księgi (z danych gry) ---------- */
+const LIFE_REG=[['home',_t('🏠 Dom babci','🏠 Grandma\'s house','🏠 奶奶家'),/^(hall|living|bath|bed|garden|attic|cellar|kitchen)$/],
+ ['old',_t('🏘️ Stare Miasto','🏘️ Old Town','🏘️ 老城'),/^(street|lane\d|park|stadium|pool|shop|pharm|vet|beauty|lab|library|club|bowl|balloon|antique|bricks|doctor|cafe|bakery|school|church|LIBR|CLB|BLR|BWL)/],
+ ['new',_t('🏙️ Nowe Miasto','🏙️ New Town','🏙️ 新城'),/^(downtown|nm_|mu_|dsch|kolej|bulwar|aqp|przych|kosc|wmz)/],
+ ['mall',_t('🛍️ Galeria Arkada','🛍️ Arkada mall','🛍️ 拱廊购物中心'),/^mall/],
+ ['est',_t('🏢 Osiedla','🏢 Housing estates','🏢 住宅小区'),/^(osiedle|osz|blk|bkx|gson|tbalk)/],
+ ['sea',_t('⛵ Morze i podróże','⛵ The sea and travel','⛵ 大海与旅行'),/^(sea|airport|ap_|carib|cb_|paris|tokyo|iceland|tr_|allot|ride|l7_|bikeT|bridge)/],
+ ['space',_t('🚀 Kosmos','🚀 Space','🚀 太空'),/^(agency|space|obs_|b6|b675|mars|moon|iss)/]];
+function lifeRegion(k){for(const r of LIFE_REG)if(r[2].test(k))return r[0];return 'other'}
+function lifeLbl(s){return String(s||'').replace(/\s+/g,' ').trim()}
+function lifePlaces(){const out={},spSkip=/^(wyjdź|wejdź|go out|enter|exit|出去|进入)/i;
+  Object.keys(LV).forEach(k=>{const sc=SC[k];if(!sc||!sc.name)return;const L=LV[k];let acts=[];try{const sp=typeof L.spots==='function'?L.spots():[];acts=[...new Set(sp.map(s=>lifeLbl(s&&s.label)).filter(x=>x&&x.length<90))]}catch(e){}
+    const rg=lifeRegion(k);(out[rg]=out[rg]||[]).push({k,n:lifeLbl(sc.name),vis:achVis(k),acts})});return out}
+function lifeEvents(){const snap=Object.assign({},S),keys0=new Set(Object.keys(S)),y0=(Math.floor((S.day-1)/YEAR))*YEAR,days=[],cnt={};
+  const col=[],t0=toast,st0=window.setTimeout,sc0=S.scene;
+  try{toast=m=>{col.push(m)};window.setTimeout=(f,ms,...r)=>{try{if(typeof f==='function')f(...r)}catch(e){}return 0};if(typeof CB_LV!=='undefined'&&CB_LV.has(S.scene))S.scene='living';
+    for(let d=1;d<=YEAR;d++){S.day=y0+d;col.length=0;try{calEvents()}catch(e){}const q=col.slice(1).map(lifeLbl).filter(x=>x&&!/^(📅|🌅)/.test(x));days.push({d,q,sn:season()});q.forEach(x=>cnt[x]=(cnt[x]||0)+1)}}
+  finally{toast=t0;window.setTimeout=st0;Object.keys(S).forEach(k=>{if(!keys0.has(k))delete S[k]});Object.assign(S,snap);S.scene=sc0}
+  const daily=Object.keys(cnt).filter(x=>cnt[x]>=YEAR*.9);days.forEach(o=>o.q=o.q.filter(x=>!daily.includes(x)));return{days,daily}}
+function lifeColl(){const L=[],tr=x=>Array.isArray(x)?(x[{pl:0,en:1,'en-us':1,zh:2}[LANG]||0]||x[0]):x,add=(e,n,list,own)=>{if(list&&list.length)L.push({e,n,list,own})};
+  try{const got=(lnS().got)||{};add('🍫',_t('Smaki Lindorów','Lindor flavours','瑞士莲口味'),LTYPES.map((t,i)=>[t.n,!!got[i]]))}catch(e){}
+  try{add('🐟',_t('Ryby do złowienia','Fish to catch','可钓的鱼'),FISH_B.map(f=>[f[1],null]))}catch(e){}
+  try{const dn=(S.lib&&S.lib.done)||{};add('📚',_t('Książki w bibliotece','Library books','图书馆藏书'),LIB_B.map((b,i)=>[tr(b[0]),!!dn[i]]))}catch(e){}
+  try{add('🧱',_t('Zestawy klocków','Brick sets','积木套装'),BSETS.map(s=>[(s.e||'')+' '+s.n,S.bricks&&S.bricks.ever?!!S.bricks.ever[s.id]:null]))}catch(e){}
+  try{add('🔭',_t('Obiekty na niebie','Objects in the sky','天体'),OB_O.map(o=>[o.n,null]))}catch(e){}
+  try{const sn=(S.mu&&S.mu.seen)||{};add('🏛️',_t('Eksponaty Wielkiego Muzeum','Exhibits of the Great Museum','大博物馆展品'),MU_EX.map(x=>[(x.e||'')+' '+x.n,!!sn[x.id]]))}catch(e){}
+  try{add('🎤',_t('Piosenki w karaoke','Karaoke songs','卡拉OK歌曲'),NM_SONGS.map(s=>[s.n,null]))}catch(e){}
+  try{add('♟️',_t('Przeciwnicy szachowi','Chess opponents','象棋对手'),Object.values(CH_OPP).map(o=>[(o.e||'')+' '+o.n,null]))}catch(e){}
+  try{add('🛍️',_t('Działy w Galerii Arkada','Departments in the Arkada mall','拱廊购物中心的分区'),ML_CAT.map(c0=>[c0[1]+' '+c0[2]+' ('+c0[5].length+')',null]))}catch(e){}
+  try{add('🧃',_t('Owoce do wyciskarki','Fruit for the juicer','榨汁水果'),Object.values(FRT).map(f=>[f[0]+' '+f[2],null]))}catch(e){}
+  return L}
+/* ---------- czytnik ---------- */
+function lifeOpen(tab){if(!S.lifeBook)return;if($('lifeOv'))return;releaseLock();paused=true;for(const k in keys)keys[k]=false;
+  const st=$('stage'),ov=document.createElement('div');ov.id='lifeOv';
+  ov.style.cssText=`position:absolute;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,rgba(80,50,160,.95),rgba(12,8,30,.97));font-family:${FB};color:#f6f0ff`;
+  ov.innerHTML=`<div style="width:min(96%,900px);height:min(94%,520px);display:flex;flex-direction:column;background:linear-gradient(#2a1f52,#1a1438);border:2px solid #b89aff;border-radius:18px;box-shadow:0 0 40px rgba(160,120,255,.6);overflow:hidden">
+   <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(184,154,255,.4)"><span style="font-family:${FD};font-size:22px;color:#ffd84a">📖 ${_t('Księga Życia','The Book of Life','生命之书')}</span><span style="font-size:12px;opacity:.75">${L3('dar Luminów z planety B675','a gift from the Lumins of planet B675','B675行星流明族的礼物')} · v ${(+window.CG_VERSION/100).toFixed(2)}</span>
+   <input id="lifeQ" placeholder="${_t('🔍 Szukaj…','🔍 Search…','🔍 搜索……')}" style="margin-left:auto;width:170px;border:0;border-radius:10px;padding:6px 10px;font:inherit;background:#3a2f6a;color:#fff"><button id="lifeX" style="border:0;border-radius:10px;padding:6px 10px;background:#6a5aa0;color:#fff;font:inherit;cursor:pointer">✖</button></div>
+   <div style="display:flex;flex:1;min-height:0"><div id="lifeT" style="width:170px;padding:8px;display:flex;flex-direction:column;gap:4px;border-right:1px solid rgba(184,154,255,.3);overflow:auto"></div><div id="lifeC" style="flex:1;overflow:auto;padding:12px 18px;font-size:14px;line-height:1.5"></div></div></div>`;st.appendChild(ov);
+  const C0=ov.querySelector('#lifeC'),TB=ov.querySelector('#lifeT'),Qi=ov.querySelector('#lifeQ');
+  const esc=s=>String(s).replace(/[&<>]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch]));
+  const tick=v=>v===true?'<span style="color:#7dff8a">✓</span> ':v===false?'<span style="opacity:.45">○</span> ':'• ';
+  const H=t=>`<div style="font-family:${FD};font-size:19px;color:#ffd84a;margin:12px 0 6px">${t}</div>`;
+  let cache={};const get=(k,f)=>cache[k]||(cache[k]=f());
+  const TABS=[['intro','✨',_t('Wstęp','Introduction','序言')],['places','🗺️',_t('Miejsca','Places','地点')],['todo','🎯',_t('Rzeczy do zrobienia','Things to do','可做的事')],['events','📅',_t('Wydarzenia','Events','活动')],['coll','🎁',_t('Kolekcje i rzeczy','Collections and things','收藏与物品')],['log','🕰️',_t('Kronika wersji','Version chronicle','版本编年史')]];
+  let cur=tab||'intro';
+  function render(){const q=(Qi.value||'').trim().toLowerCase(),hit=s=>!q||String(s).toLowerCase().includes(q);let h='';
+    TB.innerHTML='';TABS.forEach(([k,e,n])=>{const b=document.createElement('button');b.textContent=e+' '+n;b.style.cssText=`text-align:left;border:0;border-radius:10px;padding:7px 9px;font:inherit;font-weight:800;cursor:pointer;color:#fff;background:${k===cur?'#8a6ae0':'#3a2f6a'}`;b.addEventListener('click',()=>{cur=k;sfx('pop');render();C0.scrollTop=0});TB.appendChild(b)});
+    if(cur==='intro'){const pl=get('places',lifePlaces),np=Object.values(pl).reduce((a,l)=>a+l.length,0),vp=Object.values(pl).reduce((a,l)=>a+l.filter(x=>x.vis).length,0),na=ACH.length,ea=ACH.filter(a=>S.ach&&S.ach[a[0]]).length;
+      h+=`<div style="font-style:italic;opacity:.9">${_t('„Witaj, Alice. Ta księga zapisuje wszystko, co może się wydarzyć w twoim świecie. Gdy twój świat rośnie, rośnie i ona — nowe strony pojawiają się same, z każdą nową wersją rzeczywistości.” — Zyra-7, ambasador B675','„Greetings, Alice. This book records everything that can happen in your world. When your world grows, so does the book — new pages appear by themselves with every new version of reality.” — Zyra-7, Ambassador of B675','“你好，爱丽丝。这本书记录着你的世界里可能发生的一切。你的世界长大，它也会长大——每当现实出现新版本，新的书页就会自己出现。”——齐拉-7，B675大使')}</div>`;
+      h+=H(_t('Twój świat w liczbach','Your world in numbers','你的世界数据'))+`<div>🗺️ ${L3(`Miejsca: odwiedzone ${vp} z ${np}`,`Places: ${vp} of ${np} visited`,`地点：已去过 ${vp} / ${np}`)}<br>🏆 ${L3(`Osiągnięcia: ${ea} z ${na}`,`Achievements: ${ea} of ${na}`,`成就：${ea} / ${na}`)}<br>📅 ${L3(`Dzień ${S.day}, rok ${typeof yearN==='function'?yearN():1}`,`Day ${S.day}, year ${typeof yearN==='function'?yearN():1}`,`第 ${S.day} 天，第 ${typeof yearN==='function'?yearN():1} 年`)}<br>📖 ${L3(`Wersja świata: v ${(+window.CG_VERSION/100).toFixed(2)}`,`World version: v ${(+window.CG_VERSION/100).toFixed(2)}`,`世界版本：v ${(+window.CG_VERSION/100).toFixed(2)}`)}</div>`;
+      h+=H(_t('Jak czytać księgę','How to read the book','如何阅读本书'))+`<div>${_t('✓ — już to znasz albo zrobiłaś · ○ — jeszcze przed tobą · • — warto poznać. Wpisz słowo w wyszukiwarkę, by przeszukać wszystkie strony.','✓ — you already know or have done it · ○ — still ahead of you · • — worth discovering. Type a word in the search box to search every page.','✓ — 你已经知道或做过 · ○ — 还在前方 · • — 值得探索。在搜索框里输入词语可以搜索所有页面。')}</div>`}
+    if(cur==='places'||q){const pl=get('places',lifePlaces);if(q)h+=H('🗺️ '+_t('Miejsca','Places','地点'));
+      [...LIFE_REG.map(r=>[r[0],r[1]]),['other',_t('✨ Inne miejsca i przejazdy','✨ Other places and rides','✨ 其他地点和行程')]].forEach(([rk,rn])=>{const l=(pl[rk]||[]).filter(p=>hit(p.n)||p.acts.some(hit));if(!l.length)return;h+=`<div style="font-weight:900;color:#c8b0ff;margin:10px 0 4px">${rn} (${l.length})</div>`;
+        l.sort((a,b)=>a.n.localeCompare(b.n)).forEach(p=>{const ac=q?p.acts.filter(hit):p.acts;h+=`<div style="margin:3px 0 3px 8px">${tick(p.vis)}<b>${esc(p.n)}</b>${ac.length?`<div style="font-size:12px;opacity:.85;margin-left:18px">${ac.slice(0,14).map(esc).join(' · ')}${ac.length>14?' · …':''}</div>`:''}</div>`})})}
+    if(cur==='todo'||q){if(q)h+=H('🎯 '+_t('Rzeczy do zrobienia','Things to do','可做的事'));ACH_CATS.filter(c0=>c0[0]!=='*').concat([['?','✨',_t('Inne','Other','其他')]]).forEach(([ck,ce,cn])=>{const l=ACH.filter(a=>(ACH_CAT[a[0]]||'?')===ck||(!ACH_CATS.some(c1=>c1[0]===(ACH_CAT[a[0]]))&&ck==='?')).filter(a=>hit(a[2])||hit(a[3]));if(!l.length)return;
+      h+=`<div style="font-weight:900;color:#c8b0ff;margin:10px 0 4px">${ce} ${cn} (${l.length})</div>`;l.forEach(a=>{h+=`<div style="margin:2px 0 2px 8px">${tick(!!(S.ach&&S.ach[a[0]]))}${a[1]} <b>${esc(a[2])}</b> — <span style="opacity:.85">${esc(a[3])}</span></div>`})})}
+    if(cur==='events'||q){const ev=get('ev',lifeEvents);if(q)h+=H('📅 '+_t('Wydarzenia','Events','活动'));else h+=`<div style="opacity:.85">${L3(`Kalendarz roku: ${YEAR} dni, 4 pory roku po 7 dni.`,`The year's calendar: ${YEAR} days, 4 seasons of 7 days.`,`年历：${YEAR} 天，4个季节，每季7天。`)}</div>`;
+      ev.days.forEach(o=>{const l=o.q.filter(hit);if(!l.length)return;h+=`<div style="margin:6px 0 2px"><b style="color:#c8b0ff">${SEAS[o.sn].e} ${L3(`Dzień ${o.d}`,`Day ${o.d}`,`第 ${o.d} 天`)}</b> <span style="opacity:.7">(${SEAS[o.sn].n})</span>${l.map(x=>`<div style="margin-left:14px">• ${esc(x)}</div>`).join('')}</div>`});
+      if(!q&&ev.daily.length)h+=H(_t('Codziennie','Every day','每天'))+ev.daily.map(x=>`<div>• ${esc(x)}</div>`).join('')}
+    if(cur==='coll'||q){if(q)h+=H('🎁 '+_t('Kolekcje i rzeczy','Collections and things','收藏与物品'));get('coll',lifeColl).forEach(cl=>{const l=cl.list.filter(x=>hit(x[0]));if(!l.length)return;const own=l.filter(x=>x[1]===true).length,has=l.some(x=>x[1]!==null);
+      h+=`<div style="font-weight:900;color:#c8b0ff;margin:10px 0 4px">${cl.e} ${esc(cl.n)} (${has?own+'/':''}${l.length})</div><div style="margin-left:8px;font-size:13px;display:flex;flex-wrap:wrap;gap:3px 14px">${l.map(x=>'<span>'+tick(x[1])+esc(x[0])+'</span>').join('')}</div>`})}
+    if(cur==='log'&&!q){h+=`<div style="opacity:.85">${_t('Luminowie dopisują tu każdą zmianę rzeczywistości twojego świata.','The Lumins note here every change to the reality of your world.','流明族在这里记下你的世界现实的每一次变化。')}</div>`;LIFE_LOG.forEach(r=>{h+=`<div style="margin:6px 0"><b style="color:#ffd84a">v ${(+r[0]/100).toFixed(2)}</b>${r[0]===window.CG_VERSION?' <span style="color:#7dff8a">'+_t('(obecna)','(current)','（当前）')+'</span>':''} — ${esc(_t(r[1],r[2],r[3]))}</div>`})}
+    C0.innerHTML=h||`<div style="opacity:.7">${_t('Nic nie znaleziono. Księga milczy… na razie.','Nothing found. The book is silent… for now.','没有找到。书沉默了……暂时。')}</div>`}
+  const close=()=>{ov.remove();paused=false;removeEventListener('keydown',kd,true)};
+  const kd=e=>{if(e.target===Qi){if(e.code==='Escape'){e.preventDefault();close()}e.stopImmediatePropagation();return}e.stopImmediatePropagation();if(e.code==='Escape'||e.code==='KeyI'){e.preventDefault();close()}};addEventListener('keydown',kd,true);
+  ov.querySelector('#lifeX').addEventListener('click',close);Qi.addEventListener('input',()=>render());render();cntUp('lifeRead');sfx('sparkle')}
+{const h0=hud;hud=function(){h0();try{lifeChip()}catch(e){}}}
+{const _et=extTick;extTick=function(dt){_et(dt);try{if(mode==='play')lifeTick(dt)}catch(e){window.__cgErr=e.stack}}}
+[['lifeBook','📖',_t('Księga Życia','The Book of Life','生命之书'),_t('Zdobądź Księgę Życia od Luminów, rozmawiając z nimi osobiście na B675','Get the Book of Life from the Lumins by talking to them in person on B675','亲自在B675上和流明族交谈，获得《生命之书》'),()=>!!S.lifeBook,'trips',['space','star'],()=>0]
+].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
