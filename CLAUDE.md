@@ -88,6 +88,10 @@
 
 - Drejdel v228 (sekcja `/* ===== v228: DREJDEL Z TYMKIEM …` przed „rescue button”): `drdGame()` z `hanMenu` — nakładka `MG_OVL`, w której obraz z osobnego `WebGLRenderer` jest co klatkę przerysowywany na canvas 2D z HUD-em. Fazy `G.ph`: `move`/`aim`/`spin`/`wob`/`fall`/`res`/`end`; litera = ścianka od strony kamery (`front()`), litery `DRD_L`, monety `COIN` (właściciel `o`: 0 babcia, 1 Tymek, 2 pula — razem zawsze 16). Model Tymka `DRD_TYM` jest jeden na sesję. Nagroda raz dziennie (`S.jDreidel`), liczniki `dreidel`, `dreidelWin`. Do testów: `window.__drd` (`step(dt)`, `press()`).
 
+- Aleja Przygód v229 (sekcja `/* ===== v229: ALEJA PRZYGÓD …` przed „rescue button”): poziom `aleja` (`ALJ`), wnętrza `remiza` `kopalnia` `ratusz` `photel` (`v9Room` = pokój z wyjściem na Aleję). Stan w `v9S()` = `S.v229` (`salt` rzeźby, `alp` strzyżenie, `may` wybory i decyzje, `hot` hotel, `deep` atlas głębin). Ruchome obiekty Alei muszą być w `ALJ_DYN`, bo reszta jest scalana `nmMerge`.
+- Mini-gry 3D od v229: `g3Game(tytuł, pomoc, {build, step, hud, key, drag, tap, sky, fog})` = własna scena rysowana wspólnym rendererem `G3.rd` na nakładce `obOverlay` (HUD 800×450). `U.finish(nagłówek, linie, jeszczeRaz)` pokazuje kartę wyniku. Jazda po torze: `v9Run`. Do testów: `window.__g3` (`U.G.step(.05)`, `U.F`, `U.st`).
+- Najlepsze wyniki: `recB(klucz, wartość)` zapisuje maksimum w `S.recB`. Większe zawsze znaczy lepsze, więc czasy zapisuj jako „limit − czas”.
+
 ## Pułapki
 - **Kolizje nazw globalnych.** Dotyczy też deklaracji `function` — późniejsza po cichu zastępuje wcześniejszą w całym pliku (v202: `bkSpots` osiedli wyłączyło stolik do klocków; teraz wejścia do bloków to `bkEntSpots(lv)`). Sprawdzaj: `grep -o "function [A-Za-z_$][A-Za-z0-9_$]*(" index.html | sort | uniq -d`. Krótkie nazwy już istnieją. Wcześniej trzeba było zmienić `BK→BKG`, `BS→KLS`, `AQ→AQR`, `HX→HLX`, `WD→WLD`. Przed dodaniem globala zrób grep.
 - **Globalny CSS ustawia canvasom `position:absolute`.** Nowy canvas w DOM-ie potrzebuje `position:relative` (patrz stolik do rysowania, `#drC`).
