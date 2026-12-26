@@ -92,6 +92,11 @@
 - Mini-gry 3D od v229: `g3Game(tytuł, pomoc, {build, step, hud, key, drag, tap, sky, fog})` = własna scena rysowana wspólnym rendererem `G3.rd` na nakładce `obOverlay` (HUD 800×450). `U.finish(nagłówek, linie, jeszczeRaz)` pokazuje kartę wyniku. Jazda po torze: `v9Run`. Do testów: `window.__g3` (`U.G.step(.05)`, `U.F`, `U.st`).
 - Najlepsze wyniki: `recB(klucz, wartość)` zapisuje maksimum w `S.recB`. Większe zawsze znaczy lepsze, więc czasy zapisuj jako „limit − czas”.
 
+- Gadżety, pracownia, studio i rekordy v230 (sekcja `/* ===== v230 …` po v229): stan w `v3S()` = `S.v230` (`pots` `ori` `pup` `rad` `quiz` `cat` `flea` `gad` `det` `tree` `cap` `rec`). Na Alei grupa `AL3`; wnętrza `pracownia` (`PRA`) i `studio` (`STU`). Garnki stoją na półce w korytarzu (`HL.shelf`, `hlSync()`).
+- Gadżety v230: klawisz **N** / przycisk 🎒 = `gadMenu()`, zakup w `witShop()`. Dron `DRN` (`drnStart/drnStep/drnEnd`, kamera przez `anim.type='drone'`, poziomy z `DRN_OK`), wykrywacz `DET` (`detPts()` zależne od dnia), robot `ROB` (`robTick`, Mruczek w stanie `robo`).
+- Kapsuła czasu v230: `capS()` = `S.v230.cap`, stany `none → bury → dig → broken → none`; `CAP_W=56` dni czekania, `CAP_N=5` dni kopania (jeden kawałek dziennie, `last`), potem `capFix()` i `capOpen()`. Drzewo rodu: tablica `TRE` (pola 9–11 = poziom, x, z starego zdjęcia).
+- Księga rekordów świata v230: `REC` = `[rodzaj, id, …]`: `a` arena (`recPlay`), `b` mini-gry, `c` liczniki; `recVal/recBeat/recCheck`. Nowy rekord = nowy wiersz w `REC` (osobne id i osobny rekordzista). Długie teksty na nakładce łam przez `V3_WRAP(tekst, szerokość, rozmiar)`. Do testów: `window.__ori`, `__rad`, `__qz`, `__fle`, `__cap`, `__recB`.
+
 ## Pułapki
 - **Kolizje nazw globalnych.** Dotyczy też deklaracji `function` — późniejsza po cichu zastępuje wcześniejszą w całym pliku (v202: `bkSpots` osiedli wyłączyło stolik do klocków; teraz wejścia do bloków to `bkEntSpots(lv)`). Sprawdzaj: `grep -o "function [A-Za-z_$][A-Za-z0-9_$]*(" index.html | sort | uniq -d`. Krótkie nazwy już istnieją. Wcześniej trzeba było zmienić `BK→BKG`, `BS→KLS`, `AQ→AQR`, `HX→HLX`, `WD→WLD`. Przed dodaniem globala zrób grep.
 - **Globalny CSS ustawia canvasom `position:absolute`.** Nowy canvas w DOM-ie potrzebuje `position:relative` (patrz stolik do rysowania, `#drC`).
