@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='227';
+window.CG_VERSION='228';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -1474,14 +1474,11 @@ LR.shab={g:new THREE.Group(),flames:[]};LR.shab.g.position.set(2.2,0,-.7);LR.g.a
 LR.shab.g.visible=false;LR.cols.push({x1:1.75,x2:2.65,z1:-1.15,z2:-.25,vis:LR.shab.g});
 function jTick(dt){if(view!=='living')return;const n=hanNight(),lit=S.hanLit===S.day&&S.time>=16*60;LR.han.g.visible=!!n;
   if(n){LR.han.candles.forEach((c0,i)=>{const pos=i<4?i:i-1,show=i===4||pos>=8-n;c0.visible=show;LR.han.flames[i].visible=show&&lit;LR.han.flames[i].scale.y=1.7+Math.sin(T*13+i*2)*.25})}
-  if(anim&&anim.type==='jdreidel'){LR.han.dreidel.rotation.y+=dt*30}
   const sv=shabbatNow();LR.shab.g.visible=sv;LR.shab.flames.forEach((f,i)=>{f.visible=sv&&S.shLit===S.day;f.scale.y=1.7+Math.sin(T*11+i)*.25})}
 function hanMenu(){const n=hanNight(),dark=S.time>=16*60,lit=S.hanLit===S.day;
   openChoice((LANG==='pl'?`🕎 Chanuka — noc ${n} z 8`:LANG==='zh'?`🕎 光明节 — 第 ${n} 夜（共8夜）`:_x(`🕎 Hanukkah — night ${n} of 8`)),_t('Święto Świateł: osiem nocy, każdego wieczoru o jedną świecę więcej. Chanukija stoi w oknie, żeby światło widzieli przechodnie.','The Festival of Lights: eight nights, one more candle every evening. The hanukiah stands in the window so passers-by can see the light.','光明节：八个夜晚，每晚多点一支蜡烛。九枝烛台放在窗前，让路人都能看到光。'),[
     {label:lit?_t('🕯️ Świece już się palą','🕯️ The candles are already burning','🕯️ 蜡烛已经点亮了'):(LANG==='pl'?`🕯️ Zapal świece (${n} + szamasz)`:LANG==='zh'?`🕯️ 点燃蜡烛（${n}支 + 引火烛）`:_x(`🕯️ Light the candles (${n} + shamash)`)),desc:dark?_t('Szamasz zapala świece od najnowszej, od lewej do prawej.','The shamash lights the candles starting with the newest, from left to right.','用引火烛从最新的一支开始，从左到右点燃。'):_t('Świece zapala się po zmroku — wróć po 16:00.','The candles are lit after dark — come back after 16:00.','蜡烛要在天黑后点 — 16:00 以后再来吧。'),disabled:lit||!dark,act:()=>{closePanel();activity('jhan',7,{title:_t('Zapalanie chanukowych świec','Lighting the Hanukkah candles','点燃光明节蜡烛'),joy:16,catJoy:5,cam:[-.3,1.35,-2.1],look:[-.3,1.3,-2.9],done:()=>{S.hanLit=S.day;S.cnt=S.cnt||{};S.cnt.hanLit=(S.cnt.hanLit||0)+1;sfx('sparkle')},after:n===8?_t('Wszystkie osiem świec płonie w oknie! Chag Chanuka sameach — szczęśliwej Chanuki!','All eight candles are burning in the window! Chag Hanukkah sameach — happy Hanukkah!','八支蜡烛全都在窗前燃烧！光明节快乐！'):_t('Płomyki odbijają się w szybie. Henryk śpiewa „Maoz Cur”, a Mruczek patrzy jak zaczarowany.','The little flames reflect in the glass. Henryk sings „Maoz Tzur” and Mruczek watches as if enchanted.','小火苗映在玻璃上。亨里克唱起《万古磐石》，米鲁切克看得入了迷。')})}},
-    {label:_t('🎲 Zagraj z Tymkiem w drejdla','🎲 Play dreidel with Tymek','🎲 和蒂梅克玩光明节陀螺'),desc:S.jDreidel===S.day?_t('Już dziś grałaś — bączek odpoczywa.','You already played today — the dreidel is resting.','今天已经玩过了 — 陀螺在休息。'):_t('Litery נ ג ה ש: „Wielki cud się tam wydarzył”. Gra o czekoladowe monety.','The letters נ ג ה ש: „A great miracle happened there”. Played for chocolate coins.','字母 נ ג ה ש：“那里发生了伟大的奇迹”。赢巧克力金币。'),disabled:S.jDreidel===S.day,act:()=>{closePanel();
-      const R=[[_t('Nun (נ) — nic się nie dzieje. Kolej Tymka!','Nun (נ) — nothing happens. Tymek\'s turn!','Nun（נ）— 什么也不发生。轮到蒂梅克了！'),0],[_t('Gimel (ג) — wygrywam całą pulę: 4 czekoladowe monety!','Gimel (ג) — I win the whole pot: 4 chocolate coins!','Gimel（ג）— 我赢了全部：4枚巧克力金币！'),4],[_t('He (ה) — biorę połowę puli: 2 monety!','Hey (ה) — I take half the pot: 2 coins!','He（ה）— 我拿走一半：2枚金币！'),2],[_t('Szin (ש) — dokładam monetę do puli. Tymek się cieszy!','Shin (ש) — I add a coin to the pot. Tymek is delighted!','Shin（ש）— 我往里加一枚金币。蒂梅克乐坏了！'),1]],r=R[Math.random()*4|0];
-      activity('jdreidel',5,{title:_t('Kręci się drejdel!','The dreidel is spinning!','陀螺转起来了！'),joy:14,cam:[.1,1.4,-2.2],look:[-.02,1.15,-2.86],done:()=>{S.jDreidel=S.day;S.candy=S.candy||{};S.candy.gelt=(S.candy.gelt||0)+Math.max(1,r[1]);toast('🎲 '+r[0],4.5)},after:_t('Tymek: „Babciu, jeszcze raz!” Czekoladowe monety lądują w kieszeni (J — zjedz).','Tymek: „Grandma, one more time!” The chocolate coins go into the pocket (J — eat).','蒂梅克：“奶奶，再来一次！”巧克力金币放进口袋（J — 吃）。')})}},
+    {label:_t('🎲 Zagraj z Tymkiem w drejdla','🎲 Play dreidel with Tymek','🎲 和蒂梅克玩光明节陀螺'),desc:S.jDreidel===S.day?_t('Rewanż dla zabawy — dzisiejsze monety już masz w kieszeni.','A rematch for fun — you already have today\'s coins in your pocket.','再来一局玩玩 — 今天的金币已经在口袋里了。'):_t('Mini-gra: zakręć bączkiem i połóż go na dobrej literze. Wygrane czekoladowe monety są twoje!','Mini-game: spin the dreidel and tip it onto a good letter. The chocolate coins you win are yours!','小游戏：转动陀螺，让它倒在好字母上。赢到的巧克力金币归你！'),act:()=>{closePanel();drdGame()}},
     {label:_t('🥔 Usmaż latkes i sufganijot','🥔 Fry latkes and sufganiyot','🥔 煎土豆饼和果酱甜甜圈'),desc:S.jLatkes===S.day?_t('Placki już zjedzone — jutro kolejna porcja!','The latkes are already eaten — another batch tomorrow!','土豆饼已经吃完了 — 明天再做一份！'):_t('Placki ziemniaczane i pączki z konfiturą smażone w oleju — na pamiątkę cudu oliwy.','Potato pancakes and jam doughnuts fried in oil — in memory of the miracle of the oil.','用油煎的土豆饼和果酱甜甜圈 — 纪念圣油的奇迹。'),disabled:S.jLatkes===S.day,act:()=>{closePanel();activity('jlatkes',7,{title:_t('Smażenie latkes','Frying latkes','煎土豆饼'),joy:14,catJoy:6,cam:[2.6,1.5,-.3],look:[3.58,1,-.3],done:()=>{S.jLatkes=S.day;up('gfull',40);try{gpUp('full',40);gpUp('happy',15)}catch(e){}sfx('sizzle')},after:_t('Chrupiące latkes ze śmietaną i sufganijot z różaną konfiturą. Henryk zjadł sześć!','Crispy latkes with sour cream and sufganiyot with rose jam. Henryk ate six!','酥脆的土豆饼配酸奶油，还有玫瑰果酱甜甜圈。亨里克吃了六个！')})}}])}
 function shabMenu(){const fri=wday()===4,lit=S.shLit===S.day;
   openChoice(_t('🕯️ Szabat szalom!','🕯️ Shabbat shalom!','🕯️ 安息日平安！'),fri?_t('W piątek przed zachodem słońca zaczyna się szabat — dzień odpoczynku aż do sobotniego wieczoru.','Shabbat begins on Friday before sunset — a day of rest until Saturday evening.','安息日在周五日落前开始 — 一直休息到周六晚上。'):_t('Sobota to dzień odpoczynku. Wieczorem, gdy na niebie pojawią się trzy gwiazdy, żegnamy szabat hawdalą.','Saturday is a day of rest. In the evening, when three stars appear in the sky, we say goodbye to Shabbat with Havdalah.','周六是休息日。晚上天上出现三颗星时，我们用哈弗达拉仪式送别安息日。'),[
@@ -13725,6 +13722,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+ ['228',"Drejdel z Tymkiem to teraz mini-gra 3D: kręcisz bączkiem, kładziesz go na literze i grasz o pulę czekoladowych monet (Chanuka, chanukija w salonie).","Dreidel with Tymek is now a 3D mini-game: spin the dreidel, tip it onto a letter and play for the pot of chocolate coins (Hanukkah, by the hanukiah in the living room).","和蒂梅克玩陀螺现在是3D小游戏：转动陀螺，让它倒在某个字母上，赢取一池巧克力金币（光明节，客厅烛台旁）。"],
  ['227',"Kino „Gwiazda” gra w 3D: wszystkie filmy z repertuaru, filmy babci, zwiastuny i plakaty to teraz prawdziwe trójwymiarowe scenki.","The „Star” cinema now plays in 3D: every film on the programme, Grandma's own films, the trailers and the posters are real three-dimensional scenes.","“明星”电影院现在放映3D电影：节目单上的所有影片、奶奶自己的电影、预告片和海报都是真正的三维场景。"],
  ['226',"Zdjęte druki 3D trafiają do pudełka przy półce w sypialni i można je postawić z powrotem na wybranym miejscu albo zamienić z inną figurką.","3D prints taken off the shelf go into a box next to it in the bedroom, and can be put back in any place or swapped with another figure.","从架子上取下的3D打印手办会放进卧室架子旁的盒子里，可以重新放到任意位置，或和别的手办交换。"],
  ['225',"Universal Pictures w Nowym Mieście: babcia pisze scenariusze, gra w swoich filmach, a kino „Gwiazda” wyświetla je zawsze (z plakatami i zwiastunami).","Universal Pictures in New Town: Grandma writes screenplays, stars in her own films, and the „Star” cinema always shows them (with posters and trailers).","新城的环球影业：奶奶写剧本、主演自己的电影，“明星”电影院一直放映它们（还有海报和预告片）。"],
@@ -14266,6 +14264,123 @@ function f3Idx(f,i){if(f.si&&f.si[i]!=null)return f.si[i]%6;const q=GF_G[f.g].sc
 function f3Still(f,w,h){const W2=w*2,H2=h*2,rt=F3.prt||(F3.prt=new THREE.WebGLRenderTarget(W2,H2)),n=f.id%f.sc.length;f3Render(f.g,f3Idx(f,n),1.6,(f.acts&&f.acts[n]!=null)?f.acts[n]:n%4,rt);
   const px=new Uint8Array(W2*H2*4);renderer.readRenderTargetPixels(rt,0,0,W2,H2,px);const cv=document.createElement('canvas');cv.width=W2;cv.height=H2;const x=cv.getContext('2d'),im=x.createImageData(W2,H2);
   for(let y=0;y<H2;y++)im.data.set(px.subarray((H2-1-y)*W2*4,(H2-y)*W2*4),y*W2*4);for(let i=3;i<im.data.length;i+=4)im.data[i]=255;x.putImageData(im,0,0);c.drawImage(cv,0,0,w,h)}
+
+/* ================= v228: DREJDEL Z TYMKIEM (mini-gra chanukowa) =================
+   drdGame() — nakładka MG_OVL z osobnym WebGLRenderer (obraz 3D przerysowywany na canvas 2D, na nim HUD). Start: hanMenu (chanukija w salonie).
+   Zasady: po DRD_N monet, DRD_R rund; na start po 2 do puli, pusta pula (≤1) = każdy dokłada 1.
+   Fazy G.ph: move (monety lecą) → aim (wskaźnik siły) → spin → wob (bączek się chwieje, Spacja go kładzie) → fall → res → … → end. Litera = ścianka od strony kamery.
+   Monety do kieszeni (S.candy.gelt, tyle, o ile babcia wygrała, min. 1) raz dziennie: S.jDreidel. Do testów: window.__drd. Liczniki: dreidel (rozegrane), dreidelWin. */
+const DRD_N=8,DRD_R=6,DRD_L=[
+  {h:'נ',n:_t('Nun','Nun','Nun'),d:_t('nic się nie dzieje','nothing happens','什么也不发生'),c:'#9ab0c8'},
+  {h:'ג',n:_t('Gimel','Gimel','Gimel'),d:_t('cała pula!','the whole pot!','全部拿走！'),c:'#ffd84a'},
+  {h:'ה',n:_t('He','Hey','He'),d:_t('pół puli','half the pot','拿走一半'),c:'#7ae08a'},
+  {h:'ש',n:_t('Szin','Shin','Shin'),d:_t('dołóż monetę','add a coin','放入一枚'),c:'#ff8a8a'}];
+const DRD_SAY=[
+  [_t('Nuda! Teraz ja!','Boring! My turn!','没意思！该我了！'),_t('Nun… Babciu, dmuchnij na szczęście!','Nun… Grandma, blow on it for luck!','Nun……奶奶，吹口气求好运！')],
+  [_t('Cała pula?! Babciu, trenowałaś!','The whole pot?! Grandma, you\'ve been practising!','全都拿走？！奶奶，你练过！'),_t('GIMEL! Wszystko moje!','GIMEL! It\'s all mine!','GIMEL！全是我的！')],
+  [_t('Zostaw coś dla mnie!','Leave some for me!','给我留点！'),_t('He! Połowa dla mnie!','Hey! Half for me!','He！一半归我！')],
+  [_t('Hihi, babcia dokłada!','Hee hee, Grandma adds one!','嘻嘻，奶奶要放一枚！'),_t('O nie, Szin… Pa, monetko.','Oh no, Shin… Bye, little coin.','哦不，Shin……再见，小金币。')]];
+let DRD_TYM=null,DRD_ON=false;
+function drdGame(){if(DRD_ON)return;const VW=800,VH=450,{ov,cv,help}=MG_OVL(_t('🎲 Drejdel z Tymkiem','🎲 Dreidel with Tymek','🎲 和蒂梅克玩光明节陀螺'),VW,VH);
+  cv.width=VW*2;cv.height=VH*2;const x=cv.getContext('2d'),gl=document.createElement('canvas');let rd;
+  try{rd=new THREE.WebGLRenderer({canvas:gl,antialias:true})}catch(e){ov.remove();paused=false;say(_t('Drejdel potoczył się pod szafę…','The dreidel rolled under the wardrobe…','陀螺滚到柜子底下去了……'),3);return}
+  DRD_ON=true;rd.setSize(1200,675,false);for(const k in keys)keys[k]=false;
+  help.textContent=_t('Spacja / klik — zakręć na zielonym, potem połóż bączek na literze · Esc — wyjdź','Space / click — spin on green, then tip the dreidel onto a letter · Esc — quit','空格 / 点击 — 在绿色区转动，再让陀螺倒在字母上 · Esc — 退出');
+  /* ---- scena 3D ---- */
+  const sc=new THREE.Scene();sc.background=new THREE.Color('#2b2140');sc.add(new THREE.HemisphereLight('#e8ecff','#4a3828',.62));
+  const dl=new THREE.DirectionalLight('#fff0d8',.6);dl.position.set(-3,6,5);sc.add(dl);const pl=new THREE.PointLight('#ffb050',.6,9);pl.position.set(1.7,1.6,-1.6);sc.add(pl);
+  const cam=new THREE.PerspectiveCamera(40,VW/VH,.05,60);cam.position.set(0,2.75,4.1);cam.lookAt(0,.36,-.35);
+  box(sc,14,7,.1,'#5a4478',0,-2.5,-3.4);box(sc,14,.16,.14,'#f0e6d8',0,-.3,-3.36);
+  box(sc,2.5,2.3,.08,'#f0e6d8',-2.7,.45,-3.32);box(sc,2.26,2.06,.09,'#141c3c',-2.7,.57,-3.31);box(sc,.07,2.06,.1,'#f0e6d8',-2.7,.57,-3.3);
+  [[-3.5,2.2],[-3.1,1.5],[-2.3,2.3],[-1.9,1.7],[-3.3,1.0]].forEach(([a,b])=>sph(sc,.025,mat('#ffffff',{emissive:'#ffffff'}),a,b,-3.24,6));
+  cyl(sc,2.45,2.45,.12,'#8a5a3a',0,-.14,0,48);cyl(sc,2.3,2.3,.02,'#3f63b8',0,-.022,0,48);cyl(sc,2.02,2.02,.02,'#eef3ff',0,-.02,0,48);cyl(sc,.5,.6,3,'#6a4228',0,-3.1,0,16);
+  // talerzyk na pulę
+  const PZ=[-1.15,.25];cyl(sc,.56,.42,.05,'#d8b040',PZ[0],0,PZ[1],28);cyl(sc,.5,.5,.012,'#7a5a1c',PZ[0],.045,PZ[1],28);
+  // chanukija: tyle świec, która noc; palą się, gdy babcia je dziś zapaliła
+  const fl=[];{const g=new THREE.Group();g.position.set(1.62,0,-1.05);g.scale.setScalar(1.5);sc.add(g);const A='#d8b040',n=hanNight(),lit=S.hanLit===S.day;cyl(g,.09,.12,.03,A,0,0,0,14);cyl(g,.02,.024,.2,A,0,.03,0,8);box(g,.74,.025,.04,A,0,.22,0);
+    for(let i=0;i<9;i++){const sh=i===4,X=-.36+i*.09,y=sh?.3:.245,pos=i<4?i:i-1;cyl(g,.022,.018,.03,A,X,y-.01,0,8);if(sh)cyl(g,.01,.01,.06,A,X,.24,0,5);if(!sh&&pos<8-n)continue;cyl(g,.012,.012,.11,i%2?'#ffffff':'#4a7ad8',X,y+.02,0,6);if(lit){const f=sph(g,.017,flameMat,X,y+.155,0,6);f.scale.y=1.7;fl.push(f)}}if(!lit)pl.intensity=.25}
+  // Tymek po drugiej stronie stołu (jeden model na całą sesję; nosi to, co babcia mu wydziergała)
+  if(!DRD_TYM)DRD_TYM=makePerson({s:1.5,shirt:'#5ccf7a',pants:'#3a5a9a',shoes:'#f2f2f2',skin:'#f1c7a6',hair:'#c8a060',hairType:'short',noTalk:1});
+  const tym=DRD_TYM;try{knfWear(tym,knfWearSig().tymek)}catch(e){}tym.g.visible=true;tym.g.position.set(0,-1.6,-2.55);tym.g.rotation.y=-Math.PI/2;sc.add(tym.g);
+  // drejdel: tip (przechył) > dr (obrót)
+  const tip=new THREE.Group(),dr=new THREE.Group();sc.add(tip);tip.add(dr);
+  boxC(dr,.5,.46,.5,'#3a6ad0',0,.55,0);{const p=cone(dr,.3535,.32,'#2f58b4',0,0,0,4);p.rotation.set(Math.PI,Math.PI/4,0)}cyl(dr,.05,.05,.34,'#ffd84a',0,.78,0,12);sph(dr,.07,'#ffd84a',0,1.13,0,10);
+  const own=[];DRD_L.forEach((l,i)=>{const k=document.createElement('canvas');k.width=k.height=128;const q=k.getContext('2d');q.fillStyle='#3a6ad0';q.fillRect(0,0,128,128);q.strokeStyle='#ffd84a';q.lineWidth=6;q.strokeRect(7,7,114,114);q.fillStyle='#fff6d0';q.font='900 98px "Times New Roman",Georgia,serif';q.textAlign='center';q.textBaseline='alphabetic';const m=q.measureText(l.h),a=m.actualBoundingBoxAscent||66,b=m.actualBoundingBoxDescent||0;q.fillText(l.h,64,64+(a-b)/2);
+    const t=new THREE.CanvasTexture(k),mt=new THREE.MeshLambertMaterial({map:t}),a0=i*Math.PI/2,p=plane(dr,.48,.44,mt,Math.sin(a0)*.253,.55,Math.cos(a0)*.253,a0);own.push(t,mt,p.geometry)});
+  // rozmyty bączek w szybkim obrocie i cień
+  const blurM=new THREE.MeshLambertMaterial({color:'#7a9ae8',transparent:true,opacity:0}),blur=cyl(tip,.35,.35,.46,blurM,0,.32,0,24);own.push(blurM);
+  const shM=new THREE.MeshBasicMaterial({color:'#1a2450',transparent:true,opacity:.22,depthWrite:false}),shd=new THREE.Mesh(new THREE.CircleGeometry(.36,24),shM);shd.rotation.x=-Math.PI/2;shd.position.y=.006;sc.add(shd);own.push(shM,shd.geometry);
+  // 16 czekoladowych monet: o = właściciel (0 babcia, 1 Tymek, 2 pula)
+  const HOME=[[1.1,.72],[.62,-1.42],PZ],COIN=[];
+  const slot=(o,i)=>{const[a,b]=HOME[o],n=o===2?5:4,c0=i%n,r=i/n|0;if(o===2){const w=c0/5*6.283+r*.5;return[a+Math.cos(w)*.25,.058+r*.045,b+Math.sin(w)*.25]}return[a+(c0-1.5)*.27*(o?-1:1),r*.045+.002,b+(c0%2)*.05]};
+  for(let i=0;i<DRD_N*2;i++){const g=new THREE.Group();cyl(g,.125,.125,.04,'#e8b830',0,0,0,18);cyl(g,.09,.09,.006,'#ffe07a',0,.038,0,18);sc.add(g);const o=i%2,p=slot(o,i>>1);g.position.set(...p);COIN.push({g,o,i:i>>1,a:p,b:p,t:1})}
+  const cnt=o=>COIN.reduce((s,q)=>s+(q.o===o),0);
+  const move=(from,to,n)=>{const L=COIN.filter(q=>q.o===from).sort((a,b)=>b.i-a.i).slice(0,n);let k=cnt(to);L.forEach((q,j)=>{q.o=to;q.i=k++;q.a=q.g.position.toArray();q.b=slot(to,q.i);q.t=-j*.09;q.s=0});return L.length};
+  /* ---- przebieg ---- */
+  const G={ph:'move',t:0,who:0,round:1,msg:'',bub:'',bubT:0,phi:0,w:0,tilt:0,pw:0,q:0,idx:0,next:null,btn:[],res:null,flash:0};
+  const say2=m=>{G.bub=m;G.bubT=2.6},rnd=a=>a[Math.random()*a.length|0];
+  const wait=(t,f)=>{G.ph='move';G.t=t;G.next=f};
+  const front=()=>((Math.round(-G.phi/(Math.PI/2))%4)+4)%4;
+  const ante=(n,f)=>{for(let k=0;k<2;k++)if(cnt(k)<n)return finish();G.msg=n>1?_t('Każdy wkłada do puli po 2 monety.','Everyone puts 2 coins in the pot.','每人往里放2枚金币。'):_t('Pula pusta — każdy dokłada monetę.','The pot is empty — everyone adds a coin.','池子空了 — 每人放一枚。');move(0,2,n);move(1,2,n);wait(1.5,f)};
+  const turn=()=>{G.ph='aim';G.t=0;G.msg=G.who?_t('Tymek kręci…','Tymek is spinning…','蒂梅克在转……'):_t('Twoja kolej! Traf w zielone.','Your turn! Hit the green.','轮到你了！对准绿色区。')};
+  const spin=q=>{G.q=q;G.ph='spin';G.t=0;G.dur=1.1+q*.7;G.w=34;G.wob=(G.who?9:7.8+(1-q)*7)+(G.round-1)*.5;G.tEnd=G.who?rand(.8,1.9):2.2+q*1.6;sfx('whoosh');
+    if(!G.who)G.msg=q>.8?_t('Świetny obrót! Zaraz zacznie się chwiać…','A great spin! It will wobble soon…','转得漂亮！马上就要摇晃了……'):q>.4?_t('Niezły obrót!','Not a bad spin!','转得不错！'):_t('Krzywo poszło — będzie trudniej trafić.','A crooked spin — it will be harder to aim.','转歪了 — 会更难瞄准。')};
+  const tipOver=()=>{G.idx=front();G.phi0=G.phi;const w=-G.idx*Math.PI/2;G.phi1=w+Math.round((G.phi-w)/6.2832)*6.2832;G.til0=G.tilt;G.ph='fall';G.t=0;sfx('tick')};
+  const settle=()=>{const i=G.idx,w=G.who,l=DRD_L[i],pot=cnt(2);G.flash=1;let broke=false;
+    if(i===1){move(2,w,pot);sfx('chaching')}else if(i===2){move(2,w,Math.ceil(pot/2));sfx('coin')}else if(i===3){if(!move(w,2,1))broke=true;sfx('pop')}else sfx('boing');
+    G.msg=`${l.h}  ${l.n} — ${l.d}`;say2(DRD_SAY[i][w]);
+    G.ph='res';G.t=0;G.next=()=>{if(broke)return finish();G.who=1-w;if(w===1){if(G.round>=DRD_R)return finish();G.round++}if(cnt(2)<=1)ante(1,turn);else turn()}};
+  const finish=()=>{const a=cnt(0),b=cnt(1),win=a>b,tie=a===b,fresh=S.jDreidel!==S.day,gain=fresh?Math.max(1,a-b):0;G.ph='end';G.t=0;G.res={a,b,win,tie,fresh,gain};
+    cntUp('dreidel');if(win)cntUp('dreidelWin');if(fresh){S.jDreidel=S.day;S.candy=S.candy||{};S.candy.gelt=(S.candy.gelt||0)+gain}up('ghappy',fresh?14:3);sfx(win?'fanfare':'jingle');
+    say2(win?_t('Babcia mistrzyni! Rewanż?','Grandma is the champion! Rematch?','奶奶是冠军！再来一局？'):tie?_t('Remis! Nikt nie płacze.','A draw! Nobody cries.','平局！谁都不哭。'):_t('Wygrałem! Podzielę się, babciu.','I won! I\'ll share, Grandma.','我赢了！我会分给你的，奶奶。'));hud();save()};
+  const start=()=>{COIN.forEach((q,i)=>{q.o=i%2;q.i=i>>1;q.a=q.g.position.toArray();q.b=slot(q.o,q.i);q.t=0;q.s=1});Object.assign(G,{who:0,round:1,phi:0,tilt:0,res:null,btn:[],flash:0});G.msg=_t(`Po ${DRD_N} monet dla każdego. Zaczyna babcia!`,`${DRD_N} coins each. Grandma goes first!`,`每人${DRD_N}枚金币。奶奶先来！`);wait(1.6,()=>ante(2,turn))};
+  let raf=0,last=performance.now();
+  const close=()=>{if(!DRD_ON)return;DRD_ON=false;cancelAnimationFrame(raf);removeEventListener('keydown',kd,true);sc.remove(tym.g);sc.traverse(m=>{if(m.geometry)m.geometry.dispose()});own.forEach(q=>q.dispose());rd.dispose();try{rd.forceContextLoss()}catch(e){}ov.remove();paused=false};
+  const press=()=>{if(G.ph==='aim'&&!G.who){const d=Math.abs(G.pw-.8);spin(d<.09?1:clamp(1-(d-.09)/.5,0,1))}else if(G.ph==='wob'&&!G.who)tipOver()};
+  const kd=e=>{e.stopImmediatePropagation();if(e.code==='F5'||e.code==='F12')return;e.preventDefault();if(e.repeat)return;if(e.code==='Escape')return close();if(e.code==='Space'||e.code==='Enter'||e.code==='KeyE'){if(G.ph==='end'){if(G.t>.8)start()}else press()}};addEventListener('keydown',kd,true);
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();const p=MG_PT(cv,e),mx=p[0]/2,my=p[1]/2;if(G.ph==='end'){const b=G.btn.find(b=>mx>b.x&&mx<b.x+b.w&&my>b.y&&my<b.y+b.h);if(b){sfx('click');b.f()}return}press()});
+  /* ---- klatka ---- */
+  const step=dt=>{G.t+=G.ph==='move'?-dt:dt;G.bubT-=dt;G.flash=Math.max(0,G.flash-dt*.6);
+    if(G.ph==='move'){if(G.t<=0){const f=G.next;G.next=null;f&&f()}}
+    else if(G.ph==='aim'){G.pw=1-Math.abs(((G.t/1.05)%2)-1);G.phi+=(Math.round(G.phi/1.5708)*1.5708-G.phi)*Math.min(1,dt*8);G.tilt*=Math.max(0,1-dt*9);if(G.who&&G.t>1)spin(rand(.4,1))}
+    else if(G.ph==='spin'){const k=clamp(G.t/G.dur,0,1);G.w=lerp(34,G.wob,k*k);G.phi+=G.w*dt;G.tilt*=Math.max(0,1-dt*9);if(G.t>=G.dur){G.ph='wob';G.t=0;if(!G.who)G.msg=_t('TERAZ! Połóż go na dobrej literze!','NOW! Tip it onto a good letter!','现在！让它倒在好字母上！')}}
+    else if(G.ph==='wob'){G.phi+=G.wob*(1+.18*Math.sin(G.t*5))*dt;G.tilt=.05+.13*Math.min(1,G.t/G.tEnd);const i=front();if(i!==G.li){G.li=i;sfx('tick')}if(G.t>=G.tEnd)tipOver()}
+    else if(G.ph==='fall'){const k=clamp(G.t/.42,0,1);G.phi=lerp(G.phi0,G.phi1,Math.min(1,k*1.8));G.tilt=lerp(G.til0,Math.PI/2,k*k);if(k>=1)settle()}
+    else if(G.ph==='res'){if(G.t>2.1){const f=G.next;G.next=null;f&&f()}}
+    // bączek
+    const lie=clamp((G.tilt-.2)/1.37,0,1),wa=G.ph==='wob'?performance.now()/130:0;dr.rotation.y=G.phi;
+    if(G.ph==='wob'){tip.rotation.set(Math.cos(wa)*G.tilt,0,Math.sin(wa)*G.tilt)}else tip.rotation.set(-G.tilt,0,0);
+    tip.position.set(.12,lie*.25,.35+lie*.5);const fast=G.ph==='spin'?clamp((G.w-14)/14,0,1):0;blurM.opacity=fast*.75;blur.visible=fast>.02;shd.position.x=.12;shd.position.z=.35+lie*.05;shd.scale.set(1,1+lie*.5,1);
+    // monety
+    COIN.forEach(q=>{if(q.t>=1)return;q.t+=dt*1.9;const k=clamp(q.t,0,1),e=k*k*(3-2*k);q.g.position.set(lerp(q.a[0],q.b[0],e),lerp(q.a[1],q.b[1],e)+Math.sin(k*Math.PI)*.55,lerp(q.a[2],q.b[2],e));q.g.rotation.x=k<1?k*6.283:0;if(k>=1&&!q.s){q.s=1;sfx('clink')}});
+    // Tymek: sięga po bączka, cieszy się albo smuci
+    const tt=performance.now()/1000,reach=G.who&&(G.ph==='aim'||(G.ph==='spin'&&G.t<.35))?1:0,joy=(G.ph==='res'&&((G.who===1&&(G.idx===1||G.idx===2))||(G.who===0&&G.idx===3)))||(G.ph==='end'&&!G.res.win)?1:0;
+    tym.arms.forEach((a,i)=>{const to=joy?2.7+Math.sin(tt*11+i)*.25:reach&&i===0?1.35:.75;a.rotation.z+=(to-a.rotation.z)*Math.min(1,dt*9)});tym.g.position.y=-1.6+(joy?Math.abs(Math.sin(tt*8))*.08:Math.sin(tt*2)*.008);tym.head.rotation.z=-.22;tym.head.rotation.y=Math.sin(tt*.9)*.1;
+    fl.forEach((f,i)=>f.scale.y=1.7+Math.sin(tt*13+i*2)*.25)};
+  const T2=(s,X,Y,z,col,al='center',fam=FB)=>{x.font=`900 ${z}px ${fam}`;x.textAlign=al;x.textBaseline='middle';x.fillStyle=col;x.fillText(s,X,Y)},RR=(X,Y,w,h,r,col)=>{x.fillStyle=col;x.beginPath();x.roundRect(X,Y,w,h,r);x.fill()};
+  const fit=(s,z,w,fam=FB)=>{x.font=`900 ${z}px ${fam}`;const m=x.measureText(s).width;return m>w?z*w/m:z};
+  const draw=()=>{x.setTransform(2,0,0,2,0,0);x.drawImage(gl,0,0,VW,VH);
+    const PN=(X,al,on,nm,n)=>{RR(X,12,170,50,14,on?'rgba(255,216,74,.95)':'rgba(20,24,44,.8)');T2(nm,X+14,37,15,on?'#2a2140':'#fff','left');T2(`🪙 ${n}`,X+156,37,19,on?'#2a2140':'#ffd84a','right')};
+    const act=G.ph!=='end'&&G.ph!=='move';PN(12,0,act&&!G.who,_t('Babcia','Grandma','奶奶'),cnt(0));PN(VW-182,1,act&&!!G.who,_t('Tymek','Tymek','蒂梅克'),cnt(1));
+    RR(190,12,150,50,14,'rgba(20,24,44,.8)');T2(L3(`Runda ${G.round}/${DRD_R}`,`Round ${G.round}/${DRD_R}`,`第${G.round}/${DRD_R}轮`),202,37,14,'#cfd8f0','left');T2(L3(`Pula ${cnt(2)}`,`Pot ${cnt(2)}`,`池子 ${cnt(2)}`),328,37,16,'#ffd84a','right');
+    // litery: podświetlona ta, która jest z przodu
+    const show=G.ph==='wob'?front():G.ph==='fall'||G.ph==='res'?G.idx:-1;DRD_L.forEach((l,i)=>{const X=12+i*195,on=show===i;RR(X,392,191,46,12,on?l.c:'rgba(20,24,44,.8)');T2(l.h,X+24,416,28,on?'#1a1a30':l.c,'center','"Times New Roman",serif');T2(l.n,X+48,406,13,on?'#1a1a30':'#fff','left');T2(l.d,X+48,424,fit(l.d,12,136),on?'#1a1a30':'#b8c4e0','left')});
+    // komunikat i wskaźnik siły
+    if(G.msg&&G.ph!=='end'){const big=G.ph==='res',z=fit(G.msg,big?24:16,520);x.font=`900 ${z}px ${FB}`;const w=x.measureText(G.msg).width+36;RR(400-w/2,big?338:346,w,big?44:34,14,big?DRD_L[G.idx].c:'rgba(20,24,44,.85)');T2(G.msg,400,big?361:364,z,big?'#1a1a30':'#fff')}
+    if(G.ph==='aim'&&!G.who){const X=742,Y=96,h=230;RR(X-10,Y-10,48,h+20,14,'rgba(20,24,44,.85)');const g=x.createLinearGradient(0,Y+h,0,Y);[[0,'#e0504a'],[.5,'#e8b03a'],[.7,'#e8d03a'],[.71,'#4ad06a'],[.89,'#4ad06a'],[.9,'#e8d03a'],[1,'#e0504a']].forEach(([a,b])=>g.addColorStop(a,b));RR(X,Y,28,h,8,g);const y=Y+h*(1-G.pw);RR(X-14,y-4,56,8,4,'#ffffff');T2(_t('SIŁA','POWER','力度'),X+14,Y+h+24,12,'#fff')}
+    if(G.ph==='wob'&&!G.who){const k=1-G.t/G.tEnd;RR(300,326,200,8,4,'rgba(20,24,44,.7)');RR(300,326,200*k,8,4,'#ffd84a')}
+    if(G.bubT>0){const z=fit(G.bub,15,230);x.font=`900 ${z}px ${FB}`;const w=x.measureText(G.bub).width+28;RR(462,84,w,34,14,'#ffffff');x.beginPath();x.moveTo(470,104);x.lineTo(448,116);x.lineTo(484,116);x.fillStyle='#ffffff';x.fill();T2(G.bub,462+w/2,102,z,'#2a2140')}
+    if(G.ph==='end'){const r=G.res;x.fillStyle='rgba(12,14,30,.55)';x.fillRect(0,0,VW,VH);RR(210,122,380,226,20,'rgba(32,28,60,.97)');x.strokeStyle='#ffd84a';x.lineWidth=2.5;x.beginPath();x.roundRect(210,122,380,226,20);x.stroke();
+      const h=r.win?_t('🏆 Babcia wygrywa!','🏆 Grandma wins!','🏆 奶奶赢了！'):r.tie?_t('🤝 Remis!','🤝 A draw!','🤝 平局！'):_t('😄 Wygrywa Tymek!','😄 Tymek wins!','😄 蒂梅克赢了！');T2(h,400,156,fit(h,27,340,FD),'#ffd84a','center',FD);
+      T2(L3(`Babcia ${r.a} : ${r.b} Tymek`,`Grandma ${r.a} : ${r.b} Tymek`,`奶奶 ${r.a} : ${r.b} 蒂梅克`),400,196,20,'#fff');
+      const g1=r.fresh?L3(`🪙 Czekoladowe monety do kieszeni: +${r.gain} (J — zjedz)`,`🪙 Chocolate coins for the pocket: +${r.gain} (J — eat)`,`🪙 放进口袋的巧克力金币：+${r.gain}（J — 吃）`):_t('Dzisiejsze monety już masz — ta partia była dla zabawy.','You already have today\'s coins — this game was for fun.','今天的金币已经拿过了 — 这局只为开心。');T2(g1,400,230,fit(g1,15,340),'#ffe9a8');
+      T2('נס גדול היה שם',400,258,17,'#9ab0e8','center','"Times New Roman",serif');
+      G.btn=[{x:232,y:288,w:178,h:42,f:start},{x:426,y:288,w:142,h:42,f:close}];RR(232,288,178,42,13,'#ffd84a');RR(426,288,142,42,13,'#5a6aa8');const s1=_t('🎲 Jeszcze raz','🎲 Play again','🎲 再来一局'),s2=_t('Wystarczy','That\'s enough','够了');T2(s1,321,310,16,'#2a2140');T2(s2,497,310,16,'#fff')}};
+  const frame=now=>{if(!DRD_ON)return;raf=requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;step(dt);rd.render(sc,cam);draw()};
+  window.__drd={G,cnt,press,step,close,front};start();raf=requestAnimationFrame(frame)}
+ART_M.dreidel=x=>{x.save();x.rotate(.22);aR(x,-.07,-.95,.14,.45,.06,'#ffd84a');aR(x,-.48,-.55,.96,.85,.08,'#4a7ad8');x.beginPath();x.moveTo(-.48,.28);x.lineTo(.48,.28);x.lineTo(0,.9);x.closePath();x.fillStyle='#2f58b4';x.fill();x.fillStyle='#fff6d0';x.font='900 .8px "Times New Roman",serif';x.textAlign='center';x.textBaseline='middle';x.fillText('ג',0,-.1);x.restore()};
+[['dreidel',"🎲",_t('Mistrzyni drejdla','Dreidel champion','陀螺冠军'),_t('Wygraj z Tymkiem w drejdla 3 razy','Beat Tymek at dreidel 3 times','在光明节陀螺中赢蒂梅克3次'),()=>achCnt('dreidelWin')>=3,'jewish',['candle','dreidel'],()=>achCnt('dreidelWin')/3]
+].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
