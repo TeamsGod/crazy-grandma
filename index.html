@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='237';
+window.CG_VERSION='238';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -6196,7 +6196,7 @@ function drawUI(){
     txt((LANG==='pl'?`W — płyń · Spacja/Shift — w górę/w dół · do brzegu = wyjście · głębokość ${Math.max(0,-P.sy).toFixed(1)} m · odkrycia ${P.found?P.found.size:0}/${RF.poi.length}`:LANG==='zh'?`W — 游 · 空格/Shift — 上/下 · 到岸边 = 上岸 · 深度 ${Math.max(0,-P.sy).toFixed(1)} 米 · 发现 ${P.found?P.found.size:0}/${RF.poi.length}`:_x(`W — swim · Space/Shift — up/down · to the shore = exit · depth ${Math.max(0,-P.sy).toFixed(1)} m · discoveries ${P.found?P.found.size:0}/${RF.poi.length}`)),W/2,H-30,13,'#fff7e6','center',800,FB)}}
   if(!anim&&!fade.dir&&!P.swim){circ(W/2,H/2,2.6,'rgba(255,255,255,.75)');
     const s=nearSpot();let label=s?s.label:null;if(!label&&catNear())label=_t('Pogłaszcz Mruczka','Pet Mruczek','摸摸米鲁切克');if(!label){const xi=extraNear();if(xi>=0)label=(LANG==='pl'?`Pogłaszcz ${S.extra[xi].acc}`:LANG==='zh'?`摸摸${S.extra[xi].acc}`:_x(`Pet ${S.extra[xi].acc}`))}
-    if(label){c.font=`800 15px ${FB}`;const w=c.measureText(label).width+52,x=W/2;rr(x-w/2,H-78,w,32,16,'rgba(26,31,46,.88)');circ(x-w/2+17,H-62,11,'#ffcf5a');txt('E',x-w/2+17,H-61.5,13,'#2a1a00','center',900,FB);txt(label,x+12,H-61.5,15,'#fff7e6','center',800,FB)}}
+    if(label){c.font=`800 15px ${FB}`;const w=c.measureText(label).width+52,x=W/2,HB=window.__invHB?24:0;rr(x-w/2,H-78-HB,w,32,16,'rgba(26,31,46,.88)');circ(x-w/2+17,H-62-HB,11,'#ffcf5a');txt('E',x-w/2+17,H-61.5-HB,13,'#2a1a00','center',900,FB);txt(label,x+12,H-61.5-HB,15,'#fff7e6','center',800,FB)}}
   if(P.say&&!(anim&&['sleep','wc','clean'].includes(anim.type))){c.font=`700 16px ${FB}`;const t=_t('Alice: ','Alice: ','爱丽丝：')+P.say.text,w=Math.min(W-40,c.measureText(t).width+30);
     rr(W/2-w/2,H-124,w,34,10,'rgba(255,247,230,.94)');txt(_t('Alice:','Alice:','爱丽丝：'),W/2-w/2+15,H-106.5,16,'#c0485a','left',900,FB);txt(P.say.text,W/2-w/2+15+c.measureText(_t('Alice: ','Alice: ','爱丽丝：')).width,H-106.5,16,'#2a1a2a','left',700,FB)}
   if(toastM&&!(anim&&anim.type==='flight')){c.globalAlpha=Math.min(1,toastM.t*3);c.font=`800 16px ${FB}`;const w=Math.min(900,c.measureText(toastM.text).width+36);rr(W/2-w/2,16,w,38,12,'rgba(26,31,46,.9)');txt(toastM.text,W/2,35.5,16,'#fff7e6','center',800,FB);c.globalAlpha=1}
@@ -13854,6 +13854,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+ ['238',"Ekwipunek jak w Minecrafcie: pasek szybkiego wyboru (1–9), plecak (Tab) i trzy wielkie skrzynie po 120 miejsc. Telefon, księgi, gadżety i wszystkie rzeczy leżą w slotach.","A Minecraft-style inventory: a hotbar (1–9), a backpack (Tab) and three huge 120-slot chests. The phone, books, gadgets and all items live in slots.","我的世界风格的背包：快捷栏（1–9）、背包（Tab）和三个120格的大储物箱。手机、书、小工具和所有物品都放在格子里。"],
  ['237','Maszyna czasu wychodzi z ziemi zepsuta: trzeba wyklepać kocioł, rozruszać koła zębate i skleić kryształową kopułę','The time machine comes out of the ground broken: hammer the boiler, free the gears and glue the crystal dome','时间机器出土时是坏的：要敲平锅炉、让齿轮转起来，并粘好水晶穹顶'],
  ['236','Toster śniadaniowy w salonie (tosty, naleśniki, omlet, parówki) i osobna mini-gra dla każdego z 14 dań: z tostera i z kuchenki. Za wynik są gwiazdki','A breakfast toaster in the living room (toast, pancakes, omelette, frankfurters) and a separate mini-game for each of 14 dishes, from the toaster and the stove. Results earn stars','客厅新增早餐烤面包机（吐司、薄煎饼、蛋饼、小香肠），烤面包机和灶台的14道菜各有自己的小游戏，按成绩得星'],
  ['235','Epoka Wielkiego Wybuchu pokazuje narodziny cząstek: od punktu, przez kwarki, protony, neutrony i pierwsze jądra, do atomów i pierwszego światła','The Big Bang era shows the birth of particles: from a point, through quarks, protons, neutrons and the first nuclei, to atoms and the first light','大爆炸时代展示粒子的诞生：从一个点，到夸克、质子、中子和最早的原子核，再到原子与第一缕光'],
@@ -15810,6 +15811,135 @@ function ckBreakfast(id){const q=CK[id];if(!q.need.every(k=>fr(k)>0))return;ckPl
 [['bfast4','🥞',_t('Śniadanie mistrzów','Breakfast of champions','冠军早餐'),_t('Zrób wszystkie 4 śniadania z tostera','Make all 4 toaster breakfasts','做齐烤面包机的4种早餐'),()=>CK_BF.every(k=>ckS().best[k]),'home',['sun','pot'],()=>CK_BF.filter(k=>ckS().best[k]).length/4],
  ['ckall','👩‍🍳',_t('Szefowa kuchni','Head chef','厨房大总管'),_t('Ugotuj każde z 14 dań w mini-grach','Cook each of the 14 mini-game dishes','在小游戏中做齐14道菜'),()=>Object.keys(CK).every(k=>ckS().best[k]),'home',['gold','pot'],()=>Object.keys(CK).filter(k=>ckS().best[k]).length/14],
  ['ckstar','🌟',_t('Gwiazdkowa kuchnia','Star-rated kitchen','星级厨房'),_t('Zdobądź 3 gwiazdki w 7 różnych daniach','Get 3 stars in 7 different dishes','7道不同的菜拿到3星'),()=>Object.values(ckS().best).filter(v=>v>=3).length>=7,'home',['gold','star'],()=>Object.values(ckS().best).filter(v=>v>=3).length/7]
+].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
+
+
+/* ===== v238: EKWIPUNEK — PASEK SZYBKIEGO WYBORU, PLECAK I SKRZYNIE =====
+   Stan S.inv = {hb:[9], bp:[27], sel, ch:{hall,bed,allot:[120]}}; slot = null | {id,n}.
+   Przedmioty (invDef(id)): 'i:<klucz>' = S.items, 'c:<klucz>' = S.candy, 'f:<klucz>' = S.fruit, 'juice' = S.juiceB, 'lindor' = lnS().pocket,
+   narzędzia 't:<nazwa>' (INV_T: telefon, mapa, pamiętnik, butelka, Księga Życia, Księga Rekordów, album rodu, gadżety, paszport, prawo jazdy).
+   Zasada: liczniki gry (S.items itd.) = to, co babcia NOSI (pasek + plecak). Skrzynie są osobnym magazynem: przełożenie do skrzyni zmniejsza licznik,
+   wyjęcie zwiększa. invSync() wyrównuje sloty z licznikami (nowe rzeczy → pasek/plecak, nadmiar → skrzynia w korytarzu). Narzędzie w skrzyni = niedostępne
+   (opakowane telOpen, lifeOpen, recBook, bookOpen, toggleMap, gadMenu). Pieniądze i peleryna zostają poza slotami. Okno: invOpen(skrzynia?) (Tab). */
+const INV_HB=9,INV_BP=27,INV_CH=120,INV_MAX=64;
+const INV_CHESTS={hall:_t('Skrzynia w korytarzu','Hallway chest','走廊储物箱'),bed:_t('Kufer w sypialni','Bedroom trunk','卧室大箱子'),allot:_t('Skrzynia w domku na działce','Allotment shed chest','菜园小屋储物箱')};
+function invS(){const o=S.inv=S.inv||{};o.hb=o.hb||Array(INV_HB).fill(null);o.bp=o.bp||Array(INV_BP).fill(null);o.sel=o.sel||0;o.ch=o.ch||{};for(const k in INV_CHESTS){if(!o.ch[k])o.ch[k]=Array(INV_CH).fill(null)}return o}
+const INV_XN={food:['🥫',_t('Karma dla kota','Cat food','猫粮')],shampoo:['🧴',_t('Szampon dla kota','Cat shampoo','猫洗发水')],treat:['🍖',_t('Smakołyki','Treats','零食')],groceries:['🥟',_t('Pierogi','Pierogi','饺子')],
+  nuts:['🌰',_t('Orzechy dla wiewiórek','Nuts for squirrels','给松鼠的坚果')],dbread:['🍞',_t('Chleb dla kaczek','Bread for the ducks','喂鸭子的面包')],grain:['🌾',_t('Ziarno dla ptaków','Bird seed','鸟食')],paper:['📄',_t('Papier do rysowania','Drawing paper','画纸')],
+  markers:['🖊️',_t('Flamastry','Markers','水彩笔')],pencils:['✏️',_t('Ołówki','Pencils','铅笔')],eraser:['🧽',_t('Gumka','Eraser','橡皮')],chalk:['🖍️',_t('Kreda','Chalk','粉笔')],bcandle:['🕯️',_t('Czarna świeca','Black candle','黑蜡烛')],
+  umbrella:['☂️',_t('Parasol','Umbrella','雨伞')],candy:['🍬',_t('Cukierki','Sweets','糖果')]};
+const INV_T=[
+ ['tel','📱',_t('Telefon','Phone','手机'),_t('SMS-y i rozmowy z rodziną (T).','Texts and calls with the family (T).','和家人发短信、打电话（T）。'),()=>1,()=>telOpen()],
+ ['map','🗺️',_t('Mapa Bridgestone','Map of Bridgestone','布里奇斯通地图'),_t('Mapa miasta i punkty na mapie (P).','The town map and waypoints (P).','城市地图和标记点（P）。'),()=>1,()=>toggleMap()],
+ ['diary','📔',_t('Pamiętnik','Diary','日记'),_t('Pamiętnik, kronika, paszport i sprawy detektywa (B).','Diary, chronicle, passport and detective cases (B).','日记、编年史、护照和侦探案件（B）。'),()=>1,()=>bookOpen()],
+ ['bottle','💧',_t('Butelka wody','Water bottle','水瓶'),_t('Łyk wody gasi pragnienie. Napełnisz ją w kranie.','A sip of water quenches thirst. Fill it at a tap.','喝一口水解渴。可以在水龙头灌水。'),()=>1,()=>drinkBag()],
+ ['life','📖',_t('Księga Życia','The Book of Life','生命之书'),_t('Dar Luminów z B675 — wszystko o świecie gry (I).','A gift from the Lumins of B675 — everything about the world (I).','B675流明族的礼物——关于世界的一切（I）。'),()=>!!S.lifeBook,()=>lifeOpen()],
+ ['rec','📕',_t('Księga Rekordów Świata','The Book of World Records','世界纪录册'),_t('Rekordy do pobicia na Alei Przygód.','Records to beat on Adventure Avenue.','冒险大道上待打破的纪录。'),()=>typeof recBook==='function',()=>recBook(false)],
+ ['tree','🌳',_t('Album rodu Wyspowych','The Wyspowy family album','维斯波维家族相册'),_t('Drzewo rodu i odnalezione zdjęcia.','The family tree and the photos found.','家谱和找到的照片。'),()=>typeof treBook==='function',()=>treBook()],
+ ['drone','🚁',_t('Dron','Drone','无人机'),_t('Lot i zdjęcia z góry (tylko na dworze).','Flights and photos from above (outdoors only).','飞行和航拍（仅限户外）。'),()=>{try{return !!v3S().gad.drone}catch(e){return false}},()=>{if(DRN_OK.test(view))drnStart();else say(_t('Dronem latam tylko na dworze.','I only fly the drone outdoors.','我只在户外飞无人机。'),2)}],
+ ['det','🧲',_t('Wykrywacz metali','Metal detector','金属探测器'),_t('Szukanie skarbów w parku i na plażach.','Treasure hunting in the park and on beaches.','在公园和海滩寻宝。'),()=>{try{return !!v3S().gad.det}catch(e){return false}},()=>{if(DET.on||DET_LV.includes(view)){DET.on=!DET.on;toast(DET.on?_t('🧲 Wykrywacz włączony.','🧲 Detector on.','🧲 探测器已开启。'):_t('🧲 Wykrywacz schowany.','🧲 Detector off.','🧲 探测器已关闭。'),2)}else say(_t('Wykrywacz działa w parku i na plażach.','The detector works in the park and on beaches.','探测器在公园和海滩可用。'),2)}],
+ ['robot','🤖',_t('Pilot do Kurzka','Remote for Dusty','灰灰遥控器'),_t('Włącza i wyłącza robota sprzątającego.','Switches the cleaning robot on and off.','开关扫地机器人。'),()=>{try{return !!v3S().gad.robot}catch(e){return false}},()=>{const g=v3S().gad;g.rOn=g.rOn?0:1;sfx('beep');toast(g.rOn?_t('🤖 Kurzek sprząta!','🤖 Dusty is cleaning!','🤖 灰灰在打扫！'):_t('🤖 Kurzek odpoczywa.','🤖 Dusty is resting.','🤖 灰灰在休息。'),2);save()}],
+ ['pass','🛂',_t('Paszport','Passport','护照'),_t('Pieczątki z podróży.','Stamps from your travels.','旅行印章。'),()=>!!(S.pass&&Object.keys(S.pass).length),()=>bookOpen('pass')],
+ ['lic','🪪',_t('Prawo jazdy','Driving licence','驾照'),_t('Zdane w szkole jazdy w Nowym Mieście.','Passed at the driving school in New Town.','在新城驾校考取。'),()=>{try{return !!dsS().lic}catch(e){return false}},()=>say(_t('Kategoria B, babcia Alice. Zdjęcie z najlepszą fryzurą!','Category B, Grandma Alice. The photo with my best hairdo!','B类，爱丽丝奶奶。照片上发型最好看！'),2.5)]];
+const INV_TB={};INV_T.forEach(t=>INV_TB[t[0]]=t);
+function invDef(id){if(!id)return null;const p=id.indexOf(':')>0?id.slice(0,id.indexOf(':')):id,k=id.slice(id.indexOf(':')+1);
+  if(p==='t'){const t=INV_TB[k];return t?{tool:1,max:1,e:t[1],n:t[2],d:t[3],own:t[4],use:t[5]}:null}
+  if(p==='i'){const sh=SHOP.find(s=>s.id===k),x=INV_XN[k];const nm=x?x[1]:sh?String(sh.name).replace(/^\p{Extended_Pictographic}\s*/u,''):k;return{max:INV_MAX,e:x?x[0]:'📦',n:nm,d:sh?sh.desc:_t('Przydaje się w różnych miejscach.','Comes in handy in various places.','在很多地方都有用。'),get:()=>Math.max(0,Math.floor(S.items[k]||0)),set:v=>{S.items[k]=v},use:k==='treat'?()=>{if(S.hasCat)giveTreat();else say(_t('Nie mam komu dać smakołyka.','I have nobody to give a treat to.','没人可以喂零食。'),2)}:null}}
+  if(p==='c'){const c0=typeof CANDY!=='undefined'&&CANDY[k];if(!c0)return null;return{max:INV_MAX,e:c0.e,n:c0.n,d:c0.d,get:()=>(S.candy&&S.candy[k])||0,set:v=>{S.candy=S.candy||{};S.candy[k]=v},use:()=>eatCandy(k)}}
+  if(p==='f'){const f=typeof FRT!=='undefined'&&FRT[k];if(!f)return null;return{max:INV_MAX,e:f[0],n:f[2],d:_t('Owoc do wyciskarki w salonie.','Fruit for the juicer in the living room.','客厅榨汁机用的水果。'),get:()=>(S.fruit&&S.fruit[k])||0,set:v=>{frS()[k]=v},use:()=>say(_t('Zrobię z tego sok w wyciskarce przy ekspresie.','I\'ll make juice from it in the juicer by the coffee machine.','我要用咖啡机旁的榨汁机做果汁。'),2.4)}}
+  if(id==='juice')return{max:16,e:'🧃',n:_t('Butelka domowego soku','Bottle of homemade juice','一瓶自制果汁'),d:_t('Pragnienie +45, radość +6.','Hydration +45, joy +6.','水分 +45，快乐 +6。'),get:()=>(S.juiceB||[]).length,set:v=>{const a=S.juiceB=S.juiceB||[];while(a.length>v)a.pop();while(a.length<v)a.push({n:_t('Sok','Juice','果汁'),col:'#ffa040'})},use:()=>{const a=bagS().juiceB;if(a.length){const j=a.pop();sip(45,6,j.n,_t('Pyszny!','Delicious!','好喝！'))}}};
+  if(id==='lindor')return{max:INV_MAX,e:'🍫',n:_t('Lindory','Lindors','瑞士莲巧克力'),d:_t('Znalezione czekoladki. Zjedz je przez menu słodyczy (J).','Chocolates you found. Eat them via the sweets menu (J).','找到的巧克力。通过糖果菜单（J）吃掉。'),get:()=>{try{return lnS().pocket.length}catch(e){return 0}},set:v=>{const o=lnS(),a=o.pocket,g=Object.keys(o.got||{}).map(Number);while(a.length>v)a.pop();while(a.length<v)a.push(g.length?g[Math.random()*g.length|0]:0)},use:()=>candyMenu()};
+  return null}
+function invIds(){const ids=[];INV_T.forEach(t=>ids.push('t:'+t[0]));Object.keys(S.items||{}).forEach(k=>ids.push('i:'+k));Object.keys(S.candy||{}).forEach(k=>ids.push('c:'+k));Object.keys(S.fruit||{}).forEach(k=>ids.push('f:'+k));ids.push('juice','lindor');return ids}
+const INV={open:null,held:null,lock:false,flash:0};
+function invCarried(){const o=invS();return o.hb.concat(o.bp)}
+function invCount(list,id){let n=0;list.forEach(s=>{if(s&&s.id===id)n+=s.n});return n}
+function invHas(t){if(!S.inv)return true;return invCount(invCarried(),'t:'+t)>0}
+function invAdd(arr,id,n,max){for(const s of arr)if(n>0&&s&&s.id===id&&s.n<max){const k=Math.min(n,max-s.n);s.n+=k;n-=k}for(let i=0;i<arr.length&&n>0;i++)if(!arr[i]){const k=Math.min(n,max);arr[i]={id,n:k};n-=k}return n}
+function invRemove(arrs,id,n){for(const arr of arrs)for(let i=arr.length-1;i>=0&&n>0;i--){const s=arr[i];if(s&&s.id===id){const k=Math.min(n,s.n);s.n-=k;n-=k;if(s.n<=0)arr[i]=null}}return n}
+function invSync(){if(INV.lock)return;const o=invS();let over=[];
+  invIds().forEach(id=>{const d=invDef(id);if(!d)return;const car=invCount(o.hb,id)+invCount(o.bp,id);
+    if(d.tool){let any=car;for(const k in o.ch)any+=invCount(o.ch[k],id);const own=!!d.own();if(own&&any===0){let r=invAdd(o.hb,id,1,1);if(r)r=invAdd(o.bp,id,1,1);if(r){invAdd(o.ch.hall,id,1,1);over.push(d.e)}}
+      else if(!own&&any>0){invRemove([o.bp,o.hb],id,car);for(const k in o.ch)invRemove([o.ch[k]],id,99)}return}
+    const s=d.get();if(s>car){let r=s-car;const first=id==='lindor'||id.startsWith('c:')?[o.hb,o.bp]:[o.bp,o.hb];r=invAdd(first[0],id,r,d.max);if(r)r=invAdd(first[1],id,r,d.max);if(r){const left=invAdd(o.ch.hall,id,r,d.max);d.set(s-r+left);over.push(d.e)}}
+    else if(s<car)invRemove([o.bp,o.hb],id,car-s)});
+  [o.hb,o.bp].forEach(a=>a.forEach((s,i)=>{if(s&&!invDef(s.id))a[i]=null}));
+  if(over.length&&!INV.warned){INV.warned=1;setTimeout(()=>INV.warned=0,8000);toast(L3(`🎒 Ekwipunek pełny! ${[...new Set(over)].join(' ')} trafiło do skrzyni w korytarzu.`,`🎒 Inventory full! ${[...new Set(over)].join(' ')} went to the hallway chest.`,`🎒 背包满了！${[...new Set(over)].join(' ')} 放进了走廊的储物箱。`),4)}}
+/* przeniesienie stosu między noszonymi a skrzynią: zmiana liczników gry */
+function invXfer(id,n,from,to){if(from===to)return;const d=invDef(id);if(!d||d.tool)return;const s=d.get();d.set(Math.max(0,from==='x'?s+n:s-n))}
+/* ---------- pasek szybkiego wyboru na ekranie ---------- */
+function invHotbar(){let el=$('invHB');const st=$('stage');if(!st)return;if(!el){el=document.createElement('div');el.id='invHB';el.style.cssText='position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:flex;gap:3px;z-index:12;padding:3px;background:rgba(20,20,24,.55);border-radius:8px';st.appendChild(el);
+    el.addEventListener('click',e=>{const s=e.target.closest('[data-i]');if(!s)return;e.stopPropagation();const i=+s.dataset.i,o=invS();if(o.sel===i)invUse(i);else{o.sel=i;invHotbar();invName()}});
+    INV.nm=document.createElement('div');INV.nm.style.cssText=`position:absolute;left:50%;bottom:112px;transform:translateX(-50%);z-index:12;font:900 15px ${FB};color:#fff;text-shadow:0 2px 3px #000;pointer-events:none;transition:opacity .4s;opacity:0`;st.appendChild(INV.nm)}
+  const show=mode==='play'&&!(anim&&anim.hideVM)&&startEl.hidden;window.__invHB=show;el.style.display=show?'flex':'none';if(!show)return;const o=invS();
+  const sig=o.sel+'|'+o.hb.map(s=>s?s.id+s.n:'-').join(',');if(el.dataset.sig===sig)return;el.dataset.sig=sig;
+  el.innerHTML=o.hb.map((s,i)=>{const d=s&&invDef(s.id);return`<div data-i="${i}" title="${d?d.n:''}" style="position:relative;width:40px;height:40px;border-radius:5px;cursor:pointer;background:${i===o.sel?'rgba(255,255,255,.35)':'rgba(60,60,70,.75)'};border:2px solid ${i===o.sel?'#fff':'#2a2a30'};display:flex;align-items:center;justify-content:center;font-size:23px">${d?d.e:''}<span style="position:absolute;left:3px;top:0;font:800 9px ${FB};color:#ddd">${i+1}</span>${s&&s.n>1?`<span style="position:absolute;right:3px;bottom:0;font:900 12px ${FB};color:#fff;text-shadow:1px 1px 0 #000">${s.n}</span>`:''}</div>`}).join('')}
+function invName(){const o=invS(),s=o.hb[o.sel],d=s&&invDef(s.id);if(!INV.nm)return;INV.nm.textContent=d?d.n+(d.tool?'':' ×'+s.n)+' · '+_t('ponownie: użyj','again: use','再按：使用'):_t('pusty slot','empty slot','空格');INV.nm.style.opacity=1;clearTimeout(INV.nmT);INV.nmT=setTimeout(()=>INV.nm.style.opacity=0,1600)}
+function invUse(i){const o=invS(),s=o.hb[i];if(!s)return;const d=invDef(s.id);if(!d)return;if(anim||paused||!panelEl.hidden)return;sfx('pop');if(d.use)d.use();else toast(d.e+' '+d.n+' — '+d.d,3)}
+/* ---------- okno ekwipunku / skrzyni ---------- */
+function invOpen(chest){if($('invOv'))return;if(mode!=='play'||anim||fade.dir||!panelEl.hidden)return;invSync();releaseLock();paused=true;for(const k in keys)keys[k]=false;INV.open=chest||null;INV.lock=true;INV.held=null;
+  const o=invS(),st=$('stage'),ov=document.createElement('div');ov.id='invOv';
+  ov.style.cssText=`position:absolute;inset:0;z-index:46;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);font-family:${FB};user-select:none`;
+  const SL=36,box0=`background:#c6c6c6;border:3px solid;border-color:#fff #555 #555 #fff;border-radius:6px;padding:10px 12px;color:#3a3a3a;box-shadow:0 8px 30px rgba(0,0,0,.6)`;
+  ov.innerHTML=`<div style="${box0};display:flex;flex-direction:column;gap:6px;max-height:96%;overflow:hidden">
+    <div style="display:flex;align-items:center;gap:10px"><b style="font-size:16px">${chest?'📦 '+INV_CHESTS[chest]:'🎒 '+_t('Ekwipunek babci','Grandma\'s inventory','奶奶的背包')}</b>
+      <span style="font-size:13px">💰 ${S.money} zł${S.cape?' · 🦸 '+_t('Peleryna','Cape','斗篷'):''}</span>
+      <button data-sort="1" style="margin-left:auto;border:2px solid #555;background:#ddd;border-radius:5px;font:inherit;font-weight:800;font-size:12px;cursor:pointer;padding:2px 8px">↕ ${_t('Sortuj','Sort','整理')}</button><button data-x="1" style="border:2px solid #555;background:#ddd;border-radius:5px;font:inherit;font-weight:900;cursor:pointer;padding:2px 8px">✖</button></div>
+    ${chest?`<div style="font-size:12px">${L3(`Skrzynia: ${INV_CH} miejsc · Shift+klik przenosi cały stos`,`Chest: ${INV_CH} slots · Shift+click moves a whole stack`,`储物箱：${INV_CH} 格 · Shift+点击移动整组`)}</div><div id="invC" style="display:grid;grid-template-columns:repeat(12,${SL}px);gap:2px;max-height:${SL*4+8}px;overflow-y:auto;padding:2px;background:#8b8b8b;border-radius:3px"></div>`:''}
+    <div style="font-size:12px;font-weight:800">${_t('Plecak','Backpack','背包')}</div><div id="invB" style="display:grid;grid-template-columns:repeat(9,${SL}px);gap:2px"></div>
+    <div style="font-size:12px;font-weight:800">${_t('Pasek szybkiego wyboru (1–9)','Hotbar (1–9)','快捷栏（1–9）')}</div><div id="invH" style="display:grid;grid-template-columns:repeat(9,${SL}px);gap:2px"></div>
+    <div id="invTip" style="font-size:12px;min-height:30px;max-width:${SL*12+30}px;line-height:1.25"></div></div>
+   <div id="invHeld" style="position:absolute;pointer-events:none;width:${SL}px;height:${SL}px;display:flex;align-items:center;justify-content:center;font-size:24px;z-index:47"></div>`;
+  st.appendChild(ov);const held=ov.querySelector('#invHeld'),tip=ov.querySelector('#invTip');
+  const areas={c:chest?o.ch[chest]:null,b:o.bp,h:o.hb},aOf=k=>k==='c'?'x':'c';
+  const cell=(s,k,i)=>{const d=s&&invDef(s.id);return`<div data-a="${k}" data-i="${i}" style="position:relative;width:${SL}px;height:${SL}px;background:#8b8b8b;border:2px solid;border-color:#373737 #fff #fff #373737;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer">${d?d.e:''}${s&&s.n>1?`<span style="position:absolute;right:2px;bottom:0;font:900 12px ${FB};color:#fff;text-shadow:1px 1px 0 #3a3a3a">${s.n}</span>`:''}${d&&d.tool&&!invDef(s.id).own()?'':''}</div>`};
+  const render=()=>{for(const k in areas){const el=ov.querySelector({c:'#invC',b:'#invB',h:'#invH'}[k]);if(el&&areas[k])el.innerHTML=areas[k].map((s,i)=>cell(s,k,i)).join('')}
+    const h=INV.held,d=h&&invDef(h.s.id);held.innerHTML=d?d.e+(h.s.n>1?`<span style="position:absolute;right:0;bottom:-2px;font:900 12px ${FB};color:#fff;text-shadow:1px 1px 0 #000">${h.s.n}</span>`:''):''};
+  const maxOf=id=>{const d=invDef(id);return d?d.max:INV_MAX};
+  const place=(k,i,one)=>{const A=areas[k],h=INV.held,cur=A[i];if(!h)return;const n=one?1:h.s.n;
+    if(!cur){A[i]={id:h.s.id,n};invXfer(h.s.id,n,aOf(h.from),aOf(k));h.s.n-=n}
+    else if(cur.id===h.s.id){const k2=Math.min(n,maxOf(cur.id)-cur.n);if(k2<=0)return;cur.n+=k2;invXfer(h.s.id,k2,aOf(h.from),aOf(k));h.s.n-=k2}
+    else if(!one){A[i]={id:h.s.id,n:h.s.n};invXfer(h.s.id,h.s.n,aOf(h.from),aOf(k));INV.held={s:cur,from:k};sfx('pop');render();return}
+    if(h.s.n<=0)INV.held=null;sfx('pop')};
+  const pick=(k,i,half)=>{const A=areas[k],s=A[i];if(!s)return;const n=half?Math.ceil(s.n/2):s.n;INV.held={s:{id:s.id,n},from:k};s.n-=n;if(s.n<=0)A[i]=null;sfx('pop')};
+  const quick=(k,i)=>{const A=areas[k],s=A[i];if(!s)return;const tgt=k==='c'?[o.hb,o.bp]:chest?[areas.c]:k==='h'?[o.bp]:[o.hb];const tk=k==='c'?'b':chest?'c':k==='h'?'b':'h';
+    let r=s.n;for(const T of tgt){r=invAdd(T,s.id,r,maxOf(s.id));if(!r)break}const moved=s.n-r;if(moved>0){invXfer(s.id,moved,aOf(k),aOf(tk));s.n=r;if(!r)A[i]=null;sfx('pop')}};
+  ov.addEventListener('contextmenu',e=>e.preventDefault());
+  ov.addEventListener('mousedown',e=>{const t=e.target.closest('[data-a]');if(e.target.closest('[data-x]')){close();return}if(e.target.closest('[data-sort]')){sortAll();return}if(!t)return;e.preventDefault();const k=t.dataset.a,i=+t.dataset.i;
+    if(e.shiftKey&&!INV.held){quick(k,i)}else if(e.button===2){if(INV.held)place(k,i,true);else pick(k,i,true)}else{if(INV.held)place(k,i,false);else pick(k,i,false)}render();showTip(k,i)});
+  const showTip=(k,i)=>{const s=areas[k]&&areas[k][i],d=s&&invDef(s.id);tip.innerHTML=d?`<b>${d.e} ${d.n}</b>${d.tool?'':' ×'+s.n} — ${d.d}${k==='c'&&d.tool?' <i>('+_t('w skrzyni nie da się go używać','can\'t be used while in the chest','放在箱子里无法使用')+')</i>':''}`:_t('Lewy klik: weź / połóż · prawy: połowa / jedna sztuka · Shift+klik: szybkie przeniesienie','Left click: take / place · right: half / one · Shift+click: quick move','左键：拿起/放下 · 右键：一半/一个 · Shift+点击：快速移动')};
+  ov.addEventListener('mouseover',e=>{const t=e.target.closest('[data-a]');if(t)showTip(t.dataset.a,+t.dataset.i)});
+  ov.addEventListener('mousemove',e=>{const r=st.getBoundingClientRect(),sc=r.width/st.offsetWidth||1;held.style.left=((e.clientX-r.left)/sc-SL/2)+'px';held.style.top=((e.clientY-r.top)/sc-SL/2)+'px'});
+  const sortAll=()=>{const srt=A=>{const m={};A.forEach(s=>{if(s)m[s.id]=(m[s.id]||0)+s.n});A.fill(null);Object.keys(m).sort((a,b)=>(a[0]==='t'?0:1)-(b[0]==='t'?0:1)||a.localeCompare(b)).forEach(id=>invAdd(A,id,m[id],maxOf(id)))};if(chest)srt(areas.c);srt(o.bp);sfx('pop');render()};
+  const close=()=>{if(INV.held){const h=INV.held;let r=invAdd(areas[h.from],h.s.id,h.s.n,maxOf(h.s.id));if(r){const other=h.from==='c'?[o.bp,o.hb]:chest?[areas.c]:[o.bp];for(const T of other){const r0=r;r=invAdd(T,h.s.id,r,maxOf(h.s.id));const tk=T===areas.c?'c':'b';invXfer(h.s.id,r0-r,aOf(h.from),aOf(tk));if(!r)break}}if(r)invAdd(o.ch.hall,h.s.id,r,maxOf(h.s.id));INV.held=null}
+    ov.remove();paused=false;INV.lock=false;INV.open=null;removeEventListener('keydown',kd,true);invSync();invHotbar();hud();save()};
+  const kd=e=>{e.stopImmediatePropagation();e.preventDefault();if(e.repeat)return;if(e.code==='Escape'||e.code==='Tab'||e.code==='KeyE')close()};addEventListener('keydown',kd,true);
+  render();showTip('h',-1);sfx('pop');cntUp('invOpen')}
+/* ---------- skrzynie w świecie ---------- */
+function invChestMesh(L,x,z,ry,col){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;L.g.add(g);box(g,.95,.46,.56,col,0,0,0);box(g,.97,.14,.58,col,0,.46,0);box(g,.99,.04,.6,'#3a2a1a',0,.6,0);
+  [-.44,.44].forEach(dx=>box(g,.04,.6,.6,'#5a4a3a',dx,0,0));box(g,.16,.14,.03,'#c8a040',0,.4,.3);L.cols.push({x1:x-.55,x2:x+.55,z1:z-.4,z2:z+.4});return g}
+invChestMesh(HL,-3.6,1.6,0,'#8a5a2a');invChestMesh(BD,-3.5,.4,Math.PI/2,'#6a3a2a');try{invChestMesh(ALT,AL_TH[0]-3,AL_TH[1]+2.6,0,'#7a5a3a')}catch(e){}
+{const h0=HL.spots;HL.spots=()=>h0().concat([sp3(-3.6,.95,'📦 '+INV_CHESTS.hall,()=>invOpen('hall'),1.1)])}
+{const b0=BD.spots;BD.spots=()=>b0().concat([sp3(-2.85,.4,'📦 '+INV_CHESTS.bed,()=>invOpen('bed'),1.1)])}
+try{const a0=ALT.spots;ALT.spots=()=>a0().concat([sp3(AL_TH[0]-3,AL_TH[1]+3.4,'📦 '+INV_CHESTS.allot,()=>invOpen('allot'),1.3)])}catch(e){}
+/* ---------- narzędzia trzeba nosić ---------- */
+const INV_GONE=t=>{const d=invDef('t:'+t);toast(L3(`📦 ${d.e} ${d.n} leży w skrzyni. Weź go do ekwipunku (Tab).`,`📦 ${d.e} ${d.n} is in a chest. Put it in your inventory (Tab).`,`📦 ${d.e} ${d.n} 在储物箱里。把它放进背包（Tab）。`),3.5);sfx('boing')};
+{const f0=telOpen;telOpen=function(){if(!TEL_OV&&!invHas('tel'))return INV_GONE('tel');return f0.apply(this,arguments)}}
+{const f0=lifeOpen;lifeOpen=function(){if(!invHas('life'))return INV_GONE('life');return f0.apply(this,arguments)}}
+{const f0=recBook;recBook=function(live){if(!live&&!invHas('rec'))return INV_GONE('rec');return f0.apply(this,arguments)}}
+{const f0=bookOpen;bookOpen=function(tab){if(!invHas('diary')&&!(tab==='pass'&&invHas('pass')))return INV_GONE('diary');return f0.apply(this,arguments)}}
+{const f0=toggleMap;toggleMap=function(){if(!mapOpen&&!invHas('map'))return INV_GONE('map');return f0.apply(this,arguments)}}
+{const f0=treBook;treBook=function(){if(!invHas('tree'))return INV_GONE('tree');return f0.apply(this,arguments)}}
+{const f0=drnStart;drnStart=function(){if(!invHas('drone'))return INV_GONE('drone');return f0.apply(this,arguments)}}
+{const f0=drinkBag;drinkBag=function(){if(!invHas('bottle'))return INV_GONE('bottle');return f0.apply(this,arguments)}}
+{const f0=gadMenu;gadMenu=function(){let g;try{g=v3S().gad}catch(e){return f0()}const sv={drone:g.drone,det:g.det,robot:g.robot};if(!invHas('drone'))g.drone=0;if(!invHas('det'))g.det=0;if(!invHas('robot'))g.robot=0;try{return f0.apply(this,arguments)}finally{Object.assign(g,sv)}}}
+/* ---------- HUD, klawisze, tick ---------- */
+{const h0=hud;hud=function(){h0();try{$('hItems').textContent=(S.cape?_t('🦸 Peleryna (SS) · ','🦸 Cape (SS) · ','🦸 斗篷 (SS) · '):'')+_t('🎒 Tab — ekwipunek · 1–9 pasek','🎒 Tab — inventory · 1–9 hotbar','🎒 Tab — 背包 · 1–9 快捷栏');invSync();invHotbar()}catch(e){window.__cgErr=e.stack}}}
+addEventListener('keydown',e=>{if(e.repeat||mode!=='play'||!startEl.hidden||!panelEl.hidden||fade.dir||$('invOv'))return;const t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;
+  if(e.code==='Tab'){e.preventDefault();if(!paused&&!anim&&!mapOpen&&!achOpen)invOpen(null);return}
+  const m=/^Digit([1-9])$/.exec(e.code);if(m&&!paused&&!anim&&!mapOpen&&!achOpen){const i=+m[1]-1,o=invS();if(o.sel===i)invUse(i);else{o.sel=i;invHotbar();invName();sfx('pop')}}});
+{const _et=extTick;extTick=function(dt){_et(dt);try{INV.tk=(INV.tk||0)+dt;if(INV.tk>.5){INV.tk=0;if(mode==='play'&&!$('invOv')){invSync();invHotbar()}}else if(mode==='play')invHotbar()}catch(e){window.__cgErr=e.stack}}}
+[['inv1','🎒',_t('Porządek musi być','A place for everything','井井有条'),_t('Otwórz skrzynię i przełóż do niej coś z ekwipunku','Open a chest and put something from your inventory in it','打开储物箱，把背包里的东西放进去'),()=>Object.values((S.inv&&S.inv.ch)||{}).some(a=>a.some(s=>s)),'home',['ocean','heart'],()=>0]
 ].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
 
 /* ================= rescue button ================= */
