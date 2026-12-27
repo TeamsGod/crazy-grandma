@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='241';
+window.CG_VERSION='242';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -13860,6 +13860,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+ ['242','Co 100 dni mruczący prezent w salonie: orkiestra, która ma tyle łapek, ile dni przeżyła babcia, i kołdra ze stu łatek pełnych wspomnień','Every 100 days a purring present in the living room: an orchestra with as many paws as Grandma has days, and a quilt of a hundred patches full of memories','每100天客厅里会出现一份打呼噜的礼物：爪子数量等于奶奶天数的乐团，还有一床装满回忆的百块拼布被'],
  ['241','Portal do równoległego wymiaru: inne kolory i kształty, rządzą koty, ludzie są ich zwierzakami, a babcia może porozmawiać z kotami, ludźmi i ze sobą','A portal to a parallel dimension: other colours and shapes, cats rule, humans are their pets, and Grandma can talk to cats, humans and herself','通往平行次元的传送门：颜色和形状都不同，猫统治世界，人类是它们的宠物，奶奶可以和猫、人类以及自己交谈'],
  ['240','Regał w sypialni na pamiątki z podróży w czasie: 28 modeli 3D, które można obejrzeć z bliska','A bedroom bookcase for time travel souvenirs: 28 3D models you can look at up close','卧室里的时间旅行纪念品架：28个3D模型，可以近距离观看'],
  ['239',"Na drzewie rodu Wyspowych są też Mruczek (obok Alice) i Kostka (obok Henryka).","Mruczek (next to Alice) and Kostka (next to Henryk) are now on the Wyspowy family tree too.","维斯波维家谱上也有米鲁切克（在爱丽丝旁边）和科斯特卡（在亨里克旁边）了。"],
@@ -16228,6 +16229,137 @@ try{const b=document.createElement('button');b.className='chip';b.id='hPortal';b
  ['kwhums','🦮',_t('Kto jest dobrym człowiekiem?','Who\'s a good human?','谁是乖人类？'),_t('Porozmawiaj z 5 ludźmi na smyczy lub w obroży','Talk to 5 humans on a lead or in a collar','和5个牵绳或戴项圈的人类交谈'),()=>achCnt('kwHum')>=5,'pets',['space','heart'],()=>achCnt('kwHum')/5]
 ].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;if(prog)ACH_PROG[id]=()=>Math.min(.99,prog())});
 window.__kw={D:KWD,key:kwKey,cross:kwCross,spots:kwSpots};
+
+/* ===== v242: SETNY DZIEŃ — ORKIESTRA STU ŁAPEK I KOŁDRA WSPOMNIEŃ =====
+   Gdy S.day dzieli się przez 100, w salonie staje mruczący prezent (LAPW). Stan lapS() = S.d100: wait = dni nieotwartych prezentów (prezent czeka do otwarcia), last,
+   q = kołdry [{d, m: wspomnienia}], cnt = liczniki z poprzedniej setki. Koncert lapShow(dzień): tyle łapek, ile dni (dzień/4 kotów, do 250). Kołdra: 100 łatek, lapPaint/lapQuilt. */
+const lapMus=v=>{if(AU.ctx)AU.mus.gain.setTargetAtTime(v,AU.ctx.currentTime,.3)}; // ściszenie muzyki gry na czas koncertu
+const lapS=()=>{const o=S.d100=S.d100||{};o.wait=o.wait||[];o.q=o.q||[];return o};
+// [emoji, nazwa, papier i niebo, 5 kolorów łatek, życzenie, korony?] — motyw setki; co 1000 dni zawsze złoty (ostatni)
+const LAP_TH=[
+ ['☀️',_t('Słoneczna','Sunny','阳光'),'#ffb83a',['#ffd86a','#ff9a5a','#fff0c0','#ffc23a','#ff7a6a'],_t('Niech każdy poranek pachnie pierogami i słońcem!','May every morning smell of pierogi and sunshine!','愿每个清晨都有饺子香和阳光！')],
+ ['🐚',_t('Morska','Seaside','海洋'),'#3aa8d8',['#8ad8f0','#3a8ac8','#f4ecd0','#5ac8b8','#ffb8a0'],_t('Niech zawsze wieje ci w żagle, a nie w kapelusz!','May the wind always fill your sails, not steal your hat!','愿风总是鼓起你的帆，而不是吹走你的帽子！')],
+ ['🍁',_t('Leśna','Woodland','森林'),'#6aa04a',['#8ac06a','#c8783a','#f0e0b0','#4a8050','#e0a040'],_t('Niech wiewiórki zawsze oddają ci połowę orzechów!','May the squirrels always give you half their nuts!','愿松鼠总是分你一半坚果！')],
+ ['❄️',_t('Śnieżna','Snowy','冰雪'),'#7ab0e8',['#cfe8ff','#8ab8e8','#ffffff','#a8a0e0','#e05a6a'],_t('Niech w domu zawsze będzie cieplej niż na dworze!','May it always be warmer at home than outside!','愿家里总比外面暖和！')],
+ ['🎊',_t('Karnawałowa','Carnival','狂欢'),'#d84a98',['#ff6ab0','#ffd84a','#5ac8f0','#8a6ae0','#6ad08a'],_t('Pół tysiąca dni! Niech biodra tańczą, a kolana nie skrzypią!','Half a thousand days! May your hips dance and your knees not creak!','五百天啦！愿你胯能舞、膝不响！'),1],
+ ['⭐',_t('Kosmiczna','Cosmic','宇宙'),'#4a3a9a',['#6a5ad0','#2a2a6a','#ffd84a','#b88af0','#5ac8e8'],_t('Niech gwiazdy mrugają do ciebie pierwsze!','May the stars always wink at you first!','愿星星总是先对你眨眼！')],
+ ['🍬',_t('Cukierkowa','Candy','糖果'),'#f07ab0',['#ffb0d0','#b0f0e0','#fff4b0','#d0b0ff','#ff8a9a'],_t('Niech cukierki nigdy nie przyklejają się do papierka!','May sweets never stick to their wrappers!','愿糖果永远不粘糖纸！')],
+ ['🌸',_t('Ogrodowa','Garden','花园'),'#5ab88a',['#ffb8d0','#8ad09a','#fff0f0','#e87aa0','#c8e08a'],_t('Niech kwitnie ci wszystko, nawet laska!','May everything of yours bloom, even your cane!','愿你的一切都开花，连拐杖也是！')],
+ ['🏮',_t('Latarniana','Lantern','灯笼'),'#c8503a',['#e8703a','#5a2a4a','#ffc85a','#a03a4a','#f0d8b0'],_t('Niech zawsze ktoś zostawi ci zapalone światło!','May someone always leave a light on for you!','愿总有人为你留一盏灯！')],
+ ['👑',_t('Złota','Golden','黄金'),'#e0a82a',['#ffd84a','#c8902a','#fff4c8','#a05a9a','#ffb85a'],_t('Tysiące mruknięć dla królowej Bridgestone!','Thousands of purrs for the queen of Bridgestone!','千万声呼噜献给布里奇斯通的女王！'),1]];
+const lapTh=d=>LAP_TH[(d/100-1)%10];
+// śpiew: [nuta MIDI, długość]; sylab jest tyle samo co nut (10 + 10 + 4)
+const LAP_N=[[67,1],[64,1],[67,1],[64,1],[67,1],[69,.5],[67,.5],[65,.5],[64,.5],[65,2],[65,1],[62,1],[65,1],[62,1],[65,1],[67,.5],[65,.5],[64,.5],[62,.5],[64,2],[67,1],[71,1],[71,1],[72,3]],LAP_L=[10,10,4];
+const LAP_TX=(LANG==='zh'?'一 百，|一 百，|一 百 天 真 快 乐！|奶 奶，|奶 奶，|祝 您 天 天 快 乐！|再 来 一 百！':_t('Sto dni,|sto dni,|niech ży- je, ży- je nam!|Sto dni,|sto dni,|niech ży- je, ży- je nam!|Niech ży- je nam!','Hoo- ray,|hoo- ray,|a hun- dred hap- py days!|Hoo- ray,|hoo- ray,|for Grand- ma\'s hun- dred days!|Hip, hip, hoo- ray!','')).split(/[ |]/);
+/* ---------- wspomnienia na łatkach ---------- */
+// licznik z S.cnt → [emoji, podpis]
+const LAP_C={pet:['🤚',_t('Głaskanie kotów','Cat strokes','抚摸猫咪')],sleep:['🌙',_t('Przespane noce','Nights slept','睡过的夜晚')],cook:['🍲',_t('Ugotowane obiady','Meals cooked','做过的饭')],knit:['🧶',_t('Wydziergane zabawki','Toys knitted','织好的玩具')],lindorEaten:['🍫',_t('Zjedzone Lindory','Lindors eaten','吃掉的瑞士莲')],pagesRead:['📚',_t('Przeczytane strony','Pages read','读过的页数')],photos:['📸',_t('Zrobione zdjęcia','Photos taken','拍过的照片')],teeth:['🪥',_t('Umyte zęby','Teeth brushings','刷牙次数')],harvest:['🥕',_t('Zbiory z ogródka','Garden harvests','菜园收成')],fishCaught:['🎣',_t('Złowione ryby','Fish caught','钓到的鱼')],concert:['🎸',_t('Rockowe koncerty','Rock concerts','摇滚演唱会')],dances:['💃',_t('Tańce na dancingu','Dances danced','跳过的舞')],gossip:['🗣️',_t('Plotki z sąsiadami','Gossip sessions','和邻居的八卦')],flights:['✈️',_t('Loty samolotem','Plane flights','坐飞机')],tmTrip:['⏳',_t('Podróże w czasie','Trips through time','时间旅行')],kwTrip:['🌀',_t('Wizyty w wymiarze kotów','Visits to the cat dimension','到访猫咪次元')],drinks:['☕',_t('Wypite napoje','Drinks drunk','喝过的饮品')],sqfeed:['🐿️',_t('Karmienie wiewiórek','Squirrels fed','喂松鼠')],pducks:['🦆',_t('Karmienie kaczek','Ducks fed','喂鸭子')],drawings:['🎨',_t('Namalowane rysunki','Pictures drawn','画过的画')],goal:['⚽',_t('Strzelone gole','Goals scored','进球')],chessWin:['♟️',_t('Wygrane partie szachów','Chess games won','赢得的棋局')],bowlStrike:['🎳',_t('Strike\'i w kręgielni','Bowling strikes','保龄球全中')],smsSent:['📱',_t('Wysłane SMS-y','Texts sent','发出的短信')]};
+function lapMem(d){const o=lapS(),from=d-100,b=o.cnt||{},n=S.cnt||{},sh=(a,k)=>{const r=srand(d);return a.map(x=>[r(),x]).sort((x,y)=>x[0]-y[0]).slice(0,k).map(x=>x[1])};
+  const cats0=S.hasCat?['Mruczek'].concat((S.extra||[]).map(e=>e.name)):[];
+  const st=Object.keys(LAP_C).map(k=>['c',k,(n[k]||0)-(b[k]||0)]).filter(q=>q[2]>0),ac=Object.entries(S.ach||{}).filter(([,v])=>v>from&&v<=d).map(([k,v])=>['a',k,v]),di=dyS().filter(p=>p.day>from&&p.day<=d).map(p=>['d',p.e,p.t,p.day]);
+  return cats0.map(k=>['k',k]).concat(st,sh(ac,24),sh(di,24)).slice(0,76)}
+function lapSay(m){if(m[0]==='c'){const q=LAP_C[m[1]];return q?[q[0],`${q[1]}: ${m[2]}`]:null}
+  if(m[0]==='a'){const a=ACH.find(x=>x[0]===m[1]);return a?[a[1],L3(`Dzień ${m[2]}: osiągnięcie „${a[2]}”`,`Day ${m[2]}: achievement „${a[2]}”`,`第${m[2]}天：成就“${a[2]}”`)]:null}
+  if(m[0]==='d')return[m[1],L3(`Dzień ${m[3]}: ${m[2]}`,`Day ${m[3]}: ${m[2]}`,`第${m[3]}天：${m[2]}`)];
+  return['🐱',L3(`${m[1]} — mruczenie przez całe sto dni`,`${m[1]} — a hundred days of purring`,`${m[1]}——整整一百天的呼噜声`)]}
+// układ łatek: at[nr łatki] = wspomnienie albo undefined
+function lapLay(q){const r=srand(q.d+7),ix=Array.from({length:100},(_,i)=>i);for(let i=99;i>0;i--){const j=r()*(i+1)|0;[ix[i],ix[j]]=[ix[j],ix[i]]}const at={};q.m.forEach((m,i)=>{const s=lapSay(m);if(s)at[ix[i]]=s});return at}
+function lapPaint(q,x0,y0,s,o={}){const th=lapTh(q.d),r=srand(q.d+31),at=o.at||lapLay(q),p=s/10;
+  rr(x0-s*.02,y0-s*.02,s*1.04,s*1.04,s*.03,th[2]);
+  for(let i=0;i<100;i++){const a=r(),k=r()*5|0,col=th[3][k],c2=th[3][(k+1+(r()*4|0))%5];const v=o.t==null?1:clamp((o.t-i*.03)*4,0,1);if(v<=0)continue;
+    const cx=x0+(i%10+.5)*p,cy=y0+((i/10|0)+.5)*p;c.save();c.translate(cx,cy);if(v<1){c.rotate((1-v)*2);c.scale(1+(1-v)*2,1+(1-v)*2);c.globalAlpha=v}
+    c.beginPath();c.rect(-p/2,-p/2,p,p);c.clip();R(-p/2,-p/2,p,p,col);c.globalAlpha=v*.5;
+    if(a<.22)for(let j=0;j<9;j++)circ(((j%3)-1)*p*.34,((j/3|0)-1)*p*.34,p*.07,c2);else if(a<.42)for(let j=-2;j<3;j++)R(j*p*.22-p*.04,-p/2,p*.09,p,c2);else if(a<.6)[[0,0],[1,1]].forEach(([u,w])=>R((u-1)*p/2,(w-1)*p/2,p/2,p/2,c2));
+    c.globalAlpha=v;c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=p*.035;c.setLineDash([p*.12,p*.08]);c.strokeRect(-p*.43,-p*.43,p*.86,p*.86);c.setLineDash([]);
+    if(at[i]){circ(0,0,p*.35,'rgba(255,255,255,.72)');txt(at[i][0],0,p*.03,p*.44,'#3a2a3a')}else if(a>.6)txt(a>.8?'♥':'🐾',0,p*.03,p*.4,a>.8?c2:'rgba(60,40,60,.6)');
+    c.restore();if(o.sel===i){c.strokeStyle='#ffffff';c.lineWidth=3;c.strokeRect(cx-p/2,cy-p/2,p,p);c.strokeStyle='#3a1a4a';c.lineWidth=1.5;c.strokeRect(cx-p/2-2,cy-p/2-2,p+4,p+4)}}}
+/* ---------- oglądanie kołdry ---------- */
+function lapQuilt(i0,fresh){const Q=lapS().q;if(!Q.length)return;let i=i0==null?Q.length-1:i0,at,ks,sel=-1,t=fresh?0:99;
+  const set=k=>{i=(k+Q.length)%Q.length;at=lapLay(Q[i]);ks=Object.keys(at).map(Number);sel=ks.length?ks[0]:-1;if(!fresh)sfx('page')},mv=k=>{if(ks.length)sel=ks[(ks.indexOf(sel)+k+ks.length)%ks.length]};set(i);
+  const G=obOverlay(_t('🧵 Kołdra wspomnień','🧵 The memory quilt','🧵 回忆拼布被'),_t('Kliknij łatkę albo użyj ← →, by zobaczyć wspomnienie · Esc: koniec','Click a patch or use ← → to see a memory · Esc: close','点击布块或按 ← → 查看回忆 · Esc：关闭'),dt=>{t+=dt;const q=Q[i],th=lapTh(q.d);R(0,0,800,450,'#2a1a3a');c.globalAlpha=.35;R(0,0,800,450,th[2]);c.globalAlpha=1;
+    lapPaint(q,30,35,380,{at,t:t>5?null:t,sel:t>3.6?sel:null});rr(436,52,342,376,18,'rgba(28,16,44,.88)');
+    const nm=L3(`${th[0]} Kołdra ${th[1]}`,`${th[0]} The ${th[1]} Quilt`,`${th[0]} ${th[1]}拼布被`);txt(nm,607,84,fitText(nm,310,24),'#ffd84a');
+    const s1=L3(`Dzień ${q.d} · 100 łatek · wspomnienia: ${ks.length}`,`Day ${q.d} · 100 patches · ${ks.length} memories`,`第${q.d}天 · 100块布 · ${ks.length}个回忆`);txt(s1,607,114,fitText(s1,310,15,800,FB),'#e0d0f4','center',800,FB);
+    V3_WRAP(`„${th[4]}”`,300,16).slice(0,3).forEach((s,k)=>txt(s,607,146+k*22,16,'#ffffff','center',800,FB));
+    if(sel>=0&&t>3.6){rr(452,214,310,112,14,'#fff6e4');txt(at[sel][0],484,270,34,'#3a2a3a');V3_WRAP(at[sel][1],230,16).slice(0,4).forEach((s,k,a)=>txt(s,512,271+(k-(a.length-1)/2)*22,16,'#3a2a3a','left',800,FB))}
+    G.button(452,338,150,36,_t('◀ Łatka','◀ Patch','◀ 布块'),()=>mv(-1));G.button(612,338,150,36,_t('Łatka ▶','Patch ▶','布块 ▶'),()=>mv(1));
+    if(Q.length>1){G.button(452,382,44,36,'⏮',()=>set(i-1),'#8affea');G.button(718,382,44,36,'⏭',()=>set(i+1),'#8affea')}
+    G.button(504,382,206,36,_t('🎻 Koncert jeszcze raz','🎻 Play the concert again','🎻 再听一次音乐会'),()=>{G.close();setTimeout(()=>lapShow(q.d,1),60)},'#ff9ac8')},
+   k=>{if(k==='ArrowRight'||k==='KeyD')mv(1);else if(k==='ArrowLeft'||k==='KeyA')mv(-1);else if(k==='ArrowUp')set(i-1);else if(k==='ArrowDown')set(i+1);else if(k==='KeyE'||k==='Enter')G.close()},
+   {tap:p=>{const a=Math.floor((p[0]-30)/38),b=Math.floor((p[1]-35)/38);if(a>=0&&a<10&&b>=0&&b<10&&at[b*10+a]){sel=b*10+a;sfx('click')}}});fresh=0;window.__lapQ={G,mv,set,get sel(){return sel}}}
+/* ---------- koty: siedzą przodem do widza (+z) ---------- */
+function lapCat(p,col,lo){const g=new THREE.Group();p.add(g);const s=lo?9:16,k='#1a1208',b=sph(g,.17,col,0,.2,0,s);b.scale.set(.95,1.25,.85);const h=new THREE.Group();h.position.set(0,.5,.03);g.add(h);sph(h,.15,col,0,0,0,s).scale.x=1.1;
+  [-1,1].forEach(q=>{const e=cone(h,.06,.13,col,q*.095,.08,0,4);e.rotation.z=-q*.3;sph(h,.026,k,q*.06,.03,.13,6);const l=cyl(g,.04,.045,.2,col,q*.07,0,.12,6);l.rotation.x=-.12});sph(h,.02,'#e57a8a',0,-.015,.15,6);const t=cyl(g,.025,.03,.32,col,.17,.02,-.1,6);t.rotation.z=-.7;
+  if(!lo){const w=sph(g,.11,'#fff4e0',0,.2,.075,14);w.scale.set(.9,1.3,.8);sph(h,.045,'#fff4e0',-.03,-.045,.12,8);sph(h,.045,'#fff4e0',.03,-.045,.12,8);g.mouth=sph(h,.026,'#7a2030',0,-.085,.135,8)}g.h=h;return g}
+let LAP_GEO=null; // jeden kot = jedna siatka; futro białe, żeby kolor dawała instancja
+function lapGeo(){if(LAP_GEO)return LAP_GEO.clone();const g=lapCat(new THREE.Group(),'#ffffff',1),P0=[],N0=[],C0=[];g.updateMatrixWorld(true);g.traverse(m=>{if(!m.isMesh)return;const q=m.geometry.toNonIndexed();q.applyMatrix4(m.matrixWorld);const a=q.attributes.position.array,n=q.attributes.normal.array,k=m.material.color;for(let i=0;i<a.length;i+=3){P0.push(a[i],a[i+1],a[i+2]);N0.push(n[i],n[i+1],n[i+2]);C0.push(k.r,k.g,k.b)}q.dispose();m.geometry.dispose()});
+  LAP_GEO=new THREE.BufferGeometry();[['position',P0],['normal',N0],['color',C0]].forEach(([k,a])=>LAP_GEO.setAttribute(k,new THREE.Float32BufferAttribute(a,3)));return LAP_GEO.clone()}
+function lapInst(g,i){const w='#8a5a30',d='#d8b048';
+  if(i===0){const v=new THREE.Group();v.position.set(.13,.33,.2);v.rotation.z=-.9;g.add(v);sph(v,.07,'#b8602a',0,-.05,0,12).scale.z=.4;sph(v,.055,'#b8602a',0,.05,0,12).scale.z=.4;boxC(v,.02,.24,.02,'#2a1a10',0,.17,.02);const b=boxC(g,.4,.012,.012,'#f4ecd8',.12,.34,.26);g.mv=t=>{b.position.x=.12+Math.sin(t*14)*.07}}
+  if(i===1){cyl(g,.17,.17,.2,'#d0243a',0,.02,.36,20);cyl(g,.175,.175,.02,'#fff6e0',0,.21,.36,20);const s=[-1,1].map(q=>{const p=new THREE.Group();p.position.set(q*.17,.34,.2);g.add(p);const r=cyl(p,.01,.01,.24,w,0,0,.02,5);r.rotation.x=1.2;return p});g.mv=t=>s.forEach((p,k)=>p.rotation.x=Math.max(0,Math.sin(t*16+k*3.14))*.6-.4)}
+  if(i===2){const h=new THREE.Group();h.position.set(0,.42,.3);g.add(h);const r=cyl(h,.014,.014,.28,d,0,0,-.08,8);r.rotation.x=Math.PI/2;const o=cone(h,.09,.16,d,0,-.08,.2,16);o.rotation.x=-Math.PI/2;g.mv=t=>h.rotation.x=-.15+Math.sin(t*8)*.12}
+  if(i===3){const m=boxC(g,.2,.2,.1,'#2a2a34',0,.27,.24),e=[-1,1].map(q=>boxC(g,.06,.24,.13,'#d0243a',q*.15,.27,.24));boxC(g,.02,.16,.11,'#fff',.12,.27,.27);g.mv=t=>{const k=1+Math.sin(t*7)*.3;m.scale.x=k;e.forEach((q,j)=>q.position.x=(j?1:-1)*(.05+.1*k))}}
+  if(i===4){const p=new THREE.Group();p.position.set(-.15,.46,.2);g.add(p);[[0,.0,0],[.09,-.09,1.05],[-.09,-.09,-1.05]].forEach(([x,y,a],k)=>{const b=boxC(p,k?.22:.02,k?.014:.06,.014,'#e8ecf4',k===1?.055:k===2?-.055:0,k?-.1:.03,0);if(k)b.rotation.z=a>0?-1.05:1.05});boxC(p,.22,.014,.014,'#e8ecf4',0,-.195,0);g.mv=t=>p.rotation.z=Math.sin(t*12)*.2}}
+/* ---------- koncert ---------- */
+function lapShow(d,again){const th=lapTh(d),n=Math.min(250,d/4),ch=n-5,cols=Math.ceil(Math.sqrt(ch*3.4)),rows=Math.ceil(ch/cols),bw=Math.max(6.4,cols*.56+1),k=bw/6.4,od=1.5*k,bd=rows*.5+od+.5,bh=.25+rows*.34+1.7*k,crown=!!th[5];
+  let ph='box',t=0,ni=0,nt=0,sing=0,wave=0,ok=0,im,lid,wl=[],or=[],bat,dist=bw/1.658*1.12,cam0,notes=[];const H0=new THREE.Object3D(),FUR=['#ef9d48','#8a8a92','#3a3a42','#f4f0e4','#b8682a','#c8b8a8'];
+  const pos=[];{const z0=bd/2-od;for(let i=0;i<ch;i++){const r=i/cols|0,m=Math.min(cols,ch-r*cols);pos.push([(i%cols-(m-1)/2)*.56,.25+r*.34,z0-(r+.5)*.5,r])}}
+  const open=()=>{if(ph!=='box')return;ph='open';t=0;ok=1;sfx('pop');sfx('fanfare')};
+  const note=()=>{if(ph!=='song'||nt<.13)return;const[m,l]=LAP_N[ni],f=440*2**((m-69)/12);nt=0;sing=1;wave=1;[1,2].forEach(q=>tone(f*q,.22+l*.2,{type:'sawtooth',bp:f*q*2.2,q:2.5,v:.3/q,a:.03,vib:6,vibD:.012,rev:1}));tone(f/2,.3,{type:'triangle',v:.2});tone(f*4,.25,{type:'triangle',v:.04,rev:1});if(l>=1)noise(.05,{f:200,type:'lowpass',v:.35});
+    notes.push({x:rand(150,650),t:0,e:['♪','♫','🐾'][ni%3]});ni++;if(ni>=LAP_N.length){ph='fin';t=0}};
+  const go2=()=>ph==='box'?open():ph==='song'?note():ph==='fin'&&t>1.5&&U.G.close();
+  const U=g3Game(L3(`🎁 Dzień ${d}: Orkiestra ${d>1000?'tysiąca':d} łapek`,`🎁 Day ${d}: The Orchestra of ${d>1000?'a Thousand':d} Paws`,`🎁 第${d}天：${d>1000?'千':d}爪乐团`),_t('Spacja albo kliknięcie: rozwiąż wstążkę, a potem machaj batutą, by koty śpiewały','Space or a click: untie the ribbon, then wave the baton to make the cats sing','空格或点击：解开丝带，然后挥动指挥棒让猫咪唱歌'),{sky:'#20142e',fov:50,hemi:.75,sun:.75,build:(sc,cam)=>{
+    cam0=new THREE.Color('#20142e');const fl=add(sc,new THREE.Mesh(new THREE.CircleGeometry(bw*3,48),mat('#6a3a5a')),0,-.02,0);fl.rotation.x=-Math.PI/2;
+    const pap=(w,h)=>{const m=canvasTex(128,128,()=>{R(0,0,128,128,th[2]);for(let i=0;i<4;i++)txt('🐾',32+(i%2)*64,32+(i>>1)*64,30,'rgba(255,255,255,.8)')});m.wrapS=m.wrapT=THREE.RepeatWrapping;m.repeat.set(Math.max(1,Math.round(w/k/1.4)),Math.max(1,Math.round(h/k/1.4)));return new THREE.MeshLambertMaterial({map:m})};
+    const wall=(w,x,z,ry,ax)=>{const p=new THREE.Group();p.position.set(x,0,z);p.rotation.y=ry;sc.add(p);const q=new THREE.Group();p.add(q);boxC(q,w,bh,.06,pap(w,bh),0,bh/2,0);boxC(q,.5*k,bh,.08,'#fff4e0',0,bh/2,0);if(ax)wl.push(q);return q};
+    wall(bw,0,bd/2,0,1);wall(bd,bw/2,0,Math.PI/2,1);wall(bd,-bw/2,0,-Math.PI/2,1);const bk=wall(bw,0,-bd/2,Math.PI,0);sign(bk,`${th[0]} ${L3(`${d} DNI`,`${d} DAYS`,`${d} 天`)} ${th[0]}`,4.6*k,.8*k,'#fff4e0','#a02a5a',0,bh-.62*k,-.07,Math.PI);
+    lid=new THREE.Group();lid.position.y=bh;sc.add(lid);boxC(lid,bw+.25,.35*k,bd+.25,pap(bw,1),0,.1*k,0);boxC(lid,.5*k,.37*k,bd+.28,'#fff4e0',0,.1*k,0);boxC(lid,bw+.28,.37*k,.5*k,'#fff4e0',0,.1*k,0);[-1,1].forEach(s=>{const b=sph(lid,.42*k,'#ff5a7a',s*.42*k,.55*k,0,16);b.scale.set(1.2,.7,.5);b.rotation.z=s*.4});sph(lid,.2*k,'#e03a5a',0,.45*k,0,12);
+    for(let r=0;r<rows;r++)box(sc,cols*.56+.4,.25+r*.34,.5,r%2?'#a04a6a':'#b85a7a',0,0,bd/2-od-(r+.5)*.5);
+    im=new THREE.InstancedMesh(lapGeo(),new THREE.MeshLambertMaterial({vertexColors:true}),ch);im.frustumCulled=false;const r=srand(d);for(let i=0;i<ch;i++)im.setColorAt(i,new THREE.Color(FUR[r()*6|0]));sc.add(im);
+    const own=S.hasCat?['#ef9d48'].concat((S.extra||[]).map(e=>e.col)):[];for(let i=0;i<5;i++){const s=1.35*k,g=lapCat(sc,own[i]||FUR[i]);g.scale.setScalar(s);const q=[0,-1,1,-2,2][i];g.position.set(q*1.12*k,0,bd/2-od*.55-Math.abs(q)*.12*k);g.rotation.y=-q*.12;lapInst(g,i);
+      [-1,1].forEach(z=>{const b=cone(g,.05,.09,'#d0243a',z*.045,.33,.15,8);b.rotation.z=z*Math.PI/2;b.position.y=.365});if(crown){cyl(g.h,.09,.08,.05,'#ffd84a',0,.12,0,14);for(let z=0;z<6;z++)cone(g.h,.022,.07,'#ffd84a',Math.cos(z*1.047)*.075,.17,Math.sin(z*1.047)*.075,4)}else{cone(g.h,.075,.19,th[3][i],0,.13,0,14);sph(g.h,.03,'#ffffff',0,.33,0,8)}or.push(g)}
+    bat=new THREE.Group();cam.add(bat);sc.add(cam);bat.position.set(.34,-.3,-.8);sph(bat,.07,'#f1c7a6',0,0,0,12);const c1=cyl(bat,.055,.07,.3,'#d4728f',0,-.32,.05,12);c1.rotation.x=-.2;const s1=cyl(bat,.006,.011,.42,'#fffaf0',0,.03,0,8);s1.rotation.z=.25;bat.visible=false},
+   step:(dt,G,U)=>{t+=dt;nt+=dt;sing=Math.max(0,sing-dt*2.2);wave=Math.max(0,wave-dt*3.5);
+    if(ph==='box'){const j=Math.max(0,Math.sin(t*2.2))*.1;lid.position.y=bh+j*k*Math.abs(Math.sin(t*13));lid.rotation.z=Math.sin(t*15)*j*.12;if((t%2.4)<dt)sfx(t<1?'purr':'mrrp',1+Math.random()*.4);if(t>9)open()}
+    if(ph==='open'){const v=clamp(t/1.5,0,1);lid.position.set(v*bw*1.5,bh+Math.sin(v*2.4)*4*k,-v*v*4*k);lid.rotation.z=-v*3;lid.visible=v<1;const w=clamp((t-.35)/1.2,0,1);wl.forEach(q=>q.rotation.x=w*w*(Math.PI/2-.01)+(w>=1?0:0));if(t>.5&&t-dt<=.5)sfx('sparkle');if(t>2.3){ph='song';t=0;nt=-.3;bat.visible=true}}
+    if(ph==='song'&&nt>LAP_N[Math.max(0,ni-1)][1]*.42+.35)note();
+    if(ph==='fin'&&t-dt<=.1&&t>.1){sfx('clap');sfx('meow',1.1);for(let i=0;i<5;i++)U.puff((i-2)*bw*.2,bh*.6,bd/2,th[3][i],22,2.4*k,1.6,.07*k)}
+    if(ph==='fin'){sing=1;if(t>2&&t-dt<=2)sfx('purr')}
+    U.sc.background.copy(cam0).lerp(new THREE.Color(th[2]),ph==='box'?0:ph==='open'?clamp(t/2,0,1)*.55:.55);
+    const T1=G.t;pos.forEach(([x,y,z,r],i)=>{const a=Math.abs(Math.sin(T1*7+i*1.7+r))*sing*.1;H0.position.set(x,y+a,z);H0.rotation.set(-sing*.08,Math.sin(T1*1.3+i)*.12,Math.sin(T1*3+r*.8)*.1*(ph==='song'||ph==='fin'?1:.2));H0.updateMatrix();im.setMatrixAt(i,H0.matrix)});im.instanceMatrix.needsUpdate=true;
+    or.forEach((g,i)=>{g.position.y=Math.abs(Math.sin(T1*6+i))*sing*.07*k;g.h.rotation.x=-sing*.28;g.h.rotation.z=Math.sin(T1*3+i)*.08;g.mouth.scale.setScalar(.4+sing*1.1);if(sing>.05||ph==='fin')g.mv(T1)});
+    bat.rotation.set(-wave*.5,0,-.15+(ni%2?1:-1)*wave*.55);bat.position.y=-.3+wave*.08;notes=notes.filter(q=>(q.t+=dt)<1.6);
+    const z=ph==='box'?1.12:ph==='open'?1.12-.12*clamp(t/2,0,1):1;U.cam.position.set(Math.sin(T1*.25)*.5*k,bh*.62+.4*k,bd/2+dist*z);U.cam.lookAt(0,bh*.36,0)},
+   hud:G=>{if(ph!=='box')for(let i=0;i<18;i++){const u=(G.t*(.05+i%5*.012)+i*.137)%1.1;c.globalAlpha=.8;txt(th[0],(i*97)%800+Math.sin(G.t+i)*18,u*450-20,15+i%4*4,'#fff')}c.globalAlpha=1;
+    notes.forEach(q=>{c.globalAlpha=1-q.t/1.6;txt(q.e,q.x+Math.sin(q.t*5)*12,250-q.t*110,34,'#ffffff')});c.globalAlpha=1;
+    if(ph==='box'){v9Pill(_t('Ten prezent… mruczy?!','This present… is purring?!','这份礼物……在打呼噜？！'),400,20,'mid');G.button(270,384,260,46,_t('🎀 Pociągnij za wstążkę','🎀 Pull the ribbon','🎀 拉开丝带'),open)}
+    if(ph==='open'||ph==='song')v9Pill(L3(`${n} kotów × 4 łapki = ${n*4} łapek`,`${n} cats × 4 paws = ${n*4} paws`,`${n}只猫 × 4只爪 = ${n*4}只爪`),400,16,'mid','rgba(60,20,70,.85)','#ffd84a');
+    if(ph==='song'){let a=0,l=0;while(l<2&&ni>=a+LAP_L[l])a+=LAP_L[l++];const w=LAP_TX.slice(a,a+LAP_L[l]);c.font=`900 28px ${FD}`;const zh=LANG==='zh',ws=w.map(s=>c.measureText(s.replace(/-$/,'')).width+(zh||/-$/.test(s)?2:11)),sm=ws.reduce((x,y)=>x+y,0),q=Math.min(1,700/sm);rr(30,352,740,46,16,'rgba(24,12,40,.85)');let x=400-sm*q/2;w.forEach((s,i)=>{txt(s.replace(/-$/,''),x,376,28*q,a+i<ni?'#ffd84a':'#ffffff','left',900);x+=ws[i]*q});
+      G.button(290,404,220,38,_t('🪄 Machnij batutą','🪄 Wave the baton','🪄 挥动指挥棒'),note)}
+    if(ph==='fin'){const s=`„${th[4]}”`;rr(60,18,680,58,18,'rgba(60,20,70,.9)');txt(s,400,48,fitText(s,650,20),'#ffffff');if(t>1.5)G.button(230,390,340,46,again?_t('🎻 Brawo!','🎻 Bravo!','🎻 太棒了！'):_t('🧵 Rozwiń prezent od kotów','🧵 Unfold the cats\' present','🧵 展开猫咪们的礼物'),G.close,'#ff9ac8')}},
+   key:q=>{if(q==='Space'||q==='Enter'||q==='KeyE')go2()},tap:go2,end:()=>{lapMus(.13);im.dispose();if(!ok)return;if(again)return setTimeout(()=>lapQuilt(lapS().q.findIndex(q=>q.d===d)),60);lapGift(d)}});
+  lapMus(.02);window.__lap={U,go:go2,get ph(){return ph},get ni(){return ni}}}
+/* ---------- nagroda: kołdra na łóżko, 100 zł od rodziny, pełna radość ---------- */
+function lapGift(d){const o=lapS();if(!o.wait.includes(d))return;o.wait=o.wait.filter(x=>x!==d);o.q.push({d,m:lapMem(d)});o.cnt=Object.assign({},S.cnt);S.money+=100;S.ghappy=100;if(S.hasCat)upc('happy',30);cntUp('lapShow');hud();save();
+  const th=lapTh(d);try{diaryAdd('🎁',L3(`Mój ${d}. dzień!`,`My day ${d}!`,`我的第${d}天！`),L3(`Z prezentu wyskoczyła orkiestra: ${Math.min(1000,d)} łapek zaśpiewało mi „Sto dni”! A potem koty dały mi kołdrę ze stu łatek. Na każdej coś, co razem przeżyliśmy.`,`An orchestra jumped out of a present: ${Math.min(1000,d)} paws sang for my hundred days! Then the cats gave me a quilt of a hundred patches, full of things we lived through together.`,`礼物里跳出一支乐团：${Math.min(1000,d)}只爪子为我的一百天歌唱！猫咪们还送我一床百块拼布被，上面全是我们一起经历的事。`),{delay:2.5,quiet:1})}catch(e){window.__cgErr=e.stack}
+  setTimeout(()=>{lapQuilt(null,1);toast(L3(`${th[0]} Kołdra wspomnień leży już na łóżku w sypialni, a rodzina dorzuciła 100 zł!`,`${th[0]} The memory quilt is on your bed now, and the family added 100 zł!`,`${th[0]} 回忆拼布被已经铺在卧室床上，家人还送了100兹罗提！`),7);say(_t('Och, moje kochane łapki… chyba mi coś wpadło do oka.','Oh, my darling paws… I think I\'ve got something in my eye.','哦，我亲爱的小爪子们……我眼睛里好像进了什么东西。'),5)},60)}
+/* ---------- prezent w salonie i kołdra na łóżku ---------- */
+const LAPW={g:new THREE.Group(),b:new THREE.Group(),t:0,key:null,cv:document.createElement('canvas')};
+{const g=LAPW.g,b=LAPW.b;g.position.set(.1,0,.95);g.visible=false;LR.g.add(g);g.add(b);box(b,.8,.66,.8,'#f07ab0',0,0,0);box(b,.82,.67,.16,'#fff4e0',0,0,0);box(b,.16,.67,.82,'#fff4e0',0,0,0);const l=LAPW.l=new THREE.Group();l.position.y=.66;b.add(l);box(l,.88,.14,.88,'#ff9ac8',0,0,0);box(l,.9,.15,.17,'#fff4e0',0,0,0);box(l,.17,.15,.9,'#fff4e0',0,0,0);[-1,1].forEach(s=>{const q=sph(l,.15,'#ff4a7a',s*.15,.25,0,12);q.scale.set(1.2,.7,.5);q.rotation.z=s*.4});sph(l,.07,'#d02a5a',0,.21,0,10);
+ LR.cols.push({x1:-.3,x2:.5,z1:.55,z2:1.35,vis:g});
+ LAPW.cv.width=LAPW.cv.height=512;LAPW.tex=new THREE.CanvasTexture(LAPW.cv);LAPW.bed=boxC(BD.g,1.76,.1,1.5,new THREE.MeshLambertMaterial({map:LAPW.tex}),0,.565,-1.5);LAPW.bed.visible=false}
+function lapTick(dt){const o=lapS();if(mode!=='play'||view==='dream')return;
+  if(S.day>0&&S.day%100===0&&o.last!==S.day){o.last=S.day;o.wait.push(S.day);LAPW.t=0;save()}
+  const w=o.wait.length>0;LAPW.g.visible=w;if(w&&!anim&&!paused){LAPW.t+=dt;if(o.tip!==S.day&&LAPW.t>4){o.tip=S.day;sfx('purr');say(L3(`Dzień ${o.wait[0]}! Zaraz… co tak głośno mruczy w salonie?`,`Day ${o.wait[0]}! Wait… what's purring so loudly in the living room?`,`第${o.wait[0]}天！等等……客厅里是什么在大声打呼噜？`),5)}
+    if(view==='living'){const j=Math.max(0,Math.sin(T*1.7));LAPW.l.position.y=.66+j*Math.abs(Math.sin(T*14))*.05;LAPW.b.rotation.z=Math.sin(T*18)*j*.03;if((LAPW.p=(LAPW.p||0)-dt)<0){LAPW.p=rand(3,6);sfx(Math.random()<.5?'purr':'mrrp');float(['♪','♥','mrrr'][Math.random()*3|0],.1,1.2,.95,'#ff9ac8',18)}}}
+  if(view==='bed'){const q=o.q[o.q.length-1],k=q?q.d:0;if(k!==LAPW.key){LAPW.key=k;LAPW.bed.visible=!!q;if(q){withCtx(LAPW.cv.getContext('2d'),()=>{R(0,0,512,512,lapTh(q.d)[2]);lapPaint(q,12,12,488)});LAPW.tex.needsUpdate=true}}}}
+{const e0=extTick;extTick=function(dt){e0(dt);try{lapTick(dt)}catch(e){window.__cgErr=e.stack}}}
+{const s0=LR.spots;LR.spots=()=>{const w=lapS().wait;return w.length?s0().concat([sp3(.1,.95,L3(`🎁 Mruczący prezent na ${w[0]}. dzień — otwórz!`,`🎁 A purring present for day ${w[0]} — open it!`,`🎁 第${w[0]}天的呼噜礼物——打开！`),()=>lapShow(lapS().wait[0]),2)]):s0()}}
+{const s0=BD.spots;BD.spots=()=>{const n=lapS().q.length;return n?s0().concat([sp3(1.0,-1.5,L3(`🧵 Kołdra wspomnień (${n})`,`🧵 Memory quilt (${n})`,`🧵 回忆拼布被（${n}）`),()=>lapQuilt(),.8)]):s0()}}
+{const o0=objective;objective=function(){const w=S.d100&&S.d100.wait;return w&&w.length&&!S.sick&&!(S.need>85)?L3(`🎁 Dziś coś wyjątkowego! W salonie czeka mruczący prezent na ${w[0]}. dzień.`,`🎁 Something special! A purring present for day ${w[0]} is waiting in the living room.`,`🎁 今天很特别！客厅里有一份第${w[0]}天的呼噜礼物。`):o0()}}
+[['lap100','🐾',_t('Orkiestra stu łapek','The Orchestra of a Hundred Paws','百爪乐团'),_t('Otwórz mruczący prezent w setnym dniu','Open the purring present on a hundredth day','在第一百天打开呼噜礼物'),()=>achCnt('lapShow')>=1,['pink','gift'],()=>S.day/100],
+ ['lap500','🧵',_t('Pięć kołder, zero zimnych stóp','Five quilts, no cold feet','五床被子，脚不再冷'),_t('Zbierz 5 kołder wspomnień','Collect 5 memory quilts','收集5床回忆拼布被'),()=>((S.d100||{}).q||[]).length>=5,['gold','crown'],()=>((S.d100||{}).q||[]).length/5]
+].forEach(([id,e,n,d,cond,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]='special';ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
