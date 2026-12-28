@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='249';
+window.CG_VERSION='250';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -13871,6 +13871,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+ ['250','Wersja jubileuszowa 2.50: sprawdzone wszystkie zmiany od v239 do v249 — 171 miejsc, wymiar kotów, superprodukcje, regał z pamiątkami, drzewo rodu, sny i ekwipunek działają bez błędów','Anniversary version 2.50: every change from v239 to v249 checked — 171 places, the cat dimension, blockbusters, the souvenir shelf, the family tree, dreams and the inventory all work without errors','2.50 周年版本：检查了 v239 至 v249 的所有改动——171 个地点、猫咪平行世界、大片、纪念品书架、家谱、梦境和背包都运行正常'],
  ['249','Stęsknione sąsiadki: gdy babcia nie wpuściła ich na kawkę od 15 lub więcej dni, przy każdym dzwonku do drzwi mówią, ile dni nie widziały Alice','Neighbours who miss Alice: if Grandma hasn\'t let them in for coffee for 15 days or more, every time they ring the doorbell they say how many days it has been since they saw her','想念爱丽丝的邻居：如果奶奶15天或更久没请她们进来喝咖啡，她们每次按门铃都会说有多少天没见到爱丽丝了'],
  ['248','Po koszmarze przespanym do końca babcia wstaje o 5:30, a po zwykłym śnie jak zawsze o 7:00','After sleeping through a whole nightmare Grandma gets up at 5:30, and after a regular dream at 7:00 as always','把噩梦睡完后奶奶5:30起床，普通的梦之后照旧7:00起床'],
  ['247','Koszmary są teraz łagodne, dla dzieci od 7 lat: każdy zaczyna się tajemniczo, a kończy wesoło (duszek oddaje kapeć, sowy mówią dobranoc, sąsiedzi robią niespodziankę). Nowe kolory, muzyka i dźwięki','Nightmares are now gentle, for children aged 7 and over: each starts mysteriously and ends happily (a little ghost returns a slipper, owls say good night, neighbours throw a surprise). New colours, music and sounds','噩梦变温和了，适合7岁以上儿童：每个都神秘开场、欢乐收尾（小幽灵归还拖鞋，猫头鹰道晚安，邻居们准备惊喜）。全新的颜色、音乐和声音'],
