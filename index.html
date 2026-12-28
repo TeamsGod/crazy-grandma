@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='246';
+window.CG_VERSION='247';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -5319,7 +5319,7 @@ function wardrobe(){
 }
 function changeOutfit(id){startAnim('dress',1.8,()=>say({dress:_t('Klasyka nie wychodzi z mody.','Classics never go out of style.','经典永不过时。'),fur:_t('Teraz żaden mróz mi nie straszny!','Now no frost can scare me!','现在什么严寒都吓不倒我！'),sport:_t('Gotowa do biegu!','Ready to run!','准备好跑步了！')}[id]),()=>{S.outfit=id},{look:[3.3,1.2,0]})}
 function toggleCoat(){S.catCoat=!S.catCoat;hearts(C.x,.5,C.z,4);(S.extra||[]).forEach((e,i)=>XC[i]&&hearts(XC[i].x,.5,XC[i].z,2));say((S.extra||[]).length?(S.catCoat?_t('Cała gromadka w kubraczkach! Ale elegancja!','The whole gang in jackets! How elegant!','全家都穿上小外套了！真优雅！'):_t('No dobrze, wszyscy bez kubraczków.','All right, everyone without jackets.','好吧，大家都不穿小外套了。')):(S.catCoat?_t('Ale z ciebie elegant, Mruczku!','Aren\'t you dapper, Mruczek!','你真帅气，米鲁切克！'):_t('No dobrze, bez kubraczka.','All right, no jacket.','好吧，不穿小外套。')))}
-function sleep(){const h=S.time/60;if(h>=20||h<5)startSleep(false);else{say(_t('Za wcześnie na noc. Krótka drzemka…','Too early for the night. A short nap…','睡觉还太早。小睡一会儿……'));const dk=pickDream().split(':');startAnim('nap',8.85,()=>{S.time+=60;say(drmBad(S.lastDream)?_t('Aaa! Uff… to był tylko zły sen.','Aaah! Phew… it was only a bad dream.','啊！呼……只是个噩梦。'):_t('Ziew… krótki sen, a jaki ciekawy!','Yawn… a short sleep, but what an interesting one!','哈欠……睡得短，但梦好有趣！'),2.6)},null,{cam:[0,.85,-2.55],look:[0,.35,-.4],path:dreamPath,dS:1.1,dE:7.6,dream:dk[0],fp:dk[1]==='oczy'})}}
+function sleep(){const h=S.time/60;if(h>=20||h<5)startSleep(false);else{say(_t('Za wcześnie na noc. Krótka drzemka…','Too early for the night. A short nap…','睡觉还太早。小睡一会儿……'));const dk=pickDream().split(':');startAnim('nap',8.85,()=>{S.time+=60;say(drmBad(S.lastDream)?_t('Ojej! Uff… to był tylko sen.','Oh my! Phew… it was only a dream.','哎呀！呼……只是个梦。'):_t('Ziew… krótki sen, a jaki ciekawy!','Yawn… a short sleep, but what an interesting one!','哈欠……睡得短，但梦好有趣！'),2.6)},null,{cam:[0,.85,-2.55],look:[0,.35,-.4],path:dreamPath,dS:1.1,dE:7.6,dream:dk[0],fp:dk[1]==='oczy'})}}
 const DREAMS={fly:_t('Lot na lasce nad Bridgestone','Flying on a cane over Bridgestone','骑着拐杖飞越布里奇斯通'),fish:_t('Deszcz rybek','Raining fish','天上下鱼'),hero:_t('Super Babcia','Super Grandma','超级奶奶'),yarn:_t('Kłębek włóczki','Ball of yarn','毛线球'),
   space:_t('Babcia na Księżycu','Grandma on the Moon','月球上的奶奶'),disco:_t('Dyskoteka w remizie','Disco at the fire hall','消防站迪斯科'),pierogi:_t('Pierogowa Góra','Pierogi Mountain','饺子山'),synchro:_t('Pływanie synchroniczne','Synchronised swimming','花样游泳'),
   candy:_t('Kraina słodyczy','Candyland','糖果乐园'),circus:_t('Babcia linoskoczek','Grandma the tightrope walker','走钢丝的奶奶'),balloon:_t('Lot balonem nad wyspą','Balloon flight over the island','乘热气球飞越小岛'),queen:_t('Kocia królowa','Cat queen','猫女王')};
@@ -6088,7 +6088,7 @@ function drawDream3D(a){const d=a.dream,fp=a.dreamPhase===2,ga=c.globalAlpha;c.g
   if(!bad)for(let i=0;i<24;i++){const x=i*42,w=Math.sin(T*2+i)*5;circ(x,-10+w,30,'#efe6ff');circ(x,H+10-w,30,'#efe6ff')}
   if(!bad)for(let i=0;i<14;i++){const y=i*42,w=Math.sin(T*2+i)*5;circ(-10+w,y,30,'#efe6ff');circ(W+10-w,y,30,'#efe6ff')}
   c.globalAlpha=ga;c.font=`800 17px ${FD}`;const label=fp?(LANG==='pl'?`Sen: ${DREAMS[d]} (oczami babci Alice)`:LANG==='zh'?`梦境：${DREAMS[d]}（透过爱丽丝奶奶的眼睛）`:_x(`Dream: ${DREAMS[d]} (through Grandma Alice\'s eyes)`)):(LANG==='pl'?`Sen: ${DREAMS[d]}`:LANG==='zh'?`梦境：${DREAMS[d]}`:_x(`Dream: ${DREAMS[d]}`)),lw=c.measureText(label).width+34;
-  rr(W/2-lw/2,H-62,lw,34,17,'rgba(42,26,80,.85)');txt(label,W/2,H-44.5,17,bad?'#ff8a7a':'#ffe08a');drmBadge(d)}
+  rr(W/2-lw/2,H-62,lw,34,17,'rgba(42,26,80,.85)');txt(label,W/2,H-44.5,17,bad?'#e2ccff':'#ffe08a');drmBadge(d)}
 
 /* ================= dreams (2D) ================= */
 function dreamSky(a,b){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,a);g.addColorStop(1,b);c.fillStyle=g;c.fillRect(0,0,W,H)}
@@ -13859,6 +13859,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+ ['247','Koszmary są teraz łagodne, dla dzieci od 7 lat: każdy zaczyna się tajemniczo, a kończy wesoło (duszek oddaje kapeć, sowy mówią dobranoc, sąsiedzi robią niespodziankę). Nowe kolory, muzyka i dźwięki','Nightmares are now gentle, for children aged 7 and over: each starts mysteriously and ends happily (a little ghost returns a slipper, owls say good night, neighbours throw a surprise). New colours, music and sounds','噩梦变温和了，适合7岁以上儿童：每个都神秘开场、欢乐收尾（小幽灵归还拖鞋，猫头鹰道晚安，邻居们准备惊喜）。全新的颜色、音乐和声音'],
  ['246','Sny podczas drzemki są pełne: trwają tyle co w nocy i nie zasłaniają ich dymki ani komunikaty','Nap dreams are complete: they last as long as at night, and speech bubbles and messages no longer cover them','打盹时的梦完整了：和夜里一样长，也不再被气泡和消息遮住'],
  ['245','Koszmary: 10 rzadkich, strasznych snów w dwóch wersjach (zwykłej i oczami babci Alice), 7 kategorii snów i Sennik w pamiętniku. Pasek ekwipunku znika podczas snu i przy otwartych oknach','Nightmares: 10 rare, scary dreams in two versions (regular and through Grandma Alice\'s eyes), 7 dream categories and a Dream book in the diary. The hotbar hides during sleep and while windows are open','噩梦：10个罕见的可怕梦境，各有两个版本（普通和透过爱丽丝奶奶的眼睛），7种梦境分类，日记里新增梦境册。睡觉和打开窗口时快捷栏会隐藏'],
  ['244','Gotowanie jest dużo łatwiejsze: wszystkie 14 mini-gier zwolniło, wybacza więcej błędów i czeka ze startem na babcię, a o gwiazdki łatwiej','Cooking is much easier: all 14 mini-games are slower, forgive more mistakes and wait for Grandma before starting, and stars are easier to earn','做菜简单多了：14个小游戏都变慢，更能容错，等奶奶准备好才开始，星星也更容易拿'],
@@ -16730,128 +16731,155 @@ const mvN=()=>Object.keys(mvS().g).length;
 /* ===== v245: KOSZMARY · KATEGORIE SNÓW · SENNIK =====
    Koszmar = zwykły sen (dream2) z kluczem z DRM_CAT.night. pickDream() losuje go z szansą DRM_NM i nigdy dwa razy z rzędu.
    Każdy sen ma kategorię w DRM_CAT (kolejność = kolejność w Senniku). Widziane sny: S.drm[klucz] = 1 zwykły | 2 oczami babci Alice. */
-const nmGl=c0=>mat(c0,{emissive:c0,fog:false});
+const nmGl=c0=>mat(c0,{emissive:c0,emissiveIntensity:.4,fog:false});
 const nmEnv=(sky,near,far,o={})=>ENV(sky,Object.assign({hemi:.42,sun:.35,sunCol:'#a8b4ff',sunDir:[-.4,.7,.35],fogX:new THREE.Fog(sky,near,far)},o));
 const nmGrp=(p,x=0,y=0,z=0)=>{const q=new THREE.Group();q.position.set(x,y,z);p.add(q);return q};
 const nmRun=(gm,x,z,back,fp)=>{gm.g.position.set(x,Math.abs(Math.sin(T*11))*.07,z);gm.g.rotation.y=back?Math.PI:0;dWalk(gm,11,.85);gm.arms.forEach((l,i)=>l.rotation.z=(fp?1:1.5)+Math.sin(T*11+i*Math.PI)*(fp?.3:.5))};
 const nmFear=(gm,fp)=>gm.arms.forEach((l,i)=>l.rotation.z=(fp?1.2:2.1)+Math.sin(T*23+i)*.07);
-// błyskawica: rozjaśnia świat snu w chwilach z listy
-const nmBolt=(D,lt,at,h0)=>{let f=0;at.forEach(t=>{const d=lt-t;if(d>=0&&d<.45)f=Math.max(f,(1-d/.45)*(d>.1&&d<.17?.3:1))});D.env.hemi=h0+f*1.3;return f};
-// czarna zjawa przodem w +x: czerwone ślepia, zęby i długie szpony
-function nmShade(p){const g=nmGrp(p),K='#050308';cone(g,.95,2.7,K,0,0,0,9);const h=nmGrp(g,.1,2.55,0);sph(h,.52,K,0,0,0,12);
-  [-.2,.2].forEach(z=>{const e=sph(h,.11,nmGl('#ff2a1a'),.45,.1,z,8);e.scale.set(.5,.7,1.3);e.rotation.x=z*2});
-  for(let i=0;i<7;i++){const t=cone(h,.045,.17,nmGl('#e8e0d0'),.47,-.26,-.24+i*.08,4);if(i%2)t.rotation.x=Math.PI}
-  g.userData.arms=[-1,1].map(s=>{const a=nmGrp(g,.1,2,s*.45);const m=cyl(a,.07,.11,1.7,K,0,0,0,6);m.rotation.z=-1.35;m.position.set(.83,.15,0);for(let i=0;i<4;i++){const f=cone(a,.045,.5,K,1.85,.1,(i-1.5)*.13,5);f.rotation.z=-1.9}return a});return g}
-const nmReach=(sh,k)=>sh.userData.arms.forEach((a,i)=>a.rotation.set(0,(i?-1:1)*.15,Math.sin(T*3+i*2)*.25+k));
+// Koszmary są dla dzieci 7+: tajemniczy początek, wesołe zakończenie (ok. 3,6 s). Bez krwi, kłów, czerwonych ślepi, pustych twarzy i nagłych błysków.
+const nmJoy=(gm,fp)=>gm.arms.forEach((l,i)=>l.rotation.set(0,0,(fp?1.1:2.3)+Math.sin(T*8+i*Math.PI)*.35));
+const nmEyes=(p,x,y,dz,r,col='#ffffff')=>[-1,1].map(s=>{const e=nmGrp(p,x,y,s*dz);sph(e,r,nmGl(col),0,0,0,14);sph(e,r*.58,'#1a1430',r*.62,0,0,12);sph(e,r*.18,nmGl('#ffffff'),r*1.12,r*.22,r*.16,8);return e});
+const nmSmile=(p,x,y,r,col='#3a2040')=>{const m=add(p,new THREE.Mesh(new THREE.TorusGeometry(r,r*.13,6,18,Math.PI),mat(col)),x,y,0);m.rotation.set(0,Math.PI/2,Math.PI);return m};
+const nmCheek=(p,x,y,dz,r)=>[-1,1].forEach(s=>{const m=sph(p,r,'#ff9ab8',x,y,s*dz,10);m.scale.x=.4});
+// mały duszek przodem w +x, z kapciem babci w łapkach
+function nmGhost(p){const g=nmGrp(p),K=mat('#a99be8',{emissive:'#4a3f90'});cyl(g,.52,.68,1.1,K,0,.25,0,18);sph(g,.52,K,0,1.35,0,18);for(let i=0;i<8;i++){const an=i/8*Math.PI*2;sph(g,.21,K,Math.cos(an)*.5,.25,Math.sin(an)*.5,10)}
+  nmEyes(g,.42,1.45,.19,.14);nmSmile(g,.5,1.2,.13);nmCheek(g,.44,1.24,.33,.08);
+  [-1,1].forEach(z=>{const a=cyl(g,.09,.12,.5,K,0,0,0,8);a.rotation.z=-1.25;a.position.set(.66,.92,z*.3);sph(g,.12,K,.92,1,z*.24,10)});
+  const k=g.userData.k=nmGrp(g,1.02,1.08,0);box(k,.2,.05,.46,'#c8506a',0,0,0);const v=sph(k,.13,'#ff8aa8',0,.06,.12,10);v.scale.set(.85,.7,1);sph(k,.05,'#ffffff',0,.16,.18,8);return g}
 
 // 1. korytarz bez końca
-dream2('nmhall',_t('Korytarz bez końca','The endless corridor','没有尽头的走廊'),_t('Biegłam korytarzem, a drzwi wciąż uciekały… Coś szło za mną!','I ran down a corridor and the door kept moving away… Something was following me!','我在走廊里跑，门却一直往后退……有东西跟着我！'),
- nmEnv('#07060c',4,24,{hemi:.75,sun:.2}),0,(g,D)=>{box(g,90,.1,3.6,'#4a2a2a',5,-.1,0);box(g,90,.04,1.3,'#7a1a22',5,0,0);box(g,90,.1,3.6,'#2a2630',5,3.3,0);[-1.8,1.8].forEach(z=>{box(g,90,3.3,.1,'#5a5a4a',5,0,z);box(g,90,.9,.14,'#33291f',5,0,z)});
-  for(let i=0;i<20;i++){const x=-37+i*4.4;[-1,1].forEach(s=>{box(g,1.1,2.2,.08,'#3a2014',x+(s>0?1.6:0),0,s*1.72);sph(g,.05,'#b89a4a',x+(s>0?1.6:0)+.4,1.05,s*1.64,6);boxC(g,.34,.2,.03,'#8a7a3a',x+(s>0?1.6:0),1.75,s*1.66)})}
-  D.lamps=[];for(let i=0;i<14;i++){const x=-32+i*5,on=sph(g,.2,nmGl('#ffd890'),x,3.05,0,10);sph(g,.17,'#1a1612',x,3.05,0,8);D.lamps.push(on)}
-  D.ex=nmGrp(g);boxC(D.ex,.06,2.5,1.4,nmGl('#fff6d8'),0,1.25,0);[-.8,.8].forEach(z=>boxC(D.ex,.14,2.7,.16,'#2a160c',0,1.35,z));boxC(D.ex,.14,.18,1.76,'#2a160c',0,2.7,0);D.sh=nmShade(g)},
- (lt,u,fp,a,gm,D)=>{const x=-22+lt*4.4,back=fp&&((lt>1.7&&lt<2.8)||lt>4.7);nmRun(gm,x,0,back,fp);D.ex.position.x=x+6.5+lt*1.5;const sx=x-6.8+u*4.6;D.sh.position.set(sx,0,Math.sin(lt*2)*.25);D.sh.scale.y=1.02+Math.sin(T*5)*.04;nmReach(D.sh,.1);
-  D.lamps.forEach(l=>l.visible=l.position.x>sx+1.2&&!(l.position.x<x+2&&Math.sin(T*31+l.position.x)>.7));
-  if(lt>1.2)sayOnce(D,'s'+a.dreamPhase,_t('Gdzie jest wyjście?!','Where is the way out?!','出口在哪里？！'),x+.6,2.35,0,'#ff9a8a');
-  if(!fp){a.dc=[x+4.1,1.75,.75];a.dl=[x-3,1.35,-.1]}else a.dl=back?[x-5,1.6,0]:[x+8,1.5+Math.sin(lt*9)*.08,0]});
+dream2('nmhall',_t('Korytarz bez końca','The endless corridor','没有尽头的走廊'),_t('Ktoś szedł za mną długim korytarzem… A to duszek chciał oddać mi kapeć!','Someone followed me down a long corridor… It was a little ghost returning my slipper!','长长的走廊里有人跟着我……原来是小幽灵要还我拖鞋！'),
+ nmEnv('#2a2450',8,34,{hemi:.95,sun:.35}),0,(g,D)=>{box(g,90,.1,3.6,'#5a4a78',5,-.1,0);box(g,90,.04,1.3,'#8a5ab0',5,0,0);box(g,90,.1,3.6,'#4a4478',5,3.3,0);[-1.8,1.8].forEach(z=>{box(g,90,3.3,.1,'#6a70a8',5,0,z);box(g,90,.9,.14,'#54488a',5,0,z)});
+  const dc=['#c88a5a','#5aa0b8','#b86a9a','#8aa85a'];for(let i=0;i<20;i++){const x=-37+i*4.4;[-1,1].forEach((s,j)=>{const X=x+(s>0?1.6:0);box(g,1.1,2.2,.08,dc[(i+j)%4],X,0,s*1.72);sph(g,.05,'#ffe08a',X+.4,1.05,s*1.64,6);boxC(g,.34,.2,.03,'#fff0c0',X,1.75,s*1.66)})}
+  for(let i=0;i<14;i++)sph(g,.2,nmGl('#ffe0a0'),-32+i*5,3.05,0,12);
+  D.ex=nmGrp(g);boxC(D.ex,.06,2.5,1.4,nmGl('#fff2c8'),0,1.25,0);[-.8,.8].forEach(z=>boxC(D.ex,.14,2.7,.16,'#a8703a',0,1.35,z));boxC(D.ex,.14,.18,1.76,'#a8703a',0,2.7,0);D.sh=nmGhost(g)},
+ (lt,u,fp,a,gm,D)=>{const st=Math.min(lt,3.6),x=-22+st*3.8,meet=lt>3.6,back=fp&&(lt>1.7&&lt<2.6||meet);if(meet){gm.g.position.set(x,0,0);gm.g.rotation.y=fp?Math.PI:Math.PI/2*Math.min(1,(lt-3.6)*3)+Math.PI/2*clamp((lt-3.9)*3,0,1);nmJoy(gm,fp)}else nmRun(gm,x,0,back,fp);
+  D.ex.position.x=x+6.5+st*1.2;D.sh.position.set(x-6.5+Math.min(1,lt/4.2)*4.1,.12+Math.sin(T*3)*.08,-clamp(lt/4,0,1)*(fp?0:.75)+Math.sin(lt*2)*.12);D.sh.userData.k.rotation.z=Math.sin(T*5)*.15;
+  if(lt>1.2)sayOnce(D,'s'+a.dreamPhase,_t('Kto tam za mną idzie?','Who\'s that behind me?','谁在我后面？'),x+.6,2.35,0,'#ffe0a0');
+  if(lt>3.7)sayOnce(D,'t'+a.dreamPhase,_t('Zgubiłaś kapeć!','You dropped your slipper!','你掉了一只拖鞋！'),x-2.4,2.3,0,'#e2d8ff');
+  if(!fp){a.dc=[x+4.1,1.75,1.3];a.dl=[x-3,1.25,-.35]}else a.dl=back?[x-5,1.3,0]:[x+8,1.5,0]});
 // 2. las patrzących oczu
-dream2('nmforest',_t('Las, który patrzy','The forest that stares','注视着你的森林'),_t('W tym lesie drzewa miały oczy. Wszystkie patrzyły na mnie!','The trees in that forest had eyes. They were all staring at me!','那片森林里的树长着眼睛，全都盯着我！'),
- nmEnv('#101a28',8,38,{hemi:.62,sun:.7,sunCol:'#9ab8e8'}),1,(g,D)=>{dGr(g,'#141c16',120);const R=srand(66);sph(g,3.2,nmGl('#dfe8d8'),20,15,-26,20);D.eyes=[];D.tr=[];
-  for(let i=0;i<34;i++){const s=i%2?1:-1,x=-16+i*1.05,z=s*(2.1+R()*8),t=nmGrp(g,x,0,z),h=3.6+R()*2.4;t.userData.s=s;cyl(t,.12,.34,h,'#0c0a0c',0,0,0,7);for(let j=0;j<5;j++){const b=nmGrp(t,0,h*(.45+j*.13),0);b.rotation.set((R()-.5)*2.2-s*.5,0,(R()-.5)*2.2);cyl(b,.02,.07,1.5+R(),'#0c0a0c',0,0,0,5)}D.tr.push(t);
-   if(i%4!==3){const e=nmGrp(g,x,1.2+R()*2.2,z-s*.36),big=.13+R()*.12,cl=['#ffe23a','#ff5a2a','#c8ff5a'][i%3];[-1,1].forEach(q=>{sph(e,big,nmGl(cl),0,0,q*big*1.5,10);const pu=sph(e,big*.55,'#000000',big*.62,0,q*big*1.5,8);pu.scale.set(1,1.5,.5)});e.userData.t=.4+R()*2.2;D.eyes.push(e)}}},
- (lt,u,fp,a,gm,D)=>{const x=lerp(-9,4,u);gm.g.position.set(x,0,0);gm.g.rotation.y=fp?Math.sin(lt*1.5)*.6:0;dWalk(gm,4,.3);nmFear(gm,fp);const k=DRM.cats[0];k.g.position.set(x-.9,0,.55);k.g.rotation.y=0;poseCat(k,'follow',T*9,true);
-  D.eyes.forEach((e,i)=>{const o=clamp((lt-e.userData.t)*4,0,1),bl=Math.sin(T*1.3+i*2)>.985?.1:1;e.visible=o>0;e.scale.y=Math.max(.05,o*bl);e.rotation.y=dFace(x-e.position.x,-e.position.z)});
-  D.tr.forEach((t,i)=>{const n=clamp(1-Math.abs(t.position.x-x)/5,0,1);t.rotation.x=-t.userData.s*n*.24+Math.sin(T*2+i)*.02});
-  if(lt>1.6)sayOnce(D,'s'+a.dreamPhase,_t('Kto tam? Czemu tak patrzycie?','Who\'s there? Why are you staring?','谁在那儿？干嘛这样盯着我？'),x,2.4,0,'#ffe86a');
-  if(!fp){a.dc=[x+4.6,1.5,1.3];a.dl=[x-1.5,1.7,-.4]}else {const h=gm.g.rotation.y;a.dl=[x+Math.cos(h)*6,1.9,-Math.sin(h)*6]}});
+dream2('nmforest',_t('Las, który patrzy','The forest that watches','注视着你的森林'),_t('W ciemnym lesie ktoś na mnie patrzył… A to były sowy! Powiedziały mi dobranoc.','Someone was watching me in the dark woods… They were owls! They wished me good night.','黑漆漆的森林里有人看着我……原来是猫头鹰！它们跟我说晚安。'),
+ nmEnv('#2a3a68',12,48,{hemi:.75,sun:.6,sunCol:'#c0d4ff'}),1,(g,D)=>{dGr(g,'#2e5a48',120);const R=srand(66);sph(g,3.2,nmGl('#fff6d0'),20,15,-26,20);D.ow=[];D.tr=[];
+  for(let i=0;i<34;i++){const s=i%2?1:-1,x=-16+i*1.05,z=s*(3.4+R()*7.4),t=nmGrp(g,x,0,z),h=3.8+R()*2;t.userData.s=s;cyl(t,.16,.34,h,'#5a4460',0,0,0,8);[[1.35,.2],[1.05,.95],[.7,1.6]].forEach(([q,y],j)=>sph(t,q,['#3a7a68','#46907a','#54a68c'][j],0,h+y,0,10));D.tr.push(t);
+   if(i%4!==3){const big=.13+R()*.06,cl=['#ffe25a','#ffc26a','#d8ff9a'][i%3],e=nmGrp(g,x,1.3+R()*1.3,z-s*.85),B=nmGrp(e),oc=['#a87850','#8a78a8','#c09a6a'][i%3];e.userData={t:.4+R()*2,E:nmGrp(e),B};nmEyes(e.userData.E,0,0,big*1.35,big,cl);
+    const b=sph(B,big*3,oc,-big*2.6,-big*1.6,0,14);b.scale.y=1.25;const tm=sph(B,big*2.2,'#f0dcb8',-big*1.45,-big*2.6,0,12);tm.scale.y=1.15;const bk=cone(B,big*.45,big*1.1,'#ff9a3a',big*.5,-big*1.1,0,6);bk.rotation.z=-1.9;[-1,1].forEach(q=>{const w=sph(B,big*1.4,oc,-big*2.6,-big*2,q*big*2.9,10);w.scale.set(.8,1.7,.5);cone(B,big*.7,big*1.6,oc,-big*2.2,big*1.3,q*big*1.7,6);(e.userData.w=e.userData.w||[]).push(w)});box(B,.1,.09,1.7,'#5a4460',-big*2.4,-big*5.6,0);D.ow.push(e)}}},
+ (lt,u,fp,a,gm,D)=>{const x=lerp(-9,1,Math.min(1,u*1.35)),fun=lt>3.4;gm.g.position.set(x,0,0);gm.g.rotation.y=fp?Math.sin(lt*1.5)*.6:0;dWalk(gm,4,u<.74?.3:0);if(fun)nmJoy(gm,fp);const k=DRM.cats[0];k.g.position.set(x-.9,0,.55);k.g.rotation.y=0;poseCat(k,u<.74?'follow':'sit',T*9,u<.74);
+  const rv=ease(clamp((lt-2.7)/.8,0,1));D.env.hemi=.75+rv*.35;
+  D.ow.forEach((e,i)=>{const q=e.userData,o=clamp((lt-q.t)*4,0,1),bl=Math.sin(T*1.3+i*2)>.975?.12:1;q.E.visible=o>0;q.E.scale.y=Math.max(.05,o*bl);q.B.visible=rv>0;q.B.scale.setScalar(Math.max(.01,rv));e.rotation.y=dFace(x-e.position.x,-e.position.z);e.rotation.x=fun?Math.sin(T*4+i)*.12:0;q.w.forEach((w,j)=>w.rotation.x=fun?(j?-1:1)*(.35+Math.sin(T*9+i)*.35):0)});
+  D.tr.forEach((t,i)=>t.rotation.x=Math.sin(T*1.5+i)*.02);
+  if(lt>1.2)sayOnce(D,'s'+a.dreamPhase,_t('Kto tam? Widzę oczy!','Who\'s there? I see eyes!','谁在那儿？我看见眼睛了！'),x,2.4,0,'#ffe86a');
+  if(lt>3.5)sayOnce(D,'t'+a.dreamPhase,_t('Hu-hu! Dobranoc, babciu!','Hoo-hoo! Good night, Grandma!','咕咕！奶奶晚安！'),x+(fp?3:.4),2.9,0,'#fff2c0');
+  if(!fp){a.dc=[x+4.6,1.6,1.3];a.dl=[x-1.5,1.7,-.4]}else{const h=gm.g.rotation.y;a.dl=[x+Math.cos(h)*6,1.9,-Math.sin(h)*6]}});
 // 3. Wielki Cień
-dream2('nmgiant',_t('Wielki Cień nad Bridgestone','The Great Shadow over Bridgestone','布里奇斯通上空的巨影'),_t('Nad miastem stał kot wielki jak góra. I to nie był Mruczek…','A cat as big as a mountain stood over the town. And it was not Mruczek…','城镇上空站着一只像山一样大的猫。那不是米鲁切克……'),
- nmEnv('#34142c',24,95,{hemi:.62,sun:.6,sunCol:'#ff8a7a'}),0,(g,D)=>{dGr(g,'#1c1820',260);box(g,140,.05,5,'#2c2a30',0,0,0);const R=srand(13);
-  for(let i=0;i<26;i++){const s=i%2?1:-1,x=-46+i*3.6,h=2.6+R()*2.6;box(g,3,h,3,['#4a3a48','#3a4252','#52443a'][i%3],x,0,s*5.4);const rf=cone(g,2.5,1.5,'#241a22',x,h,s*5.4,4);rf.rotation.y=Math.PI/4;if(i%3)boxC(g,.6,.7,.06,nmGl('#d8902a'),x,h*.55,s*3.88)}
-  const k=D.k=makeCat('#060408');k.coat.visible=k.dirt.visible=false;k.head.eyes.forEach(e=>e.visible=false);[-1,1].forEach(s=>{const e=sph(k.head,.026,nmGl('#ffd21a'),.078,.026,s*.042,10);e.scale.set(.6,.75,1.2);const p0=sph(k.head,.014,'#000000',.09,.026,s*.043,8);p0.scale.set(.8,1.4,.45)});
-  for(let i=0;i<7;i++){const t=cone(k.head,.006,.03,nmGl('#f0e8d8'),.083,-.058,-.036+i*.012,4);t.rotation.x=Math.PI}k.g.scale.setScalar(36);g.add(k.g)},
- (lt,u,fp,a,gm,D)=>{const x=-14+lt*4.2,back=fp&&lt>1.2&&(lt<3.1||lt>4.4);nmRun(gm,x,0,back,fp);const st=lt*4.4,k=D.k,kx=x-23+u*7;k.g.position.set(kx,Math.abs(Math.sin(st))*.5,0);k.g.rotation.y=0;poseCat(k,'follow',st,true);k.head.rotation.z=-.42;k.head.rotation.y=0;
-  const f=nmBolt(D,lt,[.7,2.5,4.9],.62),q=Math.max(0,1-Math.abs(Math.sin(st))*3)*.16;
-  if(lt>1)sayOnce(D,'s'+a.dreamPhase,_t('Kici, kici… O nie. O NIE!','Here, kitty… Oh no. OH NO!','咪咪……哦不。哦不！'),x,2.5,0,'#ffb09a');
-  if(!fp){a.dc=[x+6,1.3+q+f*.05,2.1];a.dl=[x-7,5.2+q,-.3]}else a.dl=back?[x-9,6+q,0]:[x+8,1.4+q,0]});
-// 4. zębiska
-dream2('nmteeth',_t('Sztuczna szczęka na łowach','The dentures on the hunt','假牙大追捕'),_t('Goniła mnie moja własna sztuczna szczęka! Wielka jak autobus!','My own dentures were chasing me! As big as a bus!','我自己的假牙在追我！有公交车那么大！'),
- nmEnv('#101c20',12,44,{hemi:.5,sun:.45,sunCol:'#c8fff0'}),0,(g,D)=>{const N=26;for(let i=0;i<N;i++)for(let j=0;j<7;j++)if((i+j)%2)box(g,3,.04,3,'#c8d4d0',-39+i*3,-.03,(j-3)*3);dGr(g,'#3a5a5c',160).position.y=-.05;
-  for(let i=0;i<7;i++){const x=-28+i*10,z=i%2?-8.5:8.5;cyl(g,1.7,1.4,5,mat('#a8e0e8',{transparent:true,opacity:.35}),x,0,z,18);cyl(g,1.5,1.3,3.2,mat('#5ab0b8',{transparent:true,opacity:.5}),x,.1,z,18)}
-  const jaw=(p,up)=>{const q=nmGrp(p);for(let i=0;i<13;i++){const an=(i/12-.5)*Math.PI*1.02,X=Math.cos(an)*1.35,Z=Math.sin(an)*1.15,c0=Math.abs(i-6)===3;sph(q,.31,'#c83a55',X-.09,up*.34,Z,8);const t=c0?cone(q,.17,.74,'#fff8e0',X,0,Z,5):boxC(q,.17,.5,.25,'#f4ecd0',X,0,Z);t.position.y=up*(c0?-.12:.02);t.rotation.y=-an;if(c0&&up>0)t.rotation.x=Math.PI}const pal=sph(q,1,'#8a1a34',.2,up*.5,0,14);pal.scale.set(1.15,.2,1.05);return q};
-  D.d=[[2.1,0,0],[.5,1.7,-1.6],[.42,2.2,1.7],[.36,3,-.6]].map(([s,dx,z])=>{const q=nmGrp(g);q.scale.setScalar(s);return{q,u:jaw(q,1),l:jaw(q,-1),s,dx,z}})},
- (lt,u,fp,a,gm,D)=>{const x=-16+lt*4.4,back=fp&&((lt>.9&&lt<3)||lt>4.3);nmRun(gm,x,0,back,fp);D.d.forEach((o,i)=>{const p=lt*(i?9:6)+i*1.7,op=Math.abs(Math.sin(p));o.q.position.set(x-6.6+u*2.7+o.dx,o.s*.75+Math.abs(Math.sin(p*.5+i))*(i?1.1:.5),o.z);o.q.rotation.z=Math.sin(p*.5)*.12;o.u.position.y=.18+op*.5;o.u.rotation.z=op*.34;o.l.position.y=-.18-op*.12;o.l.rotation.z=-op*.12});
-  if(lt>.9)sayOnce(D,'s'+a.dreamPhase,_t('Wracaj do szklanki!','Get back in your glass!','回你的杯子里去！'),x,2.4,0,'#ffc0c8');
-  if(!fp){a.dc=[x+4.4,1.9,2.6];a.dl=[x-3.2,1.5,-.3]}else a.dl=back?[x-5,1.7,0]:[x+8,1.4,0]});
+dream2('nmgiant',_t('Wielki Cień nad Bridgestone','The Great Shadow over Bridgestone','布里奇斯通上空的巨影'),_t('Nad miastem stał kot wielki jak góra. Chciał tylko, żeby go pogłaskać!','A cat as big as a mountain stood over the town. He only wanted to be stroked!','城镇上空站着一只像山一样大的猫。它只是想让人摸摸！'),
+ nmEnv('#5a4a8c',34,120,{hemi:.9,sun:.6,sunCol:'#ffd0b0'}),0,(g,D)=>{dGr(g,'#4a6a70',260);box(g,140,.05,5,'#6a6480',0,0,0);const R=srand(13);
+  for(let i=0;i<26;i++){const s=i%2?1:-1,x=-46+i*3.6,h=2.6+R()*2.6;box(g,3,h,3,['#c88aa0','#7a9ac0','#d0a878'][i%3],x,0,s*5.4);const rf=cone(g,2.5,1.5,'#8a5a7a',x,h,s*5.4,4);rf.rotation.y=Math.PI/4;boxC(g,.6,.7,.06,nmGl('#ffe08a'),x,h*.55,s*3.88)}
+  const k=D.k=makeCat('#7a70a8');k.coat.visible=k.dirt.visible=false;k.head.eyes.forEach(e=>e.visible=false);nmEyes(k.head,.072,.026,.04,.026,'#fff2a0');nmCheek(k.head,.085,-.012,.062,.012);nmSmile(k.head,.1,-.034,.016);
+  k.g.scale.setScalar(30);g.add(k.g);D.ht=[0,1,2,3,4].map(i=>{const h=nmGrp(g);[-1,1].forEach(q=>sph(h,.42,nmGl('#ff8ab8'),0,.25,q*.28,10));const b=cone(h,.66,1,nmGl('#ff8ab8'),0,0,0,10);b.rotation.x=Math.PI;b.position.y=-.32;return h})},
+ (lt,u,fp,a,gm,D)=>{const st=Math.min(lt,3.4),x=-14+st*3.4,meet=lt>3.4,back=fp&&(lt>1.2&&lt<2.4||meet),k=D.k,ph=st*3.6;if(meet){gm.g.position.set(x,0,0);gm.g.rotation.y=Math.PI*(fp?1:clamp((lt-3.4)*2,0,1));nmJoy(gm,fp)}else nmRun(gm,x,0,back,fp);
+  k.g.position.set(x-20+Math.min(u*7,3.8),meet?0:Math.abs(Math.sin(ph))*.35,0);k.g.rotation.y=0;poseCat(k,meet?'sit':'follow',ph,!meet);k.head.rotation.z=meet?-.3:-.42;k.head.rotation.y=0;k.head.rotation.x=meet?Math.sin(lt*2.4)*.16:0;
+  D.ht.forEach((h,i)=>{h.visible=meet;const q=(lt*.45+i*.2)%1;h.position.set(k.g.position.x+9,8+q*7,(i-2)*3+Math.sin(T*2+i)*.4);h.scale.setScalar(Math.sin(q*Math.PI)*1.1+.01)});
+  if(lt>1)sayOnce(D,'s'+a.dreamPhase,_t('Kici, kici… Ojej, ale duży!','Here, kitty… Oh my, how big!','咪咪……哎呀，好大一只！'),x,2.5,0,'#ffe0c0');
+  if(lt>3.6)sayOnce(D,'t'+a.dreamPhase,_t('Miau! Pogłaszczesz mnie?','Meow! Will you stroke me?','喵！摸摸我好吗？'),x-1.5,fp?3.4:3.2,0,'#ffc8e0');
+  if(!fp){a.dc=[x+6,1.6,2.1];a.dl=[x-7,5.2,-.3]}else a.dl=back?[x-9,5.6,0]:[x+8,1.4,0]});
+// 4. sztuczna szczęka
+dream2('nmteeth',_t('Szczęka, która uciekła ze szklanki','The dentures that ran away','从杯子里逃跑的假牙'),_t('Goniła mnie moja własna sztuczna szczęka! Chciała tylko, żebym ją umyła.','My own dentures were chasing me! They only wanted a good brushing.','我自己的假牙在追我！原来它只是想刷刷牙。'),
+ nmEnv('#3a6a80',18,60,{hemi:.95,sun:.5,sunCol:'#e8fff8'}),0,(g,D)=>{const N=26;for(let i=0;i<N;i++)for(let j=0;j<7;j++)if((i+j)%2)box(g,3,.04,3,'#e8f6f4',-39+i*3,-.03,(j-3)*3);dGr(g,'#7ac0c8',160).position.y=-.05;
+  for(let i=0;i<7;i++){const x=-28+i*10,z=i%2?-8.5:8.5;cyl(g,1.7,1.4,5,mat('#c8f4ff',{transparent:true,opacity:.35}),x,0,z,18);cyl(g,1.5,1.3,3.2,mat('#7ad8e8',{transparent:true,opacity:.5}),x,.1,z,18)}
+  const jaw=(p,up)=>{const q=nmGrp(p);for(let i=0;i<13;i++){const an=(i/12-.5)*Math.PI*1.02,X=Math.cos(an)*1.35,Z=Math.sin(an)*1.15;sph(q,.31,'#ff8fa8',X-.09,up*.34,Z,10);const t=boxC(q,.17,.46,.27,'#ffffff',X,0,Z);t.position.y=up*.02;t.rotation.y=-an}const pal=sph(q,1,'#ff8fa8',.2,up*.5,0,14);pal.scale.set(1.15,.25,1.05);if(up>0)nmEyes(q,.75,.98,.42,.3);return q};
+  D.d=[[1.05,0,0],[.42,1,-1.7],[.36,1.3,1.6]].map(([s,dx,z])=>{const q=nmGrp(g);q.scale.setScalar(s);return{q,u:jaw(q,1),l:jaw(q,-1),s,dx,z}});
+  D.br=nmGrp(g);boxC(D.br,1.7,.12,.16,'#5ab0ff',0,0,0);boxC(D.br,.5,.2,.2,'#ffffff',-.7,-.15,0);D.bb=[];const R=srand(5);for(let i=0;i<14;i++)D.bb.push([sph(g,.12+R()*.14,mat('#ffffff',{transparent:true,opacity:.75}),0,0,0,10),R()*3-1.5,R(),R()*2.6-1.3])},
+ (lt,u,fp,a,gm,D)=>{const st=Math.min(lt,3.6),x=-16+st*4,meet=lt>3.6,back=fp&&(lt>.9&&lt<2.6||meet);if(meet){gm.g.position.set(x,0,0);gm.g.rotation.y=Math.PI*(fp?1:clamp((lt-3.6)*2.5,0,1));gm.arms.forEach((l,i)=>l.rotation.set(0,0,i?1.4+Math.sin(T*9)*.25:.3))}else nmRun(gm,x,0,back,fp);
+  const bx=x-6+Math.min(u*4.6,2.7);D.d.forEach((o,i)=>{const p=lt*(i?9:6)+i*1.7,op=Math.abs(Math.sin(p))*(meet&&!i?.35:1);o.q.position.set(bx+o.dx,o.s*.85+Math.abs(Math.sin(p*.5+i))*(i?.8:.35),o.z);o.q.rotation.z=Math.sin(p*.5)*.1;o.u.position.y=.2+op*.4;o.u.rotation.z=op*.25;o.l.position.y=-.2-op*.1;o.l.rotation.z=-op*.1});
+  D.br.visible=meet;D.br.position.set(bx+1.95+Math.sin(T*9)*.12,1.25,Math.sin(T*9)*.5);D.bb.forEach(([m,dx,h,z],i)=>{m.visible=meet;const q=(lt*.5+h)%1;m.position.set(bx+.8+dx*.6,.6+q*2.6,z);m.scale.setScalar(.4+q*.8)});
+  if(lt>.9)sayOnce(D,'s'+a.dreamPhase,_t('Wracaj do szklanki!','Get back in your glass!','回你的杯子里去！'),x,2.4,0,'#ffffff');
+  if(lt>3.7)sayOnce(D,'t'+a.dreamPhase,_t('Klap, klap! Umyj nas!','Clack, clack! Brush us!','咔嗒咔嗒！给我们刷刷吧！'),bx+.6,3.1,0,'#ffe0ec');
+  if(!fp){a.dc=[x+3.2,1.9,4];a.dl=[x-2.2,1.2,-.3]}else a.dl=back?[x-5,1.2,0]:[x+8,1.4,0]});
 // 5. strych pełen lalek
-dream2('nmdolls',_t('Strych pełen lalek','The attic full of dolls','满是娃娃的阁楼'),_t('Lalki na strychu podchodziły bliżej, gdy gasło światło. Brrr!','The dolls in the attic came closer whenever the light went out. Brrr!','阁楼上的娃娃，灯一灭就靠近一点。吓人！'),
- nmEnv('#0a0706',6,24,{hemi:.6,sun:.2,sunCol:'#ffd8a0'}),0,(g,D)=>{box(g,20,.1,20,'#4a3222',0,-.1,0);for(let i=0;i<10;i++)box(g,20,.02,.05,'#241610',0,0,-9+i*2);[-1,1].forEach(s=>{const r=boxC(g,20,.12,13,'#33241a',0,4.4,s*5.4);r.rotation.x=s*.72;for(let i=0;i<6;i++){const b=boxC(g,.22,.22,13,'#1e140e',-8+i*3.2,4.25,s*5.3);b.rotation.x=s*.72}});
-  [[-7,-6],[7,-5.5],[-7.5,5],[6.8,6]].forEach(([x,z],i)=>{box(g,1.6,1,1.1,'#5a3c22',x,0,z);box(g,1.66,.1,1.16,'#8a6a3a',x,.9,z)});cyl(g,.01,.01,1.6,'#0a0a0a',0,2.9,0,4);D.bulb=sph(g,.13,nmGl('#ffe0a0'),0,2.85,0,10);
-  D.dl=[];const cl=['#b03a4a','#4a6a9a','#c8b06a','#6a4a7a','#e8e0d0','#3a6a4a'];for(let i=0;i<11;i++){const o=makePerson({s:.78,noTalk:1,kwNo:1,shirt:cl[i%6],skirt:cl[(i+1)%6],pants:'#e8e0d8',shoes:'#1a1010',skin:'#f0e6dc',hair:['#2a1810','#c8a040','#5a1a10'][i%3],hairType:['long','pony','long'][i%3]});
-    [-1,1].forEach(z=>{sph(o.head,.044,'#050505',.14,.03,z*.06,8);sph(o.head,.014,nmGl('#ff3a2a'),.178,.03,z*.06,6);sph(o.head,.035,'#d86a6a',.125,-.045,z*.085,8).scale.x=.5});boxC(o.head,.02,.02,.13,'#6a1014',.147,-.08,0);o.an=i/11*Math.PI*2+.3;g.add(o.g);D.dl.push(o)}},
- (lt,u,fp,a,gm,D)=>{const n=Math.floor(lt/1.05),q=lt/1.05-n,dk=n>0&&q<.2;D.env.hemi=dk?.05:.6+(Math.sin(T*40)>.9?-.22:0);D.env.sun=dk?0:.2;D.bulb.visible=!dk;
-  gm.g.position.set(0,0,0);gm.g.rotation.y=fp?lt*.62:Math.PI/2+Math.sin(lt*1.4)*.7;nmFear(gm,fp);gm.body.position.y=Math.sin(T*30)*.008;
-  D.dl.forEach((o,i)=>{const r=Math.max(1.75,6.6-n*1.15-(i%3)*.35),x=Math.cos(o.an)*r,z=Math.sin(o.an)*r;o.g.position.set(x,0,z);o.g.rotation.y=dFace(-x,-z)+(n<1?1.6+i:0);o.head.rotation.x=n>1?(i%2?.5:-.5):0;o.arms.forEach(l=>l.rotation.z=n>2?1.45:0)});
-  if(lt>1.4)sayOnce(D,'s'+a.dreamPhase,_t('Przed chwilą stały dalej…','They were further away a moment ago…','刚才它们还没这么近……'),0,2.4,0,'#ffd0a0');
-  if(!fp){const an=1.1+lt*.12;a.dc=[Math.cos(an)*4.6,2.5,Math.sin(an)*4.6];a.dl=[0,1,0]}else{const h=gm.g.rotation.y;a.dl=[Math.cos(h)*4,1.25,-Math.sin(h)*4]}});
+dream2('nmdolls',_t('Strych pełen lalek','The attic full of dolls','满是娃娃的阁楼'),_t('Lalki na strychu podchodziły coraz bliżej… bo chciały ze mną zatańczyć!','The dolls in the attic came closer and closer… because they wanted to dance with me!','阁楼上的娃娃越走越近……原来想跟我跳舞！'),
+ nmEnv('#3a2c50',12,40,{hemi:.95,sun:.4,sunCol:'#ffe0b0'}),0,(g,D)=>{box(g,20,.1,20,'#a87a58',0,-.1,0);for(let i=0;i<10;i++)box(g,20,.02,.05,'#805a44',0,0,-9+i*2);[-1,1].forEach(s=>{const r=boxC(g,20,.12,13,'#7a5a80',0,4.4,s*5.4);r.rotation.x=s*.72;for(let i=0;i<6;i++){const b=boxC(g,.22,.22,13,'#a07a6a',-8+i*3.2,4.25,s*5.3);b.rotation.x=s*.72}});
+  [[-7,-6],[7,-5.5],[-7.5,5],[6.8,6]].forEach(([x,z],i)=>{box(g,1.6,1,1.1,['#c86a7a','#5a9ab0','#d0a050','#7aa860'][i],x,0,z);box(g,1.66,.1,1.16,'#ffe0a0',x,.9,z)});
+  const lc=['#ffe08a','#ff9ac0','#8ae0ff','#b0f09a'];for(let i=0;i<13;i++)sph(g,.1,nmGl(lc[i%4]),-6+i,3.3-Math.sin(i/12*Math.PI)*.5,0,8);
+  D.dl=[];const cl=['#ff7a90','#6aa8e8','#ffd06a','#b08ae0','#8ad8a0','#ffa870'];for(let i=0;i<9;i++){const o=makePerson({s:.72,noTalk:1,kwNo:1,shirt:cl[i%6],skirt:cl[(i+2)%6],pants:'#fff4ea',shoes:'#c0506a',skin:'#ffdcc4',hair:['#8a5230','#ffd070','#c05a3a'][i%3],hairType:['long','pony','long'][i%3]});
+    nmCheek(o.head,.125,-.035,.085,.032);nmSmile(o.head,.158,-.055,.035,'#d04a6a');boxC(o.head,.05,.09,.16,'#ff6a9a',0,.2,0);o.an=i/9*Math.PI*2+.3;g.add(o.g);D.dl.push(o)}},
+ (lt,u,fp,a,gm,D)=>{const n=Math.min(3,Math.floor(lt/1.05)),q=clamp((lt/1.05-n)*3,0,1),fun=lt>3.3;gm.g.position.set(0,fun?Math.abs(Math.sin(T*6))*.07:0,0);gm.g.rotation.y=fp?lt*.62:Math.PI/2+Math.sin(lt*1.4)*.7;if(fun)nmJoy(gm,fp);else nmFear(gm,fp);
+  const rn=k=>[6.4,5.1,3.9,2.75][k],r=n?lerp(rn(n-1),rn(n),ease(q)):rn(0),spin=fun?(lt-3.3)*.45:0;
+  D.dl.forEach((o,i)=>{const an=o.an+spin,x=Math.cos(an)*r,z=Math.sin(an)*r,hop=n&&q<1?Math.sin(q*Math.PI)*.18:0;o.g.position.set(x,fun?Math.abs(Math.sin(T*6+i))*.12:hop,z);o.g.rotation.y=dFace(-x,-z);o.head.rotation.x=Math.sin(T*2+i)*.1;o.arms.forEach((l,j)=>l.rotation.z=fun?2.3+Math.sin(T*6+i+j*Math.PI)*.4:.15);o.legs.forEach((l,j)=>l.rotation.z=fun?Math.sin(T*6+i+j*Math.PI)*.3:0)});
+  if(lt>1.4)sayOnce(D,'s'+a.dreamPhase,_t('Przed chwilą stały dalej…','They were further away a moment ago…','刚才它们还没这么近……'),0,2.4,0,'#ffe8c0');
+  if(lt>3.4)sayOnce(D,'t'+a.dreamPhase,_t('Zatańcz z nami, babciu!','Dance with us, Grandma!','奶奶，和我们跳舞吧！'),fp?Math.cos(lt*.62+.8)*2:0,fp?2.2:2.7,fp?-Math.sin(lt*.62+.8)*2:0,'#ffc0dc');
+  if(!fp){const an=1.1+lt*.12;a.dc=[Math.cos(an)*5.6,2.7,Math.sin(an)*5.6];a.dl=[0,1,0]}else{const h=gm.g.rotation.y;a.dl=[Math.cos(h)*4,1.15,-Math.sin(h)*4]}});
 // 6. trzynasta godzina
-dream2('nmclock',_t('Trzynasta godzina','The thirteenth hour','第十三点钟'),_t('Zegar wybił trzynastą i podłoga zaczęła znikać mi spod kapci!','The clock struck thirteen and the floor began to vanish from under my slippers!','钟敲了十三下，地板开始从我的拖鞋下消失！'),
- nmEnv('#0c0a1e',16,60,{hemi:.55,sun:.5,sunCol:'#b8c8ff'}),0,(g,D)=>{D.tl=[];for(let i=0;i<30;i++)D.tl.push(box(g,1.42,.22,1.9,i%2?'#6a5a7a':'#4a4060',-16+i*1.5,-.22,0));
-  const C0=D.ck=nmGrp(g,21,5,0),ring=cyl(C0,7,7,.5,'#3a2a1a',0,0,0,36);ring.rotation.z=Math.PI/2;ring.position.set(.3,0,0);const fc=cyl(C0,6.3,6.3,.1,mat('#e8dcb8',{emissive:'#5a4a2a',fog:false}),0,0,0,36);fc.rotation.z=Math.PI/2;fc.position.set(0,0,0);
-  for(let i=0;i<13;i++){const an=i/13*Math.PI*2,m=boxC(C0,.12,1.1,i===0?.55:.26,i===0?nmGl('#d01a1a'):'#1a1010',-.12,Math.cos(an)*5.3,Math.sin(an)*5.3);m.rotation.x=an}
-  D.h=[[4.7,.26],[3,.4]].map(([l,w])=>{const q=nmGrp(C0,-.22,0,0);box(q,.1,l,w,'#140a0a',0,0,0);return q});sph(C0,.45,'#8a1a1a',-.25,0,0,12);
-  D.pd=[-9,-4,1,6].map((x,i)=>{const q=nmGrp(g,x,8,0);cyl(q,.06,.06,6.2,'#8a7a5a',0,-6.2,0,6);const b=cyl(q,1.05,1.05,.07,'#c8ccd8',0,0,0,22);b.rotation.z=Math.PI/2;b.position.y=-6.4;b.scale.z=1.1;sph(q,.24,'#8a1a1a',0,-6.4,0,8);return{q,i}});
-  D.fl=[];const R=srand(31);for(let i=0;i<16;i++){const q=nmGrp(g,-14+R()*34,-3+R()*9,(i%2?1:-1)*(4.5+R()*7)),f=cyl(q,.8,.8,.16,'#5a3a20',0,0,0,18),w=cyl(q,.68,.68,.2,'#e8dcb8',0,-.02,0,18);boxC(q,.05,.03,.5,'#1a1010',0,.2,.2);boxC(q,.4,.03,.05,'#1a1010',.16,.2,0);D.fl.push(q)}},
- (lt,u,fp,a,gm,D)=>{const x=-13+lt*2.9;nmRun(gm,x,0,false,fp);D.tl.forEach((t,i)=>{const f=Math.max(0,x-1.1-t.position.x);t.position.y=-.11-f*f*.55;t.rotation.set(f*.3*(i%2?1:-1),0,f*.22)});
-  D.h[0].rotation.x=lt*lt*1.3;D.h[1].rotation.x=lt*lt*.35;D.pd.forEach(o=>{o.q.visible=x-o.q.position.x<1.8;o.q.rotation.x=Math.sin((x-o.q.position.x)*1.05+1.57)*1.05});D.fl.forEach((q,i)=>{q.rotation.set(lt*(.5+i%3*.3),i,lt*.6);q.position.y+=Math.sin(T+i)*.004});
-  if(lt>1.2)sayOnce(D,'s'+a.dreamPhase,_t('Trzynasta?! Nie ma takiej godziny!','Thirteen?! There\'s no such hour!','十三点？！没有这个钟点！'),x,2.5,0,'#c8c0ff');
-  if(!fp){a.dc=[x-4.6,3.1,3.7];a.dl=[x+4,1.7,-.5]}else a.dl=[x+7,lt>2.4&&lt<3.4?-1:2.6,Math.sin(lt*2)*.5]});
+dream2('nmclock',_t('Trzynasta godzina','The thirteenth hour','第十三点钟'),_t('Zegar wybił trzynastą i kładka uciekała mi spod kapci! A to była pora na herbatkę.','The clock struck thirteen and the path slipped away under my slippers! It was simply time for tea.','钟敲了十三下，小路从我拖鞋下溜走！原来是喝茶时间到了。'),
+ nmEnv('#2c2a62',22,80,{hemi:.9,sun:.6,sunCol:'#d8e0ff',stars:1}),0,(g,D)=>{const tc=['#ff9ab8','#ffd08a','#a8e0a0','#8ac8ff','#c8a8ff'];D.tl=[];for(let i=0;i<30;i++)D.tl.push(box(g,1.42,.22,1.9,tc[i%5],-16+i*1.5,-.22,0));
+  const C0=D.ck=nmGrp(g,21,5,0),ring=cyl(C0,7,7,.5,'#ffb84a',0,0,0,36);ring.rotation.z=Math.PI/2;ring.position.set(.3,0,0);const fc=cyl(C0,6.3,6.3,.1,mat('#fff4d0',{emissive:'#6a5a30',fog:false}),0,0,0,36);fc.rotation.z=Math.PI/2;fc.position.set(0,0,0);
+  for(let i=0;i<13;i++){const an=i/13*Math.PI*2,m=boxC(C0,.12,.9,i===0?.6:.26,i===0?nmGl('#ff9a2a'):'#6a5a9a',-.12,Math.cos(an)*5.4,Math.sin(an)*5.4);m.rotation.x=an}
+  D.h=[[4.4,.26],[2.8,.4]].map(([l,w])=>{const q=nmGrp(C0,-.22,0,0);box(q,.1,l,w,'#5a4a8a',0,0,0);return q});sph(C0,.45,'#ff9a2a',-.25,0,0,12);
+  const F=nmGrp(C0,-.35,0,0);F.rotation.y=Math.PI;nmEyes(F,0,1.5,1.7,.75);nmSmile(F,.05,-1.3,1.5,'#c0506a');nmCheek(F,0,-.6,3.1,.55);
+  D.pd=[-9,-4,1,6].map((x,i)=>{const q=nmGrp(g,x,8,i%2?4.6:-4.6);cyl(q,.06,.06,6.2,'#ffe0a0',0,-6.2,0,6);const st=sph(q,.8,nmGl(['#ffe08a','#ffb8d8'][i%2]),0,-6.4,0,14);st.scale.x=.4;return{q,i}});
+  D.fl=[];const R=srand(31);for(let i=0;i<16;i++){const q=nmGrp(g,-14+R()*34,-3+R()*9,(i%2?1:-1)*(5.5+R()*7));cyl(q,.8,.8,.16,tc[i%5],0,0,0,18);cyl(q,.68,.68,.2,'#fff4d0',0,-.02,0,18);boxC(q,.05,.03,.5,'#5a4a8a',0,.2,.2);boxC(q,.4,.03,.05,'#5a4a8a',.16,.2,0);D.fl.push(q)}
+  const t=D.tea=nmGrp(g);cyl(t,.06,.1,.8,'#c88a5a',0,0,0,8);cyl(t,.75,.75,.08,'#ffffff',0,.8,0,20);const p=sph(t,.24,'#ff8ab8',0,1.1,0,14);p.scale.y=.85;sph(t,.06,'#ffe08a',0,1.34,0,8);const n=cyl(t,.03,.06,.3,'#ff8ab8',0,1.05,.3,8);n.rotation.x=.8;[-.45,.45].forEach(z=>{cyl(t,.12,.08,.14,'#8ac8ff',-.3,.88,z,12);cyl(t,.1,.1,.02,'#b8703a',-.3,1.01,z,12)})},
+ (lt,u,fp,a,gm,D)=>{const st=Math.min(lt,3.8),x=-13+st*2.9,fun=lt>3.8;if(fun){gm.g.position.set(x,0,0);gm.g.rotation.y=0;gm.legs.forEach(l=>l.rotation.z=0);nmJoy(gm,fp)}else nmRun(gm,x,0,false,fp);D.tl.forEach((t,i)=>{const f=Math.max(0,x-1.6-t.position.x);t.position.y=-.11-f*f*.12;t.rotation.set(Math.min(.5,f*.1)*(i%2?1:-1),0,0)});D.tea.position.set(x+1.5,0,fp?0:-.2);D.tea.visible=lt>3.5;D.tea.scale.setScalar(clamp((lt-3.5)*3,.01,1));
+  D.h[0].rotation.x=st*st*1.3;D.h[1].rotation.x=st*st*.35;D.pd.forEach(o=>o.q.rotation.x=Math.sin(lt*1.6+o.i)*.3);D.fl.forEach((q,i)=>{q.rotation.set(lt*(.25+i%3*.15),i,lt*.3)});D.ck.rotation.x=fun?Math.sin(lt*5)*.06:0;
+  if(lt>1.2)sayOnce(D,'s'+a.dreamPhase,_t('Trzynasta?! Nie ma takiej godziny!','Thirteen?! There\'s no such hour!','十三点？！没有这个钟点！'),x,2.5,0,'#e0d8ff');
+  if(lt>3.9)sayOnce(D,'t'+a.dreamPhase,_t('Bim-bom! Pora na herbatkę!','Ding-dong! Time for tea!','叮咚！喝茶时间到！'),x+1.4,2.6,0,'#ffe08a');
+  if(!fp){a.dc=[x-4.6,3.1,3.7];a.dl=[x+4,1.7,-.5]}else a.dl=[x+7,fun?1.2:2.4,Math.sin(lt*2)*.4]});
 // 7. pajęcza włóczka
-dream2('nmspider',_t('Pajęczyna z włóczki','The web of wool','毛线蛛网'),_t('Utknęłam w pajęczynie z mojej własnej włóczki. A pająk robił na drutach!','I was stuck in a web made of my own yarn. And the spider was knitting!','我被困在自己毛线织成的蛛网里。那只蜘蛛还在打毛衣！'),
- nmEnv('#14121e',9,34,{hemi:.85,sun:.75,sunCol:'#c0b0ff',sunDir:[.6,.6,.4]}),0,(g,D)=>{dGr(g,'#1e1a22',60);[-1,1].forEach(s=>box(g,30,9,.4,'#2a2630',4,0,s*8));box(g,.4,9,16,'#2a2630',-5,0,0);
-  const W0=nmGrp(g,-.42,2.2,0),wl=mat('#e87aa8',{emissive:'#5a2038'}),str=(y1,z1,y2,z2,r)=>{const l=Math.hypot(y2-y1,z2-z1),m=cyl(W0,r,r,l,wl,0,0,0,5);m.position.set(0,(y1+y2)/2,(z1+z2)/2);m.rotation.x=Math.atan2(z2-z1,y2-y1)};
+dream2('nmspider',_t('Pajęczyna z włóczki','The web of wool','毛线蛛网'),_t('Zaplątałam się w pajęczynę z włóczki. A pająk zrobił mi na drutach szalik!','I got tangled in a web of wool. And the spider knitted me a scarf!','我被毛线蛛网缠住了。结果蜘蛛给我织了条围巾！'),
+ nmEnv('#4a3f80',14,50,{hemi:1,sun:.6,sunCol:'#ffe0f0',sunDir:[.6,.6,.4]}),0,(g,D)=>{dGr(g,'#6a5a98',60);[-1,1].forEach(s=>box(g,30,9,.4,'#7a6ab0',4,0,s*8));box(g,.4,9,16,'#7a6ab0',-5,0,0);const bc=['#ff9ab8','#8ac8ff','#ffd08a','#a8e0a0'];for(let i=0;i<10;i++)sph(g,.35+(i%3)*.15,bc[i%4],1+i*1.1,.35,(i%2?1:-1)*(3+i%3),12);
+  const W0=nmGrp(g,-.42,2.2,0),wl=mat('#ff9ac0',{emissive:'#6a2a48'}),str=(y1,z1,y2,z2,r)=>{const l=Math.hypot(y2-y1,z2-z1),m=cyl(W0,r,r,l,wl,0,0,0,5);m.position.set(0,(y1+y2)/2,(z1+z2)/2);m.rotation.x=Math.atan2(z2-z1,y2-y1)};
   for(let i=0;i<12;i++){const an=i/12*Math.PI*2;str(0,0,Math.cos(an)*6,Math.sin(an)*6,.03);for(let j=1;j<7;j++){const b=(i+1)/12*Math.PI*2,r=j*.85;str(Math.cos(an)*r,Math.sin(an)*r,Math.cos(b)*r,Math.sin(b)*r,.022)}}
-  const S0=D.s=nmGrp(g),K='#120c14';const ab=sph(S0,1.25,K,-1.35,.25,0,16);ab.scale.set(1.15,.95,1);[0,1,2].forEach(i=>sph(S0,.17,'#a01a2a',-1.2-i*.5,1.36-i*.12,0,8));sph(S0,.72,K,.15,0,0,14);
-  for(let i=0;i<8;i++){const r=i<2?.15:.08;sph(S0,r,nmGl('#ff3020'),.68+(i<2?.06:0),i<2?.12:i<5?.34:-.08,[-.18,.18,-.3,0,.3,-.4,.4,0][i],8)}[-1,1].forEach(z=>{const f=cone(S0,.1,.5,'#d8ccc0',.72,-.68,z*.17,6);f.rotation.x=Math.PI});
-  D.lg=[];for(let i=0;i<8;i++){const s=i%2?1:-1,q=nmGrp(S0,.35-(i>>1)*.3,.05,s*.45);q.rotation.y=-s*(.75-(i>>1)*.5);const up=cyl(q,.07,.09,1.9,K,0,0,0,6);up.rotation.x=s*.85;up.position.set(0,.6,s*.72);const lo=cyl(q,.03,.07,2.6,K,0,0,0,6);lo.rotation.x=s*2.75;lo.position.set(0,.05,s*1.93);D.lg.push(q)}
-  D.nd=[-1,1].map(s=>{const n=cyl(S0,.035,.035,1.7,'#c8ccd2',1.1,-.5,s*.3,6);n.rotation.z=-1;return n});sph(S0,.3,'#e87aa8',1.35,-.65,0,12);cyl(S0,.02,.02,12,wl,-1.2,1.3,0,5)},
- (lt,u,fp,a,gm,D)=>{gm.g.position.set(-.1,.75,0);gm.g.rotation.y=0;gm.g.rotation.x=Math.sin(T*8)*.03;gm.arms.forEach((l,i)=>l.rotation.set((i?-1:1)*2.2,0,.2+Math.sin(T*13+i)*.12));gm.legs.forEach((l,i)=>l.rotation.z=.25+Math.sin(T*12+i*2)*.3);
-  D.s.position.set(lerp(8.5,2.5,Math.min(1,u*1.35)),lerp(5.8,2.6,Math.min(1,u*1.7))+Math.sin(lt*3)*.1,Math.sin(lt*1.3)*.5);D.s.rotation.y=Math.PI;D.lg.forEach((q,i)=>q.rotation.x=Math.sin(T*7+i*1.9)*.14);D.nd.forEach((n,i)=>n.rotation.z=-1+Math.sin(T*16+i*Math.PI)*.35);
-  if(lt>1.3)sayOnce(D,'s'+a.dreamPhase,_t('To moja włóczka! Oddawaj!','That\'s my yarn! Give it back!','那是我的毛线！还给我！'),0,3.1,0,'#ffa8d0');
-  if(!fp){a.dc=[1.2-u*.6,2.7,6.2];a.dl=[1.8,2.5,0]}else a.dl=[D.s.position.x,D.s.position.y-.1,D.s.position.z]});
+  const S0=D.s=nmGrp(g),K='#8a9ae8';const ab=sph(S0,.95,K,-1.1,.2,0,18);ab.scale.set(1.1,.95,1);['#ffe08a','#ff9ac0','#a8f0c0'].forEach((q,i)=>sph(S0,.2,q,-.85-i*.42,1.02-i*.13,(i%2?.25:-.2),10));sph(S0,.68,K,.15,0,0,18);
+  nmEyes(S0,.6,.2,.26,.23);nmSmile(S0,.79,-.12,.17);nmCheek(S0,.68,-.08,.42,.1);const hb=cyl(S0,.34,.36,.12,'#ff6a9a',.05,.58,0,16);cone(S0,.33,.5,'#ff8ab8',.05,.68,0,14);sph(S0,.12,'#ffffff',.05,1.2,0,10);
+  D.lg=[];for(let i=0;i<8;i++){const s=i%2?1:-1,q=nmGrp(S0,.3-(i>>1)*.28,-.05,s*.45);q.rotation.y=-s*(.6-(i>>1)*.4);const up=cyl(q,.08,.09,.95,K,0,0,0,8);up.rotation.x=s*1.05;up.position.set(0,.2,s*.42);const lo=cyl(q,.06,.08,1,K,0,0,0,8);lo.rotation.x=s*2.6;lo.position.set(0,.02,s*1.08);sph(q,.13,'#ff9ac0',0,-.42,s*1.34,10);D.lg.push(q)}
+  D.nd=[-1,1].map(s=>{const n=cyl(S0,.03,.03,1.1,'#ffe08a',1.05,-.6,s*.25,6);n.rotation.z=-1;return n});D.sc=nmGrp(S0,1.2,-.72,0);for(let i=0;i<8;i++)boxC(D.sc,.07,.2,.5,bc[i%4],0,-.18*i,0);cyl(S0,.02,.02,12,wl,-1,1,0,5);
+  D.my=nmGrp(g,-.02,0,0);for(let i=0;i<10;i++){const an=i/10*Math.PI*2;sph(D.my,.1,bc[i%4],Math.cos(an)*.18,2.27,Math.sin(an)*.2,8)}for(let i=0;i<4;i++)boxC(D.my,.05,.16,.17,bc[i],.24,2.14-i*.15,.12)},
+ (lt,u,fp,a,gm,D)=>{const fun=lt>3.7;gm.g.position.set(-.1,.75,0);gm.g.rotation.y=0;gm.g.rotation.x=Math.sin(T*(fun?3:6))*.03;gm.arms.forEach((l,i)=>l.rotation.set((i?-1:1)*(fun&&!fp?.4:2),0,(fun&&!fp?2.2:.2)+Math.sin(T*9+i)*.15));gm.legs.forEach((l,i)=>l.rotation.z=.25+Math.sin(T*(fun?5:9)+i*2)*.25);
+  D.s.position.set(lerp(8.5,3.9,Math.min(1,u*1.5)),lerp(5.6,2.7,Math.min(1,u*1.7))+Math.sin(lt*3)*.1,Math.sin(lt*1.3)*.4);D.s.rotation.y=Math.PI;D.lg.forEach((q,i)=>q.rotation.x=Math.sin(T*4+i*1.9)*.1);D.nd.forEach((n,i)=>n.rotation.z=-1+Math.sin(T*12+i*Math.PI)*.3);
+  D.sc.visible=!fun;D.sc.children.forEach((m,i)=>m.visible=lt>.5+i*.38);D.my.visible=fun&&!fp;
+  if(lt>1.2)sayOnce(D,'s'+a.dreamPhase,_t('To przecież moja włóczka!','Hey, that\'s my wool!','那是我的毛线呀！'),0,3.3,0,'#ffd0e4');
+  if(lt>3.8)sayOnce(D,'t'+a.dreamPhase,_t('Proszę, szalik dla babci!','Here, a scarf for Grandma!','给，送奶奶的围巾！'),fp?3.2:2.6,4.1,0,'#d8e0ff');
+  if(!fp){a.dc=[1.4-u*.4,2.7,6.2];a.dl=[1.9,2.5,0]}else a.dl=[D.s.position.x,D.s.position.y-.1,D.s.position.z]});
 // 8. lustro
-dream2('nmmirror',_t('Odbicie, które się uśmiecha','The reflection that smiles','会微笑的倒影'),_t('Moje odbicie w lustrze uśmiechnęło się, a ja… wcale nie!','My reflection in the mirror smiled, but I… did not!','镜子里的我笑了，可我……并没有笑！'),
- nmEnv('#0c0c16',7,24,{hemi:.62,sun:.55,sunCol:'#b8d0ff',sunDir:[-.6,.6,.5]}),0,(g,D)=>{box(g,18,.1,10,'#2a2230',1,-.1,0);box(g,.2,5,10,'#3a2c40',2.25,0,-6.1);box(g,.2,5,10,'#3a2c40',2.25,0,6.1);box(g,.2,1.7,2.4,'#3a2c40',2.25,2.75,0);box(g,.3,5,10,'#141020',7,0,0);
-  const F='#b8923a';[-1.12,1.12].forEach(z=>box(g,.3,2.8,.18,F,2.15,0,z));box(g,.3,.2,2.42,F,2.15,2.7,0);sph(g,.2,F,2.1,2.98,0,10);[-.7,.7].forEach(z=>sph(g,.12,F,2.1,2.92,z,8));D.gl=boxC(g,.02,2.7,2.1,mat('#9ac0e0',{transparent:true,opacity:.17}),2.12,1.37,0);
-  [-1.9,1.9].forEach(z=>{cyl(g,.05,.09,1.3,'#5a4a2a',1.7,0,z,8);cyl(g,.05,.05,.3,'#f0e8d0',1.7,1.3,z,8);sph(g,.06,nmGl('#ffc84a'),1.7,1.67,z,8).scale.y=1.6});D.cr=[];for(let i=0;i<9;i++){const an=i*.7,m=boxC(g,.02,.9,.018,nmGl('#e8f4ff'),2.09,1.5+Math.cos(an)*.4,Math.sin(an)*.4);m.rotation.x=an;D.cr.push(m)}D.tw=nmGrp(g)},
- (lt,u,fp,a,gm,D)=>{if(D.of!==S.outfit){D.of=S.outfit;if(D.t)D.tw.remove(D.t.g);const O=OUT[S.outfit]||OUT.dress;D.t=makePerson({s:1,old:1,noTalk:1,kwNo:1,glasses:1,shirt:O.top,skirt:O.body,pants:O.leg,skin:'#c8d0c8',hair:'#9a9aa0',hairType:'perm'});D.tw.add(D.t.g);const h=D.t.head;D.ev=nmGrp(h);[-.055,.055].forEach(z=>sph(D.ev,.036,nmGl('#ff2a1a'),.165,.03,z,8));const m=boxC(D.ev,.02,.09,.2,'#2a0408',.142,-.075,0);for(let i=0;i<8;i++)cone(D.ev,.012,.05,nmGl('#f0e8d8'),.156,-.1+(i%2?.03:0),-.08+i*.023,4)}
-  const t=D.t,ev=lt>1.9,out=clamp((lt-3.6)/2.4,0,1);gm.g.position.set(.35-out*.75,0,0);gm.g.rotation.y=0;const w=ev?0:Math.sin(lt*5)*.35;gm.arms.forEach((l,i)=>l.rotation.set(0,0,0));gm.arms[0].rotation.z=ev?0:2.5+w;if(ev)nmFear(gm,fp);
-  t.g.position.set(3.75-out*2.05,0,0);t.g.rotation.y=Math.PI;t.head.rotation.x=ev?Math.min(.55,(lt-1.9)*.9):0;D.ev.visible=ev;t.arms.forEach(l=>l.rotation.z=0);if(!ev)t.arms[1].rotation.z=2.5+w;else t.arms.forEach((l,i)=>l.rotation.z=clamp((lt-2.8)*1.2,0,1.5)+Math.sin(T*5+i)*.06*out);t.legs.forEach((l,i)=>l.rotation.z=out>0&&out<1?Math.sin(lt*6+i*Math.PI)*.35:0);
-  D.cr.forEach(m=>m.visible=lt>3.4);D.env.hemi=.62+(ev&&Math.sin(T*37)>.75?-.2:0);
-  if(lt>2.1)sayOnce(D,'s'+a.dreamPhase,_t('Ja się przecież nie uśmiecham…','But I\'m not smiling…','可我没有在笑啊……'),.2,2.35,0,'#c8e0ff');
-  if(!fp){a.dc=[-2.1+u*.5,1.95,1.55-u*.25];a.dl=[2.6,1.45,-.1]}else a.dl=[t.g.position.x,1.62,0]});
+dream2('nmmirror',_t('Odbicie, które stroi miny','The reflection that pulls faces','会做鬼脸的倒影'),_t('Moje odbicie zaczęło stroić głupie miny. A potem tańczyłyśmy razem!','My reflection started pulling silly faces. And then we danced together!','镜子里的我开始做鬼脸。后来我们一起跳起了舞！'),
+ nmEnv('#383468',14,44,{hemi:.95,sun:.5,sunCol:'#ffe8d0',sunDir:[-.6,.6,.5]}),0,(g,D)=>{box(g,18,.1,10,'#7a5a8a',1,-.1,0);box(g,.2,5,10,'#8a7ac0',2.25,0,-6.1);box(g,.2,5,10,'#8a7ac0',2.25,0,6.1);box(g,.2,1.7,2.4,'#8a7ac0',2.25,2.75,0);box(g,.3,5,10,'#6a80b8',7,0,0);
+  const F='#ffc84a';[-1.12,1.12].forEach(z=>box(g,.3,2.8,.18,F,2.15,0,z));box(g,.3,.2,2.42,F,2.15,2.7,0);sph(g,.2,F,2.1,2.98,0,10);[-.7,.7].forEach(z=>sph(g,.12,F,2.1,2.92,z,8));boxC(g,.02,2.7,2.1,mat('#c8e8ff',{transparent:true,opacity:.14}),2.12,1.37,0);
+  [-1.9,1.9].forEach(z=>{cyl(g,.05,.09,1.3,'#c89a5a',1.7,0,z,8);sph(g,.2,nmGl('#ffe0a0'),1.7,1.5,z,12)});D.st=[];for(let i=0;i<10;i++)D.st.push(sph(g,.05,nmGl(['#ffe08a','#ff9ac0','#8ae0ff'][i%3]),0,0,0,8));D.tw=nmGrp(g)},
+ (lt,u,fp,a,gm,D)=>{if(D.of!==S.outfit){D.of=S.outfit;if(D.t)D.tw.remove(D.t.g);const O=OUT[S.outfit]||OUT.dress;D.t=makePerson({s:1,old:1,noTalk:1,kwNo:1,glasses:1,shirt:O.top,skirt:O.body,pants:O.leg,skin:'#f2c9a8',hair:'#e8e8f0',hairType:'perm'});D.tw.add(D.t.g);const h=D.t.head;D.ev=nmGrp(h);nmEyes(D.ev,.15,.035,.062,.05);nmSmile(D.ev,.158,-.045,.055,'#c0405a');nmCheek(D.ev,.13,-.03,.1,.03);D.tg=sph(D.ev,.032,'#ff7a9a',.165,-.115,0,10);D.tg.scale.set(.5,1.35,1)}
+  const t=D.t,ev=lt>1.9,fun=lt>3.8,w=ev?0:Math.sin(lt*5)*.35,hop=fun?Math.abs(Math.sin(T*6))*.1:0,sw=fun?Math.sin(T*3)*.22:0;gm.g.position.set(.75,hop,sw);gm.g.rotation.y=0;gm.arms.forEach(l=>l.rotation.set(0,0,0));gm.arms[0].rotation.z=ev?0:2.5+w;if(fun)nmJoy(gm,fp);else if(ev&&lt<2.8)nmFear(gm,fp);
+  t.g.position.set(2.95,hop,sw);t.g.rotation.y=Math.PI;t.head.rotation.x=ev&&!fun?Math.sin(lt*5)*.35:0;D.ev.visible=ev;D.tg.visible=ev&&!fun;D.ev.scale.setScalar(1);t.arms.forEach(l=>l.rotation.set(0,0,0));if(!ev)t.arms[1].rotation.z=2.5+w;else if(!fun)t.arms.forEach((l,i)=>l.rotation.set((i?-1:1)*-.25,0,2.75+Math.sin(T*9+i)*.12));else t.arms.forEach((l,i)=>l.rotation.z=2.3+Math.sin(T*8+i*Math.PI)*.35);
+  D.st.forEach((m,i)=>{m.visible=fun;const an=i*.63+lt;m.position.set(2,1.5+Math.sin(an)*1.45,Math.cos(an)*1.35)});
+  if(lt>2.1)sayOnce(D,'s'+a.dreamPhase,_t('Ja przecież nie robię min…','But I\'m not pulling faces…','可我没有做鬼脸啊……'),.2,2.35,0,'#e0f0ff');
+  if(lt>3.9)sayOnce(D,'t'+a.dreamPhase,_t('To co, zatańczymy?','So, shall we dance?','那，跳支舞吧？'),1.9,2.6,0,'#ffe08a');
+  if(!fp){a.dc=[-1.1,1.95,1.9];a.dl=[2.6,1.4,-.1]}else a.dl=[t.g.position.x,1.55,0]});
 // 9. coś pod wodą
-dream2('nmsea',_t('Coś pod wodą','Something under the water','水下的东西'),_t('Łódka, sztorm i oko wielkie jak dom, prosto spod fal!','A little boat, a storm and an eye as big as a house, right under the waves!','小船、风暴，还有海浪下像房子一样大的眼睛！'),
- nmEnv('#0a141c',14,58,{hemi:.45,sun:.35,sunCol:'#9ad0e0'}),1,(g,D)=>{const geo=new THREE.PlaneGeometry(110,110,40,40);geo.rotateX(-Math.PI/2);D.sea=add(g,new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:'#12343e',flatShading:true})),0,0,0);
-  const b=D.b=nmGrp(g);const h=sph(b,1,'#6a3f22',0,.1,0,14);h.scale.set(1.9,.55,.85);box(b,2.6,.06,1.2,'#8a5a34',0,.48,0);box(b,.3,.2,1.3,'#4a2a14',-.7,.5,0);
-  D.tn=[];for(let i=0;i<7;i++){const an=i/7*Math.PI*2+.45,r=4.3+(i%3)*.7,o={x:Math.cos(an)*r,z:Math.sin(an)*r,an,s:[]};for(let j=0;j<15;j++){const m=sph(g,.62*(1-j/18),'#4a1a3a',0,0,0,9);o.s.push(m);if(j%2)sph(m,.2*(1-j/17),'#e8a0b0',-.45*(1-j/17),0,0,6)}D.tn.push(o)}
-  const e=D.eye=nmGrp(g,15,-9,-2);const lid=sph(e,5.3,'#3a1230',.7,0,0,20);const bl=sph(e,4.6,mat('#e8d86a',{emissive:'#6a5a10',fog:false}),0,0,0,22);const ir=sph(e,2.6,mat('#c8501a',{emissive:'#7a2408',fog:false}),-2.65,0,0,18);ir.scale.x=.9;const pu=sph(e,1.5,mat('#000000',{fog:false}),-4.05,0,0,14);pu.scale.set(.85,1.35,.42);D.rn=[];const R=srand(8);for(let i=0;i<70;i++)D.rn.push([boxC(g,.02,.8,.02,mat('#8ab0c0',{transparent:true,opacity:.5}),0,0,0),(R()-.5)*18,R()*10,(R()-.5)*14])},
- (lt,u,fp,a,gm,D)=>{const wv=(x,z)=>Math.sin(x*.42+T*1.7)*.42+Math.sin(z*.55+T*1.3)*.34,p=D.sea.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,wv(p.getX(i),p.getZ(i)));p.needsUpdate=true;
-  const y=wv(0,0);D.b.position.set(0,y,0);D.b.rotation.set(Math.sin(T*1.6)*.13,0,Math.sin(T*1.9)*.15);gm.g.position.set(-.35,y+.5,0);gm.g.rotation.set(Math.sin(T*1.6)*.13,0,0);nmFear(gm,fp);const k=DRM.cats[0];k.g.scale.setScalar(1.5);k.g.position.set(.75,y+.52,.1);k.g.rotation.y=0;poseCat(k,'sit',0,false);
-  const up=clamp(lt/2.2,0,1);D.tn.forEach((o,i)=>o.s.forEach((m,j)=>{const q=j/14,bend=Math.sin(T*1.8+i*1.4+j*.32)*q*.8,inw=q*q*1.7*up;m.position.set(o.x-Math.cos(o.an)*(inw)+Math.sin(o.an)*bend,-5.5+up*5.3+j*.42-j*j*.011,o.z-Math.sin(o.an)*(inw)-Math.cos(o.an)*bend);m.rotation.y=-o.an}));
-  const ey=ease(clamp((lt-1.5)/2,0,1));D.eye.position.y=-9+ey*10.5+Math.sin(T)*.2;D.eye.rotation.z=.08*Math.sin(lt*2);D.eye.scale.y=lt>4.1&&lt<4.35?.12:1;
-  D.rn.forEach(([m,x,h0,z])=>m.position.set(x,10-((T*13+h0)%10),z));nmBolt(D,lt,[.4,1.9,4.2],.45);
-  if(lt>1.7)sayOnce(D,'s'+a.dreamPhase,_t('Mruczku… nie patrz w dół.','Mruczek… don\'t look down.','米鲁切克……别往下看。'),0,3.4,0,'#a8f0ff');
-  if(!fp){a.dc=[-6.6,3.2+y*.4,4.2];a.dl=[4,1.5,-.6]}else a.dl=[12,lt<1.5?1:2,lt<1.5?Math.sin(lt*3)*7:-1.5]});
-// 10. ulica bez twarzy
-dream2('nmfaces',_t('Ulica bez twarzy','The street without faces','无脸的街道'),_t('Wszyscy sąsiedzi odwrócili się naraz… i żaden nie miał twarzy!','All the neighbours turned round at once… and none of them had a face!','所有邻居同时转过身来……谁都没有脸！'),
- nmEnv('#2a2e33',5,26,{hemi:.62,sun:.25,sunCol:'#d8e0e8'}),0,(g,D)=>{dGr(g,'#34373a',120);box(g,80,.04,4.4,'#2a2b2e',10,0,0);const R=srand(44);for(let i=0;i<20;i++){const s=i%2?1:-1,x=-14+i*2.1,h=4+R()*2;box(g,4,h,3,['#565a60','#4c4e56','#5e5a56'][i%3],x,0,s*5.2);for(let j=0;j<2;j++)boxC(g,.7,1,.05,'#0e0f12',x-.9+j*1.8,h*.62,s*3.68)}
-  for(let i=0;i<5;i++){cyl(g,.06,.08,3.6,'#1a1c20',-8+i*7,0,-2.7,6);sph(g,.2,nmGl('#b8b48a'),-8+i*7,3.7,-2.7,8)}
-  D.pp=[];const cl=['#3a3f4a','#4a3a3c','#3c463e','#54504a'];for(let i=0;i<16;i++){const o=makePerson({s:.94+R()*.12,noTalk:1,kwNo:1,shirt:cl[i%4],skirt:i%3?0:cl[(i+1)%4],pants:'#24262c',skin:'#d8d2c8',hair:['#2a2622','#6a6a6a','#4a3626'][i%3],hairType:i%4===3?'hat':'short'});sph(o.head,.172,'#dcd6cc',.045,-.01,0,14);o.x=3.2+(i>>2)*2.3+R()*.8;o.z=-2.1+(i%4)*1.35+R()*.4;g.add(o.g);D.pp.push(o)}},
- (lt,u,fp,a,gm,D)=>{const x=-3.2+Math.min(lt,2.1)*1.35,tn=clamp((lt-2.3)*3.2,0,1),ad=Math.max(0,lt-3.1);gm.g.position.set(x-ad*.25,0,0);gm.g.rotation.y=0;if(lt<2.1)dWalk(gm,6,.4);else nmFear(gm,fp);
-  D.pp.forEach((o,i)=>{const cr=Math.min(ad*.95,2.6);o.g.position.set(o.x-cr*(o.x>4?1:.55),0,o.z*(1-cr*.12));const f=dFace(x-o.g.position.x,-o.g.position.z);o.g.rotation.y=lerp(0,f>0?f:f+Math.PI*2,tn);o.head.rotation.x=tn*(i%2?.42:-.42);o.legs.forEach((l,j)=>l.rotation.z=ad>0&&cr<2.6?Math.sin(T*5+i+j*Math.PI)*.22:0);o.arms.forEach(l=>l.rotation.z=ad>1?Math.min(1.35,(ad-1)*1.3):0)});
-  if(lt>.7)sayOnce(D,'s'+a.dreamPhase,_t('Dzień dobry, sąsiedzi!','Good morning, neighbours!','邻居们，早上好！'),x,2.4,0,'#ffffff');if(lt>2.9)sayOnce(D,'s'+(a.dreamPhase+2),_t('…sąsiedzi?','…neighbours?','……邻居们？'),x,2.4,0,'#ff9a9a');
-  if(!fp){a.dc=[x-2.6,2.15,1.5-u*.4];a.dl=[x+4,1.35,-.15]}else a.dl=[x+5,1.62,Math.sin(lt*.9)*.8]});
+dream2('nmsea',_t('Coś pod wodą','Something under the water','水下的东西'),_t('Coś wielkiego pływało pod moją łódką… A to ośmiornica chciała się pobawić!','Something huge was swimming under my boat… It was an octopus who wanted to play!','有个大家伙在我船底下游……原来是想玩耍的章鱼！'),
+ nmEnv('#4a6a9c',24,90,{hemi:.9,sun:.6,sunCol:'#ffe8d0'}),1,(g,D)=>{const geo=new THREE.PlaneGeometry(110,110,40,40);geo.rotateX(-Math.PI/2);D.sea=add(g,new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:'#3a9ab0',flatShading:true})),0,0,0);
+  const b=D.b=nmGrp(g);const h=sph(b,1,'#c0784a',0,.1,0,14);h.scale.set(1.9,.55,.85);box(b,2.6,.06,1.2,'#e0a870',0,.48,0);box(b,.3,.2,1.3,'#a0603a',-.7,.5,0);const O='#c88ae0';
+  D.tn=[];for(let i=0;i<6;i++){const an=(i-2.5)*.42,r=6.2,o={x:Math.cos(an)*r+1,z:Math.sin(an)*r*1.35-.6,an,s:[]};for(let j=0;j<11;j++){const m=sph(g,.42*(1-j/16),O,0,0,0,10);o.s.push(m);if(j%2)sph(m,.15*(1-j/15),'#ffd0e8',-.34*(1-j/15),0,0,8)}D.tn.push(o)}
+  const e=D.eye=nmGrp(g,12.5,-9,-1.2);const hd=sph(e,3.4,O,0,.6,0,22);hd.scale.y=1.1;const F=nmGrp(e);F.rotation.y=Math.PI;nmEyes(F,2.8,1.2,1.15,.78);nmSmile(F,3.3,-.1,.75);nmCheek(F,2.75,.1,1.9,.45);D.ball=sph(g,.55,'#ff6a7a',0,0,0,16);const bs=sph(D.ball,.56,'#ffffff',0,0,0,16);bs.scale.x=.35},
+ (lt,u,fp,a,gm,D)=>{const wv=(x,z)=>Math.sin(x*.42+T*1.5)*.26+Math.sin(z*.55+T*1.2)*.2,p=D.sea.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,wv(p.getX(i),p.getZ(i)));p.needsUpdate=true;const fun=lt>3.6;
+  const y=wv(0,0);D.b.position.set(0,y,0);D.b.rotation.set(Math.sin(T*1.6)*.07,0,Math.sin(T*1.9)*.08);gm.g.position.set(-.35,y+.5,0);gm.g.rotation.set(Math.sin(T*1.6)*.07,0,0);if(fun)nmJoy(gm,fp);else if(lt>1)nmFear(gm,fp);const k=DRM.cats[0];k.g.scale.setScalar(1.5);k.g.position.set(.75,y+.52,.1);k.g.rotation.y=0;poseCat(k,'sit',0,false);
+  const up=clamp((lt-.5)/2.2,0,1);D.tn.forEach((o,i)=>o.s.forEach((m,j)=>{const q=j/10,bend=Math.sin(T*(fun?4:2)+i*1.4+j*.3)*q*.6;m.position.set(o.x+Math.sin(o.an)*bend,-4.2+up*(4+(i%2)*.5)+j*.27,o.z-Math.cos(o.an)*bend)}));
+  D.eye.position.y=-6+ease(clamp((lt-1.9)/1.7,0,1))*7.4+Math.sin(T)*.12;D.eye.rotation.x=fun?Math.sin(lt*3)*.1:0;D.ball.visible=lt>3.4;{const q=(lt-3.4)*.55%1;D.ball.position.set(6.4,2.6+Math.sin(q*Math.PI)*1.9,lerp(-2.4,1.6,Math.abs(q*2-1)))}D.ball.rotation.x=T*4;
+  if(lt>1.2)sayOnce(D,'s'+a.dreamPhase,_t('Mruczku, coś tam pływa…','Mruczek, something is swimming there…','米鲁切克，那儿有东西在游……'),0,3.2,0,'#d0f8ff');
+  if(lt>3.7)sayOnce(D,'t'+a.dreamPhase,_t('Cześć! Pogramy w piłkę?','Hello! Shall we play ball?','你好！一起玩球吗？'),fp?6:3.5,5,0,'#ffd8f4');
+  if(!fp){a.dc=[-6.6,3.2+y*.4,3.4];a.dl=[4,1.9,-.6]}else a.dl=[12,lt<1.5?1:2.2,lt<1.5?Math.sin(lt*3)*5:-1.2]});
+// 10. ulica dziwnych masek
+dream2('nmfaces',_t('Ulica dziwnych masek','The street of strange masks','奇怪面具街'),_t('Wszyscy sąsiedzi odwrócili się naraz… w śmiesznych maskach! Ale mnie nabrali!','All the neighbours turned round at once… in funny masks! They really fooled me!','所有邻居同时转过身来……都戴着搞笑面具！我被骗到啦！'),
+ nmEnv('#5a5a90',14,55,{hemi:.95,sun:.45,sunCol:'#ffe0c0'}),0,(g,D)=>{dGr(g,'#6a7a90',120);box(g,80,.04,4.4,'#7a7490',10,0,0);const R=srand(44);for(let i=0;i<20;i++){const s=i%2?1:-1,x=-14+i*2.1,h=4+R()*2;box(g,4,h,3,['#c89aa8','#8aa8c8','#d8b88a'][i%3],x,0,s*5.2);for(let j=0;j<2;j++)boxC(g,.7,1,.05,nmGl('#ffe08a'),x-.9+j*1.8,h*.62,s*3.68)}
+  for(let i=0;i<5;i++){cyl(g,.06,.08,3.6,'#5a5080',-8+i*7,0,-2.7,6);sph(g,.24,nmGl('#fff0c0'),-8+i*7,3.7,-2.7,10)}
+  D.pp=[];const cl=['#ff8a9a','#6ab0e8','#ffc86a','#8ad0a0','#b89af0'],mc=['#ffb04a','#ff9ac8','#9ad8ff','#b0e88a'];for(let i=0;i<12;i++){const o=makePerson({s:.94+R()*.12,noTalk:1,kwNo:1,shirt:cl[i%5],skirt:i%3?0:cl[(i+1)%5],pants:'#5a6a9a',skin:'#f2c9a8',hair:['#5a3a26','#c8a060','#8a4a30'][i%3],hairType:i%4===3?'pony':'short'});
+    nmSmile(o.head,.165,-.055,.04,'#c0405a');const m=o.mk=nmGrp(o.head,.13,0,0),q=mc[i%4];const f=sph(m,.2,q,0,0,0,16);f.scale.x=.45;nmEyes(m,.085,.045,.075,.05);nmSmile(m,.1,-.05,.06,'#5a3060');
+    if(i%2)[-1,1].forEach(z=>cone(m,.07,.16,q,0,.14,z*.12,6));else[-1,1].forEach(z=>sph(m,.075,q,0,.18,z*.13,10));sph(m,.035,'#ff5a7a',.115,0,0,8);
+    o.x=3.6+(i>>2)*2.3+R()*.8;o.z=-2.1+(i%4)*1.35+R()*.4;g.add(o.g);D.pp.push(o)}
+  D.cf=[];for(let i=0;i<60;i++)D.cf.push([boxC(g,.02,.12,.09,nmGl(mc[i%4]),0,0,0),R()*9,R()*4,R()*5-2.5]);const bn=D.bn=nmGrp(g,7.5,4.1,0);for(let i=0;i<13;i++){const f=cone(bn,.2,.42,nmGl(mc[i%4]),0,-Math.sin(i/12*Math.PI)*.6,-3+i*.5,3);f.rotation.x=Math.PI}},
+ (lt,u,fp,a,gm,D)=>{const x=-3.2+Math.min(lt,2.1)*1.35,tn=ease(clamp((lt-2.3)*2,0,1)),off=ease(clamp((lt-3.7)*2.2,0,1)),fun=lt>3.7;gm.g.position.set(x,fun?Math.abs(Math.sin(T*6))*.06:0,0);gm.g.rotation.y=0;if(lt<2.1)dWalk(gm,6,.4);else if(fun){gm.legs.forEach(l=>l.rotation.z=0);nmJoy(gm,fp)}else nmFear(gm,fp);
+  D.pp.forEach((o,i)=>{o.g.position.set(o.x,fun?Math.abs(Math.sin(T*6+i))*.14:0,o.z);const f=dFace(x-o.x,-o.z);o.g.rotation.y=lerp(0,f>0?f:f+Math.PI*2,tn);o.head.rotation.x=tn*(1-off)*Math.sin(T*3+i)*.25;o.mk.position.set(.13-off*.06,off*.27,0);o.mk.rotation.z=off*1.1;o.arms.forEach((l,j)=>l.rotation.z=fun?2.5+Math.sin(T*8+i+j*Math.PI)*.3:0)});
+  D.bn.visible=fun;D.cf.forEach(([m,dx,h,z],i)=>{m.visible=fun;m.position.set(x+1+dx,4.4-((lt-3.7)*1.3+h)%4.2,z+Math.sin(T*2+i)*.2);m.rotation.set(T*3+i,i,T*2)});
+  if(lt>.7)sayOnce(D,'s'+a.dreamPhase,_t('Dzień dobry, sąsiedzi!','Good morning, neighbours!','邻居们，早上好！'),x,2.4,0,'#ffffff');if(lt>2.7&&lt<3.6)sayOnce(D,'r'+a.dreamPhase,_t('…sąsiedzi?','…neighbours?','……邻居们？'),x,2.4,0,'#ffe0a0');
+  if(lt>3.8)sayOnce(D,'t'+a.dreamPhase,_t('Niespodzianka!','Surprise!','惊喜！'),x+3.4,3,0,'#ffe08a');
+  if(!fp){a.dc=[x-2.6,2.15,1.5-u*.3];a.dl=[x+4,1.35,-.15]}else a.dl=[x+5,1.62,Math.sin(lt*.9)*.6]});
 
 /* ---------- kategorie ---------- */
 const DRM_CAT={
@@ -16861,22 +16889,23 @@ const DRM_CAT={
   fun:{e:'🏆',n:_t('Zabawa i sport','Fun and sport','玩乐与运动'),one:_t('sen o zabawie','playful dream','玩乐梦'),c:'#a8f08a',k:['snowfight','kite','walkerrace','bingo']},
   show:{e:'🎭',n:_t('Muzyka i scena','Music and stage','音乐与舞台'),one:_t('sen muzyczny','musical dream','音乐梦'),c:'#ff9ad0',k:['disco','synchro','circus','orchestra','underwater','piano']},
   cosy:{e:'🧶',n:_t('Domowe i kocie','Cosy and catty','温馨与猫咪'),one:_t('domowy sen','cosy dream','温馨梦'),c:'#ffe08a',k:['yarn','queen','scarf','zbychgarden']},
-  night:{e:'👻',n:_t('Koszmary','Nightmares','噩梦'),one:_t('KOSZMAR','NIGHTMARE','噩梦'),c:'#ff5a4a',k:['nmhall','nmforest','nmgiant','nmteeth','nmdolls','nmclock','nmspider','nmmirror','nmsea','nmfaces']}};
+  night:{e:'👻',n:_t('Koszmary','Nightmares','噩梦'),one:_t('koszmarek','little nightmare','小噩梦'),c:'#d8c0ff',k:['nmhall','nmforest','nmgiant','nmteeth','nmdolls','nmclock','nmspider','nmmirror','nmsea','nmfaces']}};
 const DRM_NM=.12,drmOf=d=>Object.keys(DRM_CAT).find(k=>DRM_CAT[k].k.includes(d))||'magic',drmBad=d=>drmOf(String(d||'').split(':')[0])==='night';
 function pickDream(){const bad=!drmBad(S.lastDream)&&Math.random()<DRM_NM,o=Object.keys(DREAMS).filter(d=>drmBad(d)===bad).flatMap(d=>[d,d+':oczy']).filter(d=>d!==S.lastDream),d=o[Math.random()*o.length|0];S.lastDream=d;return d}
 function drmSeen(a){if(!a.dream)return;S.drm=S.drm||{};S.drm[a.dream]=(S.drm[a.dream]||0)|(a.fp?2:1)}
 {const mf=moodFor;moodFor=function(){const m=mf();return m==='dream'&&anim&&anim.dream&&drmBad(anim.dream)?'nightmare':m}}
-// ramka snu: chmurki albo (koszmar) czarny dym i tętniąca czerwień; niżej plakietka z kategorią
-function drmFrame(a){if(!drmBad(a.dream))return false;const p=Math.pow(Math.abs(Math.sin(T*3.4)),6),g=c.createRadialGradient(W/2,H/2,H*.5,W/2,H/2,H*1.05);g.addColorStop(0,'rgba(20,0,0,0)');g.addColorStop(1,`rgba(${50+p*90|0},0,0,.8)`);c.fillStyle=g;c.fillRect(0,0,W,H);
-  for(let i=0;i<24;i++){const x=i*42,w=Math.sin(T*1.3+i*1.7)*9;circ(x,-14+w,30,'#050206');circ(x,H+14-w,30,'#050206')}for(let i=0;i<14;i++){const y=i*42,w=Math.sin(T*1.3+i*2.1)*9;circ(-14+w,y,30,'#050206');circ(W+14-w,y,30,'#050206')}return true}
-function drmBadge(d){const C0=DRM_CAT[drmOf(d)],s=C0.e+' '+C0.one;c.font=`800 13px ${FB}`;const w=c.measureText(s).width+24;rr(W/2-w/2,H-90,w,24,12,drmBad(d)?'rgba(60,4,8,.92)':'rgba(42,26,80,.85)');txt(s,W/2,H-77.5,13,C0.c,'center',800,FB)}
+// ramka snu: chmurki albo (koszmar) fioletowa mgiełka z gwiazdkami; niżej plakietka z kategorią
+function drmFrame(a){if(!drmBad(a.dream))return false;const g=c.createRadialGradient(W/2,H/2,H*.55,W/2,H/2,H*1.1);g.addColorStop(0,'rgba(60,40,120,0)');g.addColorStop(1,'rgba(60,40,120,.55)');c.fillStyle=g;c.fillRect(0,0,W,H);
+  for(let i=0;i<24;i++){const x=i*42,w=Math.sin(T*1.3+i*1.7)*7;circ(x,-12+w,30,i%2?'#4a3c86':'#5a4a9a');circ(x,H+12-w,30,i%2?'#4a3c86':'#5a4a9a')}for(let i=0;i<14;i++){const y=i*42,w=Math.sin(T*1.3+i*2.1)*7;circ(-12+w,y,30,i%2?'#5a4a9a':'#4a3c86');circ(W+12-w,y,30,i%2?'#5a4a9a':'#4a3c86')}
+  for(let i=0;i<16;i++){const q=.45+.55*Math.sin(T*2+i*1.9);circ(30+i*60,i%2?9:H-7,1.2+q*1.3,'#ffe9a8')}return true}
+function drmBadge(d){const C0=DRM_CAT[drmOf(d)],s=C0.e+' '+C0.one;c.font=`800 13px ${FB}`;const w=c.measureText(s).width+24;rr(W/2-w/2,H-90,w,24,12,drmBad(d)?'rgba(74,52,140,.95)':'rgba(42,26,80,.85)');txt(s,W/2,H-77.5,13,C0.c,'center',800,FB)}
 /* ---------- Sennik: zakładka w pamiętniku (B) ---------- */
 BK_TABS.push(['drm','🌙',_t('Sennik','Dream book','梦境册')]);
 function drmDraw(X,Y,W0,H0){const s=S.drm||{},all=Object.values(DRM_CAT).flatMap(q=>q.k),n=all.filter(k=>s[k]).length;R(X,Y,W0,H0,'#efe9fb');
   txt(L3(`🌙 Sennik babci Alice · ${n}/${all.length}`,`🌙 Grandma Alice's dream book · ${n}/${all.length}`,`🌙 爱丽丝奶奶的梦境册 · ${n}/${all.length}`),X+18,Y+24,24,'#3a2a5a','left',400,HND);
   txt(_t('🌙 zwykły sen   👓 oczami babci Alice','🌙 regular dream   👓 through Grandma Alice\'s eyes','🌙 普通梦   👓 透过奶奶的眼睛'),X+W0-18,Y+24,13,'#5a4a7a','right',800,FB);
-  const cw=(W0-50)/4;[['adv','food'],['magic','fun'],['show','cosy'],['night']].forEach((col,i)=>{const cx=X+10+i*(cw+10);let y=Y+46;col.forEach(k=>{const C0=DRM_CAT[k],dk=k==='night',h=30+C0.k.length*29+4;rr(cx,y,cw,h,12,dk?'#1c0f18':'#ffffff');const hd=`${C0.e} ${C0.n} ${C0.k.filter(q=>s[q]).length}/${C0.k.length}`;txt(hd,cx+12,y+17,fitText(hd,cw-24,15,900,FB),dk?'#ff6a5a':'#4a3470','left',900,FB);
-    C0.k.forEach((q,j)=>{const yy=y+30+j*29,v=s[q]||0,nm=v?DREAMS[q]:'? ? ?';rr(cx+6,yy,cw-12,26,8,v?(dk?'#4a1822':'#e4daf8'):(dk?'#2a1822':'#f3f0f8'));const cl=v?(dk?'#ffd8d0':'#2a1a4a'):(dk?'#8a6a70':'#a098b0'),mw=cw-72;c.font=`800 12px ${FB}`;if(c.measureText(nm).width<=mw)txt(nm,cx+14,yy+13.5,12,cl,'left',800,FB);else{const sp=nm.includes(' ')?' ':'',ws=nm.split(sp);let i=1,b=1,m=1e9;for(;i<ws.length;i++){const q=Math.max(c.measureText(ws.slice(0,i).join(sp)).width,c.measureText(ws.slice(i).join(sp)).width);if(q<m){m=q;b=i}}const L=[ws.slice(0,b).join(sp),ws.slice(b).join(sp)],z=Math.min(10.5,12*mw/m);L.forEach((t,j2)=>txt(t,cx+14,yy+8+j2*11.5,z,cl,'left',800,FB))}
+  const cw=(W0-50)/4;[['adv','food'],['magic','fun'],['show','cosy'],['night']].forEach((col,i)=>{const cx=X+10+i*(cw+10);let y=Y+46;col.forEach(k=>{const C0=DRM_CAT[k],dk=k==='night',h=30+C0.k.length*29+4;rr(cx,y,cw,h,12,dk?'#3a2c6a':'#ffffff');const hd=`${C0.e} ${C0.n} ${C0.k.filter(q=>s[q]).length}/${C0.k.length}`;txt(hd,cx+12,y+17,fitText(hd,cw-24,15,900,FB),dk?'#e2ccff':'#4a3470','left',900,FB);
+    C0.k.forEach((q,j)=>{const yy=y+30+j*29,v=s[q]||0,nm=v?DREAMS[q]:'? ? ?';rr(cx+6,yy,cw-12,26,8,v?(dk?'#5a489a':'#e4daf8'):(dk?'#46387a':'#f3f0f8'));const cl=v?(dk?'#f4ecff':'#2a1a4a'):(dk?'#a898d8':'#a098b0'),mw=cw-72;c.font=`800 12px ${FB}`;if(c.measureText(nm).width<=mw)txt(nm,cx+14,yy+13.5,12,cl,'left',800,FB);else{const sp=nm.includes(' ')?' ':'',ws=nm.split(sp);let i=1,b=1,m=1e9;for(;i<ws.length;i++){const q=Math.max(c.measureText(ws.slice(0,i).join(sp)).width,c.measureText(ws.slice(i).join(sp)).width);if(q<m){m=q;b=i}}const L=[ws.slice(0,b).join(sp),ws.slice(b).join(sp)],z=Math.min(10.5,12*mw/m);L.forEach((t,j2)=>txt(t,cx+14,yy+8+j2*11.5,z,cl,'left',800,FB))}
       [['🌙',1],['👓',2]].forEach(([e,b],m)=>{c.save();c.globalAlpha=v&b?1:.18;txt(e,cx+cw-42+m*22,yy+13.5,14,dk?'#ffffff':'#2a1a4a','center',800,FB);c.restore()})});y+=h+8})})}
 {const _bd=bookDraw;bookDraw=function(){_bd();try{if(DYBK&&DYBK.tab==='drm')withCtx(DYBK.x,()=>drmDraw(34,56,920-68,540-84))}catch(e){window.__cgErr=e.stack}}}
 {const l0=lifeColl;lifeColl=function(){const L=l0(),s=S.drm||{};Object.values(DRM_CAT).forEach(q=>L.push({e:q.e,n:_t('Sny','Dreams','梦境')+': '+q.n,list:q.k.map(k=>[DREAMS[k],!!s[k]])}));return L}}
@@ -17077,9 +17106,10 @@ Object.assign(SFX,{
   owl:()=>{tone(420,.35,{to:380,v:.1,lp:900,a:.05});tone(420,.6,{to:360,v:.1,lp:900,d:.5,a:.05})},
   slurp:()=>noise(.5,{f:500,fto:1800,q:3,v:.15,a:.05}),
   heartbt:()=>{tone(62,.16,{to:40,v:.55});tone(56,.2,{to:36,v:.42,d:.24})},
-  stinger:()=>{[311,330,466,494].forEach(f=>tone(f,1.5,{type:'sawtooth',lp:1500,v:.07,a:.02,vib:7,vibD:.02,rev:1}));tone(48,1.3,{to:34,v:.5})},
-  nmgrowl:()=>{tone(72,1.5,{type:'sawtooth',to:46,lp:320,v:.34,a:.15,vib:24,vibD:.14});noise(1.4,{f:180,q:.9,v:.35,a:.2})},
-  nmcreak:()=>tone(rr0(170,240),.9,{type:'sawtooth',to:rr0(260,380),bp:900,q:5,v:.13,a:.1,vib:17,vibD:.09}),
+  nmdun:()=>[[52,0],[51,.2],[49,.4]].forEach(([m,d])=>tone(440*2**((m-57)/12),d>.3?.6:.2,{type:'triangle',v:.16,d,rev:1})),
+  tiptoe:()=>{tone(330,.09,{to:300,v:.06,type:'triangle'});tone(392,.09,{to:360,v:.05,type:'triangle',d:.28})},
+  nmclap:()=>{tone(720,.05,{to:520,v:.1,type:'triangle'});tone(560,.05,{to:430,v:.08,type:'triangle',d:.12})},
+  nmcreak:()=>tone(rr0(210,260),.5,{type:'triangle',to:rr0(320,380),v:.08,a:.08}),
   whisper:()=>{for(let i=0;i<5;i++)noise(rr0(.12,.25),{f:rr0(2200,4800),q:2.5,v:.09,a:.05,d:i*.2})},
   mbox:()=>dMel([[76,2],[83,1],[79,2],[78,1],[75,2],[82,1],[76,3]],{sp:.24,v:.7}),
   bong:()=>{tone(98,2.4,{v:.34,a:.004,rev:1});tone(233,1.5,{v:.12,a:.004,rev:1});tone(311,.9,{v:.07,a:.004})},
@@ -17118,16 +17148,16 @@ const DREAM_SND={
   cloudtea:{bed:{wind:.2},ev:[[.8,'clink'],[2,'slurp'],[3.4,'clink'],[4.6,'sigh']]},
   bubbles:{loop:['bubpop',.45],ev:[[2.2,'whee'],[4.4,'whee']]},
   camel:{bed:{wind:.15},loop:['clop',.45],ev:[[.3,'camel'],[3.6,'camel']]},
-  nmhall:{bed:{rumble:.35},loop:['heartbt',.75],ev:[[.5,'nmcreak'],[1.7,'nmgrowl'],[3.2,'nmcreak'],[4.7,'stinger']]},
-  nmforest:{bed:{wind:.35},loop:['heartbt',1.05],ev:[[.5,'owl'],[1.4,'whisper'],[2.6,'stinger'],[4,'whisper'],[5,'nmcreak']]},
-  nmgiant:{bed:{rumble:.4},loop:['giantstep',.71],ev:[[.75,'thunder'],[1.5,'nmgrowl'],[2.55,'thunder'],[3.6,'meow',.35],[4.95,'thunder']]},
-  nmteeth:{loop:['chomp',.52],ev:[[.6,'stinger'],[2.4,'boing'],[4.3,'nmgrowl']]},
-  nmdolls:{ev:[[.2,'mbox'],[1.05,'nmcreak'],[2.1,'nmcreak'],[3.15,'stinger'],[4.2,'whisper'],[5.25,'stinger']]},
-  nmclock:{loop:['tick',.32],ev:[[.3,'bong'],[1.3,'bong'],[2.2,'bong'],[2.6,'whoosh'],[3.1,'bong'],[4,'bong'],[4.9,'bong'],[5.5,'stinger']]},
-  nmspider:{loop:['skitter',.7],ev:[[.6,'knit'],[1.4,'stinger'],[2.6,'knit'],[3.6,'nmgrowl'],[5,'knit']]},
-  nmmirror:{loop:['heartbt',.95],ev:[[.4,'mbox'],[1.9,'stinger'],[3.4,'crack'],[4.4,'whisper'],[5.2,'nmgrowl']]},
-  nmsea:{bed:{waves:.5,wind:.4,rumble:.25},ev:[[.45,'thunder'],[1.6,'nmgrowl'],[1.95,'thunder'],[3,'splash'],[4.25,'thunder'],[4.8,'nmgrowl']]},
-  nmfaces:{bed:{wind:.25},ev:[[.4,'step'],[1,'step'],[1.6,'step'],[2.35,'stinger'],[3.4,'whisper'],[4.6,'whisper']]},
+  nmhall:{bed:{rumble:.08},loop:['tiptoe',.6],ev:[[.5,'nmcreak'],[1.7,'nmdun'],[3.9,'magic'],[5,'boing']]},
+  nmforest:{bed:{wind:.2},loop:['twinkle',.9],ev:[[.5,'owl'],[1.5,'nmdun'],[2.8,'owl'],[3.6,'magic'],[4.6,'owl']]},
+  nmgiant:{loop:['tiptoe',.6],ev:[[.6,'nmdun'],[1.6,'meow',.6],[3.6,'meow',.8],[4.2,'purr'],[5.2,'purr']]},
+  nmteeth:{loop:['nmclap',.52],ev:[[.6,'nmdun'],[2.4,'boing'],[3.7,'magic'],[4.6,'boing']]},
+  nmdolls:{ev:[[.2,'mbox'],[1.05,'boing'],[2.1,'boing'],[3.3,'mbox'],[4.4,'clap']]},
+  nmclock:{loop:['tick',.32],ev:[[.3,'bong'],[1.6,'nmdun'],[2.8,'bong'],[3.9,'magic'],[4.8,'clink'],[5.4,'slurp']]},
+  nmspider:{loop:['knit',.6],ev:[[.6,'nmdun'],[2.2,'boing'],[3.8,'magic'],[5,'boing']]},
+  nmmirror:{ev:[[.4,'mbox'],[2,'nmdun'],[2.6,'boing'],[3.6,'boing'],[4,'mbox'],[5.4,'magic']]},
+  nmsea:{bed:{waves:.45,wind:.15},ev:[[.6,'nmdun'],[1.8,'splash'],[2.6,'bubbles'],[3.7,'magic'],[4.8,'splash']]},
+  nmfaces:{bed:{wind:.1},ev:[[.4,'step'],[1,'step'],[1.6,'step'],[2.35,'nmdun'],[3.9,'whee'],[4.2,'clap'],[4.4,'fanfare']]},
   bingo:{ev:[[.6,'dice'],[1.4,'beep'],[2.2,'beep'],[3,'beep'],[3.8,'bingo'],[4.6,'chaching'],[5.2,'clap']]},
 };
 function dreamSndTick(a,tg,dt){if(view==='dream'&&a&&a.dream&&DREAM_SND[a.dream]){const sc=DREAM_SND[a.dream],dS=a.dS??1.9,dE=a.dE??8.4,k=6.5/Math.max(1,dE-dS),td=(a.t-dS)*k;
@@ -17173,7 +17203,7 @@ const MOODS={
   country:{bpm:116,root:55,sc:[0,2,4,7,9],prog:[0,3,0,4],lead:'pluck',dens:.6},
   mystic:{bpm:64,root:52,sc:[0,1,4,5,7,8,11],prog:[0,1,0,5],lead:'bell',dens:.3},
   dream:{bpm:80,root:60,sc:[0,2,4,7,9],prog:[0,5,3,4],lead:'box',dens:.6},
-  nightmare:{bpm:50,root:45,sc:[0,1,3,6,7,8,11],prog:[0,1,0,4],lead:'bell',dens:.22},
+  nightmare:{bpm:92,root:57,sc:[0,2,3,5,7,8,11],prog:[0,3,0,4],lead:'pluck',dens:.45},
   ride:{bpm:120,root:62,sc:[0,2,4,5,7,9,11],prog:[0,4,5,3],lead:'pluck',dens:.55},
 };
 function moodFor(){const v=view;if(v==='dream'||(anim&&(anim.type==='sleep'||anim.type==='nap')))return 'dream';if(v==='ride')return 'ride';
