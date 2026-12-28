@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='254';
+window.CG_VERSION='255';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -13871,6 +13871,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+ ['255','Obróżka z kamerką, zestaw ornitologa i karma dla ptaków są teraz także w sklepie zoologicznym „Kocie Królestwo” w Nowym Mieście (nie tylko u Zenka)','The camera collar, birdwatcher\'s kit and bird food are now also sold at the „Cat Kingdom” pet shop in New Town (not only at Zenek\'s)','摄像头项圈、观鸟套装和鸟食现在也在新城的“猫咪王国”宠物店有售（不只在泽内克小店）'],
  ['254','Napis na kryjówce doktora brzmi teraz „SPÓŁKA ZŁO SZCZEKALSKIEGO”','The sign on the doctor\'s hideout now reads „BARKOWSKI\'S EVIL INC.”','博士老巢上的招牌现在写着“汪克斯基邪恶公司”'],
  ['253','Tajna agentka: w czerwonej budce telefonicznej na placu w Nowym Mieście dzwoni telefon — major Łapka z Tajnej Agencji K.O.T. werbuje babcię (kryptonim 00-Miau) i Mruczka. Wróg to Dr Szczekalski, pies-wynalazca, który chce raz na zawsze unicestwić koty; jego kryjówka to krzywy budynek SPÓŁKA ZŁO SZCZEKALSKI na środku placu. Baza agencji pod budką, akta, gadżety i 5 misji: śledzenie, infiltracja, sabotaż Kotołapa 3000, pościg na hulajnodze i ostateczne starcie z Psiozaurem na dachu','Secret agent: the phone rings in the red booth on the New Town square — Major Paws of the Secret C.A.T. Agency recruits Granny (codename 00-Meow) and Mruczek. The enemy is Dr Barkowski, a dog inventor who wants to get rid of cats once and for all; his hideout is the crooked EVIL INC. BARKOWSKI building in the middle of the square. Agency HQ under the booth, a case file, gadgets and 5 missions: the tail, infiltration, sabotaging the Catcatcher 3000, a scooter chase and the final showdown with the Dogosaur on the roof','秘密特工：新城广场上的红色电话亭里电话响了——K.O.T.秘密特工局的爪子少校招募了奶奶（代号00喵）和米鲁切克。敌人是汪克斯基博士，一条想一劳永逸消灭猫咪的发明家狗；他的老巢是广场中央那栋歪歪扭扭的“汪克斯基邪恶公司”大楼。电话亭下的特工局总部、档案、装备和5个任务：跟踪、潜入、破坏捉猫器3000、滑板车追捕以及在屋顶与狗龙的最终决战'],
  ['252','Tajemniczy wielbiciel i ptaki: od 4. dnia ktoś zostawia babci prezenty pod drzwiami — liściki, czekoladki, różę, wiersz i niezapominajki. Każdy prezent to poszlaka w notesie detektywa; po 3 poszlakach można wskazać wielbiciela, a na końcu czeka randka w altance. W sklepie zoologicznym jest też zestaw ornitologa: karmnik w ogródku, lornetka, 3 rodzaje karmy, 24 gatunki ptaków do sfotografowania (zależnie od pory roku, pory dnia i karmy) i atlas ptaków','A secret admirer and birds: from day 4 someone leaves gifts for Grandma by the door — notes, chocolates, a rose, a poem and forget-me-nots. Each gift is a clue in the detective notebook; after 3 clues you can name the admirer, and a date in the gazebo awaits at the end. The pet shop also sells a birdwatcher\'s kit: a garden feeder, binoculars, 3 kinds of bird food, 24 species to photograph (depending on the season, time of day and food) and a bird atlas','神秘的仰慕者和鸟：从第4天起，有人在奶奶门口留下礼物——字条、巧克力、玫瑰、诗和勿忘我。每份礼物都是侦探笔记里的一条线索；集齐3条线索就能指认仰慕者，最后还有凉亭约会。宠物店还卖观鸟套装：花园喂鸟器、望远镜、3种鸟食、24种可拍摄的鸟（取决于季节、时间和食物）以及鸟类图鉴'],
@@ -17577,6 +17578,16 @@ function agtBoss(){let st;const LN=[-2.2,0,2.2];
 ].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
 window.__agt={S:agS,brief:agtBrief,M:AGT_M,tail:agtTail,sneak:agtSneak,wires:agtWires,chase:agtChase,boss:agtBoss,sign:agtSign};
 
+/* ===== v255: OBRÓŻKA Z KAMERKĄ I PTASIE RZECZY TAKŻE W „KOCIM KRÓLESTWIE” =====
+   Opakowany nmBuy dokłada przy pierwszym otwarciu sklepu nm_zoo pozycje z SHOP: mrccam (v251), brdkit, bseed, bsun, bsuet (v252). Kupione na zawsze chowa hide. */
+{const f0=nmBuy;nmBuy=function(id,d){if(id==='nm_zoo'&&!d.v255){d.v255=1;const S0=k=>SHOP.find(x=>x.id===k);
+  d.items.push(
+   {e:'📼',n:_t('Obróżka z kamerką','Collar with a camera','带摄像头的项圈'),p:35,d:_t('nagrywa, co Mruczek robi w nocy — nagrania w telewizorze w salonie','records what Mruczek does at night — watch on the living-room TV','记录米鲁切克夜里做的事——在客厅电视上看'),hide:()=>!!(S.mrc&&S.mrc.own),f:()=>{toast(S0('mrccam').fx(),5);sfx('meow')}},
+   {e:'🔭',n:_t('Zestaw ornitologa','Birdwatcher\'s kit','观鸟套装'),p:30,d:_t('karmnik do ogródka i lornetka','a garden bird feeder and binoculars','花园喂鸟器和望远镜'),hide:()=>!!(S.brd&&S.brd.own),f:()=>toast(S0('brdkit').fx(),5)},
+   {e:'🌾',n:_t('Mieszanka ziaren dla ptaków','Wild bird seed mix','野鸟谷物混合饲料'),p:4,d:_t('5 porcji do karmnika','5 feeder portions','喂鸟器5份'),have:()=>S.items.bseed||0,f:()=>{S.items.bseed=(S.items.bseed||0)+1}},
+   {e:'🌻',n:_t('Słonecznik dla ptaków','Sunflower seeds for birds','喂鸟葵花籽'),p:4,d:_t('5 porcji — sikory, gile, dzwońce','5 portions — tits, bullfinches, greenfinches','5份——山雀、灰雀、金翅雀'),have:()=>S.items.bsun||0,f:()=>{S.items.bsun=(S.items.bsun||0)+1}},
+   {e:'🥓',n:_t('Kula tłuszczowa','Suet ball','油脂球'),p:5,d:_t('5 porcji — dzięcioł, kowalik, rudzik','5 portions — woodpecker, nuthatch, robin','5份——啄木鸟、䴓、知更鸟'),have:()=>S.items.bsuet||0,f:()=>{S.items.bsuet=(S.items.bsuet||0)+1}})}
+  return f0.apply(this,arguments)}}
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
 function rescueGrandma(){try{anim=null;mapOpen=false;paused=false;forcing=false;fade.dir=0;fade.a=0;fade.cb=null;for(const k in keys)keys[k]=false;pressed.clear();
