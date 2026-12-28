@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='251';
+window.CG_VERSION='252';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -13871,6 +13871,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+ ['252','Tajemniczy wielbiciel i ptaki: od 4. dnia ktoś zostawia babci prezenty pod drzwiami — liściki, czekoladki, różę, wiersz i niezapominajki. Każdy prezent to poszlaka w notesie detektywa; po 3 poszlakach można wskazać wielbiciela, a na końcu czeka randka w altance. W sklepie zoologicznym jest też zestaw ornitologa: karmnik w ogródku, lornetka, 3 rodzaje karmy, 24 gatunki ptaków do sfotografowania (zależnie od pory roku, pory dnia i karmy) i atlas ptaków','A secret admirer and birds: from day 4 someone leaves gifts for Grandma by the door — notes, chocolates, a rose, a poem and forget-me-nots. Each gift is a clue in the detective notebook; after 3 clues you can name the admirer, and a date in the gazebo awaits at the end. The pet shop also sells a birdwatcher\'s kit: a garden feeder, binoculars, 3 kinds of bird food, 24 species to photograph (depending on the season, time of day and food) and a bird atlas','神秘的仰慕者和鸟：从第4天起，有人在奶奶门口留下礼物——字条、巧克力、玫瑰、诗和勿忘我。每份礼物都是侦探笔记里的一条线索；集齐3条线索就能指认仰慕者，最后还有凉亭约会。宠物店还卖观鸟套装：花园喂鸟器、望远镜、3种鸟食、24种可拍摄的鸟（取决于季节、时间和食物）以及鸟类图鉴'],
  ['251','Tajne życie Mruczka: obróżka z kamerką ze sklepu zoologicznego nagrywa nocne przygody kota — dachy, kocia kawiarnia, ćmy pod latarnią, park, piwnica, druga babcia i tajne zebranie kotów. Nagrania ogląda się w telewizorze w salonie (widok z oczu Mruczka), miejsca zbiera album „Gdzie bywa Mruczek”, a na końcu babcia może pójść za Mruczkiem na zebranie i zostać Honorową Kotką','Mruczek\'s secret life: a camera collar from the pet shop records the cat\'s night-time adventures — rooftops, the cat café, moths under a street lamp, the park, a basement, a second grandma and a secret cat meeting. Watch the recordings on the living-room TV (through Mruczek\'s eyes), collect the places in the „Where Mruczek Goes” album, and finally Grandma can follow Mruczek to the meeting and become an Honorary Cat','米鲁切克的秘密生活：宠物店买的摄像头项圈记录下猫咪的夜间冒险——屋顶、猫咖、路灯下的飞蛾、公园、地下室、第二个奶奶和猫咪秘密集会。在客厅电视上观看录像（米鲁切克的视角），把地点收进“米鲁切克去哪儿”相册，最后奶奶可以跟着米鲁切克去集会，成为荣誉猫咪'],
  ['250','Wersja jubileuszowa 2.50: sprawdzone wszystkie zmiany od v239 do v249 — 171 miejsc, wymiar kotów, superprodukcje, regał z pamiątkami, drzewo rodu, sny i ekwipunek działają bez błędów; poprawka: gdy babcia czegoś jeszcze nie ma (np. Księgi Życia), gra mówi „Babcia nie ma jeszcze…”, a nie że leży w skrzyni','Anniversary version 2.50: every change from v239 to v249 checked — 171 places, the cat dimension, blockbusters, the souvenir shelf, the family tree, dreams and the inventory all work without errors; fix: when Grandma doesn\'t have something yet (e.g. the Book of Life), the game says so instead of claiming it is in a chest','2.50 周年版本：检查了 v239 至 v249 的所有改动——171 个地点、猫咪平行世界、大片、纪念品书架、家谱、梦境和背包都运行正常；修复：奶奶还没有的物品（如生命之书）现在会提示“奶奶还没有”，而不是说在箱子里'],
  ['249','Stęsknione sąsiadki: gdy babcia nie wpuściła ich na kawkę od 15 lub więcej dni, przy każdym dzwonku do drzwi mówią, ile dni nie widziały Alice','Neighbours who miss Alice: if Grandma hasn\'t let them in for coffee for 15 days or more, every time they ring the doorbell they say how many days it has been since they saw her','想念爱丽丝的邻居：如果奶奶15天或更久没请她们进来喝咖啡，她们每次按门铃都会说有多少天没见到爱丽丝了'],
@@ -17139,6 +17140,216 @@ LR.mrcLed=sph(LR.g,.028,mrcGlow('#ff3040'),.9,.62,2.45,8);LR.mrcLed.visible=fals
  ['mrcmeet','👑',_t('Honorowa kotka','Honorary cat','荣誉猫咪'),_t('Pójdź za Mruczkiem na tajne zebranie kotów','Follow Mruczek to the secret cat meeting','跟着米鲁切克去参加猫咪秘密集会'),()=>!!(S.mrc&&S.mrc.meet),'pets',['night','moon'],()=>0]
 ].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
 window.__mrc={S:mrcS,gen:mrcGen,play:mrcPlay,follow:mrcFollow,tv:mrcTV};
+
+/* ===== v252: TAJEMNICZY WIELBICIEL · PTAKI PRZY KARMNIKU =====
+   WIELBICIEL: stan admS() = S.adm {st:'on'|'solved', g: otwarte prezenty, pend: prezent pod drzwiami (-1 brak; 6 = prezent od Henryka po rozwiązaniu), last, wrong:{id:1}, day}.
+   Od 4. dnia co 2 dni (extDay) pod drzwiami w korytarzu (ADMW, (3.9, .8)) leży prezent ADM_G[g] z poszlaką ADM_C. Notes admBook (stolik w korytarzu), podejrzani ADM_P (pole w = które poszlaki pasują).
+   Oskarżenie od 3 poszlak: admAccuse(id); 'hen' = dziadek Henryk → randka admDate() (g3Game w altance) → st='solved'.
+   PTAKI: stan brdS() = S.brd {own, food (porcje), ft ('s' ziarno | 'u' słonecznik | 't' kula tłuszczowa), seen:{id:gwiazdki}, ph, n}. Zestaw ornitologa 'brdkit' i karmy 'bseed'/'bsun'/'bsuet' w SHOP.
+   Karmnik w ogródku BRDF (-6.5, 1), spot przy ławce → brdMenu. Obserwacja brdWatch() (g3Game, lornetka: maska brdMask, pan + zoom, spacja = zdjęcie), gatunki BRD (nowe NA KOŃCU — id to klucze w seen),
+   model brdMesh (przód w +x, skrzydła wl/wr), miejsca siadania BRD_P (f karmnik, b gałąź, g ziemia, w drut, l trawnik). Atlas brdAtlas. Do testów: window.__adm, window.__brd. */
+function admS(){const a=S.adm=S.adm||{};a.st=a.st||'on';a.g=a.g||0;if(a.pend==null)a.pend=-1;a.last=a.last||0;a.wrong=a.wrong||{};return a}
+const ADM_C=[
+ ['🖋️',_t('Zielony atrament','Green ink','绿色墨水'),_t('Liścik napisano wiecznym piórem, zielonym atramentem.','The note was written with a fountain pen in green ink.','这张字条是用钢笔和绿色墨水写的。')],
+ ['💨',_t('Zapach fajki','A whiff of pipe smoke','烟斗的味道'),_t('Czekoladki pachną wiśniowym tytoniem fajkowym.','The chocolates smell of cherry pipe tobacco.','巧克力带着樱桃味烟丝的气味。')],
+ ['🎀',_t('Wstążka ze sklepu Zenka','A ribbon from Zenek\'s shop','岑内克商店的丝带'),_t('Niebieska wstążka — takie sprzedaje tylko sklep pana Zenka.','A blue ribbon — only Mr Zenek\'s shop sells these.','蓝色丝带——只有岑内克先生的商店卖这种。')],
+ ['💃',_t('Wspomnienie potańcówki','A dance remembered','舞会的回忆'),_t('Wiersz wspomina potańcówkę nad morzem w 1968 roku.','The poem recalls a seaside dance in 1968.','这首诗回忆起1968年海边的一场舞会。')],
+ ['🥿',_t('Ślady kapci','Slipper prints','拖鞋印'),_t('Na wycieraczce odcisk kapci w kratkę, rozmiar 44.','Checked slipper prints on the doormat, size 44.','门垫上有格子拖鞋的印子，44码。')],
+ ['🌼',_t('Niezapominajki z ogródka','Forget-me-nots from the garden','花园里的勿忘我'),_t('Niezapominajki… z ogródka babci! Ktoś zna jej grządki.','Forget-me-nots… from Grandma\'s own garden! Someone knows her flowerbeds.','勿忘我……来自奶奶自己的花园！有人熟悉她的花圃。')]];
+const ADM_G=[
+ ['💌',_t('Liścik w kopercie','A note in an envelope','信封里的字条'),_t('„Droga Alice, Twój uśmiech rozjaśnia ulicę Morską lepiej niż latarnie.” — Tajemniczy Wielbiciel','„Dear Alice, your smile lights up Sea Street better than the lamps.” — A Secret Admirer','“亲爱的爱丽丝，你的笑容比路灯更能照亮海洋街。”——神秘的仰慕者'),0],
+ ['🍫',_t('Pudełko czekoladek','A box of chocolates','一盒巧克力'),_t('„Słodkości dla najsłodszej. Nie zjedz wszystkich naraz!” — T.W.','„Sweets for the sweetest. Don\'t eat them all at once!” — S.A.','“甜食送给最甜的人。别一次吃完！”——神秘人'),1],
+ ['🌹',_t('Róża z wstążką','A rose with a ribbon','系丝带的玫瑰'),_t('„Róża dla najpiękniejszej róży w Bridgestone.” — T.W.','„A rose for the loveliest rose in Bridgestone.” — S.A.','“一朵玫瑰，送给布里奇斯通最美的玫瑰。”——神秘人'),2],
+ ['📜',_t('Wiersz w zwoju','A poem in a scroll','卷轴里的诗'),_t('„Pamiętasz potańcówkę nad morzem? Grała orkiestra, a Ty miałaś sukienkę w grochy…” — T.W.','„Do you remember the dance by the sea? The band played and you wore a polka-dot dress…” — S.A.','“还记得海边的舞会吗？乐队在演奏，你穿着波点连衣裙……”——神秘人'),3],
+ ['💝',_t('Pocztówka z serduszkiem','A postcard with a heart','画着爱心的明信片'),_t('„Codziennie mijam Twoje drzwi i za każdym razem serce mi przyspiesza.” — T.W.','„Every day I pass your door, and every time my heart beats faster.” — S.A.','“我每天都经过你的门口，每次心跳都会加快。”——神秘人'),4],
+ ['💐',_t('Bukiet niezapominajek','A bunch of forget-me-nots','一束勿忘我'),_t('„Niezapominajki — bo ja nigdy nie zapomniałem. Kim jestem? Zgadnij, Alice.” — T.W.','„Forget-me-nots — because I never forgot. Who am I? Guess, Alice.” — S.A.','“勿忘我——因为我从未忘记。我是谁？猜猜看，爱丽丝。”——神秘人'),5]];
+const ADM_P=[
+ {id:'hen',e:'👴',n:_t('Dziadek Henryk','Grandpa Henryk','亨里克爷爷'),d:_t('Mąż babci. Ostatnio dziwnie często wychodzi „do kiosku”.','Grandma\'s husband. Lately he keeps popping out „to the newsagent”.','奶奶的丈夫。最近总说要“去报亭”。'),w:[0,1,2,3,4,5]},
+ {id:'zen',e:'🧔',n:_t('Pan Zenek','Mr Zenek','岑内克先生'),d:_t('Sklepikarz. Zawsze daje babci cukierka gratis.','The shopkeeper. Always gives Grandma a free sweet.','店主。总是免费送奶奶一颗糖。'),w:[1,2],no:_t('„Ja? Alice, ja mam żonę i sklep! Ale wstążki kupił w tym tygodniu jeden pan… z laską.”','„Me? Alice, I have a wife and a shop! But a gentleman bought ribbons this week… one with a walking stick.”','“我？爱丽丝，我有老婆还有商店！不过这周有位先生买了丝带……拄着拐杖的。”')},
+ {id:'mie',e:'♟️',n:_t('Pan Mietek','Mr Mietek','米耶泰克先生'),d:_t('Szachista z klubu. Pisze notatki zielonym piórem.','The chess player from the club. Writes notes with a green pen.','俱乐部的棋手。用绿色的笔做笔记。'),w:[0,2,4],no:_t('„Szach i… nie, to nie ja! Choć ktoś niedawno pożyczył ode mnie zielony atrament.”','„Check and… no, not me! Though someone borrowed my green ink recently.”','“将军……不，不是我！不过最近有人借了我的绿墨水。”')},
+ {id:'edm',e:'🕺',n:_t('Pan Edmund','Mr Edmund','埃德蒙先生'),d:_t('Król dancingu „Złoty Jeleń”. Pali fajkę.','King of the „Golden Stag” dance hall. Smokes a pipe.','“金鹿”舞厅之王。抽烟斗。'),w:[1,2,3],no:_t('„Tańczę ze wszystkimi paniami, Alice. Ale w 1968 roku byłem w wojsku, nie nad morzem!”','„I dance with all the ladies, Alice. But in 1968 I was in the army, not by the sea!”','“我和所有女士跳舞，爱丽丝。但1968年我在部队，不在海边！”')},
+ {id:'bog',e:'📮',n:_t('Listonosz Bogdan','Bogdan the postman','邮递员博格丹'),d:_t('Codziennie przechodzi pod drzwiami babci.','Walks past Grandma\'s door every day.','每天都经过奶奶家门口。'),w:[0],no:_t('„Ja tylko roznoszę listy! Te liściki nie miały znaczka — ktoś przynosił je sam, w kapciach.”','„I only deliver the post! Those notes had no stamp — someone brought them himself, in slippers.”','“我只是送信的！那些字条没贴邮票——是有人穿着拖鞋亲自送来的。”')}];
+const admClues=()=>{const a=admS();return ADM_G.slice(0,Math.min(6,a.g)).map(g=>g[3])};
+/* prezent pod drzwiami */
+const ADMW=new THREE.Group();ADMW.position.set(4.05,0,.55);ADMW.scale.setScalar(1.7);HL.g.add(ADMW);ADMW.k=-2;
+function admModel(k){while(ADMW.children.length)ADMW.remove(ADMW.children[0]);ADMW.k=k;if(k<0)return;const g=ADMW;
+  if(k===0||k===6){box(g,.34,.02,.24,'#fff8ec',0,0,0);const h=sph(g,.035,'#e83a5a',0,.03,0,8);h.scale.y=.4}
+  else if(k===1){box(g,.36,.1,.3,'#c8203a',0,0,0);boxC(g,.38,.02,.04,'#ffd84a',0,.1,0);boxC(g,.04,.02,.32,'#ffd84a',0,.1,0)}
+  else if(k===2){const s=cyl(g,.008,.008,.42,'#3a8a3a',0,0,0,5);s.rotation.z=Math.PI/2;s.position.set(0,.02,0);sph(g,.06,'#d0203a',.22,.03,0,10);boxC(g,.06,.03,.06,'#3a7ad0',-.02,.03,0)}
+  else if(k===3){const r=cyl(g,.04,.04,.3,'#f4ead2',0,0,0,10);r.rotation.z=Math.PI/2;r.position.y=.04;boxC(g,.03,.09,.09,'#3a7ad0',0,.04,0)}
+  else if(k===4){box(g,.3,.015,.2,'#ffe8c0',0,0,0);sph(g,.04,'#e83a5a',0,.02,0,8).scale.y=.3;[[-.35,.25],[-.6,.12]].forEach(([x,z])=>{const f=sph(g,.07,'#6a5a4a',x,.004,z,8);f.scale.set(1.6,.05,.8)})}
+  else if(k===5){for(let i=0;i<9;i++){const a=i*.7,s=cyl(g,.006,.006,.3,'#4a9a3a',Math.cos(a)*.03,0,Math.sin(a)*.03,4);s.rotation.z=1.3;s.position.set(Math.cos(a)*.03+.1,.03,Math.sin(a)*.03);sph(g,.025,i%3?'#5a9ae8':'#ffffff',.25+Math.cos(a)*.04,.05,Math.sin(a)*.05,6)}boxC(g,.04,.04,.06,'#3a7ad0',0,.03,0)}}
+function admOpen(){const a=admS(),k=a.pend;if(k<0)return;a.pend=-1;sfx('page');up('ghappy',10);
+  if(k===6){const ls=[_t('„Dla mojej Alice — bez tajemnic. Henryk.” I czekoladka z orzechem.','„For my Alice — no secrets. Henryk.” And a hazelnut chocolate.','“给我的爱丽丝——没有秘密。亨里克。”还有一块榛子巧克力。'),_t('„Herbatka o piątej? Ja nastawię wodę. H.”','„Tea at five? I\'ll put the kettle on. H.”','“五点喝茶？我去烧水。亨。”'),_t('„Ta sukienka w grochy wciąż do Ciebie pasuje. H.”','„That polka-dot dress still suits you. H.”','“那条波点裙依然适合你。亨。”')];
+    save();hud();return openChoice(_t('💌 Liścik od Henryka','💌 A note from Henryk','💌 亨里克的字条'),ls[S.day%3],[{label:_t('💞 Uśmiechnij się','💞 Smile','💞 微笑'),act:()=>{}}])}
+  const G=ADM_G[k],cl=ADM_C[G[3]];a.g=Math.max(a.g,k+1);achBump('admGift');save();hud();
+  openChoice(G[0]+' '+G[1],G[2],[{label:'🔍 '+_t('Poszlaka: ','Clue: ','线索：')+cl[0]+' '+cl[1],desc:cl[2],act:()=>{}},{label:_t('🕵️ Otwórz notes detektywa','🕵️ Open the detective notebook','🕵️ 打开侦探笔记'),desc:a.g>=3?_t('Już możesz zgadywać, kto to!','You can already guess who it is!','你已经可以猜是谁了！'):L3(`Do zgadywania potrzeba 3 poszlak (masz ${a.g}).`,`You need 3 clues to guess (you have ${a.g}).`,`需要3条线索才能猜（你有${a.g}条）。`),act:admBook}])}
+function admBook(){const a=admS(),cl=admClues(),k=cl.length;
+  const o=[{label:L3(`📋 Poszlaki (${k}/6)`,`📋 Clues (${k}/6)`,`📋 线索（${k}/6）`),desc:k?cl.map(i=>ADM_C[i][0]+' '+ADM_C[i][1]).join(' · '):_t('Jeszcze brak — czekaj na prezenty pod drzwiami.','None yet — wait for gifts by the door.','还没有——等门口的礼物吧。'),act:admClueList}];
+  ADM_P.forEach(p=>{const m=cl.filter(i=>p.w.includes(i)).length;o.push({label:(a.wrong[p.id]?'❌ ':p.e+' ')+p.n+(k?L3(` — pasuje do ${m}/${k}`,` — fits ${m}/${k}`,` —— 符合 ${m}/${k}`):''),
+    desc:p.d+(k>=3&&a.st!=='solved'&&!a.wrong[p.id]?_t(' · Kliknij, żeby oskarżyć!',' · Click to accuse!',' · 点击指认！'):''),disabled:!!a.wrong[p.id]||a.st==='solved',act:()=>k>=3?admAccuse(p.id):say(_t('Za mało poszlak… Poczekam na kolejny prezent.','Not enough clues… I\'ll wait for the next gift.','线索太少了……等下一份礼物吧。'),2.5)})});
+  openChoice(_t('🕵️ Notes: tajemniczy wielbiciel','🕵️ Notebook: the secret admirer','🕵️ 笔记：神秘的仰慕者'),a.st==='solved'?_t('Zagadka rozwiązana — to był Henryk! 💞','Mystery solved — it was Henryk! 💞','谜底揭晓——是亨里克！💞'):_t('Kto zostawia babci prezenty pod drzwiami? Porównaj poszlaki z podejrzanymi.','Who leaves Grandma gifts by the door? Compare the clues with the suspects.','是谁在奶奶门口留下礼物？把线索和嫌疑人对比一下。'),o)}
+function admClueList(){openChoice(_t('📋 Poszlaki','📋 Clues','📋 线索'),_t('Zebrane z prezentów','Gathered from the gifts','从礼物中收集'),admClues().map(i=>({label:ADM_C[i][0]+' '+ADM_C[i][1],desc:ADM_C[i][2],act:admClueList})).concat([{label:_t('↩ Wróć do notesu','↩ Back to the notebook','↩ 返回笔记'),act:admBook}]))}
+function admAccuse(id){const a=admS(),p=ADM_P.find(q=>q.id===id);
+  if(id!=='hen'){a.wrong[id]=1;achBump('admWrong');sfx('boing');save();return openChoice(p.e+' '+p.n,p.no,[{label:_t('🕵️ Wróć do notesu','🕵️ Back to the notebook','🕵️ 返回笔记'),act:admBook}])}
+  sfx('chime');openChoice(_t('👴 Dziadek Henryk się rumieni…','👴 Grandpa Henryk blushes…','👴 亨里克爷爷脸红了……'),_t('„No dobrze, to ja… Chciałem, żebyś znów poczuła się jak wtedy nad morzem. Pójdziesz ze mną na randkę do altanki w parku, Alice?”','„All right, it was me… I wanted you to feel like you did that time by the sea. Will you go on a date with me to the gazebo in the park, Alice?”','“好吧，是我……我想让你再次感受到当年在海边的感觉。爱丽丝，你愿意和我去公园的凉亭约会吗？”'),
+    [{label:_t('💞 Tak! Chodźmy na randkę','💞 Yes! Let\'s go on a date','💞 好！我们去约会吧'),act:admDate}])}
+function admDate(){let st;const H={s:1.02,old:1,shirt:'#7a8a4a',pants:'#5a4a3a',shoes:'#3a2a20',skin:'#f1c0a0',hair:'#e8e8ee',hairType:'bald',glasses:1,glassCol:'#bfe4ff',belly:1,bigBeard:'#f4f4f6',mustache:'#f4f4f6',noTalk:1,kwNo:1};
+  const cap=[_t('Altanka w parku tonie w lampionach…','The park gazebo glows with lanterns…','公园的凉亭被灯笼照亮……'),_t('Henryk: „Alice, przez te wszystkie lata ani razu nie zapomniałem tamtej potańcówki.”','Henryk: „Alice, in all these years I never once forgot that dance.”','亨里克：“爱丽丝，这么多年来我从没忘记那场舞会。”'),_t('Brzdęk! Za kolejne wspólne lata!','Clink! To many more years together!','叮！为我们共度的更多岁月干杯！'),_t('Henryk: „Zatańczysz ze mną, jak wtedy?”','Henryk: „Will you dance with me, like back then?”','亨里克：“像当年一样，和我跳支舞好吗？”'),_t('Orkiestra świerszczy gra walca…','An orchestra of crickets plays a waltz…','蟋蟀乐队演奏着华尔兹……')];
+  return g3Game(_t('💞 Randka w altance','💞 A date in the gazebo','💞 凉亭约会'),_t('Spacja / przyciski — dalej. Esc — wyjdź.','Space / buttons — continue. Esc — exit.','空格 / 按钮 —— 继续。Esc —— 退出。'),
+   {sky:'#141a3a',fog:[12,40],hemi:.5,sun:.2,ground:'#1a2a1a',fov:55,
+    build:(sc,cam,U)=>{st=U.st={ph:0,t:0,T:0};const g=new THREE.Group();sc.add(g);box(g,40,.02,40,'#24402a',0,-.02,0);cyl(g,2.6,2.6,.15,'#e8e0d0',0,0,0,24);
+      for(let i=0;i<6;i++){const a=i/6*Math.PI*2+.5;cyl(g,.07,.07,2.6,'#ffffff',Math.cos(a)*2.3,.15,Math.sin(a)*2.3,8)}cone(g,3,1.3,'#f4f0e8',0,2.75,0,6);
+      for(let i=0;i<14;i++){const a=i/14*Math.PI*2;sph(g,.09,mrcGlow(['#ffcf5a','#ff8ab0','#8ad0ff','#a8ff8a'][i%4]),Math.cos(a)*2.75,2.7,Math.sin(a)*2.75,8)}
+      cyl(g,.45,.45,.04,'#ffffff',0,.75,0,16);cyl(g,.05,.08,.75,'#ddd',0,0,0,8);[-.15,.15].forEach(z=>{cyl(g,.025,.025,.16,'#fff8e0',0,.79,z,6);st['f'+(z>0?1:0)]=sph(g,.025,mrcGlow('#ffb040'),0,1,z,6)});
+      cyl(g,.1,.1,.08,'#f4c8d8',.15,.79,0,12);sph(g,.025,'#e83a5a',.15,.9,0,6);mrcPL(g,0,1.3,0,'#ffc890',1.6,8);mrcMoon(g,-8,12,-20,1.4);
+      for(let i=0;i<10;i++){const a=i*.63;cyl(g,.18,.24,1.6,'#4a3424',Math.cos(a)*9,0,Math.sin(a)*9);sph(g,1.3,'#1e4a2a',Math.cos(a)*9,2.2,Math.sin(a)*9)}
+      st.ff=[];for(let i=0;i<14;i++){const f=sph(g,.03,mrcGlow('#e8ff70'),rand(-5,5),rand(.4,2),rand(-5,5),6);f.b=f.position.clone();st.ff.push(f)}
+      st.A=v9Gran(sc,-.6,.15,0,0,1);const p=makePerson(H);p.g.position.set(.6,.15,0);p.g.rotation.y=Math.PI;sc.add(p.g);st.B=p.g},
+    step:(dt,G,U)=>{dt=Math.max(0,dt);st.t+=dt;st.T+=dt;const cm=U.cam;st.ff.forEach((f,i)=>f.position.set(f.b.x+Math.sin(st.T*.7+i)*.4,f.b.y+Math.sin(st.T+i)*.2,f.b.z+Math.cos(st.T*.6+i)*.4));
+      [st.f0,st.f1].forEach((f,i)=>f.scale.setScalar(1+Math.sin(st.T*13+i*2)*.2));
+      if(st.ph===0&&st.t>3.5){st.ph=1;st.t=0}if(st.ph===2&&st.t>2.6){st.ph=3;st.t=0}
+      if(st.ph===4){const a=st.t*1.6;st.A.position.set(Math.cos(a+Math.PI)*.42,.15,Math.sin(a+Math.PI)*.42);st.B.position.set(Math.cos(a)*.42,.15,Math.sin(a)*.42);st.A.rotation.y=-a;st.B.rotation.y=-a+Math.PI;
+        if(Math.random()<dt*3)U.puff(0,1.6,0,'#ff6a9a',3,.6,1,.05);if(st.t>5.5&&!U.over)admDone(U)}
+      const r=st.ph===4?2.6:3.4,an=st.T*.18;cm.position.set(Math.sin(an)*r,1.55,Math.cos(an)*r);cm.lookAt(0,1,0)},
+    key:k=>{if(k!=='Space'&&k!=='Enter')return;if(st.ph===1)admToast();else if(st.ph===3)admDance()},
+    hud:(G,U)=>{const s=cap[Math.min(st.ph,4)];rr(90,372,620,56,14,'rgba(20,14,40,.82)');txt(s,400,400,fitText(s,590,17,800,FB),'#ffffff','center',800,FB);
+      if(st.ph===1)G.button(300,318,200,44,_t('🥂 Wznieś toast','🥂 Raise a toast','🥂 举杯'),admToast);if(st.ph===3)G.button(300,318,200,44,_t('💃 Zatańcz','💃 Dance','💃 跳舞'),admDance)},
+    end:()=>{hud();save()}});
+  function admToast(){st.ph=2;st.t=0;sfx('clink');const U=window.__g3;U&&U.puff(0,1.3,0,'#ffd84a',10,.8)}
+  function admDance(){st.ph=4;st.t=0;sfx('chime')}}
+function admDone(U){const a=admS(),first=a.st!=='solved';a.st='solved';a.day=S.day;achBump('admDate');up('ghappy',30);save();
+  if(first)try{diaryAdd('💞',_t('Randka z Henrykiem','A date with Henryk','和亨里克约会'),_t('Tajemniczym wielbicielem był mój Henryk! Tańczyliśmy w altance jak w 1968 roku.','My secret admirer was my Henryk! We danced in the gazebo just like in 1968.','神秘的仰慕者原来是我的亨里克！我们在凉亭里跳舞，就像1968年那样。'))}catch(e){}
+  U.finish(_t('💞 Zagadka rozwiązana!','💞 Mystery solved!','💞 谜底揭晓！'),[_t('Tajemniczym wielbicielem był dziadek Henryk.','The secret admirer was Grandpa Henryk.','神秘的仰慕者是亨里克爷爷。'),_t('Walc w altance pod gwiazdami — jak w 1968.','A waltz in the gazebo under the stars — just like 1968.','星空下凉亭里的华尔兹——就像1968年。'),_t('Henryk obiecuje: liściki będą dalej, ale już podpisane!','Henryk promises: the notes will keep coming, but signed!','亨里克保证：字条还会有，但会署名！')])}
+{const s0=HL.spots;HL.spots=()=>{const a=admS(),l=s0();if(a.pend>=0)l.push(sp3(3.9,.6,_t('💌 Coś leży pod drzwiami!','💌 Something is lying by the door!','💌 门口放着什么东西！'),admOpen,1.1));
+  if(a.g>0)l.push(sp3(-.2,1.3,a.st==='solved'?_t('🕵️ Notes: tajemniczy wielbiciel (rozwiązane)','🕵️ Notebook: the secret admirer (solved)','🕵️ 笔记：神秘的仰慕者（已解决）'):_t('🕵️ Notes detektywa: tajemniczy wielbiciel','🕵️ Detective notebook: the secret admirer','🕵️ 侦探笔记：神秘的仰慕者'),admBook,1.1));return l}}
+
+/* ===== PTAKI ===== */
+function brdS(){const b=S.brd=S.brd||{};b.own=b.own||0;b.food=b.food||0;b.ft=b.ft||'';b.seen=b.seen||{};b.ph=b.ph||0;b.n=b.n||0;return b}
+const BRD=[
+ {id:'wrobel',n:_t('Wróbel','House sparrow','麻雀'),sz:1,b:'#8a6a4a',br:'#c8b8a0',h:'#7a7a7a',cap:'#7a5a3a',chk:'#e8e0d0',w:'#6a4a2a',s:'0123',f:'su-',r:10,p:'fbg'},
+ {id:'bogatka',n:_t('Sikora bogatka','Great tit','大山雀'),sz:1,b:'#7a9a3a',br:'#f0d030',h:'#1a1a1a',chk:'#ffffff',w:'#5a7a8a',s:'0123',f:'ut',r:9,p:'fb'},
+ {id:'modra',n:_t('Modraszka','Blue tit','蓝山雀'),sz:.85,b:'#6a9a6a',br:'#f0e050',h:'#ffffff',cap:'#3a7ad0',mask:'#1a2a5a',w:'#3a6ad0',s:'0123',f:'ut',r:7,p:'fb'},
+ {id:'kos',n:_t('Kos','Blackbird','乌鸫'),sz:1.3,b:'#1a1a1a',br:'#222222',h:'#1a1a1a',w:'#1a1a1a',k:'#f0a020',s:'0123',f:'s-',r:7,p:'gb'},
+ {id:'rudzik',n:_t('Rudzik','Robin','欧亚鸲'),sz:.9,b:'#8a7a5a',br:'#e8702a',h:'#e8702a',cap:'#8a7a5a',w:'#7a6a4a',s:'0123',f:'st',r:6,p:'fbg'},
+ {id:'gil',n:_t('Gil','Bullfinch','红腹灰雀'),sz:1.05,b:'#6a6a7a',br:'#e84a4a',h:'#e84a4a',cap:'#1a1a1a',w:'#2a2a2a',s:'23',f:'u',r:5,p:'fb'},
+ {id:'dzwon',n:_t('Dzwoniec','Greenfinch','欧金翅雀'),sz:1,b:'#7a8a3a',br:'#c8d040',h:'#7a8a4a',w:'#d8d040',s:'0123',f:'u',r:5,p:'fb'},
+ {id:'szczyg',n:_t('Szczygieł','Goldfinch','红额金翅雀'),sz:.85,b:'#c8a070',br:'#e8d8b0',h:'#ffffff',cap:'#1a1a1a',mask:'#d83a3a',w:'#f0d020',s:'0123',f:'u',r:4,p:'fb'},
+ {id:'zieba',n:_t('Zięba','Chaffinch','苍头燕雀'),sz:1,b:'#a86a4a',br:'#d8906a',h:'#d8906a',cap:'#5a7a9a',w:'#3a3a3a',s:'012',f:'s',r:7,p:'fbg'},
+ {id:'kowal',n:_t('Kowalik','Nuthatch','普通䴓'),sz:.95,b:'#6a7a9a',br:'#e8a86a',h:'#6a7a9a',mask:'#1a1a1a',w:'#5a6a8a',s:'0123',f:'ut',r:4,p:'fb'},
+ {id:'dziec',n:_t('Dzięcioł duży','Great spotted woodpecker','大斑啄木鸟'),sz:1.4,b:'#1a1a1a',br:'#f0f0f0',h:'#f0f0f0',cap:'#d82a2a',w:'#1a1a1a',s:'0123',f:'t',r:3,p:'fb'},
+ {id:'sojka',n:_t('Sójka','Jay','松鸦'),sz:1.6,b:'#c8a08a',br:'#d8b8a0',h:'#e8d8c8',crest:'#e8d8c8',mask:'#1a1a1a',w:'#3a6ad0',s:'0123',f:'u-',r:3,p:'bg'},
+ {id:'sroka',n:_t('Sroka','Magpie','喜鹊'),sz:1.7,b:'#1a1a2a',br:'#ffffff',h:'#1a1a2a',w:'#2a3a6a',tl:2.4,s:'0123',f:'-',r:4,p:'gw'},
+ {id:'grzyw',n:_t('Gołąb grzywacz','Wood pigeon','斑尾林鸽'),sz:1.8,b:'#8a8a9a',br:'#b08a9a',h:'#7a7a8a',chk:'#ffffff',w:'#8a8a9a',k:'#e8b0a0',s:'0123',f:'s-',r:6,p:'gw'},
+ {id:'sierp',n:_t('Sierpówka','Collared dove','灰斑鸠'),sz:1.5,b:'#c8b8a0',br:'#d8c8b8',h:'#c8b8a8',mask:'#2a2a2a',w:'#b8a890',s:'0123',f:'s',r:5,p:'gw'},
+ {id:'szpak',n:_t('Szpak','Starling','紫翅椋鸟'),sz:1.15,b:'#2a2a3a',br:'#3a4a3a',h:'#2a2a3a',w:'#3a3a4a',k:'#f0c020',s:'012',f:'-t',r:5,p:'gw'},
+ {id:'jask',n:_t('Jaskółka dymówka','Barn swallow','家燕'),sz:.95,b:'#1a2a5a',br:'#f0e8e0',h:'#c83a2a',cap:'#1a2a5a',w:'#1a2a5a',tl:2.2,s:'01',f:'-',r:3,p:'w'},
+ {id:'bocian',n:_t('Bocian biały','White stork','白鹳'),sz:4.2,b:'#ffffff',br:'#ffffff',h:'#ffffff',w:'#1a1a1a',k:'#e83a2a',kl:3,legs:.42,lc:'#e83a2a',s:'01',f:'-',r:1,p:'l'},
+ {id:'kwicz',n:_t('Kwiczoł','Fieldfare','田鸫'),sz:1.3,b:'#8a6a5a',br:'#e8c890',h:'#7a7a8a',w:'#6a4a3a',s:'23',f:'-',r:3,p:'b'},
+ {id:'jemiol',n:_t('Jemiołuszka','Waxwing','太平鸟'),sz:1.1,b:'#c8a090',br:'#d8b0a0',h:'#c89a8a',crest:'#c89a8a',mask:'#1a1a1a',w:'#5a4a4a',s:'3',f:'-',r:2,p:'b'},
+ {id:'mewa',n:_t('Mewa srebrzysta','Herring gull','银鸥'),sz:2.3,b:'#ffffff',br:'#ffffff',h:'#ffffff',w:'#a8b0b8',k:'#f0c030',kl:1.5,s:'0123',f:'-',r:3,p:'gw'},
+ {id:'puszcz',n:_t('Puszczyk','Tawny owl','灰林鸮'),sz:2.2,b:'#8a6a4a',br:'#b08a6a',h:'#8a6a4a',chk:'#c8a888',w:'#6a4a3a',k:'#d8c890',owl:1,s:'0123',f:'-',r:3,p:'b',night:1},
+ {id:'pliszka',n:_t('Pliszka siwa','White wagtail','白鹡鸰'),sz:.95,b:'#8a8a8a',br:'#ffffff',h:'#ffffff',cap:'#1a1a1a',w:'#3a3a3a',tl:2,s:'012',f:'-',r:4,p:'g'},
+ {id:'dudek',n:_t('Dudek','Hoopoe','戴胜'),sz:1.4,b:'#e8a070',br:'#e8b080',h:'#e8a070',crest:'#e88a40',w:'#1a1a1a',k:'#2a2a2a',kl:2,s:'1',f:'-',r:1,p:'g'}];
+const BRD_ID=Object.fromEntries(BRD.map(b=>[b.id,b]));
+const BRD_SN=[_t('wiosna','spring','春'),_t('lato','summer','夏'),_t('jesień','autumn','秋'),_t('zima','winter','冬')];
+const BRD_FN={s:_t('ziarno','seeds','谷物'),u:_t('słonecznik','sunflower seeds','葵花籽'),t:_t('kula tłuszczowa','a suet ball','油脂球')};
+function brdHint(b){const s=b.s.length===4?_t('cały rok','all year','全年'):b.s.split('').map(i=>BRD_SN[+i]).join(', '),f=b.f.replace('-','').split('').map(k=>BRD_FN[k]).filter(Boolean);
+  return s+(b.night?_t(' · tylko nocą',' · only at night',' · 只在夜里'):'')+(f.length?' · '+f.join(' / '):_t(' · nie potrzebuje karmnika',' · doesn\'t need the feeder',' · 不需要喂鸟器'))}
+function brdMesh(p,b){const g=new THREE.Group();p.add(g);const B=new THREE.Group();g.add(B);B.scale.setScalar(b.sz*.9);const lg=b.legs||.05,U=new THREE.Group();U.position.y=Math.max(0,lg-.06);B.add(U);
+  const bd=sph(U,1,b.b,0,.16,0,12);bd.scale.set(.16,.11,.1);const br=sph(U,1,b.br,.06,.13,0,10);br.scale.set(.1,.085,.085);
+  const hr=b.owl?.11:.075,hx=b.owl?.1:.14,hy=b.owl?.3:.26;sph(U,hr,b.h,hx,hy,0,12);if(b.cap){const c0=sph(U,hr*.96,b.cap,hx-.005,hy+.02,0,10);c0.scale.y=.6}
+  if(b.chk)[-1,1].forEach(s=>sph(U,hr*.45,b.chk,hx+.01,hy-.01,s*hr*.62,8));if(b.mask)[-1,1].forEach(s=>sph(U,hr*.3,b.mask,hx+hr*.55,hy+.01,s*hr*.55,6));
+  [-1,1].forEach(s=>{if(b.owl){sph(U,.03,'#1a1a1a',hx+hr*.85,hy+.02,s*.045,8)}else sph(U,.013,'#111111',hx+hr*.68,hy+.02,s*hr*.6,6)});
+  const kl=b.kl||1,k=cone(U,.02,.065*kl,b.k||'#3a3a3a',0,0,0,6);k.rotation.z=-Math.PI/2;k.position.set(hx+hr*.9+.032*kl,hy-.01,0);
+  if(b.crest){const c1=cone(U,.03,.1,b.crest,hx-.05,hy+.05,0,6);c1.rotation.z=.7}
+  const tl=b.tl||1,t0=boxC(U,.14*tl,.02,.07,b.w,-.15-.07*tl,.17,0);t0.rotation.z=.22;
+  const wing=s=>{const pv=new THREE.Group();pv.position.set(.02,.2,s*.08);U.add(pv);const w=sph(pv,1,b.w,-.05,0,s*.03,10);w.scale.set(.12,.03,.07);return pv};
+  const wl=wing(-1),wr=wing(1);[-1,1].forEach(s=>cyl(B,.006*(lg>.2?1.8:1),.006*(lg>.2?1.8:1),lg,b.lc||'#c8a070',.02,0,s*.03,4));return{g,U,wl,wr}}
+let BRD_MSK=null;
+function brdMask(){if(BRD_MSK)return BRD_MSK;const cv=document.createElement('canvas');cv.width=800;cv.height=450;const x=cv.getContext('2d');x.fillStyle='#05070a';x.fillRect(0,0,800,450);x.globalCompositeOperation='destination-out';
+  [[290,225],[510,225]].forEach(([a,b])=>{const gr=x.createRadialGradient(a,b,150,a,b,212);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.beginPath();x.arc(a,b,212,0,7);x.fill()});return BRD_MSK=cv}
+const BRD_P=[[-.22,1.62,-5,'f'],[.22,1.62,-5,'f'],[0,1.62,-5.22,'f'],[-2.9,2.25,-6.6,'b'],[-4.1,2.55,-6.9,'b'],[-3.3,3.05,-7.3,'b'],[-2.5,1.6,-6.9,'b'],[-1.4,0,-4.2,'g'],[.9,0,-4.4,'g'],[1.8,0,-5.6,'g'],[-.6,0,-6.2,'g'],[2.8,3.22,-9,'w'],[1.2,3.22,-9,'w'],[-.6,3.22,-9,'w'],[4.2,3.22,-9,'w'],[3,0,-7.6,'l']];
+function brdNight(){const h=S.time/60;return h>=21||h<5}
+function brdWatch(){const B=brdS(),usedFood=B.food>0?B.ft:'';if(B.food>0)B.food--;B.n++;achBump('brdWatch');save();const sn=season(),night=brdNight();let st;
+  const elig=()=>BRD.filter(b=>{if(!!b.night!==night)return false;if(!b.s.includes(String(sn)))return false;if(b.f==='-'||b.f.includes('-'))return true;return usedFood&&b.f.includes(usedFood)});
+  return g3Game(_t('🔭 Obserwacja ptaków','🔭 Birdwatching','🔭 观鸟'),_t('Strzałki / WASD / przeciąganie — lornetka · Q/E — przybliżenie · spacja — zdjęcie · K — przegoń Mruczka','Arrows / WASD / drag — binoculars · Q/E — zoom · space — photo · K — shoo Mruczek','方向键 / WASD / 拖动 —— 望远镜 · Q/E —— 缩放 · 空格 —— 拍照 · K —— 赶走米鲁切克'),
+   {sky:night?'#141a33':sn===3?'#c8d8e8':'#bfe3f5',fog:[20,70],hemi:night?.35:.85,sun:night?.15:.7,ground:'#6a8a5a',fov:55,
+    build:(sc,cam,U)=>{st=U.st={t:0,T:75,yaw:0,pitch:.12,fov:55,birds:[],next:1.5,pops:[],shots:0,neu:[],catT:rand(16,28),cat:null,flash:0,quiet:elig().length===0};
+      const g=new THREE.Group();sc.add(g);box(g,60,.02,60,sn===3?'#eef2f6':'#6aa84f',0,-.02,-10);box(g,30,6.5,1,'#f4e4c8',0,0,-14);roof(g,30,4,2.6,'#a8364f',0,6.5,-15);
+      for(let x=-8;x<=8;x+=.5)box(g,.1,1,.08,'#f0ece0',x,0,-10.5);box(g,16.5,.06,.08,'#e0dcd0',0,.8,-10.5);
+      cyl(g,.05,.05,1.5,'#7a5230',0,0,-5,6);box(g,.7,.06,.6,'#c8905a',0,1.5,-5);box(g,.8,.05,.7,'#8a3a2a',0,2.05,-5).rotation.x=.1;[-.3,.3].forEach(x=>box(g,.05,.5,.05,'#c8905a',x,1.55,-5));
+      if(usedFood){const c0={s:'#d8b060',u:'#3a3a3a',t:'#d8c090'}[usedFood];box(g,.5,.05,.4,c0,0,1.56,-5)}
+      cyl(g,.25,.32,2.2,'#7a5230',-3.4,0,-7,8);sph(g,1.6,sn===3?'#c8d0c8':sn===2?'#d8a040':'#5fa052',-3.4,3.1,-7.2,10);[[-2.9,2.25,-6.6],[-4.1,2.55,-6.9],[-2.5,1.6,-6.9]].forEach(([x,y,z])=>{const br=cyl(g,.04,.05,1,'#6a4a2a',x,y-.03,z,5);br.rotation.z=Math.PI/2.4});
+      [-6,6].forEach(x=>cyl(g,.06,.06,3.3,'#5a5a5a',x,0,-9,6));const wr=cyl(g,.01,.01,12,'#2a2a2a',0,3.2,-9,4);wr.rotation.z=Math.PI/2;
+      for(let i=0;i<7;i++)sph(g,.8,i%2?'#4f8f45':'#5fa052',-7+i*2.3,.5,-10,8);if(night)mrcMoon(g,5,9,-20,1);if(night){const l=new THREE.PointLight('#9ab0ff',.8,30,2);l.position.set(0,5,-4);g.add(l)}
+      U.g=g;cam.rotation.order='YXZ';cam.position.set(0,1.15,2.5)},
+    step:(dt,G,U)=>{dt=Math.max(0,dt);st.t+=dt;st.T-=dt;st.flash=Math.max(0,st.flash-dt*3);const cm=U.cam,k=st.fov/55;
+      const dx=(v9R(G)?1:0)-(v9L(G)?1:0),dy=(v9U(G)?1:0)-(v9D(G)?1:0);st.yaw=clamp(st.yaw+dx*dt*1.1*k,-1.15,1.15);st.pitch=clamp(st.pitch+dy*dt*.9*k,-.25,.75);
+      if(G.K.KeyQ||G.K.zin)st.fov=Math.max(9,st.fov-dt*40);if(G.K.KeyE||G.K.zout)st.fov=Math.min(55,st.fov+dt*40);cm.fov=st.fov;cm.updateProjectionMatrix();cm.rotation.set(st.pitch*1,-st.yaw,0);
+      st.next-=dt;const el=elig();if(st.next<=0&&st.T>4&&el.length&&st.birds.length<(night?1:5)&&!(st.cat&&st.cat.sit)){st.next=rand(2,4.5);const tot=el.reduce((s,b)=>s+b.r,0);let r=rand(0,tot),sp=el[0];for(const b of el){r-=b.r;if(r<=0){sp=b;break}}
+        const ps=BRD_P.filter(q=>sp.p.includes(q[3])&&(q[3]!=='f'||(usedFood&&sp.f.includes(usedFood)))&&!st.birds.some(o=>o.P===q));if(ps.length){const P=ps[Math.floor(rand(0,ps.length))],m=brdMesh(U.g,sp),s0=[rand(-1,1)>0?12:-12,rand(4,7),rand(-12,-5)];
+          st.birds.push({sp,m,P,s0,ph:'in',t:0,stay:rand(6,11)});sfx('bird')}}
+      for(let i=st.birds.length-1;i>=0;i--){const o=st.birds[i];o.t+=dt;const m=o.m;let fly=0;
+        if(o.ph==='in'){const f=clamp(o.t/2.2,0,1),e=1-(1-f)*(1-f);m.g.position.set(lerp(o.s0[0],o.P[0],e),lerp(o.s0[1],o.P[1],e)+Math.sin(f*Math.PI)*1.2,lerp(o.s0[2],o.P[2],e));m.g.rotation.y=Math.atan2(-(o.P[2]-o.s0[2]),o.P[0]-o.s0[0]);fly=1;if(f>=1){o.ph='sit';o.t=0;m.g.rotation.y=rand(-.6,.6)+Math.PI/2+(o.P[0]>0?.6:-.6)}}
+        else if(o.ph==='sit'){m.U.rotation.z=Math.max(0,Math.sin(o.t*3.1+i))>.85?-.35:0;if(o.sp.p==='w'||o.sp.owl)m.U.rotation.z=0;if(Math.random()<dt*.4)m.g.rotation.y+=rand(-.8,.8);if(o.sp.p.includes('g')&&o.P[3]==='g'&&Math.random()<dt*.5){m.g.position.x+=rand(-.15,.15);m.g.position.z+=rand(-.15,.15)}
+          if(o.t>o.stay||st.T<1.5){o.ph='out';o.t=0;o.o0=m.g.position.clone();o.o1=[o.o0.x+(o.o0.x>0?12:-12),rand(5,8),rand(-14,-6)];m.g.rotation.y=Math.atan2(-(o.o1[2]-o.o0.z),o.o1[0]-o.o0.x)}}
+        else{const f=clamp(o.t/2,0,1);m.g.position.set(lerp(o.o0.x,o.o1[0],f),lerp(o.o0.y,o.o1[1],f*f),lerp(o.o0.z,o.o1[2],f));fly=1;if(f>=1){U.g.remove(m.g);st.birds.splice(i,1);continue}}
+        const fl=fly?Math.sin(st.t*(o.sp.sz>2?9:28))*.9:0;m.wl.rotation.x=fl;m.wr.rotation.x=-fl;o.fly=fly}
+      if(S.hasCat){if(!st.cat){st.catT-=dt;if(st.catT<=0&&st.T>8){const k0=v9Cat(U.g,-8,0,-4.6,0,'#ef9d48',1.5);st.cat={k:k0,x:-8,v:.85,sit:0,run:0};sfx('mrrp')}}
+        else{const c0=st.cat;if(c0.run){c0.x-=dt*5;c0.k.g.rotation.y=Math.PI;if(c0.x<-10){U.g.remove(c0.k.g);st.cat=null;st.catT=rand(18,30)}}
+          else if(!c0.sit){c0.x+=c0.v*dt;c0.k.g.rotation.y=0;if(c0.x>-.7){c0.sit=1;c0.st=0;st.birds.forEach(o=>{if(o.ph!=='out'){o.ph='out';o.t=0;o.o0=o.m.g.position.clone();o.o1=[o.o0.x+(o.o0.x>0?12:-12),rand(5,8),rand(-14,-6)]}});sfx('squawk');st.pops.push({s:_t('Mruczek spłoszył ptaki! 😾','Mruczek scared the birds away! 😾','米鲁切克把鸟吓跑了！😾'),t:2.5});st.next=6}}
+          else{c0.st+=dt;if(c0.st>3)c0.run=1}c0.k.g.position.set(c0.x,0,-4.6)}}
+      st.pops.forEach(p=>p.t-=dt);st.pops=st.pops.filter(p=>p.t>0);if(st.T<=0&&!U.over)brdEnd(U,st)},
+    key:(k,G,U)=>{if(k==='Space')brdShot(U,st);if(k==='KeyK')brdShoo(st)},
+    drag:(dx,dy,G,U)=>{const k=st.fov/55;st.yaw=clamp(st.yaw+dx*.005*k,-1.15,1.15);st.pitch=clamp(st.pitch-dy*.005*k,-.25,.75)},
+    hud:(G,U)=>{c.drawImage(brdMask(),0,0,800,450);c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=1.5;c.beginPath();c.moveTo(386,225);c.lineTo(414,225);c.moveTo(400,211);c.lineTo(400,239);c.stroke();c.beginPath();c.arc(400,225,46,0,7);c.stroke();
+      if(st.flash>0)R(0,0,800,450,`rgba(255,255,255,${st.flash})`);
+      v9Pill(`⏱ ${Math.max(0,Math.ceil(st.T))} s`,14,10);v9Pill(`📸 ${st.shots}`,14,46);v9Pill(`🔍 ×${(55/st.fov).toFixed(1)}`,14,82);v9Pill(usedFood?'🍽️ '+BRD_FN[usedFood]:_t('🍽️ pusty karmnik','🍽️ empty feeder','🍽️ 喂鸟器空了'),786,46,'right');
+      if(st.quiet)v9Pill(night?_t('Noc… może przyleci sowa? (tylko o tej porze roku i porze)','Night… maybe an owl will come?','夜里……也许猫头鹰会来？'):_t('Cisza… nasyp karmy do karmnika!','Silence… put food in the feeder!','好安静……往喂鸟器里放点食物吧！'),400,412,'center');
+      st.pops.forEach((p,i)=>v9Pill(p.s,400,120+i*36,'center','rgba(20,24,44,.85)','#ffe27a'));
+      G.button(690,330,46,40,'➕',()=>{},'rgba(255,255,255,.85)','#1a1a2a','zin');G.button(742,330,46,40,'➖',()=>{},'rgba(255,255,255,.85)','#1a1a2a','zout');
+      G.button(690,378,98,56,'📸',()=>brdShot(U,st),'#ffd84a','#1a1a2a');if(st.cat&&!st.cat.run)G.button(586,378,96,56,'🐈 '+_t('Sio!','Shoo!','走开！'),()=>brdShoo(st),'#ff8a6a','#1a1a2a');v9Pad(G,['ArrowLeft','ArrowRight'])},
+    end:()=>{hud();save()}})}
+function brdShoo(st){if(!st.cat||st.cat.run)return;st.cat.run=1;sfx('meow');achBump('brdShoo');st.pops.push({s:_t('Sio, Mruczku! Ptaszki jedzą!','Shoo, Mruczek! The birds are eating!','走开，米鲁切克！小鸟在吃东西！'),t:2})}
+function brdShot(U,st){if(st.flash>0)return;st.flash=.8;st.shots++;sfx('shutter');const v=new THREE.Vector3();let best=null,bs=0;
+  st.birds.forEach(o=>{o.m.g.getWorldPosition(v);v.y+=.12*o.sp.sz;v.project(U.cam);if(v.z>1)return;const d=Math.hypot(v.x*1.78,v.y);if(d>.4)return;const z=55/st.fov,sc=d<.12&&z>=2.8?3:d<.22&&z>=1.8?2:1,s2=o.fly?Math.min(1,sc):sc;if(s2>bs||(s2===bs&&best&&d<best.d)){bs=s2;best={o,d}}});
+  if(!best)return st.pops.push({s:_t('Pudło — nikogo w kadrze','Missed — nobody in the frame','没拍到——画面里没有鸟'),t:1.6});
+  const B=brdS(),id=best.o.sp.id,nw=!B.seen[id];B.seen[id]=Math.max(B.seen[id]||0,bs);B.ph++;achBump('brdPhoto');if(nw){st.neu.push(id);sfx('fanfare')}save();
+  st.pops.push({s:'📸 '+best.o.sp.n+' '+'★'.repeat(bs)+'☆'.repeat(3-bs)+(nw?_t(' — NOWY GATUNEK!',' — NEW SPECIES!',' —— 新物种！'):''),t:2.6})}
+function brdEnd(U,st){const B=brdS(),n=BRD.filter(b=>B.seen[b.id]).length;U.finish(_t('🔭 Koniec obserwacji','🔭 Birdwatching over','🔭 观鸟结束'),[L3(`Zdjęcia: ${st.shots}`,`Photos: ${st.shots}`,`照片：${st.shots}`),
+  st.neu.length?_t('Nowe gatunki: ','New species: ','新物种：')+st.neu.map(i=>BRD_ID[i].n).join(', '):_t('Bez nowych gatunków — następnym razem!','No new species — next time!','没有新物种——下次再来！'),L3(`Atlas ptaków: ${n}/${BRD.length}`,`Bird atlas: ${n}/${BRD.length}`,`鸟类图鉴：${n}/${BRD.length}`)],()=>brdMenu())}
+function brdAtlas(){const B=brdS();openChoice(_t('📗 Atlas ptaków Bridgestone','📗 Bridgestone bird atlas','📗 布里奇斯通鸟类图鉴'),L3(`Sfotografowane gatunki: ${BRD.filter(b=>B.seen[b.id]).length}/${BRD.length}`,`Species photographed: ${BRD.filter(b=>B.seen[b.id]).length}/${BRD.length}`,`已拍到的物种：${BRD.filter(b=>B.seen[b.id]).length}/${BRD.length}`),
+  BRD.map(b=>B.seen[b.id]?{label:'✅ 🐦 '+b.n+'  '+'★'.repeat(B.seen[b.id])+'☆'.repeat(3-B.seen[b.id]),desc:brdHint(b),act:brdAtlas}:{label:'❓ ???',desc:brdHint(b),disabled:true,act:()=>{}}))}
+function brdMenu(){const B=brdS(),o=[];
+  o.push({label:B.food>0?L3(`🔭 Obserwuj ptaki z ławki (karmnik: ${B.food} porcji)`,`🔭 Watch the birds from the bench (feeder: ${B.food} portions)`,`🔭 坐在长椅上观鸟（喂鸟器：${B.food}份）`):_t('🔭 Obserwuj ptaki (karmnik pusty)','🔭 Watch the birds (feeder empty)','🔭 观鸟（喂鸟器空了）'),desc:B.food>0?BRD_FN[B.ft]+_t(' przyciąga swoich amatorów.',' attracts its own fans.',' 会吸引喜欢它的鸟。'):_t('Przylecą tylko ptaki, które nie potrzebują karmnika.','Only birds that don\'t need the feeder will come.','只有不需要喂鸟器的鸟会来。'),act:brdWatch});
+  [['bseed','s','🌾'],['bsun','u','🌻'],['bsuet','t','🥓']].forEach(([id,ft,e])=>{const n=S.items[id]||0;o.push({label:L3(`${e} Nasyp: ${BRD_FN[ft]} (masz ${n})`,`${e} Fill with ${BRD_FN[ft]} (you have ${n})`,`${e} 添加：${BRD_FN[ft]}（你有${n}）`),desc:_t('+5 porcji. Inna karma = inne ptaki!','+5 portions. Different food = different birds!','+5份。不同的食物 = 不同的鸟！'),disabled:!n,act:()=>{S.items[id]--;B.food=5;B.ft=ft;sfx('crunch');say(_t('Smacznego, ptaszki!','Enjoy your meal, birdies!','小鸟们，慢慢吃！'),2);save();hud()}})});
+  o.push({label:L3(`📗 Atlas ptaków (${BRD.filter(b=>B.seen[b.id]).length}/${BRD.length})`,`📗 Bird atlas (${BRD.filter(b=>B.seen[b.id]).length}/${BRD.length})`,`📗 鸟类图鉴（${BRD.filter(b=>B.seen[b.id]).length}/${BRD.length}）`),desc:_t('Gdzie i kiedy szukać ptaków','Where and when to look for birds','何时何地寻找鸟类'),act:brdAtlas});
+  openChoice(_t('🐦 Karmnik i lornetka','🐦 Feeder and binoculars','🐦 喂鸟器和望远镜'),_t('Karmę kupisz w sklepie zoologicznym.','Buy bird food at the pet shop.','鸟食在宠物店买。'),o)}
+/* karmnik w ogródku */
+const BRDF=new THREE.Group();BRDF.position.set(-6.5,0,1);GDN.g.add(BRDF);BRDF.visible=false;
+cyl(BRDF,.05,.05,1.5,'#7a5230',0,0,0,6);box(BRDF,.7,.06,.6,'#c8905a',0,1.5,0);box(BRDF,.8,.05,.7,'#3a7a4a',0,2.05,0);[-.3,.3].forEach(x=>box(BRDF,.05,.5,.05,'#c8905a',x,1.55,0));BRDF.seed=box(BRDF,.5,.05,.4,'#d8b060',0,1.56,0);
+GDN.cols.push({x1:-6.75,x2:-6.25,z1:.75,z2:1.25});
+{const s0=GDN.spots;GDN.spots=()=>{const l=s0();if(brdS().own)l.push(sp3(-5.8,1.9,_t('🐦 Karmnik i lornetka — obserwuj ptaki','🐦 Feeder and binoculars — watch the birds','🐦 喂鸟器和望远镜——观鸟'),brdMenu,1.2));return l}}
+/* sklep zoologiczny */
+SHOP.push({id:'brdkit',name:_t('🔭 Zestaw ornitologa','🔭 Birdwatcher\'s kit','🔭 观鸟套装'),desc:_t('Karmnik do ogródka i lornetka (na zawsze). Obserwacja z ławki obok karmnika.','A garden bird feeder and binoculars (forever). Watch from the bench by the feeder.','花园喂鸟器和望远镜（永久）。在喂鸟器旁的长椅上观察。'),price:30,
+  fx:()=>{const B=brdS();if(B.own){S.money+=30;return _t('Babcia już ma karmnik i lornetkę.','Grandma already has a feeder and binoculars.','奶奶已经有喂鸟器和望远镜了。')}B.own=1;B.food=5;B.ft='s';return _t('Kupione! Karmnik stoi w ogródku obok ławki — pierwsza garść ziarna gratis.','Bought! The feeder is in the garden by the bench — the first handful of seeds is free.','买好了！喂鸟器放在花园长椅旁——第一把谷物免费。')}},
+ {id:'bseed',name:_t('🌾 Mieszanka ziaren dla ptaków','🌾 Wild bird seed mix','🌾 野鸟谷物混合饲料'),desc:_t('5 porcji do karmnika. Lubią ją wróble, zięby i gołębie.','5 feeder portions. Sparrows, chaffinches and pigeons love it.','喂鸟器5份。麻雀、燕雀和鸽子都爱吃。'),price:4},
+ {id:'bsun',name:_t('🌻 Słonecznik dla ptaków','🌻 Sunflower seeds for birds','🌻 喂鸟葵花籽'),desc:_t('5 porcji. Przysmak sikor, gili, dzwońców i szczygłów.','5 portions. A treat for tits, bullfinches, greenfinches and goldfinches.','5份。山雀、灰雀、金翅雀的美食。'),price:4},
+ {id:'bsuet',name:_t('🥓 Kula tłuszczowa','🥓 Suet ball','🥓 油脂球'),desc:_t('5 porcji. Zwabia dzięcioła, kowalika, rudzika i sikory.','5 portions. Attracts woodpeckers, nuthatches, robins and tits.','5份。能吸引啄木鸟、䴓、知更鸟和山雀。'),price:5});
+INV_XN.bseed=INV_XN.bseed||['🌾',_t('Ziarno dla ptaków','Bird seed','鸟食谷物')];INV_XN.bsun=INV_XN.bsun||['🌻',_t('Słonecznik dla ptaków','Sunflower seeds','葵花籽')];INV_XN.bsuet=INV_XN.bsuet||['🥓',_t('Kula tłuszczowa','Suet ball','油脂球')];
+/* dzień i tik */
+{const _ed=extDay;extDay=function(){_ed.apply(this,arguments);try{const a=admS();
+  if(a.st!=='solved'&&a.pend<0&&a.g<6&&S.day>=4&&S.day-a.last>=2){a.pend=a.g;a.last=S.day;setTimeout(()=>toast(a.g?_t('💌 Pod drzwiami znowu coś leży! Tajemniczy wielbiciel nie odpuszcza…','💌 There\'s something by the door again! The secret admirer won\'t give up…','💌 门口又放着什么东西！神秘的仰慕者还没放弃……'):_t('💌 Ktoś zostawił coś pod drzwiami wejściowymi! Zajrzyj do korytarza.','💌 Someone left something by the front door! Take a look in the hallway.','💌 有人在前门放了东西！去走廊看看。'),5.5),3500)}
+  else if(a.st==='solved'&&a.pend<0&&Math.random()<.2)a.pend=6}catch(e){window.__cgErr=e.stack}}}
+{const _et=extTick;extTick=function(dt){_et(dt);try{if(S.scene==='hall'&&S.adm&&ADMW.k!==S.adm.pend)admModel(S.adm.pend);if(S.scene==='garden'&&S.brd){BRDF.visible=!!S.brd.own;BRDF.seed.visible=S.brd.food>0;BRDF.seed.scale.y=Math.max(.2,S.brd.food/5)}}catch(e){window.__cgErr=e.stack}}}
+[['adm1','💌',_t('Tajemniczy wielbiciel','The secret admirer','神秘的仰慕者'),_t('Otwórz pierwszy prezent spod drzwi','Open the first gift left by the door','打开门口的第一份礼物'),()=>!!(S.adm&&S.adm.g>=1),'home',['pink','heart'],()=>0],
+ ['admsolve','💞',_t('Detektyw serca','Detective of the heart','心灵侦探'),_t('Odkryj, kto jest tajemniczym wielbicielem, i idź na randkę do altanki','Find out who the secret admirer is and go on a date to the gazebo','找出神秘的仰慕者，去凉亭约会'),()=>!!(S.adm&&S.adm.st==='solved'),'home',['night','heart'],()=>S.adm?Math.min(5,S.adm.g)/6:0],
+ ['brd1','🐦',_t('Ornitolożka','Birdwatcher','观鸟人'),_t('Zrób pierwsze zdjęcie ptaka przez lornetkę','Take your first bird photo through the binoculars','用望远镜拍下第一张鸟的照片'),()=>achCnt('brdPhoto')>=1,'hobby',['sun','flower'],()=>0],
+ ['brd12','📗',_t('Pół atlasu','Half the atlas','半本图鉴'),_t('Sfotografuj 12 gatunków ptaków','Photograph 12 bird species','拍到12种鸟'),()=>S.brd&&BRD.filter(b=>S.brd.seen[b.id]).length>=12,'hobby',['sun','star'],()=>S.brd?BRD.filter(b=>S.brd.seen[b.id]).length/12:0],
+ ['brd24','🦉',_t('Wszystkie ptaki Bridgestone','All the birds of Bridgestone','布里奇斯通的所有鸟'),_t('Sfotografuj wszystkie 24 gatunki — także nocą i w każdej porze roku','Photograph all 24 species — at night and in every season too','拍到全部24种鸟——包括夜里和每个季节的'),()=>S.brd&&BRD.filter(b=>S.brd.seen[b.id]).length>=24,'hobby',['night','moon'],()=>S.brd?BRD.filter(b=>S.brd.seen[b.id]).length/24:0]
+].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
+window.__adm={S:admS,open:admOpen,book:admBook,accuse:admAccuse,date:admDate};window.__brd={S:brdS,watch:brdWatch,menu:brdMenu,atlas:brdAtlas,shot:brdShot,mesh:brdMesh};
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
