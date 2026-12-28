@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='250';
+window.CG_VERSION='251';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -13871,6 +13871,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+ ['251','Tajne życie Mruczka: obróżka z kamerką ze sklepu zoologicznego nagrywa nocne przygody kota — dachy, kocia kawiarnia, ćmy pod latarnią, park, piwnica, druga babcia i tajne zebranie kotów. Nagrania ogląda się w telewizorze w salonie (widok z oczu Mruczka), miejsca zbiera album „Gdzie bywa Mruczek”, a na końcu babcia może pójść za Mruczkiem na zebranie i zostać Honorową Kotką','Mruczek\'s secret life: a camera collar from the pet shop records the cat\'s night-time adventures — rooftops, the cat café, moths under a street lamp, the park, a basement, a second grandma and a secret cat meeting. Watch the recordings on the living-room TV (through Mruczek\'s eyes), collect the places in the „Where Mruczek Goes” album, and finally Grandma can follow Mruczek to the meeting and become an Honorary Cat','米鲁切克的秘密生活：宠物店买的摄像头项圈记录下猫咪的夜间冒险——屋顶、猫咖、路灯下的飞蛾、公园、地下室、第二个奶奶和猫咪秘密集会。在客厅电视上观看录像（米鲁切克的视角），把地点收进“米鲁切克去哪儿”相册，最后奶奶可以跟着米鲁切克去集会，成为荣誉猫咪'],
  ['250','Wersja jubileuszowa 2.50: sprawdzone wszystkie zmiany od v239 do v249 — 171 miejsc, wymiar kotów, superprodukcje, regał z pamiątkami, drzewo rodu, sny i ekwipunek działają bez błędów; poprawka: gdy babcia czegoś jeszcze nie ma (np. Księgi Życia), gra mówi „Babcia nie ma jeszcze…”, a nie że leży w skrzyni','Anniversary version 2.50: every change from v239 to v249 checked — 171 places, the cat dimension, blockbusters, the souvenir shelf, the family tree, dreams and the inventory all work without errors; fix: when Grandma doesn\'t have something yet (e.g. the Book of Life), the game says so instead of claiming it is in a chest','2.50 周年版本：检查了 v239 至 v249 的所有改动——171 个地点、猫咪平行世界、大片、纪念品书架、家谱、梦境和背包都运行正常；修复：奶奶还没有的物品（如生命之书）现在会提示“奶奶还没有”，而不是说在箱子里'],
  ['249','Stęsknione sąsiadki: gdy babcia nie wpuściła ich na kawkę od 15 lub więcej dni, przy każdym dzwonku do drzwi mówią, ile dni nie widziały Alice','Neighbours who miss Alice: if Grandma hasn\'t let them in for coffee for 15 days or more, every time they ring the doorbell they say how many days it has been since they saw her','想念爱丽丝的邻居：如果奶奶15天或更久没请她们进来喝咖啡，她们每次按门铃都会说有多少天没见到爱丽丝了'],
  ['248','Po koszmarze przespanym do końca babcia wstaje o 5:30, a po zwykłym śnie jak zawsze o 7:00','After sleeping through a whole nightmare Grandma gets up at 5:30, and after a regular dream at 7:00 as always','把噩梦睡完后奶奶5:30起床，普通的梦之后照旧7:00起床'],
@@ -16924,6 +16925,220 @@ function drmDraw(X,Y,W0,H0){const s=S.drm||{},all=Object.values(DRM_CAT).flatMap
       [['🌙',1],['👓',2]].forEach(([e,b],m)=>{c.save();c.globalAlpha=v&b?1:.18;txt(e,cx+cw-42+m*22,yy+13.5,14,dk?'#ffffff':'#2a1a4a','center',800,FB);c.restore()})});y+=h+8})})}
 {const _bd=bookDraw;bookDraw=function(){_bd();try{if(DYBK&&DYBK.tab==='drm')withCtx(DYBK.x,()=>drmDraw(34,56,920-68,540-84))}catch(e){window.__cgErr=e.stack}}}
 {const l0=lifeColl;lifeColl=function(){const L=l0(),s=S.drm||{};Object.values(DRM_CAT).forEach(q=>L.push({e:q.e,n:_t('Sny','Dreams','梦境')+': '+q.n,list:q.k.map(k=>[DREAMS[k],!!s[k]])}));return L}}
+
+/* ===== v251: TAJNE ŻYCIE MRUCZKA — OBRÓŻKA Z KAMERKĄ =====
+   Stan mrcS() = S.mrc {own, rec:[{d,s:[id…],w}], seen:{id:1}, n, meet, hint}. Obróżkę kupuje się w sklepie zoologicznym (SHOP, id 'mrccam').
+   Nocą (extDay) obróżka nagrywa 3 losowe przygody + powrót 'home' (mrcGen). Oglądanie: telewizor w salonie → mrcTV → mrcPlay(rec) (g3Game, widok z oczu kota).
+   Przygody: MRC_SEG [{id,e,n,c:[podpis1,podpis2],sky,b(g,U)→st,K:[[t,x,y,z,lx,ly,lz]…],u(t,st,U)}], każda trwa MRC_D s i ma DOKŁADNIE jedno światło mrcPL (stała liczba świateł = brak przebudowy shaderów).
+   Nową przygodę dopisuj na końcu przed 'home'. Finał: mrcFollow() — babcia idzie za Mruczkiem na zebranie kotów (po zobaczeniu 'meet', tylko 21:00–4:00). */
+function mrcS(){const m=S.mrc=S.mrc||{};m.own=m.own||0;m.rec=m.rec||[];m.seen=m.seen||{};m.n=m.n||0;m.meet=m.meet||0;return m}
+const MRC_D=7,MRC_TM=['23:12','0:47','2:31','4:58'];
+const mrcGlow=col=>mat(col,{emissive:col});
+function mrcPL(g,x,y,z,col='#ffd890',i=1.2,d=12){const l=new THREE.PointLight(col,i,d,2);l.position.set(x,y,z);g.add(l);return l}
+function mrcGround(g,col,w=70,d=70,z=0){box(g,w,.02,d,col,0,-.02,z)}
+function mrcLamp(g,x,z,h=3.2){cyl(g,.06,.08,h,'#3a3f4a',x,0,z);return sph(g,.22,mrcGlow('#fff1b8'),x,h+.1,z,12)}
+function mrcHouse(g,x,z,w,h,col,face=1){box(g,w,h,3,col,x,0,z);const n=Math.max(1,Math.floor(w/1.3)),r=Math.max(1,Math.floor((h-.4)/1.4));
+  for(let i=0;i<n;i++)for(let j=0;j<r;j++){const on=((i*5+j*3+Math.round(x*3+z))%3)===0;boxC(g,.5,.6,.05,on?mrcGlow('#ffd27a'):'#28304a',x-w/2+(i+.5)*w/n,1+j*1.4,z+face*1.53)}}
+function mrcCity(g,n,r0,r1,y0,y1){for(let i=0;i<n;i++){const a=rand(0,Math.PI*2),r=rand(r0,r1);boxC(g,.4,.5,.4,mrcGlow(['#ffd27a','#fff2c0','#9fd0ff','#ffb070'][i%4]),Math.cos(a)*r,rand(y0,y1),Math.sin(a)*r)}}
+function mrcMoon(g,x,y,z,r=1.6){sph(g,r,mrcGlow('#fff7d6'),x,y,z,20)}
+const mrcCatAt=(g,x,y,z,tx,tz,col,s)=>v9Cat(g,x,y,z,Math.atan2(-(tz-z),tx-x),col,s);
+function mrcPerson(g,x,z,ry,o){const p=makePerson(Object.assign({s:1,noTalk:1,kwNo:1,old:1},o));p.g.position.set(x,0,z);p.g.rotation.y=ry-Math.PI/2;g.add(p.g);return p}
+function mrcAt(K,t){let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const a=K[i],b=K[i+1]||a,f0=b[0]>a[0]?clamp((t-a[0])/(b[0]-a[0]),0,1):1,f=f0*f0*(3-2*f0);return a.map((v,k)=>k?v+(b[k]-v)*f:t)}
+const MRC_SEG=[
+ {id:'roof',e:'🏠',n:_t('Dachy przy ul. Morskiej','The rooftops on Sea Street','海洋街的屋顶'),c:[_t('Północ. Mruczek wychodzi okienkiem w łazience i idzie po dachach!','Midnight. Mruczek slips out of the bathroom window and walks over the roofs!','午夜。米鲁切克从浴室小窗溜出去，在屋顶上散步！'),_t('Skok! Między domami jest metr przerwy, a on nawet nie mrugnął.','Jump! There\'s a metre gap between the houses and he didn\'t even blink.','跳！房子之间有一米的空隙，他眼睛都没眨一下。')],
+  b(g){mrcGround(g,'#1c2230');const cols=['#b0705a','#c8a070','#8a9ab0','#a86a7a'];for(let i=0;i<6;i++){const z=-i*5;box(g,3.2,3,4,cols[i%4],0,0,z);
+    [-1,1].forEach(s=>{const r=boxC(g,1.95,.12,4.2,'#7a3a32',s*.78,3.38,z);r.rotation.z=-s*.62});boxC(g,.3,.3,4.2,'#6a3028',0,3.78,z).rotation.z=Math.PI/4;box(g,.4,1,.4,'#9a5a4a',.9,3.3,z+1.1);
+    [-1,1].forEach(s=>mrcHouse(g,s*9,z,4,rand(4,8),cols[(i+2)%4],0))}
+    mrcCity(g,90,22,45,1,9);mrcMoon(g,5,13,-40);mrcPL(g,0,8,-10,'#9ab0ff',.6,30)},
+  K:Array.from({length:15},(_,i)=>{const t=i*.5,z=2-t*3.4,u=((2-z)%5+5)%5,a=u>3.6?u-3.6:(u<.4?u+1.4:-1),y=4.35+(a>=0?Math.sin(a/1.8*Math.PI)*.7:0);return[t,0,y,z,0,y-.45,z-4]})},
+ {id:'cafe',e:'☕',n:_t('Kocia kawiarnia po zamknięciu','The cat café after closing','打烊后的猫咖'),c:[_t('Kocia kawiarnia jest już zamknięta, ale Mruczek zna tylne drzwi.','The cat café is closed, but Mruczek knows the back door.','猫咖已经关门了，但米鲁切克知道后门。'),_t('Mruczek zlizuje bitą śmietanę z sernika! Ciii… nikt nie widział.','Mruczek licks the whipped cream off the cheesecake! Shh… nobody saw.','米鲁切克舔掉了芝士蛋糕上的奶油！嘘……没人看见。')],
+  b(g){box(g,8,.02,9,'#6a4a3a',0,-.02,-.5);box(g,8,3,.1,'#e6c9a8',0,0,-4);[-4,4].forEach(x=>box(g,.1,3,9,'#dcbf9e',x,0,-.5));box(g,8,.1,9,'#c8a888',0,3,-.5);
+    [[-2,-1],[1.8,.4],[-1.6,2]].forEach(([x,z])=>{cyl(g,.5,.5,.05,'#f4eee6',x,.72,z);cyl(g,.05,.05,.72,'#555',x,0,z);[-.7,.7].forEach(d=>box(g,.4,.45,.4,'#a0603a',x+d,0,z))});
+    v9Cat(g,-2,.77,-1,.5,'#8a8a92',1.2);v9Cat(g,1.8,.77,.4,2.4,'#f4f4f6',1.2);box(g,3,1,.7,'#a0603a',1,0,-3.3);box(g,3.1,.06,.8,'#5a3a2a',1,1,-3.3);
+    cyl(g,.25,.25,.18,'#fff3d6',1.6,1.06,-3.3);sph(g,.12,'#ffffff',1.6,1.3,-3.3);sph(g,.04,'#d0304a',1.6,1.43,-3.3);
+    plane(g,1.4,1.2,mrcGlow('#3a5a9a'),-3.94,1.7,-1,Math.PI/2);mrcPL(g,.5,2.6,-1.5,'#ffb070',1.1,10)},
+  K:[[0,0,.3,3,0,.5,-3],[3.8,1.3,.3,-1.9,1.6,1,-3.3],[4.5,1.4,1.4,-2.55,1.6,1.15,-3.3],[7,1.5,1.38,-2.7,1.6,1.1,-3.3]]},
+ {id:'lamp',e:'💡',n:_t('Ćmy pod latarnią','Moths under the street lamp','路灯下的飞蛾'),c:[_t('Ulica Morska, 0:47. Pod latarnią tańczą ćmy.','Sea Street, 0:47. Moths are dancing under the lamp.','海洋街，0:47。飞蛾在路灯下跳舞。'),_t('Hop! Pudło. Ćmy: 7, Mruczek: 0. Ale jaki styl!','Hop! Missed. Moths: 7, Mruczek: 0. But what style!','跳！扑空了。飞蛾 7，米鲁切克 0。但姿势真帅！')],
+  b(g){mrcGround(g,'#262a34');box(g,40,.12,3,'#5a5e6a',0,0,1.5);for(let i=-3;i<=3;i++)mrcHouse(g,i*5.5,-5,5,rand(4,7),['#b88a6a','#8a9aa8','#c8b088'][(i+3)%3],1);
+    mrcLamp(g,0,1);mrcMoon(g,-8,12,-30,1.2);mrcPL(g,0,3.2,1,'#ffd890',1.6,9);
+    const st={m:[]};for(let i=0;i<7;i++)st.m.push(sph(g,.04,mrcGlow('#ffffff'),0,3.3,1,6));return st},
+  u(t,st){st.m.forEach((m,i)=>{const a=t*3+i*.9,r=.35+Math.sin(t*2+i)*.15;m.position.set(Math.cos(a)*r,3.3+Math.sin(t*4+i*2)*.25,1+Math.sin(a)*r)})},
+  K:[[0,-6,.3,2.2,0,.8,1],[2.5,-.8,.3,1.7,0,3,1],[4.1,-.8,.3,1.7,0,3.3,1],[4.7,-.5,1.7,1.4,0,3.3,1],[5.5,-.6,.3,1.5,0,2.2,1],[7,-.6,.3,1.5,.2,2,1]]},
+ {id:'fish',e:'🐟',n:_t('Zaułek za sklepem rybnym','The alley behind the fish shop','鱼店后面的小巷'),c:[_t('Za sklepem rybnym czeka Szarik, kot-włóczęga.','Behind the fish shop waits Szarik, a stray cat.','鱼店后面，流浪猫沙里克在等着。'),_t('Wymieniają się nowinami… i ością śledzia. Prawdziwa przyjaźń.','They swap news… and a herring bone. True friendship.','他们交换新闻……还有一根鲱鱼骨头。真正的友谊。')],
+  b(g){mrcGround(g,'#30343e');[-1.9,1.9].forEach(x=>box(g,.4,4.5,22,'#8a4a3a',x,0,-5));cyl(g,.45,.4,.9,'#4a6a5a',.9,0,-4);cyl(g,.48,.48,.06,'#3a5a4a',.9,.9,-4);
+    boxC(g,.6,.03,.03,'#eeeeee',.9,.98,-4);for(let i=0;i<4;i++)boxC(g,.03,.02,.2,'#eeeeee',.7+i*.12,.98,-4);sph(g,.06,'#dddddd',.58,.98,-4);
+    box(g,.9,1.9,.1,'#5a4030',-1.65,0,-7);sph(g,.12,mrcGlow('#ffcf70'),-1.5,2.2,-7);mrcPL(g,-1.2,2.3,-6.5,'#ffcf70',1.3,9);
+    return{k:v9Cat(g,1,.93,-4.5,-Math.PI/2,'#7a7a82',1.4)}},
+  u(t,st){st.k.g.rotation.y=-Math.PI/2+Math.sin(t*2)*.25},
+  K:[[0,0,.3,4,0,.5,-4],[3.5,.2,.3,-2.6,.9,1,-4.4],[7,.25,.3,-2.6,.9,1.1,-4.5]]},
+ {id:'park',e:'🌳',n:_t('Park nocą','The park at night','夜晚的公园'),c:[_t('Park, 2:31. Kaczki śpią, a świetliki świecą jak lampki na choince.','The park, 2:31. The ducks are asleep and the fireflies glow like fairy lights.','公园，2:31。鸭子睡着了，萤火虫像圣诞彩灯一样闪烁。'),_t('Mruczek przegląda się w stawie. Przystojniak.','Mruczek admires himself in the pond. Handsome devil.','米鲁切克在池塘里照镜子。真是个帅哥。')],
+  sky:'#101a30',
+  b(g){mrcGround(g,'#22422a');const pd=new THREE.Mesh(new THREE.CircleGeometry(3,32),mat('#1a3050'));pd.rotation.x=-Math.PI/2;pd.position.set(0,.01,-4);g.add(pd);
+    const mr=new THREE.Mesh(new THREE.CircleGeometry(.35,20),mrcGlow('#e8e8c0'));mr.rotation.x=-Math.PI/2;mr.position.set(.8,.02,-5.2);g.add(mr);
+    for(let i=0;i<10;i++){const a=i*.63,x=Math.sin(a)*7,z=-4+Math.cos(a)*7;cyl(g,.15,.2,1.4,'#4a3424',x,0,z);sph(g,1.1,'#1e4a2a',x,2,z)}
+    [[-.8,-3.4],[.4,-4.6],[1.2,-3.2]].forEach(([x,z])=>{sph(g,.15,'#f0f0f0',x,.08,z);sph(g,.08,'#f0f0f0',x+.12,.18,z)});mrcMoon(g,4,11,-28);mrcPL(g,0,5,-4,'#8ab0ff',.7,16);
+    const st={f:[]};for(let i=0;i<16;i++)st.f.push(sph(g,.035,mrcGlow('#e8ff70'),rand(-5,5),rand(.4,2),rand(-9,1),6));st.f.forEach(f=>f.b=f.position.clone());return st},
+  u(t,st){st.f.forEach((f,i)=>{f.position.set(f.b.x+Math.sin(t*.8+i)*.4,f.b.y+Math.sin(t*1.3+i*2)*.25,f.b.z+Math.cos(t*.7+i)*.4);f.visible=Math.sin(t*3+i*1.7)>-.5})},
+  K:Array.from({length:8},(_,i)=>{const a=.5+i*.42;return[i,Math.sin(a)*3.6,.3,-4+Math.cos(a)*3.6,Math.sin(a)*.8,0,-4+Math.cos(a)*.8]})},
+ {id:'fence',e:'🪵',n:_t('Płot pana Zenka','Mr Zenek\'s fence','岑内克先生的篱笆'),c:[_t('Spacer po płocie pana Zenka. Pies Burek śpi jak suseł.','A stroll along Mr Zenek\'s fence. Burek the dog is fast asleep.','在岑内克先生的篱笆上散步。狗狗布雷克睡得正香。'),_t('Równowaga mistrza! Burek przez sen macha łapą.','A master of balance! Burek waves a paw in his sleep.','平衡大师！布雷克睡梦中挥了挥爪子。')],
+  b(g){mrcGround(g,'#2c4a30');for(let i=0;i<34;i++)box(g,.12,1.25,.18,'#8a6a4a',0,0,4-i*.42);box(g,.16,.08,14.5,'#7a5a3a',0,1.17,-3);box(g,.16,.08,14.5,'#7a5a3a',0,.5,-3);
+    box(g,1.2,.85,1.1,'#a05a3a',2.6,0,-3.5);boxC(g,1.5,.1,1.3,'#6a3a2a',2.6,1.05,-3.5).rotation.x=.15;const d=sph(g,.35,'#8a5a2a',2.6,.28,-2.5);d.scale.set(1.3,.7,.9);sph(g,.2,'#8a5a2a',2.15,.3,-2.3);
+    mrcHouse(g,-5,-8,6,6,'#c8b898',1);mrcMoon(g,-6,12,-30);mrcPL(g,2,4,-2,'#9ab0ff',.8,14);return{d}},
+  u(t,st){st.d.scale.y=.7+Math.sin(t*1.6)*.05},
+  K:[[0,0,1.55,3.5,0,1.35,-2],[7,0,1.55,-6,0,1.35,-12]],roll:1},
+ {id:'tram',e:'🚋',n:_t('Pętla tramwaju linii 7','The line 7 tram terminus','7路电车终点站'),c:[_t('Ostatni tramwaj linii 7 stoi na pętli. Drzwi otwarte — zaproszenie!','The last line 7 tram waits at the terminus. The doors are open — an invitation!','7路末班电车停在终点站。门开着——这是邀请！'),_t('Mruczek zajmuje miejsce przy oknie. Bilet? Jaki bilet?','Mruczek takes a window seat. A ticket? What ticket?','米鲁切克占了靠窗的座位。车票？什么车票？')],
+  b(g){box(g,2.4,.05,15,'#556070',0,0,-3);[-1.2,1.2].forEach(x=>{box(g,.1,.9,15,'#d8d0c0',x,0,-3);box(g,.1,.5,15,'#d8d0c0',x,1.9,-3);plane(g,15,1,mat('#3a5aa0',{emissive:'#1a2a50',transparent:true,opacity:.3}),x*.96,1.4,-3,x<0?Math.PI/2:-Math.PI/2)});
+    box(g,2.4,.06,15,'#e8e0d0',0,2.4,-3);for(let i=0;i<6;i++)[-.72,.72].forEach(x=>{box(g,.8,.45,.5,'#c0504a',x,0,1.5-i*2);box(g,.8,.6,.08,'#a8403a',x,.45,1.25-i*2)});
+    for(let i=0;i<4;i++)cyl(g,.03,.03,2.4,'#f0c030',.3,0,1-i*3);for(let i=0;i<5;i++)boxC(g,.3,.03,1.2,mrcGlow('#fff6d8'),0,2.36,2-i*3);
+    sign(g,'7 → PĘTLA',1.2,.3,'#111111','#ff9a2a',0,2.05,-10.3,0);for(let i=0;i<8;i++)[-1,1].forEach(d=>{const x=d*rand(9,13),z=-14+i*3.2,h=rand(4,9);box(g,3,h,2.6,'#252a38',x,0,z);for(let j=0;j<5;j++)boxC(g,.06,.45,.4,mrcGlow(['#ffd27a','#fff2c0','#9fd0ff'][(i+j)%3]),x-d*1.53,rand(.8,h-.5),z+rand(-1,1))});box(g,40,.02,40,'#1a1e28',0,-.05,-3);mrcPL(g,0,2.2,-3,'#fff0d0',.9,10)},
+  K:[[0,0,.3,3,0,.6,-6],[4.4,0,.3,-5.2,0,.6,-9],[5.2,-.6,.95,-6.05,-.9,1.05,-7.5],[7,-.6,.95,-6.05,-1.3,1.4,-5.6]]},
+ {id:'neigh',e:'🧶',n:_t('Okno pani Krysi','Mrs Krysia\'s window','克丽霞太太的窗户'),c:[_t('Okno pani Krysi, 3:05. Pani Krysia nie śpi — robi na drutach.','Mrs Krysia\'s window, 3:05. She\'s still up — knitting.','克丽霞太太的窗户，3:05。她还没睡——在织毛衣。'),_t('Kawałek kiełbasy dla Mruczka! Więc to dlatego rano nie je karmy…','A piece of sausage for Mruczek! So that\'s why he won\'t eat his food in the morning…','给米鲁切克一块香肠！原来这就是他早上不吃猫粮的原因……')],
+  b(g){mrcGround(g,'#2a2e3a');const w='#d8b890';box(g,3.5,4,.3,w,-2.75,0,0);box(g,3.5,4,.3,w,2.75,0,0);box(g,2,1,.3,w,0,0,0);box(g,2,1.6,.3,w,0,2.4,0);box(g,2.3,.08,.5,'#ffffff',0,.98,.2);
+    box(g,6,.02,4,'#a07858',0,0,-2);box(g,6,4,.1,'#f0d8a8',0,0,-4);box(g,1.1,.5,.9,'#a04a4c',0,0,-2.7);box(g,1.1,.8,.2,'#a04a4c',0,.5,-3.15);
+    const p=mrcPerson(g,0,-2.05,0,{shirt:'#7aa0d0',pants:'#e3cdb3',skirt:'#5a6aa0',skin:'#f1c7a6',hair:'#d8d8e0',hairType:'perm',glasses:1});
+    mrcPL(g,.6,2.4,-1,'#ffd8a0',1.8,9);const sz=cyl(g,.05,.05,.25,'#d07a7a',.2,1.05,.15);sz.rotation.z=Math.PI/2;return{sz,p}},
+  u(t,st){st.sz.visible=t>3.6;st.p.g.rotation.y=-Math.PI/2+Math.sin(t*1.5)*.08},
+  K:[[0,-3,.3,3,0,1.4,0],[2.6,-.4,.3,.9,0,1.3,0],[3.2,0,1.36,.45,0,1.5,-2.5],[7,0,1.36,.45,.1,1.3,-2.5]]},
+ {id:'bakery',e:'🥐',n:_t('Piekarnia o świcie','The bakery before dawn','黎明前的面包店'),c:[_t('Piekarnia, 4:20. Piekarz Zbyszek wyjmuje pierwsze bułki.','The bakery, 4:20. Zbyszek the baker takes out the first rolls.','面包店，4:20。面包师兹比谢克拿出第一批面包。'),_t('Rogalik „przypadkiem” spada z blachy. Mruczek ma szczęście… albo znajomości.','A croissant „accidentally” falls off the tray. Mruczek is lucky… or well connected.','一个羊角面包“不小心”从烤盘上掉了下来。米鲁切克真幸运……或者人脉好。')],
+  b(g){box(g,8,.02,8,'#a07850',0,-.02,-1);box(g,8,3,.1,'#e8c890',0,0,-4);[-4,4].forEach(x=>box(g,.1,3,8,'#e0c088',x,0,-1));
+    box(g,2,1.6,1,'#7a6a5a',-2,0,-3.4);boxC(g,1.2,.5,.05,mrcGlow('#ff8a30'),-2,.8,-2.88);box(g,2.6,.08,.5,'#8a6040',1.6,1.2,-3.7);box(g,2.6,.08,.5,'#8a6040',1.6,1.9,-3.7);
+    for(let i=0;i<5;i++){const a=sph(g,.13,'#c88a40',.6+i*.5,1.36,-3.7);a.scale.set(1.5,.8,1);const b=sph(g,.13,'#d89a50',.6+i*.5,2.06,-3.7);b.scale.set(1.5,.8,1)}
+    box(g,1.6,.9,.7,'#c8b8a0',1,0,-2.2);mrcPerson(g,1,-2.9,0,{shirt:'#ffffff',pants:'#e8e8e8',skin:'#e8b890',hair:'#5a3a2a',old:0});
+    mrcPL(g,-1.5,1.4,-2,'#ffa050',1.6,10);const cr=new THREE.Mesh(new THREE.TorusGeometry(.11,.05,8,12,Math.PI),mat('#d89a40'));g.add(cr);return{cr}},
+  u(t,st){const f=clamp((t-3.6)/.5,0,1);st.cr.visible=t>3.6;st.cr.position.set(.45,1.1-f*1.02,-1.25+f*.1);st.cr.rotation.z=f*3},
+  K:[[0,0,.3,3,0,.8,-3],[3.4,.3,.3,-.4,1,1.3,-2.9],[4.2,.4,.3,-.4,.45,.08,-1.15],[7,.4,.3,-.5,.45,.08,-1.15]]},
+ {id:'tower',e:'🗼',n:_t('Szczyt wieży ciśnień','The top of the water tower','水塔顶上'),c:[_t('Na samym szczycie wieży ciśnień. Całe Bridgestone jak na dłoni.','Right at the top of the water tower. All of Bridgestone at a glance.','在水塔的最顶上。整个布里奇斯通尽收眼底。'),_t('Spadająca gwiazda! Mruczek chyba czegoś sobie życzy. Pewnie tuńczyka.','A shooting star! Mruczek must be making a wish. Tuna, probably.','流星！米鲁切克大概在许愿。多半是金枪鱼。')],
+  sky:'#0a1028',
+  b(g){cyl(g,3,3,.2,'#7a8088',0,-.2,0,32);for(let i=0;i<28;i++){const a=i/28*Math.PI*2;cyl(g,.025,.025,.95,'#9aa0a8',Math.cos(a)*2.9,0,Math.sin(a)*2.9,5)}
+    const rg=new THREE.Mesh(new THREE.TorusGeometry(2.9,.04,6,48),mat('#a8b0b8'));rg.rotation.x=Math.PI/2;rg.position.y=.95;g.add(rg);
+    mrcCity(g,320,8,70,-30,-24);mrcMoon(g,-9,10,-22,1.3);mrcPL(g,0,3,0,'#8aa0ff',.6,10);const s=boxC(g,1.4,.03,.03,mrcGlow('#ffffff'),0,0,0);return{s}},
+  u(t,st){const f=(t-3.9)/.9;st.s.visible=f>0&&f<1;st.s.position.set(-6+f*12,9-f*3,-14);st.s.rotation.z=-.25},
+  K:[[0,0,.3,2,0,.3,-5],[2.5,0,.3,1.2,0,1,-5],[3.5,0,.35,1.2,0,6,-8],[7,0,.35,1.2,2.5,6.5,-8]]},
+ {id:'mice',e:'🐭',n:_t('Piwnica bloku na Lipowej','The basement on Linden Street','菩提街楼房的地下室'),c:[_t('Piwnica bloku na Lipowej. Coś tu piszczy…','The basement of the block on Linden Street. Something is squeaking…','菩提街楼房的地下室。有东西在吱吱叫……'),_t('Mysz szybsza od Mruczka! Uciekła do dziury. Remis, ogłasza Mruczek.','The mouse is faster than Mruczek! It escaped into a hole. A draw, Mruczek declares.','老鼠比米鲁切克还快！它逃进了洞里。米鲁切克宣布：平局。')],
+  sky:'#0c0c12',
+  b(g){box(g,8,.02,9,'#3a3530',0,-.02,-1);box(g,8,3,.1,'#6a625a',0,0,-4.6);[-4,4].forEach(x=>box(g,.1,3,9,'#6a625a',x,0,-1));box(g,8,.1,9,'#38332e',0,2.8,-1);
+    [[2,-3,1],[2.6,-2,.7],[-3,-1,.9],[-2.8,1.5,.6],[1.8,1.2,.8]].forEach(([x,z,s])=>box(g,s,s,s,'#8a6a40',x,0,z));box(g,1.8,.06,.4,'#6a5040',-2.5,1.4,-4.3);
+    for(let i=0;i<4;i++)cyl(g,.1,.1,.25,['#c86a3a','#d8a030','#a03a4a','#c86a3a'][i],-3.1+i*.4,1.46,-4.3);sph(g,.1,mrcGlow('#ffe0a0'),0,2.5,-2);
+    const h=new THREE.Mesh(new THREE.CircleGeometry(.16,16),mat('#0a0806'));h.position.set(-2.7,.12,-4.54);g.add(h);mrcPL(g,0,2.4,-2,'#ffe0b0',3,11);
+    const mo=new THREE.Group();g.add(mo);const b=sph(mo,.09,'#8a8a90',0,.07,0);b.scale.set(1.5,.8,1);sph(mo,.04,'#f0a0b0',.1,.13,.05);const tl=cyl(mo,.008,.004,.3,'#c08a90',-.25,.03,0,4);tl.rotation.z=Math.PI/2;return{mo}},
+  u(t,st){const f=clamp((t-1)/3.6,0,1);st.mo.visible=f<1;st.mo.position.set(.5+(-2.7-.5)*f,0,-1+(-4.45+1)*f);st.mo.rotation.y=Math.atan2(4.45-1,-(-2.7-.5))},
+  K:[[0,0,.3,2.5,.5,.1,-1],[1.2,0,.3,2,.5,.1,-1],[5,-1.8,.3,-2.6,-2.6,.15,-4],[7,-1.8,.3,-2.6,-2.7,.2,-4.5]]},
+ {id:'granny2',e:'👵',n:_t('Ganek pani Halinki','Mrs Halinka\'s porch','哈琳卡太太的门廊'),c:[_t('Ulica Akacjowa 12. Mruczek idzie tu jak do siebie…','12 Acacia Street. Mruczek walks in like he owns the place…','金合欢街12号。米鲁切克像回自己家一样走进去……'),_t('Pani Halinka woła: „Filemonku, mój kochany!” Mruczek ma drugą babcię?!','Mrs Halinka calls: „Filemon, my darling!” Mruczek has a second grandma?!','哈琳卡太太喊道：“菲莱蒙，我的宝贝！”米鲁切克还有第二个奶奶？！')],
+  b(g){mrcGround(g,'#2a3a2a');box(g,9,3.6,.3,'#c8d8e8',0,0,-3.2);box(g,1,2,.1,'#7a4a2a',-2,0,-3.02);boxC(g,.8,.8,.05,mrcGlow('#ffd890'),1.8,1.8,-3.02);
+    box(g,4.5,.2,2.6,'#9a7a5a',0,0,-1.8);box(g,.8,.5,.7,'#7a5a3a',.6,.2,-2.3);sph(g,.1,mrcGlow('#fff0c0'),-1,2.4,-2.9);
+    const p=mrcPerson(g,.6,-1.8,0,{shirt:'#6ab08a',pants:'#e3cdb3',skirt:'#3a5a8a',skin:'#f0c8a8',hair:'#c8c8d0',hairType:'perm',glasses:1});p.g.position.y=.2;
+    cyl(g,.13,.1,.06,'#d04a4a',0,.2,-1.15);cyl(g,.11,.11,.01,'#ffffff',0,.25,-1.15);mrcPL(g,-.6,2.3,-2,'#ffd8a0',1.3,9);return{p}},
+  u(t,st){st.p.g.rotation.y=-Math.PI/2+Math.sin(t*.9)*.15},
+  K:[[0,0,.3,4,0,.8,-2],[3,0,.5,-.3,.6,1.1,-1.8],[7,0,.5,-.4,.6,1.25,-1.8]]},
+ {id:'meet',e:'👑',n:_t('Tajne zebranie kotów','The secret cat meeting','猫咪秘密集会'),c:[_t('Wieża ciśnień, 3:33. Tu zbierają się wszystkie koty z Bridgestone…','The water tower, 3:33. This is where all the cats of Bridgestone gather…','水塔，3:33。布里奇斯通所有的猫都聚集在这里……'),_t('Tajne zebranie! Król Kotów coś ogłasza. Szkoda, że babcia nie zna kociego.','A secret meeting! The Cat King is announcing something. Pity Grandma doesn\'t speak cat.','秘密集会！猫王在宣布什么。可惜奶奶不会说猫语。')],
+  sky:'#0e1430',
+  b(g,U){mrcGround(g,'#2a3040');U.mrcCats=mrcMeet(g,0);mrcMoon(g,3,13,-26,1.4);mrcPL(g,0,6,-1,'#9ab8ff',1,14);return{}},
+  u(t,st,U){(U.mrcCats||[]).forEach((k,i)=>{k.g.position.y=Math.abs(Math.sin(t*3+i))*.04})},
+  K:[[0,0,.3,3.5,0,.6,-2],[3,0,.3,.3,0,.9,-2],[7,.25,.3,.15,0,1.3,-2]]},
+ {id:'home',e:'🥕',n:_t('Powrót przez ogródek','Home through the garden','穿过菜园回家'),c:[_t('Świta. Mruczek wraca przez ogródek, obok krasnala.','Dawn is breaking. Mruczek comes home through the garden, past the gnome.','天快亮了。米鲁切克穿过菜园回家，经过小矮人。'),_t('Przez klapkę i prosto do budki. Babcia o niczym nie wie… prawda?','Through the cat flap and straight to his house. Grandma knows nothing… right?','钻过猫门，直奔猫窝。奶奶什么都不知道……对吧？')],
+  sky:'#4a5a90',
+  b(g){mrcGround(g,'#3a5a34');box(g,10,3.2,.3,'#e8d8b0',0,0,-4);box(g,1,2,.1,'#7a4a2a',1.8,0,-3.82);box(g,.45,.45,.06,'#8a5a3a',0,0,-3.82);box(g,.35,.08,.07,'#5a3a2a',0,.4,-3.8);boxC(g,1,.8,.05,'#9ab0d0',-2,1.8,-3.82);
+    for(let r=0;r<3;r++)for(let i=0;i<6;i++){const x=-3+r*1.2,z=-2+i*.6;cone(g,.05,.16,'#e07020',x,0,z);cone(g,.08,.2,'#4a9a3a',x,.12,z)}
+    cyl(g,.18,.22,.45,'#3a6ad0',1.4,0,-.5);sph(g,.15,'#f1c7a6',1.4,.55,-.5);cone(g,.15,.35,'#d03030',1.4,.66,-.5);sph(g,.12,'#ffffff',1.4,.45,-.38);
+    for(let i=0;i<20;i++)box(g,.1,.8,.08,'#e8e0d0',-5+i*.5,0,3.2);mrcPL(g,0,5,0,'#ffd0b0',.7,16)},
+  K:[[0,-2,.3,4,0,.4,-4],[5,0,.3,-2.6,0,.3,-4],[6.3,0,.3,-3.2,0,.25,-4],[7,0,.3,-3.35,0,.22,-4]]}
+];
+const MRC_ID=Object.fromEntries(MRC_SEG.map(s=>[s.id,s]));
+function mrcMeet(g,z0){box(g,1,.6,1,'#a0784a',0,0,z0-2);cyl(g,1.1,1.2,8,'#9a8a7a',0,0,z0-6.5);cyl(g,3,3,2.6,'#a89a8a',0,8,z0-6.5);cone(g,3.2,1.2,'#7a5a4a',0,10.6,z0-6.5);
+  const kg=mrcCatAt(g,0,.6,z0-2,0,z0+3,'#3a3a40',2.1);const cr=new THREE.Group();cr.position.set(0,1.22,z0-1.55);g.add(cr);cyl(cr,.16,.16,.08,mrcGlow('#ffd84a'),0,0,0,10);for(let i=0;i<5;i++){const a=i/5*Math.PI*2;cone(cr,.04,.12,mrcGlow('#ffd84a'),Math.cos(a)*.13,.07,Math.sin(a)*.13,5)}
+  const cats=[kg],cols=['#ef9d48','#f4f4f6','#7a7a82','#2a2a2e','#c89a6a','#e8c8a0','#9a6a4a','#f0b070','#5a5a62','#d8d8d8','#b07040'];
+  for(let i=0;i<11;i++){const a=(i+.5)/12*Math.PI*2+.25,x=Math.sin(a)*2.3,z=z0-2+Math.cos(a)*2.3;if(Math.cos(a)>.92)continue;cats.push(mrcCatAt(g,x,0,z,0,z0-2,cols[i],1.4))}return cats}
+function mrcSeenN(){return MRC_SEG.filter(s=>mrcS().seen[s.id]).length}
+function mrcGen(day){const m=mrcS(),pool=MRC_SEG.filter(s=>s.id!=='home'&&s.id!=='meet').map(s=>s.id),sh=a=>a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
+  const un=sh(pool.filter(i=>!m.seen[i])),se=sh(pool.filter(i=>m.seen[i]));let s=(Math.random()<.3?[...se.slice(0,1),...un,...se.slice(1)]:[...un,...se]).slice(0,3);
+  const sn=pool.filter(i=>m.seen[i]).length;if(!m.seen.meet&&sn>=6&&Math.random()<.45||m.seen.meet&&Math.random()<.12)s[2]='meet';
+  m.rec.unshift({d:day,s:s.concat('home'),w:0});m.rec=m.rec.slice(0,6)}
+function mrcPlay(rec){const m=mrcS(),segs=rec.s.map(i=>MRC_ID[i]).filter(Boolean),n=segs.length;let st;
+  return g3Game(_t('📼 Obróżka Mruczka — nagranie z nocy','📼 Mruczek\'s collar — a night recording','📼 米鲁切克的项圈——夜间录像'),_t('Widok z oczu Mruczka. Spacja / ⏭ — następna scena, Esc — wyjdź.','Seen through Mruczek\'s eyes. Space / ⏭ — next scene, Esc — exit.','米鲁切克的视角。空格 / ⏭ —— 下一段，Esc —— 退出。'),
+   {sky:'#141a33',fog:[18,90],hemi:.32,sun:.18,ground:'#1a1a2a',fov:72,
+    build:(sc,cam,U)=>{st=U.st={t:0,i:-1,gs:[],ss:[],skip:0};sc.add(cam);
+      const sp=new Float32Array(600*3);for(let i=0;i<600;i++){const a=rand(0,Math.PI*2),b=rand(.08,1.4),r=120;sp[i*3]=Math.cos(a)*Math.cos(b)*r;sp[i*3+1]=Math.sin(b)*r;sp[i*3+2]=Math.sin(a)*Math.cos(b)*r}
+      const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));U.stars=new THREE.Points(sg,new THREE.PointsMaterial({color:'#ffffff',size:.5,fog:false}));sc.add(U.stars);
+      U.paws=[-1,1].map(s=>{const p=sph(cam,.06,'#ef9d48',s*.13,-.21,-.34,10);p.scale.set(1,.7,1.4);sph(p,.03,'#f6c8a0',0,-.02,-.05,6);return p});
+      segs.forEach(s=>{const g=new THREE.Group();g.visible=false;sc.add(g);const r=s.b(g,U)||{};st.gs.push(g);st.ss.push(r)})},
+    step:(dt,G,U)=>{st.t+=Math.max(0,dt);if(st.skip){st.skip=0;st.t=(Math.floor(st.t/MRC_D)+1)*MRC_D}const i=Math.floor(st.t/MRC_D);
+      if(i>=n){if(!U.over)mrcDone(rec,U);return}
+      if(i!==st.i){if(st.i>=0)st.gs[st.i].visible=false;st.i=i;st.gs[i].visible=true;U.sc.background.set(segs[i].sky||'#141a33');U.sc.fog.color.set(segs[i].sky||'#141a33');if(i>0)sfx('pop');
+        U.stars.visible=!['cafe','tram','bakery','mice'].includes(segs[i].id)}
+      const s=segs[i],lt=st.t-i*MRC_D,k=mrcAt(s.K,lt),k2=mrcAt(s.K,Math.min(MRC_D,lt+.1)),sp=Math.hypot(k2[1]-k[1],k2[3]-k[3])*10,walk=sp>.25,cm=U.cam;
+      cm.position.set(k[1],k[2]+(walk?Math.abs(Math.sin(lt*8))*.035:0),k[3]);cm.lookAt(k[4],k[5],k[6]);if(s.roll)cm.rotateZ(Math.sin(lt*2.6)*.07);
+      U.paws.forEach((p,j)=>{p.position.z=-.34+(walk?Math.sin(lt*8+j*Math.PI)*.06:0);p.position.y=-.21+(walk?Math.max(0,Math.sin(lt*8+j*Math.PI))*.03:0)});
+      if(s.u)s.u(lt,st.ss[i],U)},
+    key:(k)=>{if(k==='Space'||k==='Enter')st.skip=1},
+    hud:(G,U)=>{const i=clamp(st.i,0,n-1),s=segs[i],lt=st.t-i*MRC_D;
+      R(0,0,800,450,'rgba(40,90,60,.1)');c.fillStyle='rgba(140,255,170,.035)';for(let y=0;y<450;y+=4)c.fillRect(0,y,800,1);
+      const gr=c.createRadialGradient(400,225,170,400,225,480);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.8)');c.fillStyle=gr;c.fillRect(0,0,800,450);
+      if(Math.sin(G.t*5)>0)circ(26,24,7,'#ff3040');txt('REC',40,25,15,'#ffffff','left',900,FB);
+      const tm=s.id==='home'?'5:41':s.id==='meet'?'3:33':MRC_TM[Math.min(i,3)];txt(_t('OBRÓŻKA-CAM','COLLAR-CAM','项圈摄像头')+'  '+tm,600,25,13,'#c8ffd8','right',800,FB);
+      v9Pill(s.e+' '+s.n,16,46);for(let j=0;j<n;j++)rr(280+j*62,14,56,8,4,j<i?'#5ccf7a':j===i?'#ffd84a':'rgba(255,255,255,.25)');
+      rr(280+i*62,14,56*clamp(lt/MRC_D,0,1),8,4,'#5ccf7a');
+      const cap=s.c[lt<3.5?0:1];rr(100,370,600,56,14,'rgba(10,14,30,.8)');txt(cap,400,398,fitText(cap,570,17,800,FB),'#ffffff','center',800,FB);
+      G.button(684,40,104,30,'⏭ '+_t('Dalej','Next','下一段'),()=>st.skip=1,'rgba(255,255,255,.85)','#1a1a2a')},
+    end:()=>{hud();save()}})}
+function mrcDone(rec,U){const m=mrcS();let nw=0;rec.s.forEach(i=>{if(!m.seen[i]){m.seen[i]=1;nw++}});if(!rec.w){rec.w=1;m.n++;achBump('mrcRec');up('ghappy',10)}save();
+  const all=mrcSeenN(),ls=[_t(`Noc z dnia ${rec.d}: ${rec.s.length} sceny`,`Night of day ${rec.d}: ${rec.s.length} scenes`,`第 ${rec.d} 天夜里：${rec.s.length} 段`),
+    nw?_t(`Nowe miejsca w albumie: ${nw}`,`New places in the album: ${nw}`,`相册新地点：${nw}`):_t('Same znane miejsca — Mruczek ma swoje ulubione','Only familiar places — Mruczek has his favourites','都是熟悉的地方——米鲁切克有自己的最爱'),
+    _t(`Album „Gdzie bywa Mruczek”: ${all}/${MRC_SEG.length}`,`„Where Mruczek Goes” album: ${all}/${MRC_SEG.length}`,`“米鲁切克去哪儿”相册：${all}/${MRC_SEG.length}`)];
+  if(rec.s.includes('meet')&&!m.meet)ls.push(_t('🌙 Teraz babcia może pójść za nim nocą (telewizor)!','🌙 Now Grandma can follow him at night (TV)!','🌙 现在奶奶可以在夜里跟着他了（电视）！'));
+  U.finish(_t('📼 Koniec nagrania','📼 End of recording','📼 录像结束'),ls,()=>mrcPlay(rec))}
+function mrcNight(){const h=S.time/60;return h>=21||h<4}
+function mrcTV(){const m=mrcS(),nw=m.rec.filter(r=>!r.w),all=mrcSeenN(),o=[];
+  if(nw.length)o.push({label:_t(`▶ Nowe nagranie z nocy (dzień ${nw[0].d})`,`▶ New night recording (day ${nw[0].d})`,`▶ 新的夜间录像（第 ${nw[0].d} 天）`),desc:_t('Co Mruczek robił, kiedy babcia spała?','What did Mruczek get up to while Grandma slept?','奶奶睡觉时米鲁切克在干什么？'),act:()=>mrcPlay(nw[0])});
+  else o.push({label:_t('▶ Brak nowych nagrań','▶ No new recordings','▶ 没有新录像'),desc:_t('Obróżka nagra kolejną noc, gdy babcia pójdzie spać.','The collar records the next night when Grandma goes to bed.','奶奶睡觉时，项圈会录下下一个夜晚。'),disabled:true,act:()=>{}});
+  if(m.rec.some(r=>r.w))o.push({label:_t(`📼 Archiwum nagrań (${m.rec.filter(r=>r.w).length})`,`📼 Recording archive (${m.rec.filter(r=>r.w).length})`,`📼 录像存档（${m.rec.filter(r=>r.w).length}）`),desc:_t('Obejrzyj jeszcze raz','Watch again','再看一遍'),act:mrcArch});
+  o.push({label:_t(`📒 Album „Gdzie bywa Mruczek” (${all}/${MRC_SEG.length})`,`📒 „Where Mruczek Goes” album (${all}/${MRC_SEG.length})`,`📒 “米鲁切克去哪儿”相册（${all}/${MRC_SEG.length}）`),desc:_t('Miejsca z nocnych nagrań','Places from the night recordings','夜间录像里的地点'),act:mrcAlbum});
+  if(m.seen.meet)o.push({label:_t('🌙 Pójdź za Mruczkiem na kocie zebranie','🌙 Follow Mruczek to the cat meeting','🌙 跟着米鲁切克去猫咪集会'),desc:mrcNight()?(m.meet?_t('Koty już znają babcię — zawsze jest tam mile widziana.','The cats know Grandma now — she\'s always welcome.','猫咪们已经认识奶奶了——她随时受欢迎。'):_t('Dziś w nocy babcia pozna tajemnicę wieży ciśnień.','Tonight Grandma will learn the secret of the water tower.','今晚奶奶将揭开水塔的秘密。')):_t('Tylko w nocy (21:00–4:00).','Only at night (21:00–4:00).','只能在夜里（21:00–4:00）。'),disabled:!mrcNight()||!catHere(),act:mrcFollow});
+  openChoice(_t('📺 Telewizor — obróżka Mruczka','📺 TV — Mruczek\'s collar','📺 电视——米鲁切克的项圈'),_t('Kamerka w obróżce nagrywa, co Mruczek robi w nocy.','The camera in the collar records what Mruczek does at night.','项圈里的摄像头记录米鲁切克夜里做的事。'),o)}
+function mrcArch(){const m=mrcS();openChoice(_t('📼 Archiwum nagrań','📼 Recording archive','📼 录像存档'),_t('Ostatnie noce','The last few nights','最近几个夜晚'),m.rec.filter(r=>r.w).map(r=>({label:_t(`Noc z dnia ${r.d}`,`Night of day ${r.d}`,`第 ${r.d} 天夜里`),desc:r.s.map(i=>MRC_ID[i]?MRC_ID[i].e+' '+MRC_ID[i].n:'').join(' · '),act:()=>mrcPlay(r)})))}
+function mrcAlbum(){const m=mrcS();openChoice(_t('📒 Gdzie bywa Mruczek','📒 Where Mruczek Goes','📒 米鲁切克去哪儿'),_t(`Odkryte miejsca: ${mrcSeenN()}/${MRC_SEG.length}`,`Places found: ${mrcSeenN()}/${MRC_SEG.length}`,`已发现地点：${mrcSeenN()}/${MRC_SEG.length}`),
+  MRC_SEG.map(s=>m.seen[s.id]?{label:'✅ '+s.e+' '+s.n,desc:s.c[1],act:mrcAlbum}:{label:'❓ ???',desc:_t('Jeszcze nie nagrane…','Not recorded yet…','还没录到……'),disabled:true,act:()=>{}}))}
+/* finał: babcia idzie za Mruczkiem na zebranie kotów */
+function mrcFollow(){const m=mrcS(),Z=-40;let st;const gifts=[['🐟',_t('Śledzik','A herring','一条鲱鱼')],['🧶',_t('Kłębek włóczki','A ball of yarn','一团毛线')],['🌿',_t('Kocimiętka','Catnip','猫薄荷')]];
+  return g3Game(_t('🌙 Za Mruczkiem w noc','🌙 Following Mruczek into the night','🌙 跟着米鲁切克走进夜色'),_t('↑ / W / spacja — idź za Mruczkiem. Nie zgub go!','↑ / W / space — follow Mruczek. Don\'t lose him!','↑ / W / 空格 —— 跟着米鲁切克。别跟丢了！'),
+   {sky:'#0e1430',fog:[16,70],hemi:.42,sun:.25,ground:'#1a1a2a',fov:62,
+    build:(sc,cam,U)=>{st=U.st={ph:'walk',bz:2,cz:0,t:0,wt:0,g:-1};const g=new THREE.Group();sc.add(g);mrcGround(g,'#2a3040',40,90,-20);box(g,4,.03,70,'#3a3e4a',0,0,-14);
+      for(let i=0;i<7;i++){[-1,1].forEach(s=>mrcHouse(g,s*7,-i*7+3,5,rand(4,7),['#b88a6a','#8a9aa8','#c8b088','#a86a7a'][(i+(s>0?1:0))%4],0));if(i%2===0)mrcLamp(g,(i%4?1:-1)*2.6,-i*7+1)}
+      mrcMeet(g,Z+2);mrcMoon(g,4,14,Z-20,1.6);mrcPL(g,0,6,Z,'#9ab8ff',1.1,16);
+      const sp=new Float32Array(400*3);for(let i=0;i<400;i++){const a=rand(0,Math.PI*2),b=rand(.1,1.4);sp[i*3]=Math.cos(a)*Math.cos(b)*110;sp[i*3+1]=Math.sin(b)*110;sp[i*3+2]=Math.sin(a)*Math.cos(b)*110-20}
+      const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));sc.add(new THREE.Points(sg,new THREE.PointsMaterial({color:'#ffffff',size:.5,fog:false})));
+      st.gm=v9Gran(sc,0,0,st.bz,Math.PI/2,1);st.k=v9Cat(sc,0,0,st.cz,Math.PI/2,'#ef9d48',1.6);
+      st.md=new THREE.Group();sc.add(st.md);cyl(st.md,.22,.22,.05,mrcGlow('#ffd84a'),0,0,0,20).rotation.x=Math.PI/2;st.md.visible=false},
+    step:(dt,G,U)=>{dt=Math.max(0,dt);st.t+=dt;const cm=U.cam;
+      if(st.ph==='walk'){const go=v9U(G)||G.K.Space;if(go){st.bz-=2.4*dt;st.wt+=dt}st.gm.position.set(0,go?Math.abs(Math.sin(st.wt*7))*.05:0,st.bz);
+        const tz=Math.max(Z+1.5,st.bz-2.6);if(st.cz>tz)st.cz=Math.max(tz,st.cz-3*dt);st.k.g.position.set(Math.sin(st.t*1.3)*.15,0,st.cz);st.k.g.rotation.y=st.cz-tz>.05||go?Math.PI/2:Math.PI/2+Math.PI*.9;
+        cm.position.set(.9,2.3,st.bz+3.4);cm.lookAt(0,1,st.bz-3);if(st.bz<=Z+4.4){st.ph='sit';st.t=0;sfx('meow');U.puff(0,.6,Z,'#ffd84a',10)}}
+      else{const f=clamp(st.t/2,0,1);cm.position.set(lerp(.9,2.6,f),lerp(2.3,2.8,f),lerp(Z+7.8,Z+5.2,f));cm.lookAt(0,.8,Z);st.gm.position.set(0,0,Z+4.2);st.k.g.position.set(.7,0,Z+3.6);st.k.g.rotation.y=Math.PI/2;
+        if(st.ph==='sit'&&st.t>2.2)st.ph='gift';
+        if(st.ph==='medal'){st.md.visible=true;const k=clamp((st.t)/1.5,0,1);st.md.position.set(0,lerp(2.6,1.35,k),Z+4.05);st.md.rotation.y=st.t*2;if(st.t>3.2&&!U.over){mrcMeetDone(U,gifts[st.g])}}}},
+    hud:(G,U)=>{if(st.ph==='walk'){const k=clamp((2-st.bz)/(2-(Z+4.4)),0,1);v9Bar(260,14,280,k,'#ffd84a',_t('do wieży ciśnień','to the water tower','到水塔'));if(st.cz-st.bz< -4.5)v9Pill(_t('Mruczek czeka… szybciej!','Mruczek is waiting… hurry!','米鲁切克在等……快点！'),400,48,'center');v9Pad(G,['ArrowUp'])}
+      else if(st.ph==='sit')v9Pill(_t('Wszystkie koty patrzą na babcię…','All the cats are looking at Grandma…','所有的猫都在看着奶奶……'),400,20,'center');
+      else if(st.ph==='gift'){rr(170,300,460,130,18,'rgba(20,24,50,.9)');txt(_t('Król Kotów czeka na prezent. Co dasz?','The Cat King awaits a gift. What will you give?','猫王在等礼物。你送什么？'),400,326,fitText(_t('Król Kotów czeka na prezent. Co dasz?','The Cat King awaits a gift. What will you give?','猫王在等礼物。你送什么？'),430,17,800,FB),'#ffd84a','center',800,FB);
+        gifts.forEach((q,i)=>G.button(186+i*146,352,136,58,q[0]+' '+q[1],()=>{st.g=i;st.ph='medal';st.t=0;sfx('fanfare');U.puff(0,1.2,Z-2,'#ffd84a',16)}))}
+      else v9Pill(_t('Król Kotów mruczy: „Mrrrau!”','The Cat King purrs: „Mrrrow!”','猫王咕噜道：“喵呜！”'),400,20,'center')},
+    end:()=>{hud();save()}})}
+function mrcMeetDone(U,gf){const m=mrcS(),first=!m.meet;m.meet=1;achBump('mrcMeet');up('ghappy',25);if(S.cat)upc('happy',20);save();
+  U.finish(_t('👑 Honorowa Kotka Bridgestone','👑 Honorary Cat of Bridgestone','👑 布里奇斯通荣誉猫咪'),[_t(`Prezent dla Króla: ${gf[0]} ${gf[1]}`,`Gift for the King: ${gf[0]} ${gf[1]}`,`给国王的礼物：${gf[0]} ${gf[1]}`),
+    _t('Król Kotów zawiesza babci złoty medal z łapką.','The Cat King hangs a golden paw medal on Grandma.','猫王给奶奶挂上一枚金色爪印奖章。'),first?_t('Od dziś babcia jest członkinią tajnego kociego klubu!','From today Grandma is a member of the secret cat club!','从今天起，奶奶是秘密猫咪俱乐部的成员了！'):_t('Koty witają babcię jak starą znajomą.','The cats greet Grandma like an old friend.','猫咪们像老朋友一样欢迎奶奶。')])}
+/* sklep zoologiczny, telewizor w salonie, noc */
+SHOP.push({id:'mrccam',name:_t('📼 Obróżka z kamerką','📼 Collar with a camera','📼 带摄像头的项圈'),desc:_t('Nagrywa, co kot robi w nocy. Nagrania obejrzysz w telewizorze w salonie (na zawsze).','Records what your cat does at night. Watch the recordings on the TV in the living room (forever).','记录猫咪夜里做的事。可以在客厅电视上观看录像（永久）。'),price:35,
+  fx:()=>{const m=mrcS();if(m.own){S.money+=35;return _t('Mruczek już ma obróżkę z kamerką.','Mruczek already has a camera collar.','米鲁切克已经有摄像头项圈了。')}m.own=1;achBump('mrcBuy');return _t('Kupione! Wieczorem babcia zapina Mruczkowi obróżkę. Rano zajrzyj do telewizora w salonie.','Bought! In the evening Grandma fastens the collar on Mruczek. Check the living-room TV in the morning.','买好了！晚上奶奶给米鲁切克戴上项圈。早上去看看客厅的电视。')}});
+LR.mrcLed=sph(LR.g,.028,mrcGlow('#ff3040'),.9,.62,2.45,8);LR.mrcLed.visible=false;
+{const s0=LR.spots;LR.spots=()=>{const a=s0(),m=mrcS();if(!m.own)return a;const nw=m.rec.filter(r=>!r.w).length;
+  return a.concat([sp3(.6,1.85,nw?_t(`📼 Nagranie z obróżki Mruczka (${nw} nowe)`,`📼 Mruczek's collar recording (${nw} new)`,`📼 米鲁切克项圈录像（${nw} 段新的）`):_t('📼 Nagrania z obróżki Mruczka','📼 Mruczek\'s collar recordings','📼 米鲁切克项圈录像'),mrcTV,1.1)])}}
+{const _ed=extDay;extDay=function(){_ed.apply(this,arguments);try{const m=mrcS();if(!S.hasCat)return;
+  if(m.own){mrcGen(S.day-1);setTimeout(()=>toast(_t('📼 Obróżka Mruczka coś nagrała w nocy! Zajrzyj do telewizora w salonie.','📼 Mruczek\'s collar recorded something last night! Check the living-room TV.','📼 米鲁切克的项圈昨晚录下了东西！去看看客厅的电视。'),5),2500)}
+  else if(!m.hint&&S.day>=3){m.hint=1;setTimeout(()=>toast(_t('🐾 Mruczek ma rano mokre łapki i listek we futrze… Gdzie on chodzi nocą? (sklep zoologiczny: obróżka z kamerką)','🐾 Mruczek has wet paws and a leaf in his fur this morning… Where does he go at night? (pet shop: camera collar)','🐾 米鲁切克早上爪子湿湿的，毛里还有片叶子……他夜里去哪儿了？（宠物店：摄像头项圈）'),6),2500)}}catch(e){window.__cgErr=e.stack}}}
+{const _et=extTick;extTick=function(dt){_et(dt);try{if(S.scene==='living'&&S.mrc)LR.mrcLed.visible=S.mrc.rec.some(r=>!r.w)&&Math.sin(T*4)>0}catch(e){window.__cgErr=e.stack}}}
+[['mrc1','📼',_t('Szpieg w obróżce','Spy in a collar','项圈间谍'),_t('Obejrzyj pierwsze nocne nagranie z obróżki Mruczka','Watch the first night recording from Mruczek\'s collar','观看米鲁切克项圈的第一段夜间录像'),()=>achCnt('mrcRec')>=1,'pets',['night','cat'],()=>achCnt('mrcRec')],
+ ['mrc14','🗺️',_t('Gdzie bywa Mruczek','Where Mruczek goes','米鲁切克去哪儿'),_t('Zapełnij cały album: 14 miejsc z nocnych nagrań','Fill the whole album: 14 places from the night recordings','填满整本相册：夜间录像中的14个地点'),()=>mrcSeenN()>=14,'pets',['night','paws'],()=>mrcSeenN()/14],
+ ['mrcmeet','👑',_t('Honorowa kotka','Honorary cat','荣誉猫咪'),_t('Pójdź za Mruczkiem na tajne zebranie kotów','Follow Mruczek to the secret cat meeting','跟着米鲁切克去参加猫咪秘密集会'),()=>!!(S.mrc&&S.mrc.meet),'pets',['night','moon'],()=>0]
+].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
+window.__mrc={S:mrcS,gen:mrcGen,play:mrcPlay,follow:mrcFollow,tv:mrcTV};
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
