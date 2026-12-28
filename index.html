@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='245';
+window.CG_VERSION='246';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -5319,7 +5319,7 @@ function wardrobe(){
 }
 function changeOutfit(id){startAnim('dress',1.8,()=>say({dress:_t('Klasyka nie wychodzi z mody.','Classics never go out of style.','经典永不过时。'),fur:_t('Teraz żaden mróz mi nie straszny!','Now no frost can scare me!','现在什么严寒都吓不倒我！'),sport:_t('Gotowa do biegu!','Ready to run!','准备好跑步了！')}[id]),()=>{S.outfit=id},{look:[3.3,1.2,0]})}
 function toggleCoat(){S.catCoat=!S.catCoat;hearts(C.x,.5,C.z,4);(S.extra||[]).forEach((e,i)=>XC[i]&&hearts(XC[i].x,.5,XC[i].z,2));say((S.extra||[]).length?(S.catCoat?_t('Cała gromadka w kubraczkach! Ale elegancja!','The whole gang in jackets! How elegant!','全家都穿上小外套了！真优雅！'):_t('No dobrze, wszyscy bez kubraczków.','All right, everyone without jackets.','好吧，大家都不穿小外套了。')):(S.catCoat?_t('Ale z ciebie elegant, Mruczku!','Aren\'t you dapper, Mruczek!','你真帅气，米鲁切克！'):_t('No dobrze, bez kubraczka.','All right, no jacket.','好吧，不穿小外套。')))}
-function sleep(){const h=S.time/60;if(h>=20||h<5)startSleep(false);else{say(_t('Za wcześnie na noc. Krótka drzemka…','Too early for the night. A short nap…','睡觉还太早。小睡一会儿……'));const dk=pickDream().split(':');startAnim('nap',5.6,()=>{S.time+=60;say(drmBad(S.lastDream)?_t('Aaa! Uff… to był tylko zły sen.','Aaah! Phew… it was only a bad dream.','啊！呼……只是个噩梦。'):_t('Ziew… krótki sen, a jaki ciekawy!','Yawn… a short sleep, but what an interesting one!','哈欠……睡得短，但梦好有趣！'),2.6)},null,{cam:[0,.85,-2.55],look:[0,.35,-.4],path:dreamPath,dS:1.1,dE:4.35,dream:dk[0],fp:dk[1]==='oczy'})}}
+function sleep(){const h=S.time/60;if(h>=20||h<5)startSleep(false);else{say(_t('Za wcześnie na noc. Krótka drzemka…','Too early for the night. A short nap…','睡觉还太早。小睡一会儿……'));const dk=pickDream().split(':');startAnim('nap',8.85,()=>{S.time+=60;say(drmBad(S.lastDream)?_t('Aaa! Uff… to był tylko zły sen.','Aaah! Phew… it was only a bad dream.','啊！呼……只是个噩梦。'):_t('Ziew… krótki sen, a jaki ciekawy!','Yawn… a short sleep, but what an interesting one!','哈欠……睡得短，但梦好有趣！'),2.6)},null,{cam:[0,.85,-2.55],look:[0,.35,-.4],path:dreamPath,dS:1.1,dE:7.6,dream:dk[0],fp:dk[1]==='oczy'})}}
 const DREAMS={fly:_t('Lot na lasce nad Bridgestone','Flying on a cane over Bridgestone','骑着拐杖飞越布里奇斯通'),fish:_t('Deszcz rybek','Raining fish','天上下鱼'),hero:_t('Super Babcia','Super Grandma','超级奶奶'),yarn:_t('Kłębek włóczki','Ball of yarn','毛线球'),
   space:_t('Babcia na Księżycu','Grandma on the Moon','月球上的奶奶'),disco:_t('Dyskoteka w remizie','Disco at the fire hall','消防站迪斯科'),pierogi:_t('Pierogowa Góra','Pierogi Mountain','饺子山'),synchro:_t('Pływanie synchroniczne','Synchronised swimming','花样游泳'),
   candy:_t('Kraina słodyczy','Candyland','糖果乐园'),circus:_t('Babcia linoskoczek','Grandma the tightrope walker','走钢丝的奶奶'),balloon:_t('Lot balonem nad wyspą','Balloon flight over the island','乘热气球飞越小岛'),queen:_t('Kocia królowa','Cat queen','猫女王')};
@@ -5552,7 +5552,7 @@ function update(dt){
     else if(p.kind==='spark'){p.vy-=4*dt;const k=Math.pow(.4,dt);p.vx*=k;p.vz*=k;p.m.scale.setScalar(Math.max(.05,1-p.t/p.life))}else if(p.kind==='snow'){p.m.position.x+=Math.sin(T*2+p.ph)*.01;p.m.scale.setScalar(.8)}else p.m.scale.setScalar(1+p.t);if(p.t>=p.life){p.m.parent&&p.m.parent.remove(p.m);return false}return true});
   floats=floats.filter(f=>(f.t-=dt,f.scr?(f.sy-=45*dt,f.sx+=Math.sin(f.t*8)*.6):f.y+=.5*dt,f.t>0));
   if(P.say&&(P.say.t-=dt)<=0)P.say=null;
-  if(toastM&&(toastM.t-=dt)<=0)toastM=null;
+  if(toastM&&view!=='dream'&&(toastM.t-=dt)<=0)toastM=null;
   if(banner&&(banner.t-=dt)<=0)banner=null;
   if(shake>0)shake-=dt;if(petCd>0)petCd-=dt;
   if(S.time>=24*60&&!forcing&&!anim){forcing=true;S.time=24*60-1;toast(_t('Północ! Babcia zasnęła z wyczerpania…','Midnight! Grandma fell asleep from exhaustion…','午夜了！奶奶累得睡着了……'),4);
@@ -6202,10 +6202,10 @@ function drawUI(){
   if(!anim&&!fade.dir&&!P.swim){circ(W/2,H/2,2.6,'rgba(255,255,255,.75)');
     const s=nearSpot();let label=s?s.label:null;if(!label&&catNear())label=_t('Pogłaszcz Mruczka','Pet Mruczek','摸摸米鲁切克');if(!label){const xi=extraNear();if(xi>=0)label=(LANG==='pl'?`Pogłaszcz ${S.extra[xi].acc}`:LANG==='zh'?`摸摸${S.extra[xi].acc}`:_x(`Pet ${S.extra[xi].acc}`))}
     if(label){c.font=`800 15px ${FB}`;const w=c.measureText(label).width+52,x=W/2,HB=window.__invHB?24:0;rr(x-w/2,H-78-HB,w,32,16,'rgba(26,31,46,.88)');circ(x-w/2+17,H-62-HB,11,'#ffcf5a');txt('E',x-w/2+17,H-61.5-HB,13,'#2a1a00','center',900,FB);txt(label,x+12,H-61.5-HB,15,'#fff7e6','center',800,FB)}}
-  if(P.say&&!(anim&&['sleep','wc','clean'].includes(anim.type))){c.font=`700 16px ${FB}`;const t=_t('Alice: ','Alice: ','爱丽丝：')+P.say.text,w=Math.min(W-40,c.measureText(t).width+30);
+  if(P.say&&view!=='dream'&&!(anim&&['sleep','wc','clean'].includes(anim.type))){c.font=`700 16px ${FB}`;const t=_t('Alice: ','Alice: ','爱丽丝：')+P.say.text,w=Math.min(W-40,c.measureText(t).width+30);
     rr(W/2-w/2,H-124,w,34,10,'rgba(255,247,230,.94)');txt(_t('Alice:','Alice:','爱丽丝：'),W/2-w/2+15,H-106.5,16,'#c0485a','left',900,FB);txt(P.say.text,W/2-w/2+15+c.measureText(_t('Alice: ','Alice: ','爱丽丝：')).width,H-106.5,16,'#2a1a2a','left',700,FB)}
-  if(toastM&&!(anim&&anim.type==='flight')){c.globalAlpha=Math.min(1,toastM.t*3);c.font=`800 16px ${FB}`;const w=Math.min(900,c.measureText(toastM.text).width+36);rr(W/2-w/2,16,w,38,12,'rgba(26,31,46,.9)');txt(toastM.text,W/2,35.5,16,'#fff7e6','center',800,FB);c.globalAlpha=1}
-  if(banner&&view!=='space'){c.globalAlpha=Math.min(1,banner.t*2);c.font=`800 18px ${FD}`;const w=c.measureText(banner.text).width+30;rr(16,64,w,34,10,'rgba(26,31,46,.8)');txt(banner.text,31,81.5,18,'#ffcf5a','left',800);c.globalAlpha=1}
+  if(toastM&&view!=='dream'&&!(anim&&anim.type==='flight')){c.globalAlpha=Math.min(1,toastM.t*3);c.font=`800 16px ${FB}`;const w=Math.min(900,c.measureText(toastM.text).width+36);rr(W/2-w/2,16,w,38,12,'rgba(26,31,46,.9)');txt(toastM.text,W/2,35.5,16,'#fff7e6','center',800,FB);c.globalAlpha=1}
+  if(banner&&view!=='space'&&view!=='dream'){c.globalAlpha=Math.min(1,banner.t*2);c.font=`800 18px ${FD}`;const w=c.measureText(banner.text).width+30;rr(16,64,w,34,10,'rgba(26,31,46,.8)');txt(banner.text,31,81.5,18,'#ffcf5a','left',800);c.globalAlpha=1}
   if(!locked&&mode==='play'&&!anim&&matchMedia('(hover:hover)').matches)txt(_t('Kliknij planszę, by rozglądać się myszą','Click the board to look around with the mouse','点击画面用鼠标环顾四周'),W-16,H-14,12,'rgba(255,255,255,.7)','right',700,FB);
   // full-screen overlays
   if(anim){const a=anim,t=a.t;
@@ -6267,11 +6267,11 @@ function drawUI(){
     if(a.type==='knit'){const u=Math.min(1,t/a.dur);rr(W/2-160,H-58,320,40,14,'rgba(26,31,46,.88)');
       txt(_t('Dzierganie myszki','Knitting a mouse','织老鼠'),W/2-140,H-38,15,'#fff7e6','left',800,FB);rr(W/2+10,H-45,130,14,7,'#3d4766');rr(W/2+10,H-45,130*u,14,7,'#ff7aa8');
       if(u<.95&&((T*1.3)%1)<.5)txt(['ciach','szur','klik'][(T*1.3|0)%3],W/2+(Math.sin(T*3)*120),H*.62,18,'#ffd6e0')}
-    if(a.type==='nap'){let al=t<.9?t/.9:t<4.6?1:Math.max(0,1-(t-4.6)/.9);if(t>1.1&&t<4.35)al=Math.max(0,1-Math.min((t-1.1)/.4,(4.35-t)/.4));c.fillStyle=`rgba(8,10,28,${al*.95})`;c.fillRect(0,0,W,H);
-      if(t>1.1&&t<4.35&&a.dreamPhase){c.save();c.globalAlpha=Math.min(1,(t-1.1)/.35,(4.35-t)/.35);drawDream3D(a);c.restore();rr(W/2-90,58,180,26,13,'rgba(42,26,80,.85)');txt(_t('💤 drzemka — pół snu','💤 nap — half asleep','💤 打盹 — 半梦半醒'),W/2,71,14,'#e8e0ff','center',800,FB);txt(_t('Esc — obudź babcię','Esc — wake Grandma','Esc — 叫醒奶奶'),W/2,H-16,12,'rgba(232,224,255,.8)','center',800,FB)}}
+    if(a.type==='nap'){let al=t<.9?t/.9:t<7.85?1:Math.max(0,1-(t-7.85)/.9);if(t>1.1&&t<7.6)al=Math.max(0,1-Math.min((t-1.1)/.4,(7.6-t)/.4));c.fillStyle=`rgba(8,10,28,${al*.95})`;c.fillRect(0,0,W,H);
+      if(t>1.1&&t<7.6&&a.dreamPhase){c.save();c.globalAlpha=Math.min(1,(t-1.1)/.35,(7.6-t)/.35);drawDream3D(a);c.restore();rr(W/2-60,58,120,26,13,'rgba(42,26,80,.85)');txt(_t('💤 drzemka','💤 nap','💤 打盹'),W/2,71,14,'#e8e0ff','center',800,FB);txt(_t('Esc — obudź babcię','Esc — wake Grandma','Esc — 叫醒奶奶'),W/2,H-16,12,drmBad(a.dream)?'rgba(232,224,255,.85)':'#4a3a7a','center',900,FB)}}
     if(a.type==='sleep'){let al=t<1.2?t/1.2:t<9.2?1:Math.max(0,1-(t-9.2)/1.2);if(t>1.9&&t<8.4)al=Math.max(0,1-Math.min((t-1.9)/.5,(8.4-t)/.5));c.fillStyle=`rgba(8,10,28,${al})`;c.fillRect(0,0,W,H);
       if(t>.8&&t<1.9){c.globalAlpha=Math.min(1,(t-.8)/.3,(1.9-t)/.3);txt(_t('Dobranoc…','Good night…','晚安……'),W/2,H/2,42,'#ffcf5a');c.globalAlpha=1}
-      if(t>1.9&&t<8.4&&a.dreamPhase){c.save();c.globalAlpha=Math.min(1,(t-1.9)/.45,(8.4-t)/.45);drawDream3D(a);c.restore();txt(_t('Esc — obudź babcię','Esc — wake Grandma','Esc — 叫醒奶奶'),W/2,H-16,12,'rgba(232,224,255,.8)','center',800,FB)}
+      if(t>1.9&&t<8.4&&a.dreamPhase){c.save();c.globalAlpha=Math.min(1,(t-1.9)/.45,(8.4-t)/.45);drawDream3D(a);c.restore();txt(_t('Esc — obudź babcię','Esc — wake Grandma','Esc — 叫醒奶奶'),W/2,H-16,12,drmBad(a.dream)?'rgba(232,224,255,.85)':'#4a3a7a','center',900,FB)}
       if(t>8.4&&t<9.9){c.globalAlpha=Math.min(1,(t-8.4)/.3,(9.9-t)/.4);txt((LANG==='pl'?`Rok ${yearN()} · Dzień ${S.day}`:LANG==='zh'?`第 ${yearN()} 年 · 第 ${S.day} 天`:_x(`Year ${yearN()} · Day ${S.day}`)),W/2,H/2,48,'#ffcf5a');c.globalAlpha=1}}
   }
   if(mode==='play'&&!(TP&&!tpNear)&&!anim){const k=window.__gmBl;
@@ -6775,7 +6775,7 @@ function drawAchDetail(dt){const[id,,n,d]=ACH[achSel],on=!!(S.ach&&S.ach[id]);c.
 
 let achT=0,achOpen=false,achQ=[];
 function achTick(dt){achT-=dt;if(achT>0||mode!=='play')return;achT=1;try{document.getElementById('hAch').textContent=(LANG==='pl'?`🏆 Osiągnięcia ${Object.keys(S.ach||{}).length}/${ACH.length}`:LANG==='zh'?`🏆 成就 ${Object.keys(S.ach||{}).length}/${ACH.length}`:_x(`🏆 Achievements ${Object.keys(S.ach||{}).length}/${ACH.length}`))}catch(_){}S.ach=S.ach||{};for(const[id,e,n,d,f]of ACH){if(S.ach[id])continue;let ok=false;try{ok=f()}catch(_){}if(ok){S.ach[id]=S.day;if(LANG==='us'&&id!=='english'&&id!=='all'){S.achUS=(S.achUS||0)+1}achQ.push({id,e,n,t:0});sfx('sparkle');setTimeout(()=>sfx('chime'),250);save()}}}
-function drawAchPop(dt){if(!achQ.length)return;const a=achQ[0];a.t+=dt;const k=Math.min(1,a.t*4,(4.2-a.t)*4);if(a.t>4.2){achQ.shift();return}
+function drawAchPop(dt){if(!achQ.length||view==='dream')return;const a=achQ[0];a.t+=dt;const k=Math.min(1,a.t*4,(4.2-a.t)*4);if(a.t>4.2){achQ.shift();return}
   c.save();c.globalAlpha=Math.max(0,k);const y=60-20*(1-k);rr(W/2-190,y,380,64,16,'rgba(26,31,46,.95)');c.strokeStyle='#ffd84a';c.lineWidth=2.5;c.beginPath();c.roundRect?c.roundRect(W/2-190,y,380,64,16):c.rect(W/2-190,y,380,64);c.stroke();
   circ(W/2-150,y+32,26,'#ffd84a');c.save();c.beginPath();c.arc(W/2-150,y+32,24,0,7);c.clip();c.drawImage(artTile(a.id||'first',false,96,96),W/2-174,y+8,48,48);c.restore();txt(_t('🏆 OSIĄGNIĘCIE ODBLOKOWANE!','🏆 ACHIEVEMENT UNLOCKED!','🏆 成就解锁！'),W/2+20,y+20,12,'#ffd84a','center',900,FB);txt(a.n,W/2+20,y+44,20,'#ffffff');c.restore()}
 function toggleAch(){achSel=-1;if(achOpen){achOpen=false;paused=false;return}if(mode!=='play'||anim||!panelEl.hidden)return;achOpen=true;paused=true;for(const k in keys)keys[k]=false;releaseLock();sfx('click')}
@@ -13859,6 +13859,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+ ['246','Sny podczas drzemki są pełne: trwają tyle co w nocy i nie zasłaniają ich dymki ani komunikaty','Nap dreams are complete: they last as long as at night, and speech bubbles and messages no longer cover them','打盹时的梦完整了：和夜里一样长，也不再被气泡和消息遮住'],
  ['245','Koszmary: 10 rzadkich, strasznych snów w dwóch wersjach (zwykłej i oczami babci Alice), 7 kategorii snów i Sennik w pamiętniku. Pasek ekwipunku znika podczas snu i przy otwartych oknach','Nightmares: 10 rare, scary dreams in two versions (regular and through Grandma Alice\'s eyes), 7 dream categories and a Dream book in the diary. The hotbar hides during sleep and while windows are open','噩梦：10个罕见的可怕梦境，各有两个版本（普通和透过爱丽丝奶奶的眼睛），7种梦境分类，日记里新增梦境册。睡觉和打开窗口时快捷栏会隐藏'],
  ['244','Gotowanie jest dużo łatwiejsze: wszystkie 14 mini-gier zwolniło, wybacza więcej błędów i czeka ze startem na babcię, a o gwiazdki łatwiej','Cooking is much easier: all 14 mini-games are slower, forgive more mistakes and wait for Grandma before starting, and stars are easier to earn','做菜简单多了：14个小游戏都变慢，更能容错，等奶奶准备好才开始，星星也更容易拿'],
  ['243','Superprodukcje w Universal Pictures dla wszystkich 9 gatunków: babcia wybiera pojazd, miejsce, gwiazdę i finał, gra 5 scen na planie i ogląda gotowy film w kinie','Blockbusters at Universal Pictures for all 9 genres: Grandma picks the vehicle, place, co-star and finale, plays 5 scenes on set and watches the finished film at the cinema','环球影业9种类型全部开拍大片：奶奶选择座驾、地点、搭档和结局，在片场演5场戏，再到电影院观看成片'],
