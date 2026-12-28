@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='248';
+window.CG_VERSION='249';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -2019,11 +2019,20 @@ LR.vTym=new THREE.Group();LR.visit.add(LR.vTym);{const pf=sph(LR.vTym,.32,'#ffcf
   LR.tym2=sitPose(makePerson({s:.62,shirt:'#5ccf7a',pants:'#3a5a9a',shoes:'#f2f2f2',skin:'#f1c7a6',hair:'#c8a060',hairType:'short'}),-.22);LR.tym2.g.position.x=1.25;LR.tym2.g.position.z=-1.45;LR.tym2.g.rotation.y=Math.PI;LR.vTym.add(LR.tym2.g);
   LR.fork=cyl(LR.tym2.arms[0],.01,.01,.18,'#c8ccd2',0,-.85,0,4)}
 LR.vNames=[[_t('Pani Krysia','Mrs Krysia','克丽霞夫人'),-.55],[_t('Pani Wiesia','Mrs Wiesia','维斯娅夫人'),.55]];
-function visitToday(){if(S.vPlan!==S.day){S.vPlan=S.day;if(S.vDay!==S.day&&S.day>=2&&Math.random()<.34)S.vDay=S.day;S.vTym=Math.random()<.55;S.vState=null;S.vCoffee=0;S.vCake=0}return S.vDay===S.day}
+// v249: S.vLast = ostatni dzień gry, w którym babcia wpuściła sąsiadki; od VIS_MISS dni mówią przy dzwonku, ile dni jej nie widziały
+const VIS_MISS=15;
+function visitAway(){if(S.vLast==null)S.vLast=!(S.cnt&&S.cnt.vparty)?1:(S.vState==='in'||S.vState==='done')&&S.vDay?S.vDay:S.day;return S.day-S.vLast}
+function visitMiss(){const n=visitAway();if(n<VIS_MISS)return '';
+  const L=[[`Pani Krysia: „Nie widziałyśmy cię już ${n} dni, Alice! Stęskniłyśmy się!”`,`Mrs Krysia: „We haven\'t seen you for ${n} days, Alice! We\'ve missed you!”`,`克丽霞夫人：“爱丽丝，我们已经 ${n} 天没见到你了！好想你呀！”`],
+    [`Pani Wiesia: „${n} dni bez Alice! Kto to widział?!”`,`Mrs Wiesia: „${n} days without Alice! Who ever heard of such a thing?!”`,`维斯娅夫人：“${n} 天没有爱丽丝！这像话吗？！”`],
+    [`Pani Krysia: „Liczyłam w kalendarzu: ${n} dni cię nie widziałyśmy, kochana!”`,`Mrs Krysia: „I counted on the calendar: we haven\'t seen you for ${n} days, dear!”`,`克丽霞夫人：“我数着日历呢：我们有 ${n} 天没见到你了，亲爱的！”`],
+    [`Pani Wiesia: „Nie widziałyśmy cię od ${n} dni! Tyle plotek się nazbierało!”`,`Mrs Wiesia: „We haven\'t seen you for ${n} days! So much gossip has piled up!”`,`维斯娅夫人：“我们 ${n} 天没见到你了！攒了好多八卦！”`]];
+  const q=L[Math.random()*L.length|0];return ' '+_t(q[0],q[1],q[2])}
+function visitToday(){visitAway();if(S.vPlan!==S.day){S.vPlan=S.day;if(S.vDay!==S.day&&S.day>=2&&Math.random()<.34)S.vDay=S.day;S.vTym=Math.random()<.55;S.vState=null;S.vCoffee=0;S.vCake=0}return S.vDay===S.day}
 function visitCheck(){if(mode!=='play'||anim||fade.dir||!panelEl.hidden||!HOME.has(view)||S.sick)return;const h=S.time/60;
   if(!visitToday()||S.vState||h<10||h>17.5)return;S.vState='ring';for(const k in keys)keys[k]=false;sfx('doorbell');shake=.05;
-  setTimeout(()=>{openChoice(_t('🔔 Ding-dong! Dzwonek do drzwi','🔔 Ding-dong! Doorbell','🔔 叮咚！门铃响了'),(LANG==='pl'?`Za drzwiami stoją sąsiadki: Pani Krysia i Pani Wiesia${S.vTym?' — a z nimi crazy wnuczek Tymek!':''}. „Alice, kochana, wpadłyśmy na kawkę!”`:LANG==='zh'?`邻居们在门口：克丽霞夫人和维斯娅夫人${S.vTym?' — 还有疯狂孙子蒂梅克！':''}。“爱丽丝，亲爱的，我们来喝杯咖啡！”`:_x(`The neighbours are at the door: Mrs Krysia and Mrs Wiesia${S.vTym?' — and with them crazy grandson Tymek!':''}. „Alice, dear, we dropped by for a coffee!”`)),
-    [{label:_t('Wpuść sąsiadki do domu','Let the neighbours in','让邻居们进来'),desc:_t('Usiądą w salonie. Zaparz kawę w ekspresie i podaj sernik z lodówki.','They\'ll sit in the living room. Brew coffee in the coffee machine and serve cheesecake from the fridge.','她们会坐在客厅。用咖啡机煮咖啡，再从冰箱拿芝士蛋糕招待。'),act:()=>{S.vState='in';S.vDay=S.day;sfx('door');toast((LANG==='pl'?`Sąsiadki${S.vTym?' i Tymek':''} rozsiadły się w salonie. Kawa w ekspresie, sernik w lodówce!`:LANG==='zh'?`邻居们${S.vTym?'和蒂梅克':''}在客厅坐下了。咖啡在咖啡机里，芝士蛋糕在冰箱里！`:_x(`The neighbours${S.vTym?' and Tymek':''} settled in the living room. Coffee in the machine, cheesecake in the fridge!`)),5);if(view!=='living')say(_t('Siadajcie w salonie, zaraz przyjdę!','Sit down in the living room, I\'ll be right there!','在客厅坐吧，我马上来！'),3)}},
+  setTimeout(()=>{openChoice(_t('🔔 Ding-dong! Dzwonek do drzwi','🔔 Ding-dong! Doorbell','🔔 叮咚！门铃响了'),(LANG==='pl'?`Za drzwiami stoją sąsiadki: Pani Krysia i Pani Wiesia${S.vTym?' — a z nimi crazy wnuczek Tymek!':''}. „Alice, kochana, wpadłyśmy na kawkę!”`:LANG==='zh'?`邻居们在门口：克丽霞夫人和维斯娅夫人${S.vTym?' — 还有疯狂孙子蒂梅克！':''}。“爱丽丝，亲爱的，我们来喝杯咖啡！”`:_x(`The neighbours are at the door: Mrs Krysia and Mrs Wiesia${S.vTym?' — and with them crazy grandson Tymek!':''}. „Alice, dear, we dropped by for a coffee!”`))+visitMiss(),
+    [{label:_t('Wpuść sąsiadki do domu','Let the neighbours in','让邻居们进来'),desc:_t('Usiądą w salonie. Zaparz kawę w ekspresie i podaj sernik z lodówki.','They\'ll sit in the living room. Brew coffee in the coffee machine and serve cheesecake from the fridge.','她们会坐在客厅。用咖啡机煮咖啡，再从冰箱拿芝士蛋糕招待。'),act:()=>{S.vState='in';S.vDay=S.vLast=S.day;sfx('door');toast((LANG==='pl'?`Sąsiadki${S.vTym?' i Tymek':''} rozsiadły się w salonie. Kawa w ekspresie, sernik w lodówce!`:LANG==='zh'?`邻居们${S.vTym?'和蒂梅克':''}在客厅坐下了。咖啡在咖啡机里，芝士蛋糕在冰箱里！`:_x(`The neighbours${S.vTym?' and Tymek':''} settled in the living room. Coffee in the machine, cheesecake in the fridge!`)),5);if(view!=='living')say(_t('Siadajcie w salonie, zaraz przyjdę!','Sit down in the living room, I\'ll be right there!','在客厅坐吧，我马上来！'),3)}},
      {label:_t('„Wróćcie jutro, dziś nie mogę”','„Come back tomorrow, I can\'t today”','“明天再来吧，今天不行”'),desc:_t('Sąsiadki przyjdą jutro.','The neighbours will come tomorrow.','邻居们明天会来。'),act:()=>{S.vState='later';S.vDay=S.day+1;say(_t('Przepraszam, kochane, dziś nie dam rady. Wpadnijcie jutro!','Sorry, dears, I can\'t manage today. Drop by tomorrow!','对不起，亲爱的，今天我忙不过来。明天来吧！'),3.5);toast(_t('Pani Krysia: „Dobrze, Alice! To jutro przyniesiemy plotki!”','Mrs Krysia: „All right, Alice! We\'ll bring gossip tomorrow!”','克丽霞夫人：“好的，爱丽丝！明天我们带八卦来！”'),4)}}]);$('pClose').textContent=_t('Nie otwieraj','Don\'t open','不开门')},450)}
 function guestsIn(){return S.vState==='in'&&S.vDay===S.day}
 function lrVisit(){const g=guestsIn(),a=anim;LR.visit.visible=g;LR.vTym.visible=g&&!!S.vTym;LR.vt.visible=g||(a&&a.type==='vparty');
@@ -13862,6 +13871,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+ ['249','Stęsknione sąsiadki: gdy babcia nie wpuściła ich na kawkę od 15 lub więcej dni, przy każdym dzwonku do drzwi mówią, ile dni nie widziały Alice','Neighbours who miss Alice: if Grandma hasn\'t let them in for coffee for 15 days or more, every time they ring the doorbell they say how many days it has been since they saw her','想念爱丽丝的邻居：如果奶奶15天或更久没请她们进来喝咖啡，她们每次按门铃都会说有多少天没见到爱丽丝了'],
  ['248','Po koszmarze przespanym do końca babcia wstaje o 5:30, a po zwykłym śnie jak zawsze o 7:00','After sleeping through a whole nightmare Grandma gets up at 5:30, and after a regular dream at 7:00 as always','把噩梦睡完后奶奶5:30起床，普通的梦之后照旧7:00起床'],
  ['247','Koszmary są teraz łagodne, dla dzieci od 7 lat: każdy zaczyna się tajemniczo, a kończy wesoło (duszek oddaje kapeć, sowy mówią dobranoc, sąsiedzi robią niespodziankę). Nowe kolory, muzyka i dźwięki','Nightmares are now gentle, for children aged 7 and over: each starts mysteriously and ends happily (a little ghost returns a slipper, owls say good night, neighbours throw a surprise). New colours, music and sounds','噩梦变温和了，适合7岁以上儿童：每个都神秘开场、欢乐收尾（小幽灵归还拖鞋，猫头鹰道晚安，邻居们准备惊喜）。全新的颜色、音乐和声音'],
  ['246','Sny podczas drzemki są pełne: trwają tyle co w nocy i nie zasłaniają ich dymki ani komunikaty','Nap dreams are complete: they last as long as at night, and speech bubbles and messages no longer cover them','打盹时的梦完整了：和夜里一样长，也不再被气泡和消息遮住'],
