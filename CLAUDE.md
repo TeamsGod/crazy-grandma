@@ -123,6 +123,8 @@
 
 - Sklepy (v255): `SHOP` to Sklep u Zenka (ul. Morska), a sklep zoologiczny w Nowym Mieście to `nmShop('nm_zoo',{items})`, kupowany przez `nmBuy`. Nowa rzecz „dla zwierząt” powinna trafić do obu. `nm_zoo` dostaje pozycje w opakowanym `nmBuy` (flaga `d.v255`; `hide`/`have`).
 
+- Głupawka v256 (sekcja `/* ===== v256: GŁUPAWKA …` przed „rescue button”): stan w pamięci `GLP` (`on`, `end` = `performance.now()` końca, `next` sekundy do kolejnej, `act`, `t`/`at`, `tgt`, `n`), czas `GLP_MS`=60000 (prawdziwa minuta), sceny bez głupawki `GLP_NO`, warunki `glpOK()`. Start `glpStart`, koniec `glpEnd`, losowanie czynności `glpPick` z `GLP_A` (`[id, waga, [min,max] s, zdania]`; nowa czynność = wiersz tam i gałąź w `glpStep`). Ruch tylko przez `glpGo` → `collide()`. Opakowany `updatePlayer` czyści `keys`/`pressed`, a capture-owe nasłuchiwacze na `window` blokują klawisze (poza F1–F12 i polami tekstowymi) i mysz na kanwie. `invUse` zablokowany. Baner w `lindorDraw`. Licznik `glupawka`. Do testów: `window.glupawka()`.
+
 ## Pułapki
 - **Kolizje nazw globalnych.** Dotyczy też deklaracji `function` — późniejsza po cichu zastępuje wcześniejszą w całym pliku (v202: `bkSpots` osiedli wyłączyło stolik do klocków; teraz wejścia do bloków to `bkEntSpots(lv)`). Sprawdzaj: `grep -o "function [A-Za-z_$][A-Za-z0-9_$]*(" index.html | sort | uniq -d`. Krótkie nazwy już istnieją. Wcześniej trzeba było zmienić `BK→BKG`, `BS→KLS`, `AQ→AQR`, `HX→HLX`, `WD→WLD`. Przed dodaniem globala zrób grep.
 - **Globalny CSS ustawia canvasom `position:absolute`.** Nowy canvas w DOM-ie potrzebuje `position:relative` (patrz stolik do rysowania, `#drC`).

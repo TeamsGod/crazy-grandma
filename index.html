@@ -130,7 +130,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='255';
+window.CG_VERSION='256';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -13871,6 +13871,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+ ['256','Głupawka: co jakiś czas babcia na prawdziwą minutę przestaje słuchać — biega w bezsensowne miejsca, kręci się jak bąk, skacze jak kangur, chodzi tyłem, tańczy disco, miauczy, gada do ściany i przemawia do lodówki. Klawiatura i mysz nie działają, aż głupawka minie','Giggle fit: every now and then Grandma stops listening for one real minute — she runs to pointless places, spins like a top, hops like a kangaroo, walks backwards, dances disco, meows, talks to the wall and makes speeches to the fridge. Keyboard and mouse don\'t work until it passes','犯傻时间：奶奶时不时会有整整一分钟不听指挥——跑到莫名其妙的地方，像陀螺一样转圈，像袋鼠一样跳，倒着走，跳迪斯科，学猫叫，对着墙说话，给冰箱发表演讲。在犯傻结束前键盘和鼠标都不起作用'],
  ['255','Obróżka z kamerką, zestaw ornitologa i karma dla ptaków są teraz także w sklepie zoologicznym „Kocie Królestwo” w Nowym Mieście (nie tylko u Zenka)','The camera collar, birdwatcher\'s kit and bird food are now also sold at the „Cat Kingdom” pet shop in New Town (not only at Zenek\'s)','摄像头项圈、观鸟套装和鸟食现在也在新城的“猫咪王国”宠物店有售（不只在泽内克小店）'],
  ['254','Napis na kryjówce doktora brzmi teraz „SPÓŁKA ZŁO SZCZEKALSKIEGO”','The sign on the doctor\'s hideout now reads „BARKOWSKI\'S EVIL INC.”','博士老巢上的招牌现在写着“汪克斯基邪恶公司”'],
  ['253','Tajna agentka: w czerwonej budce telefonicznej na placu w Nowym Mieście dzwoni telefon — major Łapka z Tajnej Agencji K.O.T. werbuje babcię (kryptonim 00-Miau) i Mruczka. Wróg to Dr Szczekalski, pies-wynalazca, który chce raz na zawsze unicestwić koty; jego kryjówka to krzywy budynek SPÓŁKA ZŁO SZCZEKALSKI na środku placu. Baza agencji pod budką, akta, gadżety i 5 misji: śledzenie, infiltracja, sabotaż Kotołapa 3000, pościg na hulajnodze i ostateczne starcie z Psiozaurem na dachu','Secret agent: the phone rings in the red booth on the New Town square — Major Paws of the Secret C.A.T. Agency recruits Granny (codename 00-Meow) and Mruczek. The enemy is Dr Barkowski, a dog inventor who wants to get rid of cats once and for all; his hideout is the crooked EVIL INC. BARKOWSKI building in the middle of the square. Agency HQ under the booth, a case file, gadgets and 5 missions: the tail, infiltration, sabotaging the Catcatcher 3000, a scooter chase and the final showdown with the Dogosaur on the roof','秘密特工：新城广场上的红色电话亭里电话响了——K.O.T.秘密特工局的爪子少校招募了奶奶（代号00喵）和米鲁切克。敌人是汪克斯基博士，一条想一劳永逸消灭猫咪的发明家狗；他的老巢是广场中央那栋歪歪扭扭的“汪克斯基邪恶公司”大楼。电话亭下的特工局总部、档案、装备和5个任务：跟踪、潜入、破坏捉猫器3000、滑板车追捕以及在屋顶与狗龙的最终决战'],
@@ -17588,6 +17589,74 @@ window.__agt={S:agS,brief:agtBrief,M:AGT_M,tail:agtTail,sneak:agtSneak,wires:agt
    {e:'🌻',n:_t('Słonecznik dla ptaków','Sunflower seeds for birds','喂鸟葵花籽'),p:4,d:_t('5 porcji — sikory, gile, dzwońce','5 portions — tits, bullfinches, greenfinches','5份——山雀、灰雀、金翅雀'),have:()=>S.items.bsun||0,f:()=>{S.items.bsun=(S.items.bsun||0)+1}},
    {e:'🥓',n:_t('Kula tłuszczowa','Suet ball','油脂球'),p:5,d:_t('5 porcji — dzięcioł, kowalik, rudzik','5 portions — woodpecker, nuthatch, robin','5份——啄木鸟、䴓、知更鸟'),have:()=>S.items.bsuet||0,f:()=>{S.items.bsuet=(S.items.bsuet||0)+1}})}
   return f0.apply(this,arguments)}}
+/* ===== v256: GŁUPAWKA — BABCIA NA MINUTĘ PRZESTAJE SŁUCHAĆ =====
+   Stan w pamięci GLP {on, end (performance.now), next (s gry do kolejnej), act, at (czas czynności), tgt, n}. Losuje się jak „kotek szał time” (glpTick w extTick): pierwsza po 10–15 min, potem co 12–25 min,
+   tylko gdy mode==='play', bez anim, okna, mapy, jazdy, pływania, latania i poza poziomami z GLP_NO. Trwa prawdziwą minutę (GLP_MS).
+   Sterowanie: capture-owe nasłuchiwacze na window blokują klawisze i mysz na kanwie; opakowany updatePlayer czyści keys i rusza babcią przez glpStep (zawsze collide()).
+   Czynności GLP_A [id, waga, czas, zdania] — nowe dopisuj tam (i obsłuż w glpStep). Baner w lindorDraw. Do testów: window.glupawka(). */
+const GLP={on:false,end:0,next:rand(600,900),act:null,at:0,tgt:null,n:0,ph:0},GLP_MS=60000,GLP_NO=['ride','l7_route','space','ap_cabin','tr_ride','b6warp','czas','sea','agt_hq'];
+const GLP_A=[
+ ['run',4,[3,5],[_t('Muszę natychmiast tam pobiec! Nie wiem po co!','I must run over there right now! No idea why!','我必须马上跑过去！不知道为什么！'),_t('Szybciej, szybciej! Autobus! …Nie ma żadnego autobusu.','Faster, faster! The bus! …There is no bus.','快点，快点！公交车！……根本没有公交车。'),_t('Kto ostatni, ten zgniłe jajo!','Last one there is a rotten egg!','最后一个是臭鸡蛋！')]],
+ ['spin',2,[2.5,3.5],[_t('Kręcę się jak bąk! Wiiiii!','I\'m spinning like a top! Wheeee!','我像陀螺一样转！呜呼！'),_t('Świat się kręci, a ja razem z nim!','The world is spinning and so am I!','世界在转，我也在转！')]],
+ ['hop',2,[3,4],[_t('Hop, hop! Jestem kangurem!','Hop, hop! I\'m a kangaroo!','跳，跳！我是袋鼠！'),_t('Podłoga to lawa! Hop!','The floor is lava! Hop!','地板是岩浆！跳！')]],
+ ['back',2,[3,4],[_t('Dziś chodzę tyłem. Tak jest modniej.','Today I walk backwards. It\'s more fashionable.','今天我倒着走。这样更时髦。'),_t('Raczek! Jestem raczkiem!','Crab walk! I\'m a little crab!','小螃蟹！我是小螃蟹！')]],
+ ['sky',2,[2.5,3.5],[_t('O! Chmurka w kształcie kota! I druga! I trzecia!','Oh! A cloud shaped like a cat! And another! And another!','哦！猫形状的云！又一朵！又一朵！'),_t('Czy tam leci ptak? Czy samolot? Czy Mruczek?!','Is it a bird? A plane? Is it Mruczek?!','那是鸟？飞机？还是米鲁切克？！')]],
+ ['floor',2,[2.5,3.5],[_t('Gdzie moje okulary? …A, mam je na nosie.','Where are my glasses? …Oh, they\'re on my nose.','我的眼镜呢？……哦，在鼻子上。'),_t('Liczę mrówki. Jeden, dwa… zgubiłam się.','Counting ants. One, two… I lost count.','数蚂蚁。一，二……数乱了。')]],
+ ['circle',3,[3,4.5],[_t('Biegam w kółko, bo kółko jest najfajniejsze!','Running in circles, because circles are the best!','绕圈跑，因为圆圈最好玩！'),_t('Gonię własny ogon! Chwila… nie mam ogona.','Chasing my own tail! Wait… I don\'t have a tail.','追自己的尾巴！等等……我没有尾巴。')]],
+ ['wall',2,[3,4],[_t('Dzień dobry, pani Ściano! Jak się pani miewa?','Good morning, Mrs Wall! How are you today?','早上好，墙太太！您今天好吗？'),_t('Bum! Kto postawił tu tę ścianę?!','Bonk! Who put this wall here?!','咚！谁把墙放这儿的？！')]],
+ ['dance',3,[3.5,4.5],[_t('Disco babcia w akcji! Tańczymy!','Disco granny in action! Let\'s dance!','迪斯科奶奶上场！跳起来！'),_t('Krok w lewo, krok w prawo, obrót i… ups!','Step left, step right, a twirl and… oops!','左一步，右一步，转个圈……哎呀！')]],
+ ['meow',2,[2.5,3],[_t('Miau! Miau! Od dziś jestem kotem!','Meow! Meow! From today I\'m a cat!','喵！喵！从今天起我是猫！'),_t('Mrrr… gdzie jest moja miseczka?','Mrrr… where\'s my food bowl?','咕噜……我的猫碗在哪儿？')]],
+ ['spot',3,[4,6],[]],
+ ['zig',2,[3,4.5],[_t('Zygzakiem! Nikt mnie nie złapie!','Zigzag! Nobody can catch me!','走之字形！谁也抓不到我！'),_t('Uciekam przed niewidzialnym gęsiorem!','Running from an invisible goose!','我在躲一只看不见的大鹅！')]],
+ ['sneeze',1,[2.5,3],[_t('A… a… a… APSIK! APSIK! APSIK!','Ah… ah… ah… ATCHOO! ATCHOO! ATCHOO!','啊……啊……啊……阿嚏！阿嚏！阿嚏！')]],
+ ['sing',2,[3,4],[_t('Laaa-la-laaa! Sto lat, sto lat… komu? Nie wiem!','Laaa-la-laaa! Happy birthday… to whom? No idea!','啦啦啦！祝你生日快乐……祝谁？不知道！'),_t('Jestem gwiazdą opery! Uaaaa!','I\'m an opera star! Laaaa!','我是歌剧明星！啊——！')]]];
+const GLP_SPOT=[_t('Babcia przemawia do: ','Grandma makes a speech to: ','奶奶对着发表演讲：'),_t('Babcia śpiewa serenadę dla: ','Grandma sings a serenade to: ','奶奶给这个唱小夜曲：'),_t('Babcia przytula: ','Grandma hugs: ','奶奶拥抱：'),_t('Babcia przeprasza za wszystko: ','Grandma apologises for everything to: ','奶奶为一切道歉，对象是：')];
+function glpOK(){return mode==='play'&&startEl.hidden&&panelEl.hidden&&!anim&&!paused&&!mapOpen&&!P.drive&&!P.swim&&!(S.flyT>0)&&!(typeof SBT!=='undefined'&&SBT.on)&&!fade.dir&&view&&!GLP_NO.includes(view)}
+function glpStart(){if(GLP.on)return;GLP.on=true;GLP.end=performance.now()+GLP_MS;GLP.act=null;GLP.n++;achBump('glupawka');shake=.25;sfx('boing');
+  try{if(document.pointerLockElement)document.exitPointerLock()}catch(e){}for(const k in keys)keys[k]=false;pressed.clear();
+  toast(_t('🤪 GŁUPAWKA! Babcia przez minutę nie słucha i robi, co jej przyjdzie do głowy!','🤪 GIGGLE FIT! For one minute Grandma won\'t listen and does whatever pops into her head!','🤪 犯傻时间！奶奶一分钟内不听指挥，想干什么就干什么！'),5)}
+function glpEnd(){if(!GLP.on)return;GLP.on=false;GLP.act=null;P.moving=false;P.run=false;P.pitch=0;GLP.next=rand(720,1500);sfx('chime');
+  say(_t('Uff… Co ja tu robię? Dlaczego mam liść we włosach?','Phew… What am I doing here? Why is there a leaf in my hair?','呼……我在这儿干嘛？头发里怎么有片叶子？'),3.5);save()}
+function glpPick(){const L=LV[S.scene],b=L.bounds,tot=GLP_A.reduce((s,a)=>s+a[1],0);let r=rand(0,tot),a=GLP_A[0];for(const q of GLP_A){r-=q[1];if(r<=0){a=q;break}}
+  const R=L.indoor?99:12,rp=()=>[clamp(P.x+rand(-R,R),b.x1+.3,b.x2-.3),clamp(P.z+rand(-R,R),b.z1+.3,b.z2-.3)];
+  GLP.act=a[0];GLP.at=rand(a[2][0],a[2][1]);GLP.t=0;GLP.tgt=rp();GLP.cx=P.x;GLP.cz=P.z;GLP.y0=P.yaw;
+  if(a[0]==='wall'){const an=rand(0,Math.PI*2);GLP.tgt=[P.x+Math.cos(an)*60,P.z+Math.sin(an)*60]}
+  if(a[0]==='spot'){let sp=[];try{sp=(L.spots?L.spots():[]).filter(s=>s&&s.label&&Math.hypot(s.x-P.x,s.z-P.z)<(L.indoor?20:25))}catch(e){}
+    if(sp.length){const s=sp[Math.floor(rand(0,sp.length))];GLP.tgt=[s.x,s.z];GLP.sl=GLP_SPOT[Math.floor(rand(0,GLP_SPOT.length))]+s.label.replace(/^[^\p{L}\d]+/u,'').split(/[—(·]/)[0].trim()}else{GLP.act='run';GLP.sl=null}}
+  const ls=a[3];if(GLP.act==='spot'&&GLP.sl)GLP.say=GLP.sl;else if(ls.length)say(ls[Math.floor(rand(0,ls.length))],Math.min(3.5,GLP.at));
+  if(GLP.act==='sneeze')GLP.sn=0;if(GLP.act==='meow')sfx('meow');if(GLP.act==='dance'||GLP.act==='sing')sfx('fanfare')}
+function glpGo(tx,tz,v,dt,face=1){const dx=tx-P.x,dz=tz-P.z,d=Math.hypot(dx,dz);if(d<.15)return true;const st=Math.min(d,v*dt);[P.x,P.z]=collide(LV[S.scene],P.x+dx/d*st,P.z+dz/d*st);
+  const yw=Math.atan2(-dx,-dz)+(face?0:Math.PI);P.yaw+=(((yw-P.yaw+Math.PI*3)%(Math.PI*2))-Math.PI)*Math.min(1,dt*8);P.moving=true;return false}
+function glpStep(dt){if(!GLP.act||GLP.t>=GLP.at)glpPick();GLP.t+=dt;const a=GLP.act,t=GLP.t;P.moving=false;P.run=false;P.pitch+=(0-P.pitch)*Math.min(1,dt*3);
+  if(a==='run'){P.run=true;if(glpGo(GLP.tgt[0],GLP.tgt[1],4.2,dt))GLP.t=GLP.at}
+  else if(a==='spin'){P.yaw+=dt*9}
+  else if(a==='hop'){if(P.jy===0)P.vy=3.8;P.yaw+=dt*1.5}
+  else if(a==='back'){glpGo(GLP.tgt[0],GLP.tgt[1],1.6,dt,0)}
+  else if(a==='sky'){P.pitch+=(.95-P.pitch)*Math.min(1,dt*4);P.yaw+=Math.sin(t*1.3)*dt*.6}
+  else if(a==='floor'){P.pitch+=(-1.05-P.pitch)*Math.min(1,dt*4);P.yaw+=Math.sin(t*2)*dt*.8}
+  else if(a==='circle'){P.run=true;const an=t*3.2;glpGo(GLP.cx+Math.cos(an)*1.6,GLP.cz+Math.sin(an)*1.6,4,dt)}
+  else if(a==='wall'){const ox=P.x,oz=P.z;glpGo(GLP.tgt[0],GLP.tgt[1],2.8,dt);if(Math.hypot(P.x-ox,P.z-oz)<.002&&Math.random()<dt*3){shake=Math.max(shake,.12);sfx('bonk')}}
+  else if(a==='dance'){P.yaw=GLP.y0+Math.sin(t*6)*.7;P.pitch=Math.sin(t*4)*.15;[P.x,P.z]=collide(LV[S.scene],P.x+Math.sin(t*6)*dt*1.2,P.z);if(Math.random()<dt*4)hearts(P.x,1.6,P.z,1)}
+  else if(a==='meow'){P.pitch=-.3+Math.sin(t*5)*.1}
+  else if(a==='spot'){P.run=true;if(glpGo(GLP.tgt[0],GLP.tgt[1],3.6,dt)){P.run=false;if(GLP.say){say(GLP.say+'!',2.6);GLP.say=null;sfx('pop')}P.yaw+=Math.sin(t*8)*dt}}
+  else if(a==='zig'){P.run=true;const dx=GLP.tgt[0]-P.x,dz=GLP.tgt[1]-P.z,d=Math.hypot(dx,dz)||1,s=Math.sign(Math.sin(t*5));if(glpGo(P.x+dx/d+(-dz/d)*s*1.2,P.z+dz/d+(dx/d)*s*1.2,4,dt)||d<.4)GLP.t=GLP.at}
+  else if(a==='sneeze'){if(t>GLP.sn*.8+.5&&GLP.sn<3){GLP.sn++;shake=Math.max(shake,.2);P.pitch=-.5;sfx('pop')}}
+  else if(a==='sing'){P.pitch=.35+Math.sin(t*3)*.1;P.yaw+=Math.sin(t*2)*dt;if(Math.random()<dt*3)hearts(P.x,1.8,P.z,1)}}
+{const u0=updatePlayer;updatePlayer=function(dt){if(GLP.on){for(const k in keys)keys[k]=false;pressed.clear()}u0.apply(this,arguments);if(GLP.on&&!anim&&!P.swim&&!P.drive){try{glpStep(dt)}catch(e){window.__cgErr=e.stack}}}}
+function glpTick(dt){if(GLP.on){if(performance.now()>=GLP.end)glpEnd();else if(view&&GLP_NO.includes(view))glpEnd();return}if(!glpOK())return;GLP.next-=dt;if(GLP.next<=0)glpStart()}
+{const _et=extTick;extTick=function(dt){_et(dt);try{glpTick(dt)}catch(e){window.__cgErr=e.stack}}}
+['keydown','keyup'].forEach(ev=>addEventListener(ev,e=>{if(!GLP.on||mode!=='play')return;if(/^F\d+$/.test(e.code))return;const tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;
+  if(!panelEl.hidden)return;e.stopImmediatePropagation();e.preventDefault()},true));
+['pointerdown','pointermove','pointerup','click','wheel','touchstart'].forEach(ev=>addEventListener(ev,e=>{if(!GLP.on||mode!=='play')return;if(e.target===ui||(e.target&&e.target.tagName==='CANVAS'&&e.target.closest&&e.target.closest('#stage'))){e.stopImmediatePropagation();if(ev!=='pointermove')e.preventDefault()}},{capture:true,passive:false}));
+{const iu=typeof invUse==='function'?invUse:null;if(iu)invUse=function(){if(GLP.on)return;return iu.apply(this,arguments)}}
+{const d0=lindorDraw;lindorDraw=function(){d0.apply(this,arguments);if(!GLP.on||view==='dream')return;const s=Math.max(0,Math.ceil((GLP.end-performance.now())/1000)),w=520,x=W/2-w/2,y=96,p=.85+Math.sin(T*8)*.15;
+  c.save();c.globalAlpha=p;rr(x,y,w,44,16,'rgba(236,72,153,.92)');c.globalAlpha=1;txt(L3(`🤪 GŁUPAWKA! Babcia nie słucha… 0:${String(s).padStart(2,'0')}`,`🤪 GIGGLE FIT! Grandma won't listen… 0:${String(s).padStart(2,'0')}`,`🤪 犯傻时间！奶奶不听指挥……0:${String(s).padStart(2,'0')}`),W/2,y+29,20,'#ffffff','center',900,FB);
+  rr(x+14,y+38,(w-28)*s/60,4,2,'#ffe27a');c.restore()}}
+[['glp1','🤪',_t('Głupawka!','Giggle fit!','犯傻时间！'),_t('Przeżyj pierwszą głupawkę babci','Survive Grandma\'s first giggle fit','经历奶奶的第一次犯傻'),()=>achCnt('glupawka')>=1,'special',['pink','star'],()=>0],
+ ['glp10','🌀',_t('Stała bywalczyni głupawki','Giggle fit regular','犯傻常客'),_t('Przeżyj 10 głupawek','Survive 10 giggle fits','经历10次犯傻'),()=>achCnt('glupawka')>=10,'special',['pink','heart'],()=>achCnt('glupawka')/10]
+].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
+window.glupawka=()=>{GLP.next=0;glpStart()};window.__glp=GLP;
+
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
 function rescueGrandma(){try{anim=null;mapOpen=false;paused=false;forcing=false;fade.dir=0;fade.a=0;fade.cb=null;for(const k in keys)keys[k]=false;pressed.clear();
