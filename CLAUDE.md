@@ -139,6 +139,8 @@
 
 - Dom i mini-gry v263 (sekcja `/* ===== v263: …`): remont `dmS()`=`S.dom263` (`DM_W` tapety, `DM_F` podłogi, `DM_K` meble, `dmApply` podmienia materiały ścian z `room()`, więc nie zmieniaj kolejności pierwszych dzieci `LR.g`/`BD.g`/`HL.g`), piwniczka `PIW` (`S.piw`, `pickGame`, `jamGame`), mydła `S.myd` (`myMix`), komiks `S.kom` (`koEdit`, `koRead`), domino `doGame`, maszyna `mcGame(poziom)` (fizyka `mcStep`, poziomy `MC_L`; nowy poziom sprawdź losowym szukaniem rozwiązania), surfing `suGame` w `CB`. Do testów: `window.__v263`.
 
+- Pudełko na garnki v264 (sekcja `/* ===== v264: …`): `v3S().pots` = półka w korytarzu (do `PTB_N`=8), `v3S().potBox` = schowane (bez limitu); model `PTB` pod półką, `ptbSync()` w `HL.tick`, menu `ptbMenu` (spot przy `HL.shelf`), stawianie i zamiana `ptbPut`/`ptbShow(naczynie, miejsce)`, miejsce na półce `p.s` (0–5 dół, 6–7 góra) nadaje `ptbFix`. Nadmiar z `potGame` idzie do `potBox`. Do testów: `window.__ptb`.
+
 ## Pułapki
 - **Kolizje nazw globalnych.** Dotyczy też deklaracji `function` — późniejsza po cichu zastępuje wcześniejszą w całym pliku (v202: `bkSpots` osiedli wyłączyło stolik do klocków; teraz wejścia do bloków to `bkEntSpots(lv)`). Sprawdzaj: `grep -o "function [A-Za-z_$][A-Za-z0-9_$]*(" index.html | sort | uniq -d`. Krótkie nazwy już istnieją. Wcześniej trzeba było zmienić `BK→BKG`, `BS→KLS`, `AQ→AQR`, `HX→HLX`, `WD→WLD`. Przed dodaniem globala zrób grep.
 - **Globalny CSS ustawia canvasom `position:absolute`.** Nowy canvas w DOM-ie potrzebuje `position:relative` (patrz stolik do rysowania, `#drC`).
