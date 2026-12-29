@@ -131,7 +131,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='267';
+window.CG_VERSION='268';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -723,14 +723,14 @@ box(ST.g,132,.08,2.6,'#d9c79a',66,0,8.6);
 for(let x=0;x<=132;x+=2)cyl(ST.g,.04,.04,1,'#e8e8ee',x,0,9.6,6);boxC(ST.g,132,.06,.08,'#e8e8ee',66,1,9.6);
 const BUILD=[
   {x:5.5,w:14,h:9,c:'#f4a9bc',r:'#a8364f',door:12.5,dc:'#3f7d5a',k:'alice'},
-  {x:40,w:15,h:9.5,c:'#9fd8c0',r:'#2f6e5c',door:47.5,dc:'#7a4a2a',k:'shop'},
+  {x:40,w:11,h:9.5,c:'#9fd8c0',r:'#2f6e5c',door:47.5,dc:'#7a4a2a',k:'shop'},
   {x:56.5,w:8.5,h:9,c:'#f6d7a8',r:'#9a4a2a',door:59.2,dc:'#7a4a2a',k:'bakery'},{x:66,w:5.6,h:8,c:'#e8e4da',r:'#3a4a5a',door:70.2,dc:'#2a3a5a',k:'bank'},
   {x:72,w:14,h:10,c:'#f4f3ec',r:'#4f8f6f',door:79,dc:'#2f6e8f',k:'vet'},
   {x:88,w:11,h:8.5,c:'#ffd9a8',r:'#c0603a',door:90.5,dc:'#7a3a2a',k:'cafe'},{x:100,w:8,h:8.5,c:'#ffd6e8',r:'#4d8a3a',door:102.5,dc:'#4d8a3a',k:'flowers'},{x:109,w:7,h:7.5,c:'#e8f2f8',r:'#3a6a9a',door:112.5,dc:'#3a7ad0',k:'doc'}];
 BUILD.forEach(b=>{
   const cx=b.x+b.w/2;box(ST.g,b.w,b.h,8,b.c,cx,0,-8);roof(ST.g,b.w,8,3.2,b.r,cx,b.h,-8);
   const n=Math.max(1,Math.floor((b.w-1.5)/2.6));
-  for(let r=0;r<(b.h>9?3:2);r++)for(let i=0;i<n;i++){const wx=b.x+(b.w/(n+1))*(i+1);if(b.k==='pool')continue;if(r===0&&b.door&&Math.abs(wx-b.door)<1.6)continue;if(r===0&&b.k==='shop'&&wx>49)continue;
+  for(let r=0;r<(b.h>9?3:2);r++)for(let i=0;i<n;i++){const wx=b.x+(b.w/(n+1))*(i+1);if(b.k==='pool')continue;if(r===0&&b.door&&Math.abs(wx-b.door)<1.6)continue;if(r===0&&b.k==='shop'&&wx<44.6)continue;
     plane(ST.g,1.2,1.5,winMat,wx,1.9+r*2.8,-3.97);boxC(ST.g,1.4,.1,.12,'#ffffff',wx,1.12+r*2.8,-3.94)}
   if(b.door){box(ST.g,1.3,2.3,.12,b.dc,b.door,0,-3.98);sph(ST.g,.05,'#e3c26a',b.door+.45,1.1,-3.88);box(ST.g,1.6,.06,.5,'#9a8a7a',b.door,0,-3.65)}
 });
@@ -747,8 +747,8 @@ cyl(ST.g,.05,.05,1.1,'#6b4226',16.5,0,-3.2,8);box(ST.g,.45,.32,.3,'#2f5a9a',16.5
 ST.circs.push({x:16.5,z:-3.2,r:.35});
 // shop
 sign(ST.g,_t('SKLEP U ZENKA','ZENEK\'S SHOP','泽内克小店'),6,.9,'#2f6e5c','#fff7e6',47.5,4.1,-3.93);
-{const a=boxC(ST.g,10,.05,1.6,patMat('awning','#ffffff','#d0443a',4,1),47.5,3.2,-3.25);a.rotation.x=.32}
-plane(ST.g,3.4,1.6,new THREE.MeshLambertMaterial({map:canvasTex(256,120,()=>{R(0,0,256,120,'#dff2ff');['#d0443a','#3a7ad0','#e0b030','#6aa84f','#d0443a','#3a7ad0'].forEach((col,i)=>{rr(18+i*38,60,26,44,4,col);R(18+i*38,72,26,6,'#fff')});txt(_t('PROMOCJA: karma!','SPECIAL OFFER: cat food!','特价：猫粮！'),128,28,20,'#d0443a')})}),51.6,1.5,-3.96);
+{const a=boxC(ST.g,8,.05,1.6,patMat('awning','#ffffff','#d0443a',3,1),46.5,3.2,-3.25);a.rotation.x=.32}
+plane(ST.g,3.0,1.6,new THREE.MeshLambertMaterial({map:canvasTex(256,120,()=>{R(0,0,256,120,'#dff2ff');['#d0443a','#3a7ad0','#e0b030','#6aa84f','#d0443a','#3a7ad0'].forEach((col,i)=>{rr(18+i*38,60,26,44,4,col);R(18+i*38,72,26,6,'#fff')});txt(_t('PROMOCJA: karma!','SPECIAL OFFER: cat food!','特价：猫粮！'),128,28,20,'#d0443a')})}),42.9,1.5,-3.96);
 // vet
 sign(ST.g,_t('WETERYNARZ','VET','兽医'),5,.85,'#2f6e8f','#ffffff',79,4.1,-3.93);boxC(ST.g,1.3,.38,.1,'#3fb06a',83.8,6.2,-3.92);boxC(ST.g,.38,1.3,.1,'#3fb06a',83.8,6.2,-3.92);
 sign(ST.g,_t('dr Kowalska · przyjmuje codziennie','Dr Kowalska · open daily','科瓦尔斯卡医生 · 每天营业'),3.4,.4,'#ffffff','#2f6e8f',76.2,2.7,-3.93);
@@ -14160,6 +14160,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+ ['268','CatBurgers: obok Sklepu u Zenka stanęła burgerownia z kocimi uszkami na bułkach. Można zjeść burgera jako klientka albo zostać pracownicą u pana Bartka — wtedy na zmianach smaży się kotlety na grillu, robi frytki, składa burgery warstwa po warstwie według biletów i wydaje zamówienia klientom (ludziom i kotom) za wypłatę i napiwki. Z kolejnymi zmianami dochodzą nowe burgery: Wege-Miau, Podwójny Kocur i Bekonowy Tygrys','CatBurgers: a burger bar with cat ears on its buns has opened next to Zenek\'s Shop. You can eat as a customer or become an employee at Mr Bartek\'s — then on shifts you grill patties, make fries, build burgers layer by layer from the tickets and serve orders to customers (people and cats) for pay and tips. New burgers unlock with more shifts: Veggie-Meow, Double Tomcat and Bacon Tiger','猫堡：泽内克小店旁开了一家面包上带猫耳朵的汉堡店。可以作为顾客来吃，也可以在巴特克先生那里当员工——值班时要在烤架上煎肉饼、炸薯条、按小票一层层组装汉堡，把订单递给顾客（人和猫），赚取工资和小费。上班越多，解锁越多新汉堡：素食喵堡、双层公猫堡和培根老虎堡'],
  ['267','Biwak nad Bridżanką: szlak z końca parku prowadzi na łąkę nad rzeką z laskiem i leśniczówką. Babcia kupuje namiot, rozbija go (mini-gra ze śledziami i wiatrem), urządza obozowisko, układa krąg ogniska z kamieni znad rzeki, zbiera w lasku gałązki, gałęzie i polana, rozpala ognisko zapałką i dmuchaniem, smaży kiełbaski i opieka pianki na kiju, śpiewa przy ognisku i nocuje w namiocie. Może zabrać Stasia albo Tymka — wnuczek zbiera gałązki, opowiada i słucha historii przy ognisku','Camp by the Bridżanka: a trail from the end of the park leads to a riverside meadow with a wood and a ranger hut. Grandma buys a tent, pitches it (a mini-game with pegs and wind), sets up camp, builds a fire ring from river stones, gathers twigs, branches and logs in the wood, lights a campfire with a match and gentle blowing, roasts sausages and toasts marshmallows on a stick, sings by the fire and sleeps in the tent. She can take Staś or Tymek — the grandson gathers twigs, chats and listens to campfire stories','布里詹卡河边营地：从公园尽头的小路走到河边的草地，那里有小树林和护林站。奶奶买帐篷、搭帐篷（敲地钉和抗风的小游戏）、布置营地、用河边的石头围火圈、在树林里捡细枝、树枝和木柴、用火柴和吹气生篝火、用签子烤香肠和棉花糖、在篝火旁唱歌并在帐篷里过夜。她可以带上斯塔希或蒂梅克——孙子会捡细枝、聊天、听篝火故事'],
  ['266','Śpiwór babci: klawisz K rozkłada go i zwija prawie wszędzie, nic nie kosztuje i nie zajmuje miejsca w ekwipunku. Od 20:00 można w nim spać jak w łóżku, a babcia budzi się dokładnie tam, gdzie zasnęła. Ciasta mocy są teraz pod klawiszem Z','Grandma\'s sleeping bag: the K key lays it out and rolls it up almost anywhere, it costs nothing and takes no room in the inventory. From 20:00 you can sleep in it just like in bed, and Grandma wakes up exactly where she fell asleep. Power cakes are now on the Z key','奶奶的睡袋：按 K 键几乎可以在任何地方铺开或收起，不用花钱，也不占背包。20:00 以后可以像在床上一样睡觉，奶奶会在睡着的地方醒来。能量蛋糕改为 Z 键'],
  ['265','90 nowych obiektów w teleskopie „Oko Babci” (razem 150): Słońce, Księżyc i prawie wszystkie planety, księżyce Jowisza i Saturna, Obłoki Magellana, Galaktyki Myszki, Kosmiczna Róża, samotna czarna dziura, Mgławica Spaghetti, planeta szklanego deszczu i wiele innych. Większe niebo i dwa nowe osiągnięcia','90 new objects in the „Grandma\'s Eye” telescope (150 in total): the Sun, the Moon and almost all the planets, moons of Jupiter and Saturn, the Magellanic Clouds, the Mice Galaxies, the Cosmic Rose, a lone black hole, the Spaghetti Nebula, the planet of glass rain and many more. A bigger sky and two new achievements','“奶奶之眼”望远镜新增90个天体（共150个）：太阳、月亮和几乎所有行星、木星和土星的卫星、麦哲伦云、双鼠星系、宇宙玫瑰、孤独的黑洞、意大利面星云、玻璃雨行星等等。更大的天空和两个新成就'],
@@ -19325,6 +19326,117 @@ function cpCookEnd(U,st,M,K){if(st.done||U.over)return;st.done=1;S.items[K]=Math
  ['camp5','🧒',_t('Biwak z wnuczkiem','Camping with the grandson','和孙子露营'),_t('Przenocuj w namiocie razem z wnuczkiem','Spend a night in the tent with your grandson','和孙子一起在帐篷里过夜'),()=>achCnt('cpKidNight')>=1,'trips',['night','moon'],()=>0]
 ].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
 window.__camp={S:cpS,K:CPK,W:()=>CPW,gen:cpGen,pick:cpPick,tent:cpTentGame,fire:cpFireGame,cook:cpCook,sleep:cpSleep,trail:cpTrail};
+
+/* ===== v268: CATBURGERS — BURGEROWNIA OBOK ZENKA · ZMIANA PRACOWNIKA · ZAMÓWIENIA =====
+   Budynek na ul. Morskiej x 51.05…56.45 (Zenek zwężony do x 40…51), drzwi CBG_DOOR (53.75), wnętrze 'catburg' (CBG, 10×8, lada z=−.4, kuchnia za ladą). Spawn ST.spawn.catburg.
+   Stan cbgS() = S.cbg {emp zatrudniona, sh zmiany, srv wydane, perf idealne, tips, best, earn}. Praca dopiero po „Zostań pracownikiem” (cbgHire) → zmiana cbgShift() (g3Game).
+   Składniki CBG_I [id, emoji, nazwa, klawisz, kolor] (kolejność = cyfry 1–0), przepisy CBG_R [id, emoji, nazwa, warstwy, od której zmiany, cena]. Grill 3 miejsca (st.gr = [{c}]: 0 surowy … .55–1.05 idealny … >1.15 spalony), frytownica st.fr (0 pusta, >0 smaży, 'ok').
+   Zamówienia st.ord [{r, fries, pat (cierpliwość), who}], wydawanie cbgServe (ocena: zgodność warstw, wysmażenie, czas). Łatwo (decyzja autora dla gier kulinarnych): podpowiedź następnego składnika, długa cierpliwość. Do testów: window.__cbg. */
+function cbgS(){const b=S.cbg=S.cbg||{};b.emp=b.emp||0;b.sh=b.sh||0;b.srv=b.srv||0;b.perf=b.perf||0;b.tips=b.tips||0;b.best=b.best||0;b.earn=b.earn||0;return b}
+const CBG_DOOR=53.75;ST.spawn.catburg=[CBG_DOOR,-2.6,Math.PI];
+const CBG_I=[['bb','🍞',_t('Bułka (spód)','Bun (bottom)','面包（底）'),'1','#e0a050'],['pt','🥩',_t('Kotlet z grilla','Patty from the grill','烤肉饼'),'2','#7a4a2a'],['ch','🧀',_t('Ser','Cheese','奶酪'),'3','#ffcc33'],['le','🥬',_t('Sałata','Lettuce','生菜'),'4','#6ac04a'],
+ ['to','🍅',_t('Pomidor','Tomato','番茄'),'5','#e84a3a'],['pi','🥒',_t('Ogórek','Pickle','酸黄瓜'),'6','#5a9a3a'],['on','🧅',_t('Cebula','Onion','洋葱'),'7','#f0e8f0'],['ba','🥓',_t('Bekon','Bacon','培根'),'8','#c0504a'],['sa','🥫',_t('Sos','Sauce','酱汁'),'9','#e83a2a'],['bt','🐱',_t('Bułka z uszkami (góra)','Cat-ear bun (top)','猫耳面包（顶）'),'0','#e8a850']];
+const CBG_IX=Object.fromEntries(CBG_I.map((q,i)=>[q[0],i]));
+const CBG_R=[['jr','🐾',_t('Kocia Łapka Junior','Kitty Paw Junior','小猫爪儿童堡'),['bb','pt','sa','bt'],0,7],['cl','🍔',_t('CatBurger Classic','CatBurger Classic','经典猫堡'),['bb','pt','sa','le','to','bt'],0,9],
+ ['mr','😺',_t('Mruczburger z serem','Purrburger with cheese','呼噜芝士堡'),['bb','pt','ch','pi','on','bt'],0,11],['wg','🌱',_t('Wege-Miau','Veggie-Meow','素食喵堡'),['bb','le','to','pi','on','sa','bt'],1,10],
+ ['dk','😼',_t('Podwójny Kocur','Double Tomcat','双层公猫堡'),['bb','pt','ch','pt','ch','sa','bt'],2,13],['tg','🐯',_t('Bekonowy Tygrys','Bacon Tiger','培根老虎堡'),['bb','pt','ba','ch','on','sa','bt'],4,14]];
+const CBG_WHO=['🧑','👵','👴','👩','🧒','👨‍🦱','🐱','😺','👧','🧔'];
+/* --- budynek na ulicy (Zenek zwężony w kodzie ulicy) --- */
+{const g=ST.g,x0=51.05,w=5.4,cx=x0+w/2;box(g,w,8.6,8,'#ffd24a',cx,0,-8);roof(g,w,8,3,'#d0303a',cx,8.6,-8);
+  const sg=canvasTex(512,160,(W0,H0)=>{rr(0,0,W0,H0,26,'#d0303a');rr(8,8,W0-16,H0-16,20,'#2a1a1a');const bx=88,by=84;poly([[bx-46,by-14],[bx-34,by-58],[bx-18,by-26]],'#e8a850');poly([[bx+46,by-14],[bx+34,by-58],[bx+18,by-26]],'#e8a850');
+    ell(bx,by-8,52,30,'#e8a850');R(bx-56,by+2,112,10,'#6ac04a');R(bx-54,by+12,108,14,'#7a4a2a');R(bx-56,by+26,112,6,'#ffcc33');ell(bx,by+38,54,12,'#e0a050');[[-20,-18],[0,-24],[20,-18],[-10,-6],[12,-8]].forEach(([dx,dy])=>ell(bx+dx,by+dy,4,2,'#fff6d8'));
+    txt('CatBurgers',300,96,64,'#ffd24a','center',900,FD);txt('🐾',470,58,30,'#ffffff','center',400,FB)});
+  plane(g,w-.4,1.6,new THREE.MeshBasicMaterial({map:sg}),cx,4.6,-3.95);
+  const aw=boxC(g,w,.05,1.4,patMat('awning','#ffd24a','#d0303a',3,1),cx,3.25,-3.3);aw.rotation.x=.32;
+  box(g,1.3,2.3,.12,'#d0303a',CBG_DOOR,0,-3.98);sph(g,.05,'#ffe27a',CBG_DOOR+.45,1.1,-3.88);box(g,1.6,.06,.5,'#9a8a7a',CBG_DOOR,0,-3.65);
+  const pst=canvasTex(128,160,(W0,H0)=>{R(0,0,W0,H0,'#fff6d8');ell(64,70,44,26,'#e8a850');poly([[26,62],[34,24],[46,52]],'#e8a850');poly([[102,62],[94,24],[82,52]],'#e8a850');R(20,84,88,10,'#7a4a2a');R(22,94,84,6,'#ffcc33');ell(64,108,44,10,'#e0a050');txt(_t('NOWOŚĆ!','NEW!','新品！'),64,146,20,'#d0303a','center',900,FD)});
+  plane(g,1.1,1.4,new THREE.MeshLambertMaterial({map:pst}),52.1,1.6,-3.96);plane(g,1,1.3,winMat,55.45,1.6,-3.97);for(let r=1;r<3;r++)[52.4,55.1].forEach(x=>{plane(g,1.1,1.4,winMat,x,1.9+r*2.8,-3.97);boxC(g,1.3,.1,.12,'#ffffff',x,1.12+r*2.8,-3.94)})}
+{const s0=ST.spots;ST.spots=()=>s0().concat([sp3(CBG_DOOR,-3.2,_t('🍔 CatBurgers — burgerownia','🍔 CatBurgers — burger bar','🍔 猫堡——汉堡店'),()=>go('catburg','street'),1.1)])}
+/* --- wnętrze --- */
+const CBG=mkLevel('catburg',true);SC.catburg={indoor:1,name:_t('Burgerownia CatBurgers','CatBurgers burger bar','猫堡汉堡店')};
+room(CBG,10,8,3.2,['stripes','#fff2c8','#ffe6a0'],['checker','#2a2a2a','#f4f4f0']);door(CBG,0,3.97,Math.PI,'');CBG.spawn={street:[0,3,0],def:[0,3,0]};
+{const g=CBG.g;box(g,7,1,.7,'#d0303a',0,0,-.4);box(g,7.2,.06,.9,'#3a2a2a',0,1,-.4);box(g,10,.04,3.4,'#5a5a64',0,.01,-2.3);
+  box(g,1.8,.9,.8,'#3a3a44',-3.2,0,-3.4);box(g,1.7,.04,.7,'#1a1a1a',-3.2,.9,-3.4);for(let i=0;i<5;i++)box(g,.04,.02,.6,'#888',-3.9+i*.35,.93,-3.4);CBG.grillP=[0,1,2].map(i=>{const p=cyl(g,.18,.18,.05,'#7a4a2a',-3.6+i*.4,.93,-3.4,12);p.visible=false;return p});
+  box(g,1,1,.8,'#c0c0c8',-1.4,0,-3.4);box(g,.8,.2,.6,'#e8c040',-1.4,.9,-3.4);box(g,2.6,.9,.7,'#e8e8f0',1.4,0,-3.45);for(let i=0;i<6;i++)box(g,.36,.06,.5,CBG_I[i+2][4],.4+i*.4,.92,-3.45);
+  const mb=canvasTex(512,200,(W0,H0)=>{R(0,0,W0,H0,'#2a1a1a');txt('CatBurgers · MENU',W0/2,30,26,'#ffd24a','center',900,FD);CBG_R.forEach((r,i)=>{const x=i<3?20:270,y=64+(i%3)*44;txt(r[1]+' '+r[2],x,y,18,'#ffffff','left',800,FB);txt(r[5]+' zł',x+220,y,18,'#ffd24a','right',900,FB)});txt('🍟 '+_t('Kocie łapki (frytki)','Kitty paws (fries)','猫爪薯条')+'  5 zł',W0/2,192,16,'#ffffff','center',800,FB)});
+  plane(g,4.6,1.8,new THREE.MeshBasicMaterial({map:mb}),0,2.2,-3.96);
+  CBG.boss=mrcPerson(g,1.6,-1.6,0,{shirt:'#d0303a',pants:'#2a2a3a',skin:'#e8b890',hair:'#3a2a1a',old:0});{const h=new THREE.Group();h.position.set(0,0,0);CBG.boss.head.add(h);boxC(h,.3,.06,.3,'#ffd24a',0,.17,0);[-1,1].forEach(s=>cone(h,.05,.1,'#ffd24a',0,.22,s*.1,4))}
+  [[2.6,1.6],[-2.6,1.6]].forEach(([x,z])=>{cyl(g,.5,.5,.05,'#ffffff',x,.75,z,16);cyl(g,.06,.06,.75,'#3a3a44',x,0,z,8);[-.8,.8].forEach(d=>{cyl(g,.22,.22,.06,'#d0303a',x+d,.45,z,12);cyl(g,.04,.04,.45,'#3a3a44',x+d,0,z,6)});CBG.circs.push({x,z,r:.6})});
+  mrcPerson(g,-2.6+.8,1.6,-Math.PI/2,{shirt:'#3a7ad0',pants:'#2a3a5a',skin:'#f1c7a6',hair:'#6a3a1a',old:0});v9Cat(g,2.6-.75,.5,1.6,Math.PI,'#8a8a92',1.4);
+  const neo=canvasTex(256,128,(W0,H0)=>{R(0,0,W0,H0,'rgba(0,0,0,0)');txt('🐾 MIAU!',W0/2,72,48,'#ff6ab0','center',900,FD)});plane(g,1.6,.8,new THREE.MeshBasicMaterial({map:neo,transparent:true}),-4.96,2.1,1,Math.PI/2);
+  CBG.cols.push({x1:-3.6,x2:3.6,z1:-.8,z2:0},{x1:-5,x2:5,z1:-4,z2:-1.2})}
+CBG.spots=()=>{const b=cbgS();const l=[sp3(0,3.5,_t('↩ Wyjdź na ul. Morską','↩ Out to Sea Street','↩ 出去到海洋街'),()=>go('street','catburg'),1.1),sp3(-1,.55,_t('🍔 Zamów jedzenie (klientka)','🍔 Order food (as a customer)','🍔 点餐（作为顾客）'),cbgBuy,1.2)];
+  l.push(sp3(2,.55,b.emp?L3(`👩‍🍳 Zmiana w kuchni — przygotowuj burgery (zmiana ${b.sh+1})`,`👩‍🍳 Kitchen shift — make burgers (shift ${b.sh+1})`,`👩‍🍳 后厨值班——做汉堡（第${b.sh+1}班）`):_t('👩‍🍳 Zostań pracownikiem i przygotowuj burgery','👩‍🍳 Become an employee and make burgers','👩‍🍳 成为员工，制作汉堡'),b.emp?cbgShiftMenu:cbgHire,1.2));return l};
+CBG.tick=dt=>{const k=CBG.boss;if(k&&k.head)k.head.rotation.y=Math.sin(T*.8)*.4;CBG.grillP.forEach((p,i)=>{p.visible=Math.sin(T*.5+i*2)>-.3;p.position.y=.93+Math.abs(Math.sin(T*3+i))*.005})};
+function cbgBuy(){const it=[...CBG_R.filter(r=>r[4]===0||cbgS().sh>=r[4]).map(r=>({e:r[1],n:r[2],p:r[5],d:r[3].map(i=>CBG_I[CBG_IX[i]][1]).join(''),f:()=>{up('gfull',22+r[3].length*2);up('ghappy',6);sfx('crunch');say(_t('Mmm! Te kocie uszka z bułki to mistrzostwo!','Mmm! Those cat ears on the bun are genius!','嗯！面包上的猫耳朵太绝了！'),2.6)}})),
+  {e:'🍟',n:_t('Kocie łapki (frytki)','Kitty paws (fries)','猫爪薯条'),p:5,d:_t('frytki w kształcie łapek','paw-shaped fries','猫爪形薯条'),f:()=>{up('gfull',12);up('ghappy',4);sfx('crunch')}},
+  {e:'🥤',n:_t('Shake truskawkowy','Strawberry shake','草莓奶昔'),p:6,d:_t('z bitą śmietaną i uszkami z wafla','with whipped cream and wafer ears','配奶油和威化猫耳'),f:()=>{up('ghappy',8);if(typeof thUp==='function')thUp(25);sfx('pop')}}];
+  buyMenu(_t('🍔 CatBurgers','🍔 CatBurgers','🍔 猫堡'),_t('Pan Bartek: „U nas bułka zawsze ma uszka!”','Mr Bartek: „Our buns always have ears!”','巴特克先生：“我们的面包总是有耳朵！”'),it,q=>{q.f();save();hud()})}
+function cbgHire(){openChoice(_t('👨‍🍳 Pan Bartek, kierownik CatBurgers','👨‍🍳 Mr Bartek, CatBurgers manager','👨‍🍳 巴特克先生，猫堡经理'),_t('„Szukamy kogoś z sercem do kotów i ręką do kotletów! Fartuch, czapka z uszkami i 12 zł za zmianę plus napiwki. Zostaje pani u nas?”','„We\'re looking for someone with a heart for cats and a hand for patties! An apron, a cap with ears and 12 zł per shift plus tips. Will you join us?”','“我们在找一个爱猫又会煎肉饼的人！一条围裙、一顶带猫耳的帽子，每班12兹罗提外加小费。您愿意加入吗？”'),
+  [{label:_t('✍️ Tak! Podpisuję umowę i zakładam fartuch','✍️ Yes! I\'ll sign and put on the apron','✍️ 好！我签合同，系上围裙'),act:()=>{cbgS().emp=1;achBump('cbgHire');save();toast(_t('👩‍🍳 Babcia jest pracownicą CatBurgers! Podejdź do lady i zacznij zmianę.','👩‍🍳 Grandma works at CatBurgers now! Go to the counter and start a shift.','👩‍🍳 奶奶成了猫堡的员工！去柜台开始值班吧。'),4);cbgShiftMenu()}},
+   {label:_t('🙂 Może innym razem','🙂 Maybe another time','🙂 下次吧'),act:()=>{}}])}
+function cbgShiftMenu(){const b=cbgS();openChoice(_t('👩‍🍳 Zmiana w CatBurgers','👩‍🍳 Shift at CatBurgers','👩‍🍳 猫堡值班'),L3(`Zmiany: ${b.sh} · wydane burgery: ${b.srv} · idealne: ${b.perf} · zarobione: ${b.earn} zł`,`Shifts: ${b.sh} · burgers served: ${b.srv} · perfect: ${b.perf} · earned: ${b.earn} zł`,`班次：${b.sh} · 出餐：${b.srv} · 完美：${b.perf} · 收入：${b.earn} 兹罗提`),
+  [{label:_t('▶ Zaczynam zmianę (2,5 minuty)','▶ Start the shift (2.5 minutes)','▶ 开始值班（2.5分钟）'),desc:_t('Kotlety na grill, składaj burgery wg biletów i wydawaj klientom.','Patties on the grill, build burgers from the tickets and serve the customers.','把肉饼放上烤架，按小票组装汉堡，递给顾客。'),act:cbgShift},
+   {label:_t('📖 Przepisy','📖 Recipes','📖 配方'),desc:CBG_R.filter(r=>b.sh>=r[4]).map(r=>r[1]+' '+r[2]+': '+r[3].map(i=>CBG_I[CBG_IX[i]][1]).join('')).join(' · '),act:cbgShiftMenu},
+   {label:_t('🧥 Zdejmij fartuch','🧥 Take off the apron','🧥 脱下围裙'),act:()=>say(_t('Na dziś wystarczy. Kocie uszka czekają do jutra!','That\'s enough for today. The cat ears can wait till tomorrow!','今天就到这儿。猫耳朵明天再做！'),2.6)}])}
+/* --- MINI-GRA: zmiana --- */
+function cbgShift(){let st;const b=cbgS(),avail=CBG_R.filter(r=>b.sh>=r[4]),DUR=150;
+  const need=()=>{const o=st.ord[0];if(!o)return null;const r=CBG_R.find(q=>q[0]===o.r)[3];for(let i=0;i<r.length;i++)if(st.stack[i]!==r[i])return i<st.stack.length?'x':r[i];return st.stack.length>r.length?'x':'serve'};
+  const add=(id,U)=>{if(!st||st.end)return;if(id==='pt'){const g=st.gr.map((p,i)=>[p,i]).filter(([p])=>p&&p.c>=.3).sort((a,b)=>b[0].c-a[0].c)[0];if(!g){st.msg=[_t('Najpierw połóż kotlet na grill (G)!','Put a patty on the grill first (G)!','先把肉饼放上烤架（G）！'),1.6];sfx('boing');return}st.stack.push('pt');st.pq.push(g[0].c);st.gr[g[1]]=null;sfx('sizzle')}
+    else{if(st.stack.length>=10)return;st.stack.push(id);sfx('pop')}cbgStack(st);U.puff(0,.3+st.stack.length*.09,.3,CBG_I[CBG_IX[id]][4],3,.3)};
+  const grill=()=>{if(!st||st.end)return;const i=st.gr.findIndex(p=>!p);if(i<0){st.msg=[_t('Grill pełny!','The grill is full!','烤架满了！'),1.2];return}st.gr[i]={c:0};sfx('sizzle')};
+  const fry=()=>{if(!st||st.end)return;if(st.fr===0){st.fr=.001;sfx('splash')}else if(st.fr==='ok')st.msg=[_t('Frytki gotowe — dodadzą się przy wydawaniu.','Fries ready — they\'ll be added when you serve.','薯条好了——出餐时会自动加上。'),1.6]};
+  const bin=()=>{if(!st||st.end)return;if(st.stack.length){st.stack=[];st.pq=[];cbgStack(st);sfx('whoosh');st.waste++}};
+  const serve=U=>{if(!st||st.end||!st.stack.length||!st.ord.length)return;const key=st.stack.join(','),oi=Math.max(0,st.ord.findIndex(o=>CBG_R.find(q=>q[0]===o.r)[3].join(',')===key));const o=st.ord[oi],R0=CBG_R.find(q=>q[0]===o.r);
+    const r=R0[3];let diff=Math.abs(r.length-st.stack.length);for(let i=0;i<Math.max(r.length,st.stack.length);i++)if(r[i]!==st.stack[i])diff++;diff=Math.min(diff,6);
+    let pq=0;st.pq.forEach(c=>{if(c<.55||c>1.05)pq++});let fr=0;if(o.fries){if(st.fr==='ok'){st.fr=0}else fr=1}
+    const sc=Math.max(0,100-diff*14-pq*15-fr*20+(o.pat>40?10:0)),tip=sc>=95?3:sc>=70?2:sc>=40?1:0;st.ord.splice(oi,1);st.stack=[];st.pq=[];cbgStack(st);st.served++;st.score+=sc;st.tips+=tip;if(sc>=95)st.perf++;
+    st.msg=[sc>=95?L3(`${o.who} „Idealny! Miau!” +${tip} zł`,`${o.who} „Perfect! Meow!” +${tip} zł`,`${o.who}“完美！喵！”+${tip} 兹罗提`):sc>=70?L3(`${o.who} „Pyszny!” +${tip} zł`,`${o.who} „Delicious!” +${tip} zł`,`${o.who}“好吃！”+${tip} 兹罗提`):sc>=40?L3(`${o.who} „Hmm, coś tu nie gra…” +${tip} zł`,`${o.who} „Hmm, something\'s off…” +${tip} zł`,`${o.who}“嗯，好像不太对……”+${tip} 兹罗提`):L3(`${o.who} „To nie mój burger!”`,`${o.who} „That\'s not my burger!”`,`${o.who}“这不是我的汉堡！”`),2.2];
+    sfx(sc>=70?'coin':'boing');U.puff(0,1,-.2,sc>=70?'#ffd24a':'#888',sc>=95?14:6,.8);if(o.m)o.m.g.visible=false};
+  const newOrder=()=>{const r=avail[Math.floor(rand(0,avail.length))],fries=b.sh>=1&&Math.random()<.35,who=CBG_WHO[Math.floor(rand(0,CBG_WHO.length))];const slot=[0,1,2].find(i=>!st.ord.some(o=>o.slot===i));if(slot==null)return;
+    const m=st.cust[slot];m.g.visible=true;st.ord.push({r:r[0],fries,pat:75,who,slot,m});sfx('bell')};
+  return g3Game(_t('👩‍🍳 Zmiana w CatBurgers','👩‍🍳 Shift at CatBurgers','👩‍🍳 猫堡值班'),_t('G — kotlet na grill · 1–0 — składniki (2 = kotlet z grilla) · F — frytki · spacja — podaj · X — kosz. Świecący przycisk podpowiada, co dalej.','G — patty on the grill · 1–0 — ingredients (2 = patty from the grill) · F — fries · space — serve · X — bin. The glowing button shows what comes next.','G——肉饼上烤架 · 1–0——配料（2 = 烤好的肉饼）· F——薯条 · 空格——出餐 · X——扔掉。发光的按钮提示下一步。'),
+   {sky:'#2a2a34',hemi:1,sun:.6,fov:50,build:(sc,cam,U)=>{st=U.st={t:0,T:DUR,ord:[],stack:[],pq:[],gr:[null,null,null],fr:0,next:1,served:0,perf:0,miss:0,score:0,tips:0,waste:0,msg:null,end:0};
+      box(sc,8,.1,3.6,'#d8c8a8',0,-.1,0);box(sc,8,1.2,.2,'#d0303a',0,-1.3,1.9);box(sc,8,.7,.3,'#d0303a',0,0,-2.6);box(sc,8.2,.06,.5,'#3a2a1a',0,.7,-2.6);box(sc,14,4,.1,'#fff2c8',0,0,-5.2);box(sc,14,.02,3,'#2a2a2a',0,-.02,-3.8);
+      box(sc,1.9,.08,1.1,'#2a2a2a',-2.5,0,-.4);for(let i=0;i<6;i++)box(sc,.04,.03,1,'#666',-3.3+i*.32,.08,-.4);st.gm=[0,1,2].map(i=>{const p=cyl(sc,.2,.2,.07,new THREE.MeshLambertMaterial({color:'#e0a0a0'}),-3+i*.55,.1,-.4,14);p.visible=false;return p});
+      box(sc,1.1,.6,.9,'#c0c0c8',2.6,0,-.5);box(sc,.9,.12,.7,'#e8c040',2.6,.58,-.5);st.basket=box(sc,.6,.3,.4,'#888',2.6,.7,-.5);st.fries=new THREE.Group();st.fries.position.set(2.6,.95,-.5);sc.add(st.fries);for(let i=0;i<9;i++){const f=box(st.fries,.05,.3,.05,'#ffd24a',rand(-.2,.2),0,rand(-.12,.12));f.rotation.z=rand(-.3,.3)}box(st.fries,.4,.25,.25,'#d0303a',0,-.05,0);st.fries.visible=false;
+      cyl(sc,.75,.75,.06,'#f4f0e8',0,0,.3,20);st.bur=new THREE.Group();st.bur.position.set(0,.06,.3);sc.add(st.bur);
+      st.cust=[0,1,2].map(i=>{const x=-1.6+i*1.6,o=i===1?{g:v9Cat(sc,x,.72,-2.75,-Math.PI/2,'#ef9d48',2.4).g}:mrcPerson(sc,x,-2.95,0,{shirt:['#3a7ad0','#e85a8a','#5ccf7a'][i],pants:'#2a2a3a',skin:'#f1c7a6',hair:['#6a3a1a','#d8d8e0','#c8a060'][i],old:i===2?1:0});o.g.visible=false;return o});
+      cam.position.set(0,3.9,3.7);cam.lookAt(0,.4,-.9)},
+    step:(dt,G,U)=>{dt=Math.max(0,dt);if(st.end)return;st.t+=dt;st.T-=dt;if(st.msg){st.msg[1]-=dt;if(st.msg[1]<=0)st.msg=null}
+      st.next-=dt;if(st.next<=0&&st.T>8){st.next=Math.max(9,rand(13,18)-b.sh*.6);if(st.ord.length<3)newOrder()}
+      st.ord.forEach(o=>{o.pat-=dt;if(o.m)o.m.g.position.y=Math.abs(Math.sin(st.t*3+o.slot))*.03});for(let i=st.ord.length-1;i>=0;i--)if(st.ord[i].pat<=0){const o=st.ord[i];if(o.m)o.m.g.visible=false;st.ord.splice(i,1);st.miss++;st.msg=[L3(`${o.who} wyszedł głodny… 😿`,`${o.who} left hungry… 😿`,`${o.who}饿着肚子走了……😿`),2];sfx('fail')}
+      st.gr.forEach((p,i)=>{const m=st.gm[i];m.visible=!!p;if(!p)return;p.c+=dt/9.5;const c=p.c;m.material.color.set(c<.55?new THREE.Color('#e0a0a0').lerp(new THREE.Color('#a86a4a'),c/.55):c<1.15?new THREE.Color('#a86a4a').lerp(new THREE.Color('#6a3a1a'),(c-.55)/.6):new THREE.Color('#2a1a10'));
+        if(c>1.15&&Math.random()<dt*4)U.puff(-3+i*.55,.3,-.4,'#666',2,.3,1,.1);else if(Math.random()<dt*2)U.puff(-3+i*.55,.25,-.4,'#ddd',1,.2,1,.05)});
+      if(typeof st.fr==='number'&&st.fr>0){st.fr+=dt/5;st.basket.position.y=.5;if(Math.random()<dt*6)U.puff(2.6+rand(-.2,.2),.75,-.5,'#fff6c8',1,.2,1,.04);if(st.fr>=1){st.fr='ok';sfx('chime')}}else st.basket.position.y=.7;st.fries.visible=st.fr==='ok';
+      if(st.T<=0&&!U.over){st.end=1;cbgEnd(U,st)}},
+    key:(k,G,U)=>{const m=/^Digit(\d)$/.exec(k);if(m){const i=m[1]==='0'?9:+m[1]-1;add(CBG_I[i][0],U)}if(k==='KeyG')grill();if(k==='KeyF')fry();if(k==='Space'||k==='Enter')serve(U);if(k==='KeyX'||k==='Backspace')bin()},
+    hud:(G,U)=>{v9Pill(`⏱ ${Math.max(0,Math.ceil(st.T))} s`,14,10);v9Pill(`🍔 ${st.served} · 💰 ${st.tips} zł`,14,46);
+      st.ord.forEach((o,i)=>{const R0=CBG_R.find(q=>q[0]===o.r),x=200+i*196,y=8;rr(x,y,186,120,12,i===0?'rgba(255,246,216,.97)':'rgba(255,246,216,.85)');txt(o.who+' '+R0[1]+' '+R0[2],x+93,y+20,fitText(o.who+' '+R0[1]+' '+R0[2],176,14,800,FB),'#2a1a1a','center',800,FB);
+        R0[3].forEach((id,j)=>{const done=i===0&&st.stack[j]===id&&st.stack.slice(0,j).every((q,k2)=>q===R0[3][k2]);txt(CBG_I[CBG_IX[id]][1],x+14+j*24,y+56,20,done?'rgba(0,0,0,.25)':'#000','left',400,FB)});if(o.fries)txt('+ 🍟',x+150,y+82,16,'#2a1a1a','center',800,FB);
+        rr(x+10,y+100,166,10,5,'rgba(0,0,0,.15)');rr(x+10,y+100,166*Math.max(0,o.pat)/75,10,5,o.pat>40?'#5ccf7a':o.pat>18?'#ffb040':'#e85a5a')});
+      if(!st.ord.length)v9Pill(_t('Czekamy na klientów…','Waiting for customers…','等待顾客……'),400,60,'center');if(st.msg)v9Pill(st.msg[0],400,150,'center','rgba(30,20,20,.85)','#ffe27a');
+      st.gr.forEach((p,i)=>{if(!p)return;const c=p.c,x=40+i*54;rr(x,170,46,8,4,'rgba(0,0,0,.4)');rr(x,170,46*Math.min(1,c/1.15),8,4,c<.55?'#ffb0b0':c<=1.05?'#5ccf7a':'#5a2a1a')});
+      const nx=need();CBG_I.forEach((q,i)=>{const hl=nx===q[0];G.button(14+i*61,392,57,50,q[1]+q[3],()=>add(q[0],U),hl?'#ffd24a':'rgba(255,255,255,.85)','#1a1a1a')});
+      G.button(14,330,90,52,'🥩 '+_t('Grill','Grill','烤架')+' G',grill,nx==='pt'&&!st.gr.some(p=>p&&p.c>=.3)&&!st.gr.every(p=>p)?'#ffd24a':'rgba(255,255,255,.85)','#1a1a1a');G.button(110,330,90,52,'🍟 F',fry,st.ord[0]&&st.ord[0].fries&&st.fr===0?'#ffd24a':'rgba(255,255,255,.85)','#1a1a1a');
+      G.button(640,330,146,52,'🛎️ '+_t('Podaj','Serve','出餐'),()=>serve(U),nx==='serve'?'#5ccf7a':'#ffffff','#1a1a1a');G.button(640,392,146,50,'🗑️ '+_t('Kosz','Bin','扔掉')+' X',bin,nx==='x'?'#ff8a6a':'rgba(255,255,255,.7)','#1a1a1a')},end:()=>{hud();save()}})}
+function cbgStack(st){const g=st.bur;while(g.children.length)g.remove(g.children[0]);let y=0;st.stack.forEach((id,i)=>{const col=CBG_I[CBG_IX[id]][4];let h=.06;
+  if(id==='bb'){cyl(g,.5,.48,.14,col,0,y,0,20);h=.14}else if(id==='bt'){const d=sph(g,.5,col,0,y,0,20);d.scale.set(1,.5,1);[-1,1].forEach(s=>cone(g,.1,.2,col,s*.28,y+.18,0,6));for(let k=0;k<6;k++)sph(g,.025,'#fff6d8',Math.cos(k)*.3,y+.2,Math.sin(k*1.7)*.25,5);h=.25}
+  else if(id==='pt'){const c=st.pq[st.stack.slice(0,i+1).filter(q=>q==='pt').length-1]||.8;cyl(g,.47,.47,.12,c>1.15?'#2a1a10':c<.55?'#c08070':'#6a3a1a',0,y,0,18);h=.12}else if(id==='ch'){const q=boxC(g,.78,.03,.78,col,0,y+.015,0);q.rotation.y=Math.PI/4;h=.03}
+  else if(id==='le'){cyl(g,.56,.56,.04,col,0,y,0,10);h=.04}else if(id==='to'){cyl(g,.42,.42,.05,col,0,y,0,14);h=.05}else if(id==='pi'){[-.2,.15,.05].forEach((x,k)=>cyl(g,.12,.12,.03,col,x,y,k*.15-.1,10));h=.03}
+  else if(id==='on'){const t=new THREE.Mesh(new THREE.TorusGeometry(.25,.04,6,14),mat(col));t.rotation.x=Math.PI/2;t.position.y=y+.04;g.add(t);h=.06}else if(id==='ba'){[-.15,.15].forEach(z=>boxC(g,.8,.03,.12,col,0,y+.015,z));h=.03}else if(id==='sa'){cyl(g,.44,.44,.02,col,0,y,0,14);h=.02}
+  y+=h})}
+function cbgEnd(U,st){const b=cbgS(),wage=12,tot=wage+st.tips,avg=st.served?st.score/st.served:0,s=st.served>=6&&avg>=80&&st.miss<=1?3:st.served>=3&&avg>=55?2:1;
+  b.sh++;b.srv+=st.served;b.perf+=st.perf;b.tips+=st.tips;b.earn+=tot;b.best=Math.max(b.best,Math.round(st.score));S.money+=tot;achBump('cbgShift');for(let i=0;i<st.served;i++)achBump('cbgSrv');for(let i=0;i<st.perf;i++)achBump('cbgPerf');
+  S.time=Math.min(S.time+90,23*60+40);up('ghappy',8+s*3);save();hud();if(typeof recB==='function')recB('cbg',Math.round(st.score));
+  U.finish(_t('🍔 Koniec zmiany!','🍔 Shift over!','🍔 值班结束！'),[v9Star(s),L3(`Wydane burgery: ${st.served} · idealne: ${st.perf} · klienci, którzy nie doczekali: ${st.miss}`,`Burgers served: ${st.served} · perfect: ${st.perf} · customers who gave up: ${st.miss}`,`出餐：${st.served} · 完美：${st.perf} · 没等到的顾客：${st.miss}`),
+    L3(`Wypłata: ${wage} zł + napiwki ${st.tips} zł = ${tot} zł`,`Pay: ${wage} zł + tips ${st.tips} zł = ${tot} zł`,`工资：${wage} + 小费 ${st.tips} = ${tot} 兹罗提`),b.sh===2?_t('Pan Bartek: „Od jutra robimy też Wege-Miau!”','Mr Bartek: „From tomorrow we make Veggie-Meow too!”','巴特克先生：“明天开始我们也做素食喵堡！”'):b.sh===3?_t('Pan Bartek: „Czas na Podwójnego Kocura!”','Mr Bartek: „Time for the Double Tomcat!”','巴特克先生：“该做双层公猫堡了！”'):b.sh===5?_t('Pan Bartek: „Awans! Robisz Bekonowego Tygrysa!”','Mr Bartek: „Promotion! You\'re making the Bacon Tiger!”','巴特克先生：“升职了！你来做培根老虎堡！”'):_t('Pan Bartek: „Świetna robota, pani Alice!”','Mr Bartek: „Great job, Mrs Alice!”','巴特克先生：“干得好，爱丽丝女士！”')],()=>cbgShift())}
+[['cbg1','🍔',_t('Pierwsza zmiana','First shift','第一班'),_t('Przepracuj zmianę w CatBurgers','Work a shift at CatBurgers','在猫堡上一班'),()=>achCnt('cbgShift')>=1,'money',['sun','star'],()=>0],
+ ['cbg10','🏅',_t('Pracownica miesiąca','Employee of the month','本月最佳员工'),_t('Przepracuj 10 zmian w CatBurgers','Work 10 shifts at CatBurgers','在猫堡上10班'),()=>achCnt('cbgShift')>=10,'money',['gold','medal'],()=>achCnt('cbgShift')/10],
+ ['cbg100','🍟',_t('Sto burgerów','A hundred burgers','一百个汉堡'),_t('Wydaj 100 burgerów klientom','Serve 100 burgers to customers','给顾客出100个汉堡'),()=>achCnt('cbgSrv')>=100,'money',['sun','heart'],()=>achCnt('cbgSrv')/100],
+ ['cbgPerf','🐱',_t('Burger z uszkami idealny','The perfect cat-ear burger','完美猫耳堡'),_t('Przygotuj 20 idealnych burgerów','Make 20 perfect burgers','做20个完美汉堡'),()=>achCnt('cbgPerf')>=20,'money',['pink','star'],()=>achCnt('cbgPerf')/20]
+].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
+window.__cbg={S:cbgS,shift:cbgShift,hire:cbgHire,R:CBG_R,I:CBG_I};
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
