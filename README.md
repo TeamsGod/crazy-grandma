@@ -26,7 +26,8 @@ Potrzebny internet: Three.js r128 ładuje się z cdnjs, a fonty z Google Fonts.
 | G | polecenie dla kota / pogroź laską |
 | H / prawy przycisk myszy | kręć się i uderzaj torebką (tylko w trybie AGRO, Q) |
 | F | wsiądź / wysiądź z auta |
-| J / K | cukierki / ciasta z mocami |
+| J / Z | cukierki / ciasta z mocami |
+| K | rozłóż / zwiń śpiwór (spanie od 20:00) |
 | P | mapa |
 | O | osiągnięcia |
 | C | zmiana kamery |
@@ -196,3 +197,4 @@ Ostatnie wersje (numeracja od v2):
 | v263 | **Dom i mini-gry.** **Remont**: 9 tapet, 7 podłóg i 10 mebli do ustawiania w salonie, sypialni i korytarzu (puszka farby w każdym pokoju). **Piwniczka** (klapa w ogródku): kiszenie ogórków przez 3 dni, dżemy z owoców, słoiki do jedzenia, na prezent i na sprzedaż. **Mydła i świece**: kolor, zapach, kształt i ulubione zapachy bliskich. **Komiks o Mruczku**: 4 kadry do ułożenia i czytanie w sypialni. **Domino** przez cały dom. **Szalona maszyna**: 5 poziomów z deskami, trampolinami i czajnikami. **Surfing** na Karaibach. 7 nowych osiągnięć. |
 | v264 | **Pudełko na wyroby z garncarstwa**: stoi pod półką w korytarzu. Wazony, dzbany, miski, kielichy i klepsydry można do niego chować (pojedynczo albo wszystkie naraz) i wyjmować z powrotem na półkę; miejsce na półce się wybiera, a zajęte oznacza zamianę (jak przy figurkach z drukarki 3D). Niechciane naczynie można oddać do recyklingu. Pudełko nie ma limitu, a na pchli targ babcia zabiera tylko naczynia z półki. **Poprawka**: dziewiąte naczynie nie kasuje już najstarszego, tylko przenosi je do pudełka. |
 | v265 | **90 nowych obiektów w teleskopie „Oko Babci”** (razem 150): 24 galaktyki (m.in. Obłoki Magellana, Myszki, Kijanka, Kosmiczna Róża, Kwintet Stephana, Krzyż Einsteina, Porfirion), 17 czarnych dziur (m.in. SS 433, GW231123, Ansky, samotna czarna dziura, Galaktyka Nieskończoność), 16 supernowych (m.in. Gwiazda-gość z 185 roku, gwiazda zombie, Mgławica Spaghetti, Meduza, Krowa) i 33 inne (m.in. Słońce, Księżyc, planety i ich księżyce, Syriusz, Gwiazda Polarna, planeta szklanego deszczu, Kosmiczne Klify, Motyl, Ultragłębokie Pole Hubble'a). Każdy ma własny rysunek, opis w trzech językach i badanie. Większe niebo, atlas na 8 stronach i 2 nowe osiągnięcia (100 obiektów i cały atlas). „Babcia wszechświata” wymaga teraz 60 obiektów, a „Bum, i po gwieździe” 12 supernowych. |
+| v266 | **Śpiwór babci** (klawisz **K**: rozłóż / zwiń): darmowy, bez miejsca w ekwipunku. Działa jak łóżko, ale tylko od 20:00 (bez drzemek), a babcia budzi się dokładnie tam, gdzie zasnęła. Jeśli śpiwór został daleko, K przenosi go do babci. Mruczek śpi obok. Nie da się go rozłożyć w wodzie, w pojazdach i w snach. **Zmiana klawisza**: ciasta mocy są teraz pod **Z** (dotąd K). |

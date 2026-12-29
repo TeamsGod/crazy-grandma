@@ -141,6 +141,8 @@
 
 - Pudełko na garnki v264 (sekcja `/* ===== v264: …`): `v3S().pots` = półka w korytarzu (do `PTB_N`=8), `v3S().potBox` = schowane (bez limitu); model `PTB` pod półką, `ptbSync()` w `HL.tick`, menu `ptbMenu` (spot przy `HL.shelf`), stawianie i zamiana `ptbPut`/`ptbShow(naczynie, miejsce)`, miejsce na półce `p.s` (0–5 dół, 6–7 góra) nadaje `ptbFix`. Nadmiar z `potGame` idzie do `potBox`. Do testów: `window.__ptb`.
 
+- Śpiwór v266 (sekcja `/* ===== v266: ŚPIWÓR …` przed „rescue button”): stan `S.slpb` = `null` albo `{sc,x,z,yaw}` (jeden na całą grę, celowo poza `INV_T`), model `SLPM` (`slpSync` w `extTick`), klawisz K = `slpKey` (blisko: zwija, daleko: przenosi), miejsce szuka `slpPlace` przez `collide()`, sceny bez śpiwora `SLP_NO`, sen `slpSleep` (anim `sleep`, tylko 20:00–5:00, powrót do zapamiętanej pozycji), kot w stanie `'slpb'` leży obok. `gkBed()` = wnuki idą spać (wspólne z łóżkiem). Ciasta mocy (`cakeMenu`) są od v266 pod Z. Do testów: `window.__slp`.
+
 ## Pułapki
 - **Kolizje nazw globalnych.** Dotyczy też deklaracji `function` — późniejsza po cichu zastępuje wcześniejszą w całym pliku (v202: `bkSpots` osiedli wyłączyło stolik do klocków; teraz wejścia do bloków to `bkEntSpots(lv)`). Sprawdzaj: `grep -o "function [A-Za-z_$][A-Za-z0-9_$]*(" index.html | sort | uniq -d`. Krótkie nazwy już istnieją. Wcześniej trzeba było zmienić `BK→BKG`, `BS→KLS`, `AQ→AQR`, `HX→HLX`, `WD→WLD`. Przed dodaniem globala zrób grep.
 - **Globalny CSS ustawia canvasom `position:absolute`.** Nowy canvas w DOM-ie potrzebuje `position:relative` (patrz stolik do rysowania, `#drC`).
