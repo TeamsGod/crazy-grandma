@@ -131,6 +131,8 @@
 
 - Plac Wielkich Pomysłów v259 (sekcja `/* ===== v259: …` przed „rescue button”): poziom `plac` (`PLC`), stan `w9S()` = `S.w9` (`best` id→gwiazdki, `paid` id→dzień nagrody, `bones`, `clock`). Nowy budynek: `w9Bld(x,szer,wys,kolor,dach,napis,{label,act})`, spoty przez `PLC_SP.push(()=>[…])`, ruch przez `PLC_TK.push(dt=>…)`. Koniec mini-gry zawsze przez `w9Win(id,gwiazdki,U,linie,jeszczeRaz,zapłata)` (nagroda raz dziennie, licznik `w9_id`), wskaźnik trafienia `w9Gauge`, osiągnięcia hurtem `w9Ach([...])`. Gokarty i narty jadą na `v9Run`. Stok jest w `ZAK`. Do testów: `window.__w9`.
 
+- Zwierzęta v260 (sekcja `/* ===== v260: …`): kocięta `S.kits` (`ktS`, `ktMenu`, `ktDay` rosną po min. 2 z 3 opiek dnia poprzedniego), tor `agiRun(zawody)`, zamiana `swpGame` tylko gdy `swpOn()` (dzień roku `SWP_D`=19, `S.swp`=rok ostatniej), gołębie `S.gol` (`glS`, `golMenu`, `golTrain`, odpowiedź w `golDay`). Do testów: `window.__v260`.
+
 ## Pułapki
 - **Kolizje nazw globalnych.** Dotyczy też deklaracji `function` — późniejsza po cichu zastępuje wcześniejszą w całym pliku (v202: `bkSpots` osiedli wyłączyło stolik do klocków; teraz wejścia do bloków to `bkEntSpots(lv)`). Sprawdzaj: `grep -o "function [A-Za-z_$][A-Za-z0-9_$]*(" index.html | sort | uniq -d`. Krótkie nazwy już istnieją. Wcześniej trzeba było zmienić `BK→BKG`, `BS→KLS`, `AQ→AQR`, `HX→HLX`, `WD→WLD`. Przed dodaniem globala zrób grep.
 - **Globalny CSS ustawia canvasom `position:absolute`.** Nowy canvas w DOM-ie potrzebuje `position:relative` (patrz stolik do rysowania, `#drC`).
