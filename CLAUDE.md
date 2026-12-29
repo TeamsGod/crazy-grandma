@@ -137,6 +137,8 @@
 
 - Wydarzenia v262 (sekcja `/* ===== v262: …`): awaria `pwcS()`=`S.blk` (nakładka `BL_D`, naprawa `blGame`), zaćmienie `ECL_D`=14 (`eclK()` przyciemnia `updateEnv`), yeti `S.yeti` (`YE_C` ślady, `yeGame`, `yeTea`), skrzat `S.skz` (`SK_P` miejsca, `SK_R` zagadki, pierwsza odpowiedź jest dobra), kabaret `kbGame` w menu teatru, olimpiada `S.olim` (dni 8–12, `olGame(0–4)`, `olPod`), rocznica `ANN_D`=16 (`S.ann`, `anSeat`/`anBouq`/`anRing`/`anCer`). Zapowiedzi rano w `evDay`. Do testów: `window.__v262`.
 
+- Dom i mini-gry v263 (sekcja `/* ===== v263: …`): remont `dmS()`=`S.dom263` (`DM_W` tapety, `DM_F` podłogi, `DM_K` meble, `dmApply` podmienia materiały ścian z `room()`, więc nie zmieniaj kolejności pierwszych dzieci `LR.g`/`BD.g`/`HL.g`), piwniczka `PIW` (`S.piw`, `pickGame`, `jamGame`), mydła `S.myd` (`myMix`), komiks `S.kom` (`koEdit`, `koRead`), domino `doGame`, maszyna `mcGame(poziom)` (fizyka `mcStep`, poziomy `MC_L`; nowy poziom sprawdź losowym szukaniem rozwiązania), surfing `suGame` w `CB`. Do testów: `window.__v263`.
+
 ## Pułapki
 - **Kolizje nazw globalnych.** Dotyczy też deklaracji `function` — późniejsza po cichu zastępuje wcześniejszą w całym pliku (v202: `bkSpots` osiedli wyłączyło stolik do klocków; teraz wejścia do bloków to `bkEntSpots(lv)`). Sprawdzaj: `grep -o "function [A-Za-z_$][A-Za-z0-9_$]*(" index.html | sort | uniq -d`. Krótkie nazwy już istnieją. Wcześniej trzeba było zmienić `BK→BKG`, `BS→KLS`, `AQ→AQR`, `HX→HLX`, `WD→WLD`. Przed dodaniem globala zrób grep.
 - **Globalny CSS ustawia canvasom `position:absolute`.** Nowy canvas w DOM-ie potrzebuje `position:relative` (patrz stolik do rysowania, `#drC`).
