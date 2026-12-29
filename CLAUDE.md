@@ -135,6 +135,8 @@
 
 - Zajęcia v261 (sekcja `/* ===== v261: …`): gry 2D z ekranem wyniku przez `xG2(tytuł,pomoc,rysuj(dt,G,U),klawisz(code,G,U),{tap,drag})`. Poczta `poSort`→`poRide`, gazeta `npNew`/`npArc` (`S.np`, artykuły w `npStories`), Babcia TV `tvRec` (`S.tv261`), lody `iceMix`→`iceChurn` (`S.ice261`, dochód `iceDay`), teatr `thMenu`/`mgAct(0–2 nauka, 3 pokaz)`; scena dla innych występów: `thStage(sc,cam)`, `thCheer`, a pozycje w menu teatru przez `thExtra.push(()=>({label,desc,act}))`. Do testów: `window.__v261`.
 
+- Wydarzenia v262 (sekcja `/* ===== v262: …`): awaria `pwcS()`=`S.blk` (nakładka `BL_D`, naprawa `blGame`), zaćmienie `ECL_D`=14 (`eclK()` przyciemnia `updateEnv`), yeti `S.yeti` (`YE_C` ślady, `yeGame`, `yeTea`), skrzat `S.skz` (`SK_P` miejsca, `SK_R` zagadki, pierwsza odpowiedź jest dobra), kabaret `kbGame` w menu teatru, olimpiada `S.olim` (dni 8–12, `olGame(0–4)`, `olPod`), rocznica `ANN_D`=16 (`S.ann`, `anSeat`/`anBouq`/`anRing`/`anCer`). Zapowiedzi rano w `evDay`. Do testów: `window.__v262`.
+
 ## Pułapki
 - **Kolizje nazw globalnych.** Dotyczy też deklaracji `function` — późniejsza po cichu zastępuje wcześniejszą w całym pliku (v202: `bkSpots` osiedli wyłączyło stolik do klocków; teraz wejścia do bloków to `bkEntSpots(lv)`). Sprawdzaj: `grep -o "function [A-Za-z_$][A-Za-z0-9_$]*(" index.html | sort | uniq -d`. Krótkie nazwy już istnieją. Wcześniej trzeba było zmienić `BK→BKG`, `BS→KLS`, `AQ→AQR`, `HX→HLX`, `WD→WLD`. Przed dodaniem globala zrób grep.
 - **Globalny CSS ustawia canvasom `position:absolute`.** Nowy canvas w DOM-ie potrzebuje `position:relative` (patrz stolik do rysowania, `#drC`).
