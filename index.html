@@ -29,7 +29,8 @@ window.langMenu=function(show){var p=document.getElementById('langPanel');if(!p)
  window.langOpen=show;p.hidden=!show};
 addEventListener('keydown',function(e){var tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;
  if(e.code==='KeyL'&&!e.repeat){langMenu(!window.langOpen);e.preventDefault();e.stopImmediatePropagation();return}
- if(window.langOpen){if(e.code==='Escape')langMenu(false);e.preventDefault();e.stopImmediatePropagation()}},true);
+ if(window.langOpen){if(e.code==='Escape')langMenu(false);e.preventDefault();e.stopImmediatePropagation();return}
+ if(window.__lucKey)window.__lucKey(e)},true);
 })();
 </script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -130,7 +131,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='256';
+window.CG_VERSION='257';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -394,7 +395,7 @@ const K={x:55,z:3,ry:0,walk:0,vx:0,vz:0,t:0,state:'idle',moving:false,fx:0,fz:0}
 let thieves=[],floats=[],coins=[],parts=[];
 let toastM=null,banner=null,anim=null,fade={a:0,dir:0,cb:null};
 let mode='intro',introT=0,shake=0,paused=false,thiefT=45,saveT=0,hudT=0,petCd=0,forcing=false,touchSneak=false,gWarnT=10,view=null;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){if(window.LUCID)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 window.__cgSave=save;try{_domT();var hl=document.getElementById('hLang');if(hl)hl.textContent='🌐 '+(LANGS.find(function(r){return r[0]===LANG})||[0,''])[1]}catch(e){}
 function loadSave(){try{const s=localStorage.getItem(KEY);return s?JSON.parse(s):null}catch(e){return null}}
 
@@ -1365,7 +1366,7 @@ const WX={n:500};{const g=new THREE.BufferGeometry(),pos=new Float32Array(WX.n*3
     ptex(g=>{const r=g.createRadialGradient(32,32,0,32,32,30);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.5,'rgba(255,255,255,.9)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.beginPath();g.arc(32,32,30,0,7);g.fill()})];
   WX.mat=new THREE.PointsMaterial({size:.13,color:'#ffffff',map:WX.tex[3],transparent:true,opacity:.95,depthWrite:false,alphaTest:.05});WX.pts=new THREE.Points(g,WX.mat);WX.pts.frustumCulled=false;scene.add(WX.pts);WX.ph=new Float32Array(WX.n).map(()=>Math.random()*6)}
 WX.tex[4]=(()=>{const cv=document.createElement('canvas');cv.width=64;cv.height=64;const g=cv.getContext('2d'),gr=g.createLinearGradient(0,0,0,64);gr.addColorStop(0,'rgba(200,220,255,0)');gr.addColorStop(1,'rgba(225,238,255,.9)');g.fillStyle=gr;g.fillRect(31,0,2.2,64);return new THREE.CanvasTexture(cv)})();
-function updateWeather(dt){const L=LV[view],sn=season(),wx=wNow(),earth=L&&!L.indoor&&!['desert','reef','carib','cb_lagoon','paris','tokyo','iceland','mars','b675','b6warp','czas','space','dream','pyramid','polar','giant','choco'].includes(view);
+function updateWeather(dt){const L=LV[view],sn=season(),wx=wNow(),earth=L&&!L.indoor&&!['desert','reef','carib','cb_lagoon','paris','tokyo','iceland','mars','b675','b6warp','czas','space','dream','lucid','pyramid','polar','giant','choco'].includes(view);
   let kind=view==='polar'?3:earth?(wet()?4:wx==='snow'?3:sn===3?(['sun','frost'].includes(wx)?1:3):wx==='wind'?2:sn):1;
   if(earth&&sn===1&&wx!=='wind')kind=wet()?4:1;
   const on=mode==='play'&&kind!==1&&!(P.swim);WX.pts.visible=on;if(!on)return;
@@ -1443,7 +1444,7 @@ function holTick(dt){const h=holNow(),hk=h&&(h.id==='wigilia'?'xmas':h.id);for(c
   if(h&&hk==='xmas'&&view==='living'&&LR.xdeco){xtSync('home');LR.xdeco.visible=h.id!=='wigilia'||holAdone('wigilia','tree')||!!(anim&&anim.type==='htree');xtAnim(LR.xdeco.userData.d)}
   if(h&&h.id==='nye'&&S.time>=22*60&&LV[view]&&!LV[view].indoor&&Math.random()<dt*1.6){const an=P.yaw+rand(-.7,.7),dd=rand(25,40),x=P.x-Math.sin(an)*dd,z=P.z-Math.cos(an)*dd,y=rand(20,30),col=['#ff3a3a','#ffd84a','#4ab8f0','#5ccf7a','#ff6bd0'][Math.random()*5|0];sfx('crack');
     for(let i=0;i<26;i++){const a=Math.random()*6.28,b=Math.random()*3.14;part('spark',x,y,z,Math.cos(a)*Math.sin(b)*9,Math.cos(b)*9,Math.sin(a)*Math.sin(b)*9,1.6,col)}}
-  if(h&&hk==='xmas'&&LV[view]&&!LV[view].indoor&&!['desert','reef','carib','cb_lagoon','paris','tokyo','iceland','mars','b675','b6warp','czas','space','pyramid','iss','dream'].includes(view)&&Math.random()<dt*25)part('snow',P.x+rand(-12,12),rand(6,10),P.z+rand(-12,12),rand(-.3,.3),-1.2,rand(-.3,.3),6)}
+  if(h&&hk==='xmas'&&LV[view]&&!LV[view].indoor&&!['desert','reef','carib','cb_lagoon','paris','tokyo','iceland','mars','b675','b6warp','czas','space','pyramid','iss','dream','lucid'].includes(view)&&Math.random()<dt*25)part('snow',P.x+rand(-12,12),rand(6,10),P.z+rand(-12,12),rand(-.3,.3),-1.2,rand(-.3,.3),6)}
 function holCelebrate(){const h=holNow();if(!h)return;if(holDone(h.id))return say(_t('Już dziś świętowałam! Teraz odpoczywam.','I already celebrated today! Now I\'m resting.','我今天已经庆祝过了！现在休息一下。'),2.4);const fam=S.hasCat;
   const A={
    easter:()=>activity('holeast',8,{title:_t('Święconka i szukanie pisanek','Easter basket blessing and egg hunt','复活节篮子祝福和找彩蛋'),joy:24,catJoy:8,look:[-1.3,.3,.6],done:()=>{holMark('easter');S.money+=5;up('gfull',25);hud()},after:_t('Znalazłam 7 pisanek! Jedną Mruczek zakulał pod kanapę. Smacznego jajka!','I found 7 painted eggs! Mruczek rolled one under the sofa. Happy Easter!','我找到了7个彩蛋！米鲁切克把一个滚到了沙发底下。复活节快乐！')}),
@@ -5757,7 +5758,7 @@ function updateEnv(){
     L.lamps.forEach(l=>l.intensity=d*1.7);
     if(L.boat){L.boat.position.set(((T*2.5)%300)-60,0,45)}
     if(L.ducks)L.ducks.forEach((dk,i)=>{const a=T*.25+i*2.1;dk.position.set(60+Math.cos(a)*3.5,.32,-9+Math.sin(a)*3.5);if(anim&&anim.type==='pducks')dk.position.lerp(tmpV.set(P.x+Math.cos(i*2)*.9,.32,P.z+Math.sin(i*2)*.9),Math.min(1,anim.t*.5));dk.rotation.y=-a-Math.PI/2})
-    if(!['desert','reef','carib','cb_lagoon','paris','tokyo','iceland','mars','b675','b6warp','czas','space','dream','polar','pyramid'].includes(view)){const wx=wNow(),k={sun:0,cloud:.35,rain:.55,storm:.75,fog:.4,wind:.2,snow:.5,frost:.1}[wx];
+    if(!['desert','reef','carib','cb_lagoon','paris','tokyo','iceland','mars','b675','b6warp','czas','space','dream','lucid','polar','pyramid'].includes(view)){const wx=wNow(),k={sun:0,cloud:.35,rain:.55,storm:.75,fog:.4,wind:.2,snow:.5,frost:.1}[wx];
       if(k){const g=[150,158,170];bgCol.r=lerp(bgCol.r,g[0]/255*(1-d*.8),k);bgCol.g=lerp(bgCol.g,g[1]/255*(1-d*.8),k);bgCol.b=lerp(bgCol.b,g[2]/255*(1-d*.75),k);fog.color.copy(bgCol);L.sun.intensity*=1-k*.75;L.hemi.intensity*=1-k*.25;if(k>.3)sunMesh.visible=false;if(k>.3)stars.material.opacity*=.2}
       {const rb=wx==='rainbow'&&d<.4&&!L.indoor;RAINBOW.visible=rb;if(rb){RAINBOW.position.set(camera.position.x+10,-35,camera.position.z+300);RAINBOW.rotation.y=Math.PI;RAINBOW.children.forEach(m=>m.material.opacity=.42*(1-d*2.5))}}
       fog.near=wx==='fog'?4:wx==='snow'?14:wet()?25:45;fog.far=wx==='fog'?42:wx==='snow'?90:wet()?160:280;
@@ -5768,7 +5769,7 @@ function updateEnv(){
       tmpV.set(f.sunDir[0],f.sunDir[1],f.sunDir[2]).normalize();L.sun.position.set(tmpV.x*100,tmpV.y*100,tmpV.z*100);L.sun.target.position.set(0,0,0);
       sunMesh.position.copy(camera.position).addScaledVector(tmpV,380);sunMesh.visible=!f.noSun;moonMesh.visible=false;stars.material.opacity=f.stars;L.lamps.forEach(l=>l.intensity=0)}
   }else{
-    RAINBOW.visible=false;BOLT.visible=false;BOLT.light.intensity=0;if(wNow()==='storm'&&L.hemi&&!['pyramid','space','dream'].includes(view)){WXF.t-=1/60;if(WXF.t<=0){WXF.t=rand(5,12);WXF.flash=.3;setTimeout(()=>sfx('thunder'),rand(400,1400))}if(WXF.flash>0){WXF.flash-=1/60;if(WXF.flash>.2)L.hemi.intensity=1.5}}scene.background=bgCol;L.hemi.intensity=.85-.35*d;L.lamp.intensity=.2+d*.9;if(L.lamp2)L.lamp2.intensity=d*.9;
+    RAINBOW.visible=false;BOLT.visible=false;BOLT.light.intensity=0;if(wNow()==='storm'&&L.hemi&&!['pyramid','space','dream','lucid'].includes(view)){WXF.t-=1/60;if(WXF.t<=0){WXF.t=rand(5,12);WXF.flash=.3;setTimeout(()=>sfx('thunder'),rand(400,1400))}if(WXF.flash>0){WXF.flash-=1/60;if(WXF.flash>.2)L.hemi.intensity=1.5}}scene.background=bgCol;L.hemi.intensity=.85-.35*d;L.lamp.intensity=.2+d*.9;if(L.lamp2)L.lamp2.intensity=d*.9;
     if(L.dim){L.hemi.intensity=.42;L.lamp.intensity=.25;bgCol.set('#0a1a2a')}
   }
   // props
@@ -6288,7 +6289,7 @@ function drawUI(){
   }
   if(mode==='play'&&!(TP&&!tpNear)&&!anim){const k=window.__gmBl;
     if(k&&k.b>0){const u=1-Math.abs(k.b/.13*2-1),h=H/2*Math.min(1,u*1.25);c.fillStyle='#0a0a10';c.fillRect(0,0,W,h);c.fillRect(0,H-h,W,h);c.fillStyle=`rgba(10,10,16,${u*.6})`;c.fillRect(0,0,W,H)}}
-  {const L=LV[view],fp=!(TP&&!tpNear),rain=mode==='play'&&fp&&L&&!L.indoor&&wet()&&!S.items.umbrella&&!P.swim&&!['desert','reef','carib','cb_lagoon','paris','tokyo','iceland','mars','b675','b6warp','czas','space','pyramid','iss','dream','ride','choco','giant'].includes(view)&&!(anim&&anim.cam);
+  {const L=LV[view],fp=!(TP&&!tpNear),rain=mode==='play'&&fp&&L&&!L.indoor&&wet()&&!S.items.umbrella&&!P.swim&&!['desert','reef','carib','cb_lagoon','paris','tokyo','iceland','mars','b675','b6warp','czas','space','pyramid','iss','dream','lucid','ride','choco','giant'].includes(view)&&!(anim&&anim.cam);
     const RD=window.__rd||(window.__rd=[]),nw=performance.now(),dt0=Math.min(.1,(nw-(window.__rdT||nw))/1000);window.__rdT=nw;
     if(rain&&!paused){const rate=wNow()==='storm'?14:7;if(Math.random()<rate*dt0)RD.push({x:rand(20,W-20),y:rand(10,H-60),r:rand(5,13),t:0,life:rand(1.8,3.5),sl:0,sv:Math.random()<.35?rand(25,70):0})}
     for(let i=RD.length-1;i>=0;i--){const d=RD[i];d.t+=dt0;if(d.sv){d.sl+=d.sv*dt0;d.y+=d.sv*dt0*.8}const a=Math.min(1,d.t*6)*Math.max(0,1-d.t/d.life)*(rain?1:Math.max(0,1-d.t));if(d.t>d.life||a<=0){RD.splice(i,1);continue}
@@ -6787,7 +6788,7 @@ function drawAchDetail(dt){const[id,,n,d]=ACH[achSel],on=!!(S.ach&&S.ach[id]);c.
 
 let achT=0,achOpen=false,achQ=[];
 function achTick(dt){achT-=dt;if(achT>0||mode!=='play')return;achT=1;try{document.getElementById('hAch').textContent=(LANG==='pl'?`🏆 Osiągnięcia ${Object.keys(S.ach||{}).length}/${ACH.length}`:LANG==='zh'?`🏆 成就 ${Object.keys(S.ach||{}).length}/${ACH.length}`:_x(`🏆 Achievements ${Object.keys(S.ach||{}).length}/${ACH.length}`))}catch(_){}S.ach=S.ach||{};for(const[id,e,n,d,f]of ACH){if(S.ach[id])continue;let ok=false;try{ok=f()}catch(_){}if(ok){S.ach[id]=S.day;if(LANG==='us'&&id!=='english'&&id!=='all'){S.achUS=(S.achUS||0)+1}achQ.push({id,e,n,t:0});sfx('sparkle');setTimeout(()=>sfx('chime'),250);save()}}}
-function drawAchPop(dt){if(!achQ.length||view==='dream')return;const a=achQ[0];a.t+=dt;const k=Math.min(1,a.t*4,(4.2-a.t)*4);if(a.t>4.2){achQ.shift();return}
+function drawAchPop(dt){if(!achQ.length||view==='dream'||view==='lucid')return;const a=achQ[0];a.t+=dt;const k=Math.min(1,a.t*4,(4.2-a.t)*4);if(a.t>4.2){achQ.shift();return}
   c.save();c.globalAlpha=Math.max(0,k);const y=60-20*(1-k);rr(W/2-190,y,380,64,16,'rgba(26,31,46,.95)');c.strokeStyle='#ffd84a';c.lineWidth=2.5;c.beginPath();c.roundRect?c.roundRect(W/2-190,y,380,64,16):c.rect(W/2-190,y,380,64);c.stroke();
   circ(W/2-150,y+32,26,'#ffd84a');c.save();c.beginPath();c.arc(W/2-150,y+32,24,0,7);c.clip();c.drawImage(artTile(a.id||'first',false,96,96),W/2-174,y+8,48,48);c.restore();txt(_t('🏆 OSIĄGNIĘCIE ODBLOKOWANE!','🏆 ACHIEVEMENT UNLOCKED!','🏆 成就解锁！'),W/2+20,y+20,12,'#ffd84a','center',900,FB);txt(a.n,W/2+20,y+44,20,'#ffffff');c.restore()}
 function toggleAch(){achSel=-1;if(achOpen){achOpen=false;paused=false;return}if(mode!=='play'||anim||!panelEl.hidden)return;achOpen=true;paused=true;for(const k in keys)keys[k]=false;releaseLock();sfx('click')}
@@ -13871,6 +13872,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+ ['257','Świadome sny: czasem babcia trafia we śnie na mini-planszę, po której normalnie chodzi i włącza AGRO. Pięć mini-gier: bitwa z poduszkami, nieśmiałe gwiazdki, liczenie owieczek, galaretkowy labirynt i kolorowa podłoga. B budzi babcię, a po 1,5 minuty budzi się sama','Lucid dreams: sometimes Grandma finds herself on a mini-board where she can walk around and use AGRO as usual. Five mini-games: pillow fight, shy little stars, counting sheep, jelly maze and colour floor. B wakes Grandma, and after 1.5 minutes she wakes up by herself','清醒梦：奶奶有时会在梦里来到一个小场地，可以正常走动并开启 AGRO。五个小游戏：枕头大战、害羞的小星星、数绵羊、果冻迷宫和彩色地板。按 B 叫醒奶奶，1分半钟后她会自己醒来'],
  ['256','Głupawka: co jakiś czas babcia na prawdziwą minutę przestaje słuchać — biega w bezsensowne miejsca, kręci się jak bąk, skacze jak kangur, chodzi tyłem, tańczy disco, miauczy, gada do ściany i przemawia do lodówki. Klawiatura i mysz nie działają, aż głupawka minie','Giggle fit: every now and then Grandma stops listening for one real minute — she runs to pointless places, spins like a top, hops like a kangaroo, walks backwards, dances disco, meows, talks to the wall and makes speeches to the fridge. Keyboard and mouse don\'t work until it passes','犯傻时间：奶奶时不时会有整整一分钟不听指挥——跑到莫名其妙的地方，像陀螺一样转圈，像袋鼠一样跳，倒着走，跳迪斯科，学猫叫，对着墙说话，给冰箱发表演讲。在犯傻结束前键盘和鼠标都不起作用'],
  ['255','Obróżka z kamerką, zestaw ornitologa i karma dla ptaków są teraz także w sklepie zoologicznym „Kocie Królestwo” w Nowym Mieście (nie tylko u Zenka)','The camera collar, birdwatcher\'s kit and bird food are now also sold at the „Cat Kingdom” pet shop in New Town (not only at Zenek\'s)','摄像头项圈、观鸟套装和鸟食现在也在新城的“猫咪王国”宠物店有售（不只在泽内克小店）'],
  ['254','Napis na kryjówce doktora brzmi teraz „SPÓŁKA ZŁO SZCZEKALSKIEGO”','The sign on the doctor\'s hideout now reads „BARKOWSKI\'S EVIL INC.”','博士老巢上的招牌现在写着“汪克斯基邪恶公司”'],
@@ -13941,7 +13943,7 @@ const LIFE_REG=[['home',_t('🏠 Dom babci','🏠 Grandma\'s house','🏠 奶奶
 function lifeRegion(k){for(const r of LIFE_REG)if(r[2].test(k))return r[0];return 'other'}
 function lifeLbl(s){return String(s||'').replace(/\s+/g,' ').trim()}
 function lifePlaces(){const out={},spSkip=/^(wyjdź|wejdź|go out|enter|exit|出去|进入)/i;
-  Object.keys(LV).forEach(k=>{const sc=SC[k];if(!sc||!sc.name)return;const L=LV[k];let acts=[];try{const sp=typeof L.spots==='function'?L.spots():[];acts=[...new Set(sp.map(s=>lifeLbl(s&&s.label)).filter(x=>x&&x.length<90))]}catch(e){}
+  Object.keys(LV).forEach(k=>{const sc=SC[k];if(!sc||!sc.name||k==='lucid')return;const L=LV[k];let acts=[];try{const sp=typeof L.spots==='function'?L.spots():[];acts=[...new Set(sp.map(s=>lifeLbl(s&&s.label)).filter(x=>x&&x.length<90))]}catch(e){}
     const rg=lifeRegion(k);(out[rg]=out[rg]||[]).push({k,n:lifeLbl(sc.name),vis:achVis(k),acts})});return out}
 function lifeEvents(){const snap=Object.assign({},S),keys0=new Set(Object.keys(S)),y0=(Math.floor((S.day-1)/YEAR))*YEAR,days=[],cnt={};
   const col=[],t0=toast,st0=window.setTimeout,sc0=S.scene;
@@ -17657,9 +17659,162 @@ function glpTick(dt){if(GLP.on){if(performance.now()>=GLP.end)glpEnd();else if(v
 ].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
 window.glupawka=()=>{GLP.next=0;glpStart()};window.__glp=GLP;
 
+/* ===== v257: ŚWIADOME SNY — MINI-GRY PODCZAS SNU =====
+   Zamiast zwykłego snu (nigdy zamiast koszmaru) babcia trafia czasem na mini-planszę, po której normalnie chodzi i włącza AGRO. Pierwszy raz na pewno, potem z szansą LUC_P (najpóźniej co 4. sen).
+   dreamPath → lucRoll(a) → lucBegin (odkłada animację snu do LUC.a, S.scene i view = 'lucid') → lucFrame w loop ZAMIAST zwykłej klatki (czas gry, potrzeby, telefon, pogoda stoją) → lucFinish (oddaje animację od chwili dE = pobudka).
+   Czas LUC_MAX liczony zegarem (performance.now). Klawisze: lucKey (B budzi, okna i mapa zablokowane). save() nic nie robi, gdy window.LUCID.
+   Mini-gry LUC_G[{id,e,n,h,sky,b,start(st),round(st),step(st,dt),hit(st,test),hud(st)}]: st.g = stała plansza, st.d = rzeczy z rundy (kasowane w lucRound), punkty przez lucPt. Stan zapisu lucS() = S.luc. Do testów: window.__lucid(id), window.__luc. */
+const LUC_MAX=90,LUC_P=1/3,LUC={on:false,pend:false,a:null,st:null,t:0};
+const LCD=mkLevel('lucid',false);outdoorLights(LCD,0);LCD.bounds={x1:-12,x2:12,z1:-12,z2:12};LCD.spawn.def=[0,8,0];SC.lucid={indoor:0,name:_t('Świadomy sen','Lucid dream','清醒梦')};WARM.add('lucid');
+const lucS=()=>{const o=S.luc=S.luc||{};o.n=o.n||0;o.best=o.best||{};o.wait=o.wait||0;return o};
+const lucIn=(o,r)=>Math.hypot(o.x-P.x,o.z-P.z)<r;
+function lucPt(st,n,x,y,z){st.pts+=n;float('+'+n,x,y,z,'#ffe27a',30)}
+function lucPuff(x,y,z,col,n=12){for(let i=0;i<n;i++)part('dust',x+rand(-.3,.3),y+rand(-.2,.3),z+rand(-.3,.3),rand(-1.6,1.6),rand(.3,1.8),rand(-1.6,1.6),rand(.6,1.1),col)}
+function lucDrop(o){o.traverse(m=>{if(m.isMesh&&m.geometry&&!m.geometry.userData.lucKeep)m.geometry.dispose()});if(o.parent)o.parent.remove(o)}
+function lucRound(st){if(st.d)lucDrop(st.d);st.d=nmGrp(st.g);LCD.cols=st.cols.slice();LCD.circs=st.circs.slice();st.r++;LUC.G.round(st)}
+function lucNext(st,bonus){st.pts+=bonus;sfx('fanfare');lucMsg(L3(`✨ Runda ${st.r} ukończona! +${bonus} pkt`,`✨ Round ${st.r} complete! +${bonus} pts`,`✨ 第 ${st.r} 轮完成！+${bonus} 分`),2.4);lucRound(st)}
+// komunikaty mini-gry; obce toasty (SMS-y z setTimeout) są w tym czasie pomijane
+const lucMsg=(text,t)=>{LUC.msg={text,t}};
+const lucPos=(R,min)=>{let x=0,z=0;for(let i=0;i<30;i++){x=rand(-R,R);z=rand(-R,R);if(Math.hypot(x-P.x,z-P.z)>min)break}return[x,z]};
+const lucTurn=(o,ry,dt)=>{o.g.rotation.y=angLerp(o.g.rotation.y,ry,Math.min(1,dt*7))};
+const LUC_STAR=(()=>{const s=new THREE.Shape();for(let i=0;i<10;i++){const a=i/10*Math.PI*2+Math.PI/2,r=i%2?.16:.36;s[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}s.closePath();const g=new THREE.ExtrudeGeometry(s,{depth:.12,bevelEnabled:false});g.translate(0,0,-.06);g.userData.lucKeep=1;return g})();
+const lucCloud=(p,x,y,z,s,col)=>{const g=nmGrp(p,x,y,z);[[0,0,0,1],[.9,-.1,.2,.75],[-.9,-.12,-.1,.7],[.3,.35,-.3,.7]].forEach(q=>sph(g,q[3],col,q[0],q[1],q[2],10));g.scale.setScalar(s);return g};
+function lucClock(p){const g=nmGrp(p);cyl(g,.42,.42,.24,'#ff6a5a',0,0,0,20).rotation.z=Math.PI/2;const b=nmGrp(g,.13,0,0);const f=cyl(b,.35,.35,.03,'#fffbe8',0,0,0,20);f.rotation.z=Math.PI/2;f.position.y=0;g.children[0].position.y=0;nmEyes(g,.15,.08,.13,.07);nmSmile(g,.17,-.06,.08);[-1,1].forEach(s=>{sph(g,.15,'#ffd84a',0,.46,s*.26,10);cyl(g,.05,.05,.24,'#8a5a3a',0,-.58,s*.2,6)});return g}
+const LUC_COL=[['#ff5a6a',_t('CZERWONE','RED','红色')],['#ffe04a',_t('ŻÓŁTE','YELLOW','黄色')],['#3a7ae8',_t('NIEBIESKIE','BLUE','蓝色')],['#58d07a',_t('ZIELONE','GREEN','绿色')]];
+
+const LUC_G=[
+ {id:'pillow',e:'🛏️',n:_t('Bitwa z poduszkami','Pillow fight','枕头大战'),sky:'#b8d4ff',b:11,
+  h:_t('Psotne poduszki skaczą na babcię! Włącz AGRO (Q) i pacnij je laską (F) albo torebką (H).','Cheeky pillows are hopping at Grandma! Switch on AGRO (Q) and bop them with the cane (F) or handbag (H).','调皮的枕头蹦向奶奶！打开 AGRO（Q），用拐杖（F）或手提包（H）拍它们。'),
+  start(st){dGr(st.g,'#f4eeff',90);for(let i=0;i<16;i++){const a=i/16*Math.PI*2;lucCloud(st.g,Math.cos(a)*15.5,.5,Math.sin(a)*15.5,rand(1.5,2.4),i%2?'#ffffff':'#f0e4ff')}
+   [[-5,-4,'#ff9ac0'],[5.5,-3,'#8ad0ff'],[-4.5,5,'#ffe08a']].forEach(([x,z,c0])=>{for(let i=0;i<3;i++)box(st.g,3,.34,1.8,[c0,'#ffffff',c0][i],x,i*.36,z);st.cols.push({x1:x-1.5,x2:x+1.5,z1:z-.9,z2:z+.9})})},
+  round(st){st.left=5+st.r*2;st.o=[]},
+  add(st){const gold=Math.random()<.18,[x,z]=lucPos(10.5,6),g=nmGrp(st.d,x,0,z),b=nmGrp(g,0,.45,0),c0=gold?'#ffd84a':['#ffb0cc','#a8d8ff','#c8b4ff','#b8f0c0'][Math.random()*4|0],m=sph(b,.6,c0,0,0,0,14);m.scale.set(.42,.75,1);[-1,1].forEach(q=>[-1,1].forEach(w=>sph(b,.11,c0,0,q*.36,w*.48,8)));nmEyes(b,.2,.1,.17,.08);nmSmile(b,.26,-.08,.09);
+   st.o.push({g,b,x,z,gold,hp:gold?2:1,ph:rand(0,6),cd:0,kx:0,kz:0})},
+  step(st,dt){if(st.o.length<Math.min(st.left,3+st.r)&&Math.random()<dt*2.5)this.add(st);
+   for(const o of st.o){o.ph+=dt*(5+st.r*.3);o.cd-=dt;const dx=P.x-o.x,dz=P.z-o.z,d=Math.hypot(dx,dz)||.01,v=o.cd>0?-.8:Math.min(2.4,1.1+st.r*.15);
+    [o.x,o.z]=collide(LCD,o.x+dx/d*v*dt+o.kx*dt,o.z+dz/d*v*dt+o.kz*dt);o.kx*=Math.pow(.02,dt);o.kz*=Math.pow(.02,dt);o.g.position.set(o.x,Math.abs(Math.sin(o.ph))*.45,o.z);lucTurn(o,dFace(dx,dz),dt);o.b.scale.y=1-Math.max(0,.3-Math.abs(Math.sin(o.ph)))*.8;
+    if(d<.95&&o.cd<=0){o.cd=1.6;[P.x,P.z]=collide(LCD,P.x+dx/d*.9,P.z+dz/d*.9);shake=.15;sfx('boing');lucPuff(P.x,1.2,P.z,'#ffffff',4);float(_t('PUF!','POOF!','噗！'),o.x,1.5,o.z,'#ffffff',26)}}},
+  hit(st,test){let n=0;st.o=st.o.filter(o=>{const q=test(o);if(!q)return true;n++;o.hp--;o.kx=q[0]*8;o.kz=q[1]*8;o.cd=.8;lucPuff(o.x,.8,o.z,'#ffffff',o.hp>0?5:14);if(o.hp>0)return true;lucPt(st,o.gold?3:1,o.x,1.5,o.z);sfx('pop');lucDrop(o.g);st.left--;return false});if(n&&st.left<=0)lucNext(st,5);return n},
+  hud:st=>L3(`Poduszki do pacnięcia: ${st.left}`,`Pillows left: ${st.left}`,`剩余枕头：${st.left}`)},
+
+ {id:'stars',e:'⭐',n:_t('Nieśmiałe gwiazdki','Shy little stars','害羞的小星星'),sky:'#2c2668',night:1,b:12,
+  h:_t('Zbieraj gwiazdki spokojnie, bo boją się trybu AGRO. Ale bańki pękają tylko od laski w AGRO (Q, F)!','Collect the stars calmly, they are scared of AGRO. But bubbles only pop with the cane in AGRO (Q, F)!','平静地收集星星，它们害怕 AGRO。但泡泡只有在 AGRO 模式下用拐杖（Q、F）才会破！'),
+  start(st){dGr(st.g,'#4a3f98',120);for(let i=0;i<14;i++){const a=i/14*Math.PI*2;lucCloud(st.g,Math.cos(a)*16.5,.4,Math.sin(a)*16.5,rand(1.4,2.2),i%2?'#8a7ad8':'#a894ec')}sph(st.g,4,nmGl('#fff2c0'),18,17,-34,22);
+   for(let i=0;i<26;i++){const x=rand(-12,12),z=rand(-12,12),h=rand(.2,.5);cyl(st.g,.02,.03,h,'#6ad0b0',x,0,z,5);sph(st.g,.09,nmGl(['#ff9ad0','#8ae0ff','#ffe08a'][i%3]),x,h,z,8)}},
+  round(st){st.o=[];const n=6+st.r*2;for(let i=0;i<n;i++){const[x,z]=lucPos(11,3),g=nmGrp(st.d,x,1.1,z),m=new THREE.Mesh(LUC_STAR,nmGl('#ffd84a'));g.add(m);const o={g,m,x,z,ph:rand(0,6),dx:rand(-1,1),dz:rand(-1,1)};if(i%5<2){o.bub=sph(g,.62,mat('#a8e8ff',{transparent:true,opacity:.42}),0,0,0,16)}st.o.push(o)}},
+  step(st,dt){st.o=st.o.filter(o=>{o.ph+=dt;const dx=o.x-P.x,dz=o.z-P.z,d=Math.hypot(dx,dz)||.01;let vx=0,vz=0;if(!o.bub){vx=o.dx*.35;vz=o.dz*.35;if(P.aggro&&d<5){vx=dx/d*3.9;vz=dz/d*3.9;if(!st.tip){st.tip=1;lucMsg(_t('⭐ Gwiazdki się boją! Wyłącz AGRO (Q), żeby je zebrać.','⭐ The stars are scared! Turn AGRO off (Q) to collect them.','⭐ 星星害怕了！关掉 AGRO（Q）再去收集。'),3.5)}}}
+    const nx=clamp(o.x+vx*dt,-11.6,11.6),nz=clamp(o.z+vz*dt,-11.6,11.6);if(Math.abs(nx)>=11.6)o.dx*=-1;if(Math.abs(nz)>=11.6)o.dz*=-1;o.x=nx;o.z=nz;o.g.position.set(o.x,1.1+Math.sin(o.ph*2)*.18,o.z);o.m.rotation.y=o.ph*1.8;
+    if(d<1&&!o.bub&&!P.aggro){lucPt(st,1,o.x,1.6,o.z);sfx('sparkle');lucPuff(o.x,1.1,o.z,'#ffe27a',6);lucDrop(o.g);return false}
+    if(d<1&&o.bub&&!(o.cd>T)){o.cd=T+2;sfx('boing');say(_t('Bańka! Tu trzeba laski i trybu AGRO.','A bubble! This needs the cane and AGRO mode.','泡泡！得用拐杖和 AGRO 模式。'),1.8)}return true});if(!st.o.length)lucNext(st,5)},
+  hit(st,test){let n=0;st.o.forEach(o=>{if(!o.bub||!test(o))return;n++;lucDrop(o.bub);o.bub=null;lucPuff(o.x,1.1,o.z,'#a8e8ff',10);sfx('pop');lucPt(st,1,o.x,1.7,o.z)});return n},
+  hud:st=>L3(`Gwiazdki: ${st.o.length} · w bańkach: ${st.o.filter(o=>o.bub).length}`,`Stars: ${st.o.length} · in bubbles: ${st.o.filter(o=>o.bub).length}`,`星星：${st.o.length} · 泡泡里：${st.o.filter(o=>o.bub).length}`)},
+
+ {id:'sheep',e:'🐑',n:_t('Liczenie owieczek','Counting sheep','数绵羊'),sky:'#7a8ae0',b:12,
+  h:_t('Zaprowadź owieczki do zagrody. Spokojna babcia: idą za nią. Babcia w AGRO (Q): uciekają przed nią!','Lead the sheep into the pen. Calm Grandma: they follow her. Grandma in AGRO (Q): they run away from her!','把小羊带进羊圈。奶奶平静时：它们跟着她。奶奶开 AGRO（Q）时：它们躲着她跑！'),
+  start(st){dGr(st.g,'#6ac070',120);sph(st.g,3.4,nmGl('#fff6d0'),-16,15,-32,20);for(let i=0;i<18;i++){const a=i/18*Math.PI*2+.1;const t=nmGrp(st.g,Math.cos(a)*16,0,Math.sin(a)*16);cyl(t,.2,.3,1.6,'#8a6a5a',0,0,0,8);sph(t,1.4,['#4aa878','#5ab888','#e8a0d0'][i%3],0,2.4,0,10)}
+   for(let i=0;i<30;i++)sph(st.g,.08,nmGl(['#ffffff','#ffd0e8','#fff0a0'][i%3]),rand(-12,12),.1,rand(-5,12),6);box(st.g,8,.03,5,'#e8d890',0,0,-9);
+   const F=(x1,z1,x2,z2)=>{const h=x1!==x2,len=h?x2-x1:z2-z1,cx=(x1+x2)/2,cz=(z1+z2)/2;[.35,.8].forEach(y=>boxC(st.g,h?len:.1,.12,h?.1:len,'#fff4e0',cx,y,cz));for(let i=0;i<=Math.round(len);i++)box(st.g,.16,1.1,.16,'#f0d8c0',h?x1+i*len/Math.round(len):cx,0,h?cz:z1+i*len/Math.round(len));st.cols.push({x1:Math.min(x1,x2)-.05,x2:Math.max(x1,x2)+.05,z1:Math.min(z1,z2)-.05,z2:Math.max(z1,z2)+.05})};
+   F(-4,-11.5,-4,-6.5);F(4,-11.5,4,-6.5);F(-4,-11.5,4,-11.5);F(-4,-6.5,-1.7,-6.5);F(1.7,-6.5,4,-6.5);[-1.7,1.7].forEach(x=>{box(st.g,.22,2.6,.22,'#ff9ac0',x,0,-6.5)});boxC(st.g,3.7,.3,.22,'#ff9ac0',0,2.65,-6.5)},
+  round(st){st.o=[];const n=Math.min(8,2+st.r);for(let i=0;i<n;i++){let x,z;for(let k=0;k<30;k++){x=rand(-10,10);z=rand(-3,10);if(Math.hypot(x-P.x,z-P.z)>3)break}const s=makeSheep(.95);s.g.position.set(x,0,z);st.d.add(s.g);st.o.push({g:s.g,x,z,ph:rand(0,6),wa:rand(0,6),wt:0,jy:0})}},
+  step(st,dt){let done=0;st.o.forEach((o,i)=>{const dx=P.x-o.x,dz=P.z-o.z,d=Math.hypot(dx,dz)||.01;let vx=0,vz=0,v=0;
+    if(o.in){done++;if(d<1){vx=-dx/d;vz=-dz/d;v=1.5}}
+    else if(P.aggro&&d<4.8){vx=-dx/d;vz=-dz/d;v=3.1}
+    else if(!P.aggro&&d<6){if(d>1.5+i*.25){vx=dx/d;vz=dz/d;v=2.1}}
+    else{if((o.wt-=dt)<=0){o.wt=rand(1.5,3);o.wa=rand(0,6.28)}vx=Math.cos(o.wa);vz=Math.sin(o.wa);v=.5}
+    st.o.forEach(q=>{if(q===o)return;const ex=o.x-q.x,ez=o.z-q.z,e=Math.hypot(ex,ez);if(e<.95&&e>.01){o.x+=ex/e*dt*1.3;o.z+=ez/e*dt*1.3}});
+    let nx,nz;[nx,nz]=collide(LCD,o.x+vx*v*dt,o.z+vz*v*dt);if(o.in){nx=clamp(nx,-3.5,3.5);nz=clamp(nz,-11,-7.2)}o.x=nx;o.z=nz;if(v>.1){lucTurn(o,dFace(vx,vz),dt);o.ph+=dt*v*5}o.jy=Math.max(0,o.jy-dt*2);o.g.position.set(o.x,Math.abs(Math.sin(o.ph))*(v>.1?.1:0)+Math.sin(o.jy*Math.PI)*.6,o.z);
+    if(!o.in&&o.z<-7.1&&Math.abs(o.x)<3.7){o.in=1;o.jy=1;st.n=(st.n||0)+1;sfx('baa');lucPt(st,2,o.x,2,o.z);say(L3(`Owieczka numer ${st.n}!`,`Sheep number ${st.n}!`,`第 ${st.n} 只羊！`),1.4)}});if(done===st.o.length)lucNext(st,5)},
+  hit(st,test){let n=0;st.o.forEach(o=>{if(o.in||!test(o))return;n++;o.jy=1;sfx('baa');float(_t('Beee!','Baaa!','咩！'),o.x,1.7,o.z,'#ffffff',22)});return n},
+  hud:st=>L3(`W zagrodzie: ${st.o.filter(o=>o.in).length}/${st.o.length}`,`In the pen: ${st.o.filter(o=>o.in).length}/${st.o.length}`,`羊圈里：${st.o.filter(o=>o.in).length}/${st.o.length}`)},
+
+ {id:'maze',e:'🍮',n:_t('Galaretkowy labirynt','Jelly maze','果冻迷宫'),sky:'#ffd0e8',b:10.4,spawn:[-8.4,8.4,-Math.PI/4],
+  h:_t('Znajdź 3 klucze i dojdź do drzwi. Galaretkę rozbijesz laską w AGRO (Q, F), czekolady nie!','Find 3 keys and reach the door. In AGRO your cane smashes jelly (Q, F), but not chocolate!','找到 3 把钥匙，走到门口。AGRO 模式下拐杖能打碎果冻（Q、F），巧克力可不行！'),
+  start(st){dGr(st.g,'#e8c8a8',100);for(let i=0;i<12;i++){const a=i/12*Math.PI*2,x=Math.cos(a)*17,z=Math.sin(a)*17;cyl(st.g,.16,.16,4,'#ffffff',x,0,z,8);sph(st.g,1.3,['#ff8ab8','#8ae0c0','#ffd060','#b89aff'][i%4],x,4.8,z,14)}},
+  round(st){const N=7,C0=2.8,O=-N*C0/2,D=st.d,cen=i=>O+(i+.5)*C0,V=[],Hh=[];for(let i=0;i<N;i++){V.push(Array(N).fill(1));Hh.push(Array(N).fill(1))}
+   const seen=new Set([(N-1)*N]),stk=[[0,N-1]];while(stk.length){const[x,y]=stk[stk.length-1],q=[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>[x+a,y+b]).filter(([a,b])=>a>=0&&b>=0&&a<N&&b<N&&!seen.has(b*N+a));if(!q.length){stk.pop();continue}const[a,b]=q[Math.random()*q.length|0];seen.add(b*N+a);if(a!==x)V[Math.min(a,x)][y]=0;else Hh[x][Math.min(b,y)]=0;stk.push([a,b])}
+   st.w=[];const wall=(x,z,w,d,hard,i)=>{const g=nmGrp(D,x,0,z),m=hard?box(g,w,2.1,d,'#7a4a34',0,0,0):box(g,w,1.95,d,mat(['#ff6aa0','#6ad8a8','#ffb040','#9a7aff'][i%4],{transparent:true,opacity:.74}),0,0,0);if(hard)box(g,w+.04,.16,d+.04,'#ffe8d0',0,2.05,0);LCD.cols.push({x1:x-w/2,x2:x+w/2,z1:z-d/2,z2:z+d/2,vis:g});st.w.push({g,m,x,z,w,d,hard,k:0})};
+   const e=N*C0/2;[-e,e].forEach(q=>{wall(q,0,.3,N*C0+.3,1);wall(0,q,N*C0+.3,.3,1)});
+   for(let x=0;x<N;x++)for(let y=0;y<N;y++){if(x<N-1&&V[x][y])wall(O+(x+1)*C0,cen(y),.3,C0+.28,Math.random()<.32,x+y);if(y<N-1&&Hh[x][y])wall(cen(x),O+(y+1)*C0,C0+.28,.3,Math.random()<.32,x+y+1)}
+   P.x=cen(0);P.z=cen(N-1);P.yaw=-Math.PI/4;snapCam=true;const cells=[];for(let x=0;x<N;x++)for(let y=0;y<N;y++)if(x+(N-1-y)>3&&!(x===N-1&&y===0))cells.push([x,y]);
+   st.o=[0,1,2].map(()=>{const[x,y]=cells.splice(Math.random()*cells.length|0,1)[0],g=nmGrp(D,cen(x),1.1,cen(y));const k=nmGrp(g);const r0=add(k,new THREE.Mesh(new THREE.TorusGeometry(.17,.06,8,18),nmGl('#ffc020')),0,.24,0);boxC(k,.09,.5,.09,nmGl('#ffc020'),0,-.16,0);boxC(k,.2,.08,.09,nmGl('#ffc020'),.1,-.36,0);boxC(k,.15,.08,.09,nmGl('#ffc020'),.08,-.22,0);cyl(g,.1,.1,7,mat('#ffd040',{transparent:true,opacity:.35}),0,1,0,8);return{g,k,x:cen(x),z:cen(y)}});
+   const dg=nmGrp(D,cen(N-1),0,cen(0));box(dg,1.3,2.2,.2,'#fff6e0',0,0,-1);st.dr=box(dg,1,2,.14,new THREE.MeshLambertMaterial({color:'#b06a4a'}),0,0,-.88);sph(dg,.07,'#ffd84a',.35,1,-.78,8);st.bm=cyl(dg,.3,.3,8,new THREE.MeshLambertMaterial({color:'#8aa0ff',emissive:'#4060ff',transparent:true,opacity:.18}),0,2.3,-.8,10);st.door={x:cen(N-1),z:cen(0)-.4}},
+  step(st,dt){st.o=st.o.filter(o=>{o.k.rotation.y+=dt*2.4;if(!lucIn(o,.95))return true;lucPt(st,2,o.x,1.6,o.z);sfx('chime');lucDrop(o.g);if(st.o.length===1)lucMsg(_t('🚪 Masz klucze! Biegnij do zielonego światła!','🚪 Got the keys! Run to the green light!','🚪 钥匙齐了！跑到绿光下的门那里。'),3);return false});
+   const op=!st.o.length;if(op){st.dr.material.color.set('#4ad07a');st.bm.material.color.set('#4aff8a');st.bm.material.emissive.set('#20c060');st.bm.material.opacity=.4+Math.sin(T*5)*.12}st.w.forEach(w=>{if(w.k>0){w.k-=dt;w.m.scale.y=1+Math.sin(w.k*40)*.06*w.k/.5}});
+   if(lucIn(st.door,1.15)){if(op)return lucNext(st,8);if(!(st.cd>T)){st.cd=T+3;sfx('bonk');say(L3(`Zamknięte! Brakuje kluczy: ${st.o.length}.`,`Locked! Keys missing: ${st.o.length}.`,`锁着！还差 ${st.o.length} 把钥匙。`),2)}}},
+  hit(st,test){let best=null,bd=1e9;st.w.forEach(w=>{if(!w.g.visible)return;const q={x:clamp(P.x,w.x-w.w/2,w.x+w.w/2),z:clamp(P.z,w.z-w.d/2,w.z+w.d/2)};if(!test(q))return;const d=Math.hypot(q.x-P.x,q.z-P.z);if(d<bd){bd=d;best=w}});if(!best||bd>1.9)return 0;
+   if(best.hard){sfx('bonk');float(_t('Twarda czekolada!','Hard chocolate!','硬巧克力！'),best.w>1?P.x:best.x,1.6,best.d>1?P.z:best.z,'#ffe0c0',20);return 1}
+   best.g.visible=false;sfx('boing');const col='#'+best.m.material.color.getHexString();for(let i=0;i<3;i++)lucPuff(best.w>1?best.x+(i-1)*.8:best.x,1,best.d>1?best.z+(i-1)*.8:best.z,col,5);float(_t('CHLUP!','SPLAT!','啪叽！'),best.x,1.6,best.z,'#ffffff',26);return 1},
+  hud:st=>st.o.length?L3(`Klucze: ${3-st.o.length}/3`,`Keys: ${3-st.o.length}/3`,`钥匙：${3-st.o.length}/3`):_t('Biegnij do drzwi!','Run to the door!','快跑到门口！')},
+
+ {id:'tiles',e:'🟨',n:_t('Kolorowa podłoga','Colour floor','彩色地板'),sky:'#3a2a6a',night:1,b:7.9,spawn:[0,2,0],
+  h:_t('Stań na polach podanego koloru, zanim reszta zniknie! W AGRO (Q) babcia chodzi szybciej, a laską (F) uciszy budziki.','Stand on the called colour before the rest disappears! In AGRO (Q) Grandma walks faster and her cane (F) silences the alarm clocks.','在其他格子消失前站到指定颜色上！AGRO（Q）时奶奶走得更快，还能用拐杖（F）敲停闹钟。'),
+  start(st){const m=dGr(st.g,'#241a50',160);m.position.y=-4;st.t0=[];for(let x=0;x<4;x++)for(let z=0;z<4;z++)st.t0.push({x:-6+x*4,z:-6+z*4,m:box(st.g,3.9,.4,3.9,LUC_COL[(x+z)%4][0],-6+x*4,-.4,-6+z*4),y:0});
+   for(let i=0;i<14;i++){const a=i/14*Math.PI*2;lucCloud(st.g,Math.cos(a)*14,-.5,Math.sin(a)*14,rand(1.2,2),i%2?'#7a5ac8':'#a070d8')}for(let i=0;i<8;i++){const a=i/8*Math.PI*2,s=new THREE.Mesh(LUC_STAR,nmGl('#ffe27a'));s.scale.setScalar(2.4);s.position.set(Math.cos(a)*15,rand(4,8),Math.sin(a)*15);s.rotation.y=-a+Math.PI/2;st.g.add(s)}},
+  round(st){const c0=st.t0.map((_,i)=>i%4).sort(()=>Math.random()-.5);st.t0.forEach((t,i)=>{t.c=c0[i];t.m.material=mat(LUC_COL[t.c][0],{emissive:LUC_COL[t.c][0],emissiveIntensity:.28});t.dn=0});
+   let k;do{k=Math.random()*4|0}while(k===st.k);st.k=k;st.lim=Math.max(3.2,6.4-st.r*.25);st.tm=st.lim;st.ph='call';st.o=[];const n=Math.min(3,1+(st.r/3|0)),fr=st.t0.filter(t=>Math.hypot(t.x-P.x,t.z-P.z)>2.5);for(let i=0;i<n&&fr.length;i++){const t=fr.splice(Math.random()*fr.length|0,1)[0],g=lucClock(st.d),o={g,x:t.x,z:t.z,t};LCD.circs.push(o.c={x:t.x,z:t.z,r:.45});st.o.push(o)}sfx('beep')},
+  step(st,dt){st.tm-=dt;const on=st.t0.find(t=>Math.abs(P.x-t.x)<=2&&Math.abs(P.z-t.z)<=2);
+   if(st.ph==='call'){if(st.tm<3&&Math.ceil(st.tm)!==Math.ceil(st.tm+dt))sfx('tick');if(st.tm<=0){st.ph='drop';st.tm=1.7;if(on&&on.c===st.k){st.str=(st.str||0)+1;lucPt(st,1+Math.min(3,st.str),P.x+fwdV()[0]*2,1.6,P.z+fwdV()[1]*2);sfx('chime')}else{st.str=0;P.vy=5.2;shake=.2;sfx('boing');say(_t('Hop! Odbiłam się od chmurki!','Boing! I bounced off a cloud!','蹦！我从云朵上弹起来了！'),1.6)}st.o.forEach(o=>{if(o.t.c!==st.k){o.g.visible=false;o.c.r=-9}})}}
+   st.t0.forEach(t=>{const y=st.ph==='drop'&&t.c!==st.k?-3.2:0;t.y+=(y-t.y)*Math.min(1,dt*(st.ph==='drop'?5:9));t.m.position.y=t.y-.2});
+   st.o.forEach(o=>{o.g.position.set(o.x+Math.sin(T*38)*.03,.72+Math.abs(Math.sin(T*8))*.1,o.z);o.g.rotation.y=dFace(P.x-o.x,P.z-o.z);if(o.g.visible&&!(o.cd>T)){o.cd=T+1.6;float(_t('DRYŃ!','RING!','叮铃！'),o.x,1.8,o.z,'#ffe27a',20)}});
+   if(st.ph==='drop'&&st.tm<=0)lucRound(st)},
+  hit(st,test){let n=0;st.o=st.o.filter(o=>{if(!o.g.visible||!test(o))return true;n++;o.c.r=-9;lucPt(st,1,o.x,1.6,o.z);lucPuff(o.x,.8,o.z,'#ffd84a',10);sfx('bell');lucDrop(o.g);return false});return n},
+  hud:st=>st.ph==='call'?L3(`Stań na: ${LUC_COL[st.k][1]} · ${Math.max(0,st.tm).toFixed(1)} s`,`Stand on: ${LUC_COL[st.k][1]} · ${Math.max(0,st.tm).toFixed(1)} s`,`站到：${LUC_COL[st.k][1]} · ${Math.max(0,st.tm).toFixed(1)} 秒`):L3(`Seria: ${st.str||0}`,`Streak: ${st.str||0}`,`连胜：${st.str||0}`),
+  col:st=>st.ph==='call'?LUC_COL[st.k][0]:null}
+];
+
+function lucRoll(a){if(S.sick||drmBad(a.dream))return false;const o=lucS();if(LUC.force||!o.n||o.wait>=3||Math.random()<LUC_P){o.wait=0;return true}o.wait++;return false}
+function lucPick(){const o=lucS();if(LUC.force){const g=LUC_G.find(q=>q.id===LUC.force);LUC.force=null;if(g)return g}const nw=LUC_G.filter(g=>o.best[g.id]==null),q=nw.length?nw:LUC_G.filter(g=>g.id!==o.last);return q[Math.random()*q.length|0]}
+function lucKeysOff(){for(const k in keys)keys[k]=false;pressed.clear();running=false;touchSneak=false}
+function lucBegin(){LUC.pend=false;if(!anim||anim!==LUC.a)return;if(GLP.on)glpEnd();const G=LUC.G=lucPick(),o=lucS();o.last=G.id;S.lastDream='lucid';LUC.a.dream='lucid';
+  LUC.home={view,scene:S.scene,x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,cat:C.state,jy:P.jy};anim=null;LUC.on=true;window.LUCID=true;clearDyn();floats=[];P.say=null;toastM=null;banner=null;C.state='sleep';UMB.visible=false;S.flyT=0;P.glide=false;P.swim=false;P.aggro=false;P.swing=0;P.spin=0;P.jy=0;P.vy=0;P.pitch=0;mapOpen=false;achOpen=false;lucKeysOff();
+  LUC.st={g:nmGrp(LCD.g),d:null,cols:[],circs:[],r:0,pts:0};LCD.fixedEnv=ENV(G.sky,{hemi:G.night?.85:.72,sun:G.night?.45:.42,stars:G.night?1:0,sunDir:[.35,.8,.45]});LCD.bounds={x1:-G.b,x2:G.b,z1:-G.b,z2:G.b};const s=G.spawn||[0,8,0];P.x=s[0];P.z=s[1];P.yaw=s[2];
+  S.scene='lucid';setView('lucid');G.start(LUC.st);lucRound(LUC.st);LUC.cat=null;if(S.hasCat){LUC.cat=v9Cat(LUC.st.g,P.x+.8,0,P.z-1,0,'#ef9d48',1.15);LUC.cat.x=P.x+.8;LUC.cat.z=P.z-1;LUC.cat.w=0}
+  try{if(renderer)renderer.compile(scene,camera)}catch(e){}snapCam=true;LUC.t=0;LUC.last=performance.now();LUC.fade=1;LUC.out=0;LUC.msg=null;document.body.classList.add('lucid');sfx('dreamIn');say(_t('Zaraz… ja śnię i mogę robić, co chcę!','Wait… I\'m dreaming and I can do anything I like!','等等……我在做梦，想干什么都行！'),3.2)}
+// zdjęcie planszy i powrót do miejsca, w którym babcia zasnęła (bez pobudki)
+function lucKill(){if(!LUC.on)return;const h=LUC.home;clearDyn();floats=[];P.say=null;toastM=null;lucKeysOff();lucDrop(LUC.st.g);LCD.cols=[];LCD.circs=[];S.scene=h.scene;setView(h.view);P.x=h.x;P.z=h.z;P.yaw=h.yaw;P.pitch=h.pitch;P.jy=h.jy;P.vy=0;P.aggro=false;P.swing=0;P.spin=0;C.state=h.cat;shake=0;snapCam=true;LUC.on=false;window.LUCID=false;document.body.classList.remove('lucid')}
+function lucWake(auto){if(!LUC.on||LUC.out>0)return;LUC.out=.8;LUC.auto=auto;lucKeysOff();sfx(auto?'bell':'dreamOut')}
+function lucFinish(){const a=LUC.a,G=LUC.G,p=LUC.st.pts,o=lucS(),rec=p>0&&o.best[G.id]!=null&&p>o.best[G.id],auto=LUC.auto;lucKill();o.n++;o.best[G.id]=Math.max(o.best[G.id]||0,p);cntUp('lucid');if(auto)cntUp('lucidFull');up('ghappy',4+Math.min(16,p));
+  a.t=Math.max(a.t,a.dE??8.4);a.dreamPhase=0;a.real0=performance.now()-a.t*1000;const e0=a.onEnd;a.onEnd=()=>{e0&&e0();say(L3(`Śniłam świadomie! „${G.n}”: ${p} pkt${rec?', nowy rekord!':'.'}`,`I had a lucid dream! „${G.n}”: ${p} pts${rec?', a new record!':'.'}`,`我做了清醒梦！“${G.n}”：${p} 分${rec?'，新纪录！':'。'}`),4.5)};anim=a}
+function lucHit(R0,all){const[fx,fz]=fwdV();return LUC.G.hit(LUC.st,o=>{const dx=o.x-P.x,dz=o.z-P.z,d=Math.hypot(dx,dz)||.01;return d<=R0&&(all||d<.7||(dx*fx+dz*fz)/d>.45)?[dx/d,dz/d]:null})}
+{const h0=doHit;doHit=function(){if(!LUC.on)return h0.apply(this,arguments);const n=lucHit(2.6);if(n){shake=.2;float(_t('BUM!','BOOM!','砰！'),P.x+fwdV()[0]*1.5,1.9,P.z+fwdV()[1]*1.5,'#ffffff',24)}else float(_t('świst!','whoosh!','嗖！'),P.x+fwdV()[0]*1.5,1.2,P.z+fwdV()[1]*1.5,'#ffffff',14)}}
+{const h0=spinHit;spinHit=function(){if(!LUC.on)return h0.apply(this,arguments);if(lucHit(2.9,true)){shake=.25;sfx('thump')}}}
+{const n0=nearSpot;nearSpot=function(){return LUC.on?null:n0.apply(this,arguments)}}
+{const m0=moodFor;moodFor=function(){return LUC.on?'dream':m0.apply(this,arguments)}}
+{const d0=dreamPath;dreamPath=function(a){const dS=a.dS??1.9,dE=a.dE??8.4;if(a.t>=dS&&a.t<dE){if(a.luc===undefined)a.luc=lucRoll(a);if(a.luc){if(!LUC.on&&!LUC.pend){LUC.a=a;LUC.pend=true}a.t=dS;return}}return d0.apply(this,arguments)}}
+// klawisze: wołane z najwcześniejszego nasłuchiwacza (w <head>), przed oknami i skrótami gry
+window.__lucKey=e=>{if(LUC.pend){e.preventDefault();e.stopImmediatePropagation();return}if(!LUC.on||e.ctrlKey||e.metaKey||/^F\d+$/.test(e.code))return;if(e.code==='KeyB'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)lucWake(false);return}
+  if(LUC.out>0||!((KM[e.code]&&e.code!=='KeyJ')||e.code==='KeyC'||e.code==='KeyM')){e.preventDefault();e.stopImmediatePropagation();return}if(e.code==='KeyS')lastSKey=0};
+function lucFrame(dt){const nw=performance.now(),real=Math.min(.5,(nw-LUC.last)/1000),st=LUC.st;LUC.last=nw;
+  if(!paused&&!window.langOpen){T+=dt;LUC.t+=real;LUC.fade=Math.max(0,LUC.fade-dt*1.6);if(LUC.out<=0)updatePlayer(dt);else P.moving=false;spinTick(dt);LUC.G.step(st,dt);
+    const k=LUC.cat;if(k){const[fx,fz]=fwdV(),tx=P.x+fx*2+fz*.9,tz=P.z+fz*2-fx*.9,[cx,cz]=collide(LCD,tx,tz),dx=cx-k.x,dz=cz-k.z,d=Math.hypot(dx,dz),mv=d>.2;if(d>7){k.x=cx;k.z=cz}else if(mv){const s=Math.min(4.4,d*3)*dt;k.x+=dx/d*s;k.z+=dz/d*s;k.w+=s*6;k.g.rotation.y=dFace(dx,dz)}k.g.position.set(k.x,0,k.z);poseCat(k,'follow',k.w,mv)}
+    parts=parts.filter(p=>{p.t+=dt;p.vy-=1.6*dt;p.m.position.x+=p.vx*dt;p.m.position.y=Math.max(.05,p.m.position.y+p.vy*dt);p.m.position.z+=p.vz*dt;p.m.scale.setScalar(Math.max(.05,1-p.t/p.life));if(p.t>=p.life){p.m.parent&&p.m.parent.remove(p.m);return false}return true});
+    floats=floats.filter(f=>(f.t-=dt,f.y+=.5*dt,f.t>0));if(P.say&&(P.say.t-=dt)<=0)P.say=null;toastM=null;banner=null;if(LUC.msg&&(LUC.msg.t-=dt)<=0)LUC.msg=null;if(shake>0)shake-=dt;
+    if(LUC.t>=LUC_MAX&&LUC.out<=0)lucWake(true);
+    if(LUC.out>0&&(LUC.out-=Math.max(dt,real))<=0){lucFinish();return}}
+  pressed.clear();$('hAggro').hidden=!P.aggro;updateCamera(dt);updateVM();updateGM();updateEnv();renderer.render(scene,camera);drawUI();lucHud()}
+function lucHud(){c.setTransform(DPR,0,0,DPR,0,0);const G=LUC.G,st=LUC.st,l=Math.max(0,LUC_MAX-LUC.t),u=l/LUC_MAX;
+  c.globalAlpha=.55;for(let i=0;i<24;i++){const w=Math.sin(T*2+i)*4;circ(i*42,-20+w,30,'#f4ecff');circ(i*42,H+22-w,30,'#f4ecff')}for(let i=0;i<14;i++){const w=Math.sin(T*2+i)*4;circ(-20+w,i*42,30,'#f4ecff');circ(W+20-w,i*42,30,'#f4ecff')}c.globalAlpha=1;
+  rr(18,18,292,88,16,'rgba(42,26,80,.88)');txt(`${G.e} ${G.n}`,32,38,fitText(`${G.e} ${G.n}`,264,18),'#ffe08a','left');txt(L3(`Punkty: ${st.pts} · runda ${st.r}`,`Points: ${st.pts} · round ${st.r}`,`分数：${st.pts} · 第 ${st.r} 轮`),32,61,14,'#ffffff','left',800,FB);
+  rr(32,76,200,12,6,'#5a4a8a');if(u>.02)rr(32,76,200*u,12,6,l<=10?'#ff7a7a':'#8ae0ff');txt(`0:${String(Math.ceil(l)).padStart(2,'0')}`.replace('0:90','1:30').replace(/0:([678]\d)/,(m,s)=>'1:'+String(s-60).padStart(2,'0')),298,82.5,16,l<=10?'#ff9a9a':'#ffffff','right',900,FB);
+  const wk=_t('B — obudź babcię','B — wake Grandma','B — 叫醒奶奶');c.font=`900 15px ${FB}`;const ww=c.measureText(wk).width+30;rr(W-18-ww,18,ww,32,16,'rgba(42,26,80,.88)');txt(wk,W-18-ww/2,34.5,15,'#ffffff','center',900,FB);
+  {const h=G.hud(st),k=G.col&&G.col(st);c.font=`900 20px ${FB}`;const w=c.measureText(h).width+(k?72:36);rr(W/2-w/2+40,18,w,40,20,'rgba(42,26,80,.88)');if(k)rr(W/2-w/2+52,26,24,24,6,k);txt(h,W/2+40+(k?14:0),38.5,20,'#ffffff','center',900,FB)}
+  if(LUC.msg){const s=LUC.msg.text,z=fitText(s,390,17,800,FB),w=c.measureText(s).width+36;c.globalAlpha=Math.min(1,LUC.msg.t*3);rr(W/2+40-w/2,66,w,36,18,'rgba(255,216,74,.96)');txt(s,W/2+40,84.5,z,'#3a2a5a','center',800,FB);c.globalAlpha=1}
+  if(LUC.t<8){c.globalAlpha=Math.min(1,8-LUC.t);const ls=V3_WRAP(G.h,540,17),hh=ls.length*24+22;rr(W/2-290,122,580,hh,16,'rgba(255,250,235,.94)');ls.forEach((s,i)=>txt(s,W/2,145+i*24,17,'#3a2a5a','center',800,FB));c.globalAlpha=1}
+  const wh=LUC.out>0?1-LUC.out/.8:LUC.fade;if(wh>0){c.fillStyle=`rgba(255,250,255,${Math.min(1,wh)})`;c.fillRect(0,0,W,H)}}
+{const b=document.createElement('button');b.id='tWake';b.className='wide';b.type='button';b.textContent=_t('Obudź babcię','Wake Grandma','叫醒奶奶');b.addEventListener('pointerdown',e=>{e.preventDefault();lucWake(false)});$('pad').appendChild(b);
+ const s=document.createElement('style');s.textContent='#tWake{display:none}body.lucid #tWake{display:block}body.lucid #invHB{display:none!important}body.lucid .chips button:not(#hSnd):not(#hRescue){pointer-events:none;opacity:.35}';document.head.appendChild(s)}
+// Sennik: najlepsze wyniki pod koszmarami
+{const d0=drmDraw;drmDraw=function(X,Y,W0,H0){d0.apply(this,arguments);const cw=(W0-50)/4,x=X+10+3*(cw+10),y=Y+46+30+DRM_CAT.night.k.length*29+12,b=lucS().best,n=LUC_G.filter(g=>b[g.id]!=null).length,s=`🫧 ${_t('Świadome sny','Lucid dreams','清醒梦')} ${n}/${LUC_G.length}`;rr(x,y,cw,72,12,'#dff2ff');txt(s,x+12,y+16,fitText(s,cw-24,15,900,FB),'#234a78','left',900,FB);
+  LUC_G.forEach((g,i)=>{const cx=x+cw*(i+.5)/LUC_G.length,v=b[g.id];c.save();c.globalAlpha=v!=null?1:.25;txt(g.e,cx,y+38,17,'#234a78','center',800,FB);c.restore();txt(v!=null?String(v):'?',cx,y+58,13,'#234a78','center',900,FB)})}}
+[['luc1','🫧',_t('Ja śnię!','I\'m dreaming!','我在做梦！'),_t('Miej pierwszy świadomy sen','Have your first lucid dream','做第一个清醒梦'),()=>achCnt('lucid')>=1,['pink','star'],()=>0],
+ ['luc5','🌈',_t('Pani swoich snów','Mistress of her dreams','梦境的主人'),_t('Zagraj we wszystkie 5 mini-gier w świadomych snach','Play all 5 mini-games in lucid dreams','在清醒梦中玩遍 5 个小游戏'),()=>LUC_G.every(g=>lucS().best[g.id]!=null),['pink','heart'],()=>LUC_G.filter(g=>lucS().best[g.id]!=null).length/5],
+ ['luc40','🏅',_t('Senna mistrzyni','Dream champion','梦境冠军'),_t('Zdobądź 40 punktów w jednym świadomym śnie','Score 40 points in one lucid dream','在一个清醒梦中得到 40 分'),()=>Object.values(lucS().best).some(v=>v>=40),['green','star'],()=>Math.max(0,...Object.values(lucS().best))/40]
+].forEach(([id,e,n,d,cond,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]='special';ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
+window.__luc=LUC;window.__lucid=id=>{LUC.force=id||LUC_G[0].id;startSleep(false);if(drmBad(anim.dream))anim.dream='fly'};
+
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
-function rescueGrandma(){try{anim=null;mapOpen=false;paused=false;forcing=false;fade.dir=0;fade.a=0;fade.cb=null;for(const k in keys)keys[k]=false;pressed.clear();
+function rescueGrandma(){try{LUC.pend=false;lucKill();anim=null;mapOpen=false;paused=false;forcing=false;fade.dir=0;fade.a=0;fade.cb=null;for(const k in keys)keys[k]=false;pressed.clear();
     try{panelEl.hidden=true;pKind=null}catch(e){}try{if(ST)ST.busOn=false}catch(e){}
     S.flyT=0;P.glide=false;P.swim=false;P.vy=0;P.jy=0;P.aggro=false;shake=0;S.zapT=0;
     if(mode==='intro')try{skipIntro()}catch(e){}if(mode!=='play'&&startEl.hidden)mode='play';
@@ -17677,7 +17832,7 @@ function svlWhen(sl){const d=sl.S.day||1,t=sl.S.time||0,hh=String(Math.floor(t/6
 function svlBtns(){const b=$('hLoad');if(!b)return;const ok=svlNg()&&!!svlGet();b.style.opacity=ok?1:.5;
   b.title=!svlNg()?_t('Wczytaj działa tylko po kliknięciu „Nowa gra”','Load only works after clicking „New game”','只有点击“新游戏”后才能读取'):svlGet()?_t('Wczytaj zapisany moment: ','Load the saved moment: ','读取保存的时刻：')+svlWhen(svlGet()):_t('Nie ma jeszcze zapisu','There is no save yet','还没有存档')}
 function svlSave(){if(mode!=='play'||!startEl.hidden)return toast(_t('Najpierw zacznij grę.','Start the game first.','请先开始游戏。'),2.6);
-  if(view==='dream')return toast(_t('Babcia śpi i śni… zapisz grę po przebudzeniu.','Grandma is dreaming… save after she wakes up.','奶奶正在做梦……醒来后再存档吧。'),3);
+  if(view==='dream'||view==='lucid')return toast(_t('Babcia śpi i śni… zapisz grę po przebudzeniu.','Grandma is dreaming… save after she wakes up.','奶奶正在做梦……醒来后再存档吧。'),3);
   try{const sl={v:+window.CG_VERSION,at:Date.now(),S:JSON.parse(JSON.stringify(S)),pos:{scene:view,x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch}};
     localStorage.setItem(SVL.KEY,JSON.stringify(sl));save();sfx&&sfx('coin');svlBtns();
     toast(_t('💾 Gra zapisana — ','💾 Game saved — ','💾 游戏已保存 — ')+svlWhen(sl)+_t('. „Wczytaj” wróci do tego momentu po „Nowej grze”.','. „Load” brings this moment back after a „New game”.','。点击“新游戏”后，“读取”可以回到这个时刻。'),4.5)}
@@ -17708,7 +17863,7 @@ try{const rb=$('hRescue'),mk=(id,txt,fn)=>{const b=document.createElement('butto
 /* ================= loop ================= */
 let last=performance.now();
 let loopErr=0,loopErrT=0;
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;try{
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;try{if(LUC.pend)lucBegin();if(LUC.on){lucFrame(dt);loopErr=0;return}
   if(anim&&(anim.type==='nap'||anim.type==='sleep')&&now-anim.real0>(anim.dur+12)*1000)wakeNow();
   update(dt);if(!paused&&LV[view].cars)updateCars(LV[view],dt);if(!paused)updateNPCs(dt);if(!paused)try{tickTourists(dt)}catch(e){};if(!paused&&LV[view].tick)LV[view].tick(dt);nailTick();updateWeather(dt);updateUmbrella();updateCamera(dt);syncCreatures();if(!paused)updateExtras(dt);updateVM();updateGM();carTick(dt);blinkTick(dt);holTick(dt);try{jTick(dt)}catch(e){};try{bkTick(dt)}catch(e){};achTick(dt);tymTick(dt);gpTick(dt);try{extTick(dt)}catch(e){window.__cgErr=e.stack}try{rideCam()}catch(e){window.__cgErr=e.stack}updateEnv();kwRender();if(window.CG_DIARY&&window.CG_DIARY.grab)try{diaryGrab()}catch(e){window.CG_DIARY.grab=false}if(PHOTO.req)try{photoGrab()}catch(e){PHOTO.req=false;window.__cgErr=e.stack}drawUI();photoFlashDraw();loopErr=0}catch(e){window.__cgErr=String(e&&e.stack||e);console.error(e);loopErr++;if(loopErr===30&&now-loopErrT>20000){loopErrT=now;try{toast(_t('Coś się zacięło… Kliknij „🛟 Ratunek”, a babcia wróci do sypialni.','Something got stuck… Click „🛟 Rescue” and Grandma will return to the bedroom.','好像卡住了……点击“🛟 救援”，奶奶会回到卧室。'),6)}catch(_){}}
   try{drawUI()}catch(_){}}}
@@ -17979,7 +18134,7 @@ function rainDrop(inR,umb){const c=AU.ctx,t=c.currentTime+Math.random()*.05,o=c.
   if(!inR&&!umb&&Math.random()<.08){const s2=c.createBufferSource(),h=c.createBiquadFilter(),g2=c.createGain();s2.buffer=AU.nb;h.type='bandpass';h.frequency.value=rr0(1500,3500);h.Q.value=2;g2.gain.setValueAtTime(.12,t);g2.gain.exponentialRampToValueAtTime(.0003,t+.12);s2.connect(h);h.connect(g2);g2.connect(AU.amb);s2.start(t,Math.random()*1.5,.15)}}
 function auTick(){if(!AU.ctx||!AU.on||AU.ctx.state!=='running')return;const c=AU.ctx,t=c.currentTime,B=AU.beds,dt=.05;musicTick();
   const out=LV[view]&&!LV[view].indoor,nightK=dark(),uw=P.swim&&camera.position.y<-.05,a=anim,sc=a&&ANIM_SND[a.type];
-  const outW=LV[view]&&!['desert','reef','carib','cb_lagoon','paris','tokyo','iceland','mars','b675','b6warp','czas','space','dream','polar','pyramid'].includes(view),rainV=outW&&wet()?(LV[view].indoor||view==='choco'||view==='giant'?.12:wNow()==='storm'?.5:.35):0;
+  const outW=LV[view]&&!['desert','reef','carib','cb_lagoon','paris','tokyo','iceland','mars','b675','b6warp','czas','space','dream','lucid','polar','pyramid'].includes(view),rainV=outW&&wet()?(LV[view].indoor||view==='choco'||view==='giant'?.12:wNow()==='storm'?.5:.35):0;
   const inR=LV[view]&&LV[view].indoor,umb=out&&rainV>0&&S.items&&S.items.umbrella&&!P.swim;
   B.rain.fl.frequency.setTargetAtTime(inR?650:umb?1700:2600,t,.4);
   if(rainV>0&&!paused){const rate=(wNow()==='storm'?55:28)*(inR?.35:1);let n=rate*dt;while(n>0){if(Math.random()<n)rainDrop(inR,umb);n-=1}}
@@ -18014,7 +18169,7 @@ setInterval(auTick,50);
 /* ---- hooks into the game ---- */
 {
  const _toast=toast;toast=function(text,dur){_toast(text,dur);sfx('pop')};
- const _go=go;go=function(scene,entry,after){if(!fade.dir){const a=LV[view],b=LV[scene];if(a&&b&&(a.indoor||b.indoor)&&!['ride','space','dream'].includes(scene))sfx('door');if(scene==='ride')sfx('horn')}_go(scene,entry,after)};
+ const _go=go;go=function(scene,entry,after){if(!fade.dir){const a=LV[view],b=LV[scene];if(a&&b&&(a.indoor||b.indoor)&&!['ride','space','dream','lucid'].includes(scene))sfx('door');if(scene==='ride')sfx('horn')}_go(scene,entry,after)};
  const _fart=fart;fart=function(){_fart();sfx('fart')};
  const _hit=doHit;doHit=function(){sfx('whoosh');setTimeout(()=>sfx('thump'),90);_hit()};
  const _pet=pet;pet=function(){const ok=petCd<=0;_pet();if(ok){sfx('purr');sfx('mrrp',1)}};

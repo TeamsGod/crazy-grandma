@@ -32,7 +32,7 @@ Potrzebny internet: Three.js r128 ładuje się z cdnjs, a fonty z Google Fonts.
 | C | zmiana kamery |
 | M | dźwięk |
 | L | język |
-| B | puść balon z helem |
+| B | puść balon z helem (w świadomym śnie: obudź babcię) |
 | V | zdjęcie (gdy babcia ma aparat) |
 | Esc | zamknij okno |
 
@@ -187,3 +187,4 @@ Ostatnie wersje (numeracja od v2):
 | v254 | Napis na krzywym budynku doktora zmieniony na **SPÓŁKA ZŁO SZCZEKALSKIEGO** (po angielsku „BARKOWSKI'S EVIL INC.”). Ta sama nazwa jest w spotach i tekstach misji. |
 | v255 | Obróżka z kamerką (v251), zestaw ornitologa i trzy karmy dla ptaków (v252) są też w sklepie zoologicznym **„Kocie Królestwo”** w Nowym Mieście. Wcześniej były tylko w Sklepie u Zenka na ul. Morskiej. Rzeczy kupione na zawsze znikają z listy. |
 | v256 | **Głupawka**: powtarza się jak „kotek szał time” (pierwsza po ok. 10–15 minutach gry, potem co 12–25 minut). Przez prawdziwą minutę gracz traci panowanie nad babcią: klawiatura i mysz nie działają, na górze ekranu jest różowy baner z odliczaniem. Babcia biega w bezsensowne miejsca, kręci się jak bąk, skacze jak kangur, chodzi tyłem jak raczek, biega w kółko i zygzakiem, gada do ściany i w nią wpada, tańczy disco, miauczy, kicha trzy razy, śpiewa operę, gapi się w chmury albo szuka okularów na podłodze. Podbiega też do różnych rzeczy w pokoju i na przykład „śpiewa serenadę dla stolika do klocków”. Nie zdarza się w trakcie czynności, w oknach, w aucie, w łodzi ani w locie. 2 nowe osiągnięcia. |
+| v257 | **Świadome sny**: czasem zamiast zwykłego snu babcia trafia na mini-planszę, po której normalnie chodzi, biega i skacze, a także włącza AGRO (Q), bije laską (F) i kręci torebką (H). Pięć mini-gier: 🛏️ bitwa z poduszkami, ⭐ nieśmiałe gwiazdki (boją się AGRO, ale bańki pękają tylko od laski), 🐑 liczenie owieczek (za spokojną babcią idą, przed AGRO uciekają), 🍮 galaretkowy labirynt (ściany z galaretki można rozbić) i 🟨 kolorowa podłoga. Klawisz B w tych snach nie otwiera pamiętnika, tylko budzi babcię (na telefonie przycisk „Obudź babcię”), a po 1,5 minuty babcia budzi się sama. Pierwszy taki sen jest gwarantowany, potem zdarza się mniej więcej co trzeci sen i nigdy zamiast koszmaru. Czas gry i potrzeby babci wtedy stoją. Najlepsze wyniki są w Senniku. 3 nowe osiągnięcia. |
