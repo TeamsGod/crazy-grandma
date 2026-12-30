@@ -131,7 +131,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='280';
+window.CG_VERSION='281';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -14160,6 +14160,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+ ['281',_t('Najwyższy stopień harcerski nazywa się teraz „Harcerka Bridgestone”.','The highest scout rank is now called „Bridgestone Scout”.','最高童军级别现在叫“布里奇斯通童军”。')],
  ['280',_t('Babcia zostaje harcerką! Harcówka 1. DH „Mewy” na biwaku, druhna Hania, przyrzeczenie, szarfa i 200 sprawności: sto zwykłych (węzły, pierwsza pomoc, Morse, ognisko i wszystko, co babcia już umie) i sto dziwacznych — od zapasów z aligatorem w kanałach po odkrycie wyspy, której nie ma.','Grandma becomes a scout! The 1st „Gulls” troop hut at the campsite, Leader Hania, the promise, a sash and 200 badges: a hundred ordinary ones (knots, first aid, Morse, the campfire and everything Grandma can already do) and a hundred peculiar ones — from wrestling an alligator in the sewers to discovering an island that isn\'t there.','奶奶成为童军！营地里的“海鸥”第一童军队小屋、汉娅队长、宣誓、绶带和200枚徽章：一百枚普通的（绳结、急救、摩尔斯电码、篝火以及奶奶已经会的一切）和一百枚古怪的——从在下水道和鳄鱼摔跤到发现不存在的岛。')],
  ['279',_t('Zamki z piasku w Sopocie z falą na koniec, kalambury w teatrzyku, zamarznięte jezioro za parkiem (łyżwy z poślizgiem, jazda figurowa, curling, gorąca czekolada), sześć budek teleportacyjnych, flipper „Kocia Galaktyka” w kręglarni i skansen „Wioska Założycieli” z historią powstania Bridgestone.','Sandcastles in Sopot with a wave at the end, charades in the little theatre, a frozen lake beyond the park (gliding skates, figure skating, curling, hot chocolate), six teleport booths, the „Cat Galaxy” pinball in the bowling alley and the „Founders\' Village” open-air museum with the story of how Bridgestone began.','索波特的沙堡（最后会来浪）、小剧场的你比我猜、公园外的冰湖（会滑行的冰鞋、花样滑冰、冰壶、热巧克力）、六个传送亭、保龄球馆的“猫咪银河”弹球机，以及讲述布里奇斯通起源的“创始人村”露天博物馆。')],
  ['278',_t('Latawce w parku (cztery wzory, wiatr i podmuchy), gazeta z łamigłówkami w salonie: krzyżówka z hasłem po polsku, angielsku i chińsku oraz kocie sudoku 4×4 i 6×6, a w karczmie akordeon z trzema melodiami, stół bilardowy i prawdziwe rzutki z tarczą.','Kites in the park (four designs, wind and gusts), a puzzle paper in the living room: a password crossword in Polish, English and Chinese and 4×4 and 6×6 cat sudoku, and in the tavern an accordion with three tunes, a pool table and real darts with a board.','公园里的风筝（四种图案、风和阵风），客厅里的益智报纸：波兰语、英语和中文的藏头填字及4×4和6×6猫咪数独；酒馆里有三首曲子的手风琴、台球桌和真正的飞镖靶。')],
@@ -21205,7 +21206,7 @@ const HC_SP=[
  ['s_lesson','school',2.6,0,'🐈',_t('Lekcja dla kota','A lesson for the cat','给猫上课'),_t('🐈 Poprowadź lekcję dla Mruczka','🐈 Teach Mruczek a lesson','🐈 给米鲁切克上一课'),_t('Temat: „Dlaczego nie zrzucamy kubków ze stołu”. Mruczek zasnął w trzeciej minucie. Ocena: celujący w spaniu.','Topic: „Why we don’t knock mugs off the table”. Mruczek fell asleep in minute three. Grade: excellent at sleeping.','主题：“为什么不把杯子推下桌”。米鲁切克第三分钟就睡着了。评分：睡觉优秀。')]];
 const HC_W=HC_WA.concat(HC_BEH.map(b=>[b[0],b[1],b[2],b[3],b[4]||null])).concat(HC_SP.map(s=>[s[0],s[4],s[5],s[6],null]));
 const HC_ALL=HC_O.concat(HC_W),HC_IX={};HC_ALL.forEach((b,i)=>HC_IX[b[0]]=i);
-const HC_R=[[0,'🌱',_t('Ochotniczka','Volunteer','志愿者')],[15,'🐾',_t('Tropicielka','Tracker','追踪者')],[40,'🧭',_t('Pionierka','Pioneer','开拓者')],[80,'⛑️',_t('Samarytanka','Samaritan','救助者')],[130,'🦅',_t('Harcerka Orla','Eagle Scout','雄鹰童军')],[200,'🎖️',_t('Harcerka Rzeczypospolitej','Scout of the Republic','共和国童军')]];
+const HC_R=[[0,'🌱',_t('Ochotniczka','Volunteer','志愿者')],[15,'🐾',_t('Tropicielka','Tracker','追踪者')],[40,'🧭',_t('Pionierka','Pioneer','开拓者')],[80,'⛑️',_t('Samarytanka','Samaritan','救助者')],[130,'🦅',_t('Harcerka Orla','Eagle Scout','雄鹰童军')],[200,'🎖️',_t('Harcerka Bridgestone','Bridgestone Scout','布里奇斯通童军')]];
 function hcCnt(list){const b=hcS().b;return (list||HC_ALL).filter(x=>b[x[0]]).length}
 function hcRank(){const n=hcCnt();let r=HC_R[0];HC_R.forEach(x=>{if(n>=x[0])r=x});return r}
 const HCQ=[];let HCQT=0;
