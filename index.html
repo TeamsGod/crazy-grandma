@@ -131,7 +131,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='283';
+window.CG_VERSION='284';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -14160,6 +14160,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+['284','Nowe sny: lodowa góra, dżungla, kocia biblioteka, tęczowa wrotkarnia, lampiony i koszmarek ze skarpetkami. Nowe świadome sny: ciasteczka, bałwanki i kłębki.','New dreams: the ice-cream mountain, the jungle, the cats’ library, the rainbow roller rink, lanterns and a sock nightmare. New lucid dreams: cookies, snowmen and yarn balls.','新梦：冰淇淋山、丛林、猫咪图书馆、彩虹轮滑场、灯笼和袜子噩梦。新清醒梦：饼干、雪人和毛线球。'],
  ['283',_t('Konkurs na najwyższą pianę w łazience: prysznic podnosi pianę, trzy płyny do kąpieli, piramida z bąbelków, która zsypuje się, gdy jest za stroma, łapa Mruczka do przepędzenia wodą, czterech rywali i puchary na półce nad wanną.','The tallest-foam contest in the bathroom: the shower raises the foam, three bubble baths, a bubble pyramid that slides when it gets too steep, Mruczek’s paw to chase off with water, four rivals and cups on the shelf above the bath.','浴室里的最高泡沫大赛：花洒让泡沫升高，三种泡泡浴液，太陡就会塌的泡泡金字塔，要用水赶走的米鲁切克爪子，四位对手，以及浴缸上方架子上的奖杯。')],
  ['282',_t('Kasia urodziła Kajtka! Codziennie od 8:00 do 20:00 wnuczek-dzidziuś jest u babci: łóżeczko z karuzelą w sypialni, karmienie butelką, przewijanie, kołysanki, „a kuku”, kąpiel i spacery w wózku. Kajtek ma 9 miesięcy i nigdy nie dorośnie.','Kasia gave birth to Kajtek! Every day from 8:00 to 20:00 the baby grandson stays with Grandma: a cot with a mobile in the bedroom, bottle-feeding, nappy changes, lullabies, peekaboo, baths and pram walks. Kajtek is 9 months old and will never grow up.','卡霞生了开特克！每天8:00到20:00，小孙子都在奶奶家：卧室里带旋转玩具的婴儿床、喂奶、换尿布、摇篮曲、躲猫猫、洗澡和推婴儿车散步。开特克九个月大，永远不会长大。')],
  ['281',_t('Najwyższy stopień harcerski nazywa się teraz „Harcerka Bridgestone”.','The highest scout rank is now called „Bridgestone Scout”.','最高童军级别现在叫“布里奇斯通童军”。')],
@@ -21479,6 +21480,99 @@ function fmMenu(){const o=fmS();openChoice(_t('🫧 Konkurs na najwyższą pian�
  ['foamCat','🚿',_t('Kot pod prysznicem','A cat under the shower','花洒下的猫'),_t('Przepędź łapę Mruczka prysznicem 10 razy','Chase off Mruczek’s paw with the shower 10 times','用花洒赶走米鲁切克的爪子10次'),()=>(S.v283&&S.v283.cat)>=10,'pets',['pink','paws'],()=>((S.v283&&S.v283.cat)||0)/10]
 ].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
 window.__v283={S:fmS,game:fmGame,menu:fmMenu};
+
+/* ===== v284: NOWE SNY I ŚWIADOME SNY =====
+   Zwykłe sny przez dream2 (dopisane do DRM_CAT i DREAM_SND): icemount (pyszne), jungle (przygodowe), catlib (domowe), skate (zabawa), lantern (magiczne), nmsocks (koszmarek 7+).
+   Świadome sny = nowe wiersze LUC_G: cookies (kretowisko z ciasteczek — pacanie laską w AGRO), snowmen (pchanie śnieżnych kul do kręgów), yarn (łapanie toczących się kłębków). */
+// 1. Lodowa góra
+dream2('icemount',_t('Lodowa góra','The ice-cream mountain','冰淇淋山'),_t('Zjeżdżałam na sankach z góry lodów truskawkowych! Posypka sypała się jak śnieg.','I sledged down a mountain of strawberry ice cream! The sprinkles fell like snow.','我坐雪橇从草莓冰淇淋山上滑下来！彩糖像雪一样飘落。'),
+ ENV('#ffe4f0',{hemi:.75,sun:.6}),1,(g,D)=>{dGr(g,'#ffc8dc');const sl=boxC(g,50,.6,8,'#ff7aa8',0,4.2,0);sl.rotation.z=-Math.atan(9/44);D.sl=sl;[[-8,'#fff4d8'],[6,'#c88a5a']].forEach(([x,c0])=>{const d=sph(g,1.4,c0,x,4.5-x*9/44,-2.6,10);d.scale.y=.6});
+  [[-18,'#ffb0cc'],[-10,'#c88a5a'],[8,'#fff4d8'],[18,'#a8e0c0']].forEach(([x,c0],i)=>{const m=sph(g,6,c0,x,-1.5,-12,14);m.scale.y=1.4;sph(g,1.2,'#d0102a',x,7,-12,10)});
+  D.spr=[];const R=srand(14);for(let i=0;i<40;i++)D.spr.push(box(g,.08,.25,.08,['#ff4a8a','#4ab8ff','#ffd84a','#5ccf7a','#ffffff'][i%5],R()*40-20,R()*12,R()*8-4));
+  D.sled=nmGrp(g);box(D.sled,1.6,.12,.7,'#d04a3a',0,.15,0);[-.3,.3].forEach(z=>{const r=boxC(D.sled,1.8,.05,.05,'#c8c8d0',0,.05,z)})},
+ (lt,u,fp,a,gm,D)=>{const x=lerp(-20,20,u),y=4.8-x*9/44;D.sled.position.set(x,y,0);D.sled.rotation.z=-Math.atan(9/44);gm.g.position.set(x-.2,y+.25,0);gm.g.rotation.y=0;dSit(gm);
+  const k=DRM.cats[0];k.g.position.set(x+.55,y+.25,0);k.g.rotation.y=0;poseCat(k,'sit',0,false);D.spr.forEach((s,i)=>{s.position.y=((s.position.y-.04+12)%12);s.rotation.z+=.05});
+  if(lt>1.2)sayOnce(D,'s'+a.dreamPhase,_t('Jiiiha! Brr, jak zimno w język!','Yeee-haa! Brr, my tongue is freezing!','耶——哈！哎呀，舌头好冰！'),x,y+2.4,0,'#ff6a9a');if(!fp){a.dc=[x-3.5,y+2.2,4.5];a.dl=[x+1.5,y-.2,0]}else a.dl=[x+8,y-2,0]});
+// 2. Dżungla
+dream2('jungle',_t('Lot na lianie przez dżunglę','Swinging through the jungle','荡着藤蔓穿越丛林'),_t('Śmigałam na lianach jak Tarzanka, a papugi śpiewały mi „Sto lat”!','I swung on vines like a jungle queen, and the parrots sang me „Happy Birthday”!','我像丛林女王一样荡着藤蔓，鹦鹉们为我唱“生日快乐”！'),
+ ENV('#bff0c0'),1,(g,D)=>{dGr(g,'#4a8a3a');const R=srand(22);for(let i=0;i<22;i++){const x=-26+i*2.6,z=(i%2?-1:1)*(3+R()*4);cyl(g,.5,.7,10,'#6a4a2a',x,0,z,8);for(let k=0;k<4;k++)sph(g,2.2,['#2a8a3a','#3aa04a','#5ab850'][k%3],x+R()*2-1,9+k*.5,z+R()*2-1,10)}
+  D.vines=[];for(let i=0;i<6;i++){const v=nmGrp(g,-20+i*8,10,0);cyl(v,.05,.05,7,'#3a7a2a',0,-7,0,5);D.vines.push(v)}
+  D.par=[];for(let i=0;i<5;i++){const p=nmGrp(g,0,6,0);const b=sph(p,.3,['#e83a3a','#3a8ae8','#ffd84a','#5ccf7a','#ff8a2a'][i],0,0,0,8);b.scale.set(1.4,1,1);cone(p,.1,.4,'#ffd84a',.45,0,0,5).rotation.z=-Math.PI/2;[-1,1].forEach(s=>{const w=boxC(p,.5,.05,.4,['#ff5a5a','#5ab0ff','#ffe86a','#8ae08a','#ffaa5a'][i],0,.05,s*.3);w.rotation.x=s*.4});D.par.push(p)}},
+ (lt,u,fp,a,gm,D)=>{const x=lerp(-20,20,u),seg=((x+20)/8)%1,y=3.5-Math.sin(seg*Math.PI)*1.6;gm.g.position.set(x,y,0);gm.g.rotation.y=0;gm.arms.forEach(l=>l.rotation.z=-2.6);gm.legs.forEach((l,i)=>l.rotation.z=Math.sin(lt*4+i)*.4);
+  D.vines.forEach((v,i)=>{v.rotation.z=Math.abs(v.position.x-x)<4?(x-v.position.x)*.12:Math.sin(lt+i)*.08});D.par.forEach((p,i)=>{const t=lt*1.4+i*1.3;p.position.set(x+3+Math.cos(t)*4,6+Math.sin(t*2)*1.2,Math.sin(t)*3);p.rotation.y=-t;p.children.slice(-2).forEach((w,k)=>w.rotation.x=(k?1:-1)*(.4+Math.sin(lt*14+i)*.5))});
+  const k=DRM.cats[0];k.g.position.set(x-.2,y+1.55,0);k.g.rotation.y=0;poseCat(k,'sit',0,false);
+  if(lt>1)sayOnce(D,'s'+a.dreamPhase,_t('Aaaa-aaa-aaaa!','Aaaa-aaa-aaaa!','啊——啊——啊——！'),x,y+3,0,'#ffe86a');if(!fp){a.dc=[x-2,y+1.5,7];a.dl=[x+2,y,0]}else a.dl=[x+8,y-.5,0]});
+// 3. Kocia biblioteka
+dream2('catlib',_t('Kocia biblioteka','The cats’ library','猫咪图书馆'),_t('Szłam po schodach z ogromnych książek, a koty czytały mi na głos „Pana Tadeusza”.','I walked up stairs made of huge books, and the cats read me poetry out loud.','我踩着巨大书本搭成的台阶往上走，猫咪们大声给我读诗。'),
+ ENV('#f4e0c0',{hemi:.9}),3,(g,D)=>{dGr(g,'#8a5a3a');for(let i=0;i<14;i++){const sh=nmGrp(g,-24+i*4,0,-7);box(sh,3.6,9,1,'#6a3a1a',0,0,0);for(let r=0;r<5;r++)for(let b=0;b<9;b++)box(sh,.32,1.3,.8,['#c83a3a','#3a5ab0','#5a8a3a','#e8a040','#8a3ab0'][(r+b+i)%5],-1.5+b*.38,.3+r*1.75,.3)}
+  D.st=[];for(let i=0;i<10;i++){const b=box(g,3.2,.6,2.4,['#c83a3a','#3a5ab0','#5a8a3a','#e8a040','#f4f0e8'][i%5],-14+i*3,i*.6,0);box(g,3.25,.62,.1,'#f8f4e8',-14+i*3,i*.6,1.15);D.st.push(b)}
+  D.pages=[];for(let i=0;i<10;i++){const p=boxC(g,.4,.02,.3,'#fffaf0',0,0,0);D.pages.push(p)}},
+ (lt,u,fp,a,gm,D)=>{const x=lerp(-14,13,u),y=Math.max(0,Math.min(9,(x+14)/3))*.6+.6;gm.g.position.set(x,y,0);gm.g.rotation.y=0;dWalk(gm,5,.4);
+  DRM.cats.forEach((k,i)=>{const kx=-11+i*7;k.g.position.set(kx,Math.max(0,Math.min(9,(kx+14)/3))*.6+.6,-.6);k.g.rotation.y=Math.PI/2;poseCat(k,'sit',0,false)});
+  D.pages.forEach((p,i)=>{const t=lt*.8+i;p.position.set(x+Math.cos(t)*3,y+2+Math.sin(t*1.7),Math.sin(t)*2);p.rotation.set(t,t*.7,0)});
+  if(lt>1.2)sayOnce(D,'s'+a.dreamPhase,_t('Mrrr… rozdział trzeci: „Myszy w spiżarni”.','Mrrr… chapter three: „Mice in the pantry”.','呼噜……第三章：“储藏室里的老鼠”。'),x+3,y+2.2,-.6,'#ffe0a0');if(!fp){a.dc=[x-3,y+2.5,6];a.dl=[x+2,y,0]}else a.dl=[x+8,y+1.5,0]});
+// 4. Tęczowa wrotkarnia
+dream2('skate',_t('Tęczowa wrotkarnia','The rainbow roller rink','彩虹轮滑场'),_t('Jeździłam na wrotkach po świecącej podłodze! Mruczek robił piruety jak mistrz.','I roller-skated on a glowing floor! Mruczek did pirouettes like a champion.','我在发光的地板上滑旱冰！米鲁切克像冠军一样转圈。'),
+ ENV('#2a1a4a',{hemi:.85,stars:1}),1,(g,D)=>{D.tl=[];for(let i=0;i<14;i++)for(let j=0;j<5;j++){const t=box(g,1.9,.08,1.9,'#ffffff',-13+i*2,-.08,-4+j*2);t.material=new THREE.MeshBasicMaterial({color:'#ffffff'});D.tl.push([t,i,j])}
+  D.ball=nmGrp(g,0,7,0);const bl=sph(D.ball,1,mat('#d8d8e8',{emissive:'#6a6a8a'}),0,0,0,10);cyl(g,.03,.03,3,'#8a8a8a',0,7.8,0,4);D.sp=[];for(let i=0;i<4;i++){const s=new THREE.SpotLight(['#ff4a9a','#4ab8ff','#ffd84a','#5ccf7a'][i%4],1.2,30,.3);s.position.set(0,7,0);g.add(s);g.add(s.target);D.sp.push(s)}},
+ (lt,u,fp,a,gm,D)=>{const x=lerp(-11,11,u),z=Math.sin(lt*1.5)*1.8;gm.g.position.set(x,.05,z);gm.g.rotation.y=-Math.cos(lt*1.5)*.4;gm.legs.forEach((l,i)=>l.rotation.z=Math.sin(lt*3+i*Math.PI)*.35);gm.arms.forEach((l,i)=>l.rotation.z=-.8+Math.sin(lt*3+i)*.4);
+  D.tl.forEach(([t,i,j])=>t.material.color.setHSL(((i+j)*.08+lt*.3)%1,.8,.6));D.ball.rotation.y=lt;D.sp.forEach((s,i)=>s.target.position.set(Math.cos(lt+i)*8,0,Math.sin(lt*1.3+i)*4));
+  const k=DRM.cats[0];k.g.position.set(x+1.3,0,z-.6);k.g.rotation.y=lt*6;poseCat(k,'follow',T*8,true);
+  if(lt>1.2)sayOnce(D,'s'+a.dreamPhase,_t('Disco, disco, babcia na wrotkach!','Disco, disco, Grandma on skates!','迪斯科，迪斯科，奶奶穿轮滑！'),x,2.6,z,'#ff9ad0');if(!fp){a.dc=[x-4,2.8,7];a.dl=[x+1,.8,0]}else a.dl=[x+8,1,z*.5]});
+// 5. Lampiony nad jeziorem
+dream2('lantern',_t('Lampiony nad jeziorem','Lanterns over the lake','湖上的灯笼'),_t('Płynęłam papierową łódką i puszczałam lampiony. Każdy był życzeniem dla kogoś z rodziny.','I sailed in a paper boat and let lanterns fly. Each one was a wish for someone in the family.','我坐着纸船放飞灯笼，每一盏都是给家人的愿望。'),
+ ENV('#1a2050',{hemi:.7,stars:1}),1,(g,D)=>{const w=new THREE.Mesh(new THREE.PlaneGeometry(200,200),mat('#1a3a6a'));w.rotation.x=-Math.PI/2;g.add(w);for(let i=0;i<8;i++)cone(g,6,10,'#0a1a3a',-30+i*9,0,-25,6);sph(g,3,nmGl('#fff4c0'),15,16,-40,16);
+  D.boat=nmGrp(g);const hb=box(D.boat,2.2,.4,1,'#fff8e8',0,0,0);[-1,1].forEach(s=>{const t=cone(D.boat,.5,.8,'#fff8e8',s*1.3,.2,0,4);t.rotation.z=-s*Math.PI/2});
+  D.lan=[];for(let i=0;i<12;i++){const l=nmGrp(g,0,-10,0);const b=box(l,.4,.5,.4,nmGl(['#ffb84a','#ff8a6a','#ffd86a'][i%3]),0,0,0);D.lan.push({l,t0:.4+i*.45,z:Math.sin(i*2.3)*2})}},
+ (lt,u,fp,a,gm,D)=>{const x=lerp(-10,10,u);D.boat.position.set(x,.1+Math.sin(lt*1.4)*.05,0);D.boat.rotation.z=Math.sin(lt)*.04;gm.g.position.set(x-.3,.35,0);gm.g.rotation.y=0;dSit(gm);
+  const k=DRM.cats[0];k.g.position.set(x+.5,.35,0);k.g.rotation.y=0;poseCat(k,'sit',0,false);
+  D.lan.forEach((q,i)=>{const tt=lt-q.t0;if(tt<0){q.l.visible=false;return}q.l.visible=true;q.l.position.set(x-.2+tt*.4+Math.sin(tt+i)*.3,1.2+tt*1.3,q.z*Math.min(1,tt));q.l.rotation.y=tt});
+  if(lt>1.5)sayOnce(D,'s'+a.dreamPhase,_t('Ten dla Kajtka… a ten dla Mruczka.','This one’s for Kajtek… and this one for Mruczek.','这盏给开特克……这盏给米鲁切克。'),x,2.2,0,'#ffe0a0');if(!fp){a.dc=[x-4,2.5,6];a.dl=[x+1,2.5,0]}else a.dl=[x+8,3,0]});
+// 6. Koszmarek: skarpetkowy wir (7+: zaczyna się tajemniczo, kończy wesoło)
+dream2('nmsocks',_t('Skarpetkowy wir','The sock whirlpool','袜子漩涡'),_t('Z pralki wypełzały długie cienie… a to były skarpetki, które szukały pary. Zatańczyłyśmy kankana!','Long shadows crept out of the washing machine… they were socks looking for their pairs. We danced the cancan!','洗衣机里爬出长长的影子……原来是在找另一只的袜子。我们跳了康康舞！'),
+ nmEnv('#2a2a4a',14,50,{hemi:.75,sun:.5}),0,(g,D)=>{dGr(g,'#4a4a6a');D.drum=nmGrp(g,10,3,0);const r=cyl(D.drum,3,3,1,'#c8c8d8',0,-.5,0,28);r.rotation.z=Math.PI/2;r.position.set(0,0,0);const gl=cyl(D.drum,2.2,2.2,1.05,mat('#6a8ac8',{transparent:true,opacity:.5}),0,-.52,0,24);gl.rotation.z=Math.PI/2;
+  D.socks=[];for(let i=0;i<8;i++){const s=nmGrp(g,0,0,0);const c0=['#ff6a9a','#5ab0ff','#ffd84a','#5ccf7a'][i%4];const leg=boxC(s,.3,1.1,.3,c0,0,.55,0);const ft=boxC(s,.55,.3,.3,c0,.15,.1,0);[0,1,2].forEach(k=>boxC(s,.32,.08,.32,'#ffffff',0,.3+k*.35,0));D.socks.push({s,leg,i})}},
+ (lt,u,fp,a,gm,D)=>{const st=Math.min(lt,3.6),x=-8+st*2,fun=lt>3.6;gm.g.position.set(x,0,0);gm.g.rotation.y=0;if(fun)nmJoy(gm,fp);else dWalk(gm,4,.35);D.drum.rotation.x=lt*(fun?4:1.2);
+  D.socks.forEach(q=>{const a0=q.i/8*Math.PI*2;if(!fun){const t=Math.min(1,Math.max(0,lt-.4-q.i*.2));q.s.position.set(10-t*(4+q.i*.4),0,Math.sin(a0)*3*t);q.s.scale.set(1,t*1.4+.01,1);q.s.rotation.z=Math.sin(lt*3+q.i)*.3}else{const d=lt-3.6;q.s.position.set(x+2.5+Math.cos(a0+d*2)*2.2,Math.abs(Math.sin(d*6+q.i))*.4,Math.sin(a0+d*2)*2.2);q.s.scale.set(1,1,1);q.s.rotation.z=Math.sin(d*8+q.i)*.5}});
+  if(D.env&&D.env.hemi!==undefined)D.env.hemi=fun?1:.75;
+  if(lt>.8&&!fun)sayOnce(D,'s'+a.dreamPhase,_t('Kto tam szura w pralce…?','Who’s shuffling about in the washing machine…?','谁在洗衣机里窸窸窣窣……？'),x,2.4,0,'#c8c8ff');if(fun)sayOnce(D,'t'+a.dreamPhase,_t('To tylko skarpetki! Szukały pary — i każda znalazła!','It’s just socks! They were looking for their pairs — and every one found one!','原来只是袜子！它们在找另一只——全都找到了！'),x+2,2.6,0,'#ffe08a');
+  if(!fp){a.dc=[x-4,3,6];a.dl=[x+3,1,0]}else a.dl=[x+8,1,0]});
+DRM_CAT.food.k.push('icemount');DRM_CAT.adv.k.push('jungle');DRM_CAT.cosy.k.push('catlib');DRM_CAT.fun.k.push('skate');DRM_CAT.magic.k.push('lantern');DRM_CAT.night.k.push('nmsocks');
+setTimeout(()=>{try{Object.assign(DREAM_SND,{icemount:{bed:{wind:.3},ev:[[.4,'whee'],[1.6,'sparkle'],[3,'whee'],[4.6,'crunch']],loop:['twinkle',.9]},jungle:{loop:['bird',.8],ev:[[.6,'whoosh'],[2,'whee'],[3.4,'whoosh'],[4.8,'clap']]},catlib:{ev:[[1,'purr'],[2.4,'mrrp',1.1],[3.8,'purr'],[5,'meow',1.2]]},skate:{loop:['disco',.96],ev:[[2,'whee'],[4,'clap']]},lantern:{bed:{waves:.25},ev:[[.6,'sparkle'],[2,'sparkle'],[3.4,'sparkle'],[4.8,'chime']]},nmsocks:{ev:[[.6,'thump'],[1.8,'thump'],[3.6,'boing'],[4.2,'clap'],[5.2,'whee']]}})}catch(e){}},0);
+
+/* ---------- świadome sny ---------- */
+LUC_G.push(
+ {id:'cookies',e:'🍪',n:_t('Kretowisko z ciasteczek','The cookie molehills','饼干鼹鼠洞'),sky:'#ffd8a8',b:9,
+  h:_t('Ciasteczka wyskakują z dziurek w ziemi! Włącz AGRO (Q) i pacnij je laską (F), zanim się schowają. Złote liczą się potrójnie.','Cookies pop out of holes in the ground! Switch on AGRO (Q) and bop them with the cane (F) before they hide. Golden ones count triple.','饼干从地洞里冒出来！打开 AGRO（Q），在它们缩回去之前用拐杖（F）敲它们。金色的算三倍。'),
+  start(st){dGr(st.g,'#8ac870',90);for(let i=0;i<16;i++){const a=i/16*Math.PI*2;lucCloud(st.g,Math.cos(a)*13,.4,Math.sin(a)*13,rand(1.3,2),i%2?'#fff4e0':'#ffe0c0')}st.holes=[];for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const x=i*3.4,z=j*3.4-1;const h=cyl(st.g,.75,.85,.06,'#5a3a24',x,0,z,16);sph(st.g,.5,'#a8743a',x+.9,0,z+.3,8).scale.y=.4;st.holes.push([x,z])}},
+  round(st){st.left=6+st.r*2;st.o=[];st.cd=.6},
+  step(st,dt){st.cd-=dt;const live=st.o.length;if(st.cd<=0&&live<Math.min(4,1+st.r)&&st.left-live>0){st.cd=Math.max(.35,1.1-st.r*.12);const free=st.holes.filter(hh=>!st.o.some(o=>o.x===hh[0]&&o.z===hh[1]));if(free.length){const [x,z]=free[Math.random()*free.length|0],gold=Math.random()<.15,g=nmGrp(st.d,x,0,z),c=cyl(g,.55,.55,.18,gold?'#ffd84a':'#d8a060',0,0,0,16);c.rotation.x=Math.PI/2;c.position.y=.55;for(let k=0;k<5;k++)sph(g,.07,'#4a2a1a',Math.cos(k*1.3)*.3,.55+Math.sin(k*1.3)*.3,.1,6);nmEyes(g,0,.68,.12,.06);st.o.push({g,x,z,t:0,up:Math.max(1,1.9-st.r*.15),gold})}}
+   st.o=st.o.filter(o=>{o.t+=dt;const k=o.t<.25?o.t/.25:o.t>o.up-.25?Math.max(0,(o.up-o.t)/.25):1;o.g.position.y=-.6+k*.6;o.g.rotation.y=Math.atan2(P.x-o.x,P.z-o.z);if(o.t>=o.up){lucDrop(o.g);return false}return true})},
+  hit(st,test){let n=0;st.o=st.o.filter(o=>{if(o.t<.15)return true;const q=test(o);if(!q)return true;n++;lucPuff(o.x,.8,o.z,o.gold?'#ffd84a':'#d8a060',14);lucPt(st,o.gold?3:1,o.x,1.6,o.z);sfx('crunch');lucDrop(o.g);st.left--;return false});if(n&&st.left<=0)lucNext(st,5);return n},
+  hud:st=>L3(`Ciasteczka do pacnięcia: ${st.left}`,`Cookies left: ${st.left}`,`剩余饼干：${st.left}`)},
+ {id:'snowmen',e:'⛄',n:_t('Bałwankowa łąka','The snowman meadow','雪人草地'),sky:'#cfe2ff',b:11,
+  h:_t('Pchaj śnieżne kule do błękitnych kręgów — po drodze rosną! Gdy kula jest duża i stanie w kręgu, wyrośnie z niej bałwanek.','Push the snowballs into the blue rings — they grow as they roll! When a ball is big and sits in a ring, it turns into a snowman.','把雪球推进蓝色圆圈——滚动时会变大！大雪球停进圆圈就会变成雪人。'),
+  start(st){dGr(st.g,'#f4f8ff',100);for(let i=0;i<16;i++){const a=i/16*Math.PI*2;const t=nmGrp(st.g,Math.cos(a)*14,0,Math.sin(a)*14);[0,1,2].forEach(k=>cone(t,1.3-k*.35,1.4,'#3a7a5a',0,k*.9,0,8));cone(t,.5,.5,'#ffffff',0,2.7,0,8)}},
+  round(st){st.o=[];st.rings=[];const n=Math.min(4,1+st.r);for(let i=0;i<n;i++){const a=i/n*Math.PI*2+st.r,rx=Math.cos(a)*6,rz=Math.sin(a)*6-1;const r=new THREE.Mesh(new THREE.RingGeometry(.9,1.15,24),new THREE.MeshBasicMaterial({color:'#5ab0ff',side:THREE.DoubleSide}));r.rotation.x=-Math.PI/2;r.position.set(rx,.03,rz);st.d.add(r);st.rings.push({x:rx,z:rz,full:0});
+    const[x,z]=lucPos(5,2.5),g=nmGrp(st.d,x,0,z),b=sph(g,1,'#ffffff',0,0,0,14);st.o.push({g,b,x,z,s:.4})}},
+  step(st,dt){st.o.forEach(o=>{if(o.lock){o.g.position.y=0;return}const dx=o.x-P.x,dz=o.z-P.z,d=Math.hypot(dx,dz)||.01,need=o.s+.45;if(d<need){const nx=dx/d,nz=dz/d,push=need-d;[o.x,o.z]=collide(LCD,o.x+nx*push,o.z+nz*push);o.s=Math.min(.95,o.s+push*.06);o.b.rotation.x+=push*2;o.b.rotation.z-=push*2}
+    o.g.position.set(o.x,o.s,o.z);o.b.scale.setScalar(o.s);
+    st.rings.forEach(r=>{if(r.full||o.lock)return;if(Math.hypot(o.x-r.x,o.z-r.z)<.9&&o.s>=.7){r.full=1;o.lock=1;o.x=r.x;o.z=r.z;o.g.position.set(o.x,o.s,o.z);const h=sph(o.g,.55,'#ffffff',0,o.s+.15,0,12);sph(o.g,.38,'#ffffff',0,o.s+.85,0,10);nmEyes(o.g,0,o.s+.95,.13,.06);const n=cone(o.g,.07,.35,'#ff8a2a',0,o.s+.85,.38,6);n.rotation.x=Math.PI/2;cyl(o.g,.3,.3,.35,'#2a2a3a',0,o.s+1.15,0,10);sfx('chime');lucPuff(o.x,1.5,o.z,'#ffffff',14);lucPt(st,3,o.x,2.5,o.z)}})});
+   if(st.rings.length&&st.rings.every(r=>r.full))lucNext(st,4)},
+  hit(st,test){let n=0;st.o.forEach(o=>{if(o.lock)return;const q=test(o);if(!q)return;n++;[o.x,o.z]=collide(LCD,o.x+q[0]*1.6,o.z+q[1]*1.6);o.s=Math.min(.95,o.s+.05);sfx('thump')});return n},
+  hud:st=>L3(`Bałwanki: ${(st.rings||[]).filter(r=>r.full).length}/${(st.rings||[]).length} · pchaj kule do kręgów`,`Snowmen: ${(st.rings||[]).filter(r=>r.full).length}/${(st.rings||[]).length} · push the balls into the rings`,`雪人：${(st.rings||[]).filter(r=>r.full).length}/${(st.rings||[]).length} · 把雪球推进圆圈`)},
+ {id:'yarnball',e:'🧶',n:_t('Kłębkowy pościg','The yarn chase','毛线球追逐'),sky:'#ffe8f4',b:10,
+  h:_t('Kłębki wełny toczą się po pokoju z poduszek! Złap je, wchodząc na nie. Te z iskierkami są szybkie — zatrzymaj je laską w AGRO (Q, F).','Balls of yarn are rolling around a cushion room! Catch them by walking into them. The sparkly ones are fast — stop them with the cane in AGRO (Q, F).','毛线球在靠垫房间里滚来滚去！走过去碰到就能抓住。闪闪发光的跑得快——用 AGRO 模式的拐杖（Q、F）拦住它们。'),
+  start(st){dGr(st.g,'#ffd8e8',90);for(let i=0;i<14;i++){const a=i/14*Math.PI*2;box(st.g,2.4,1,1.6,['#ff9ac0','#c8a4f0','#8ad0ff','#ffe08a'][i%4],Math.cos(a)*11,0,Math.sin(a)*11)}[[-4,3],[4,-3],[0,6]].forEach(([x,z])=>{const c=cyl(st.g,1,1.1,.5,'#e8a0c0',x,0,z,16);st.circs.push({x,z,r:1.05})})},
+  round(st){st.o=[];st.left=5+st.r*2;const cols=['#ff5a8a','#5ab0ff','#ffd84a','#5ccf7a','#c8a4f0'];for(let i=0;i<st.left;i++){const[x,z]=lucPos(8,2.5),fast=i<Math.min(3,st.r),g=nmGrp(st.d,x,0,z),b=sph(g,.35,fast?nmGl('#ffd84a'):cols[i%5],0,.35,0,12);for(let k=0;k<3;k++){const t=new THREE.Mesh(new THREE.TorusGeometry(.35,.02,4,16),mat('#ffffff'));t.position.y=.35;t.rotation.set(k,k*1.3,0);g.add(t)}const a=rand(0,6.28),v=fast?4+st.r*.3:1.4+st.r*.25;st.o.push({g,b,x,z,vx:Math.cos(a)*v,vz:Math.sin(a)*v,fast,stop:0})}},
+  step(st,dt){st.o=st.o.filter(o=>{if(o.stop>0){o.stop-=dt}else{let nx=o.x+o.vx*dt,nz=o.z+o.vz*dt;const q=collide(LCD,nx,nz);if(Math.abs(q[0]-nx)>.001)o.vx*=-1;if(Math.abs(q[1]-nz)>.001)o.vz*=-1;o.x=q[0];o.z=q[1];o.g.rotation.y=Math.atan2(o.vx,o.vz);o.b.rotation.x+=dt*5}
+    o.g.position.set(o.x,0,o.z);if(Math.hypot(P.x-o.x,P.z-o.z)<.85&&(!o.fast||o.stop>0)){lucPt(st,o.fast?3:1,o.x,1.4,o.z);sfx('pop');lucPuff(o.x,.5,o.z,'#ffffff',8);lucDrop(o.g);st.left--;return false}return true});if(st.left<=0)lucNext(st,4)},
+  hit(st,test){let n=0;st.o.forEach(o=>{const q=test(o);if(!q)return;n++;o.stop=2.5;o.vx=q[0]*(o.fast?4:1.5);o.vz=q[1]*(o.fast?4:1.5);sfx('boing');lucPuff(o.x,.5,o.z,'#ffd84a',6)});return n},
+  hud:st=>L3(`Kłębki do złapania: ${st.left} (iskrzące — najpierw pacnij)`,`Yarn balls left: ${st.left} (sparkly ones — bop them first)`,`剩余毛线球：${st.left}（闪光的——先敲一下）`)});
+[['dream6new','🌙',_t('Nowe krainy snu','New dreamlands','新梦境'),_t('Zobacz we śnie lodową górę, dżunglę, kocią bibliotekę, wrotkarnię i lampiony','Dream of the ice-cream mountain, the jungle, the cats’ library, the roller rink and the lanterns','梦见冰淇淋山、丛林、猫咪图书馆、轮滑场和灯笼'),()=>['icemount','jungle','catlib','skate','lantern'].every(k=>S.drm&&S.drm[k]),'special',['night','moon'],()=>['icemount','jungle','catlib','skate','lantern'].filter(k=>S.drm&&S.drm[k]).length/5],
+ ['luc3new','💭',_t('Mistrzyni świadomych snów','Lucid dream master','清醒梦大师'),_t('Zagraj w świadomym śnie w ciasteczka, bałwanki i kłębki','Play the cookies, snowmen and yarn lucid dreams','在清醒梦里玩饼干、雪人和毛线球'),()=>['cookies','snowmen','yarnball'].every(k=>S.luc&&S.luc.best&&S.luc.best[k]!=null),'special',['night','star'],()=>['cookies','snowmen','yarnball'].filter(k=>S.luc&&S.luc.best&&S.luc.best[k]!=null).length/3]
+].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
+window.__v284={dreams:['icemount','jungle','catlib','skate','lantern','nmsocks'],lucid:['cookies','snowmen','yarnball']};
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
