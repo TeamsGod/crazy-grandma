@@ -131,7 +131,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='269';
+window.CG_VERSION='270';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -14160,6 +14160,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+ ['270',_t('Kocioł alchemika w salonie: zioła i cuda od pana Teofila, warzenie w mini-grze i 10 mikstur mocy — od wysokiego skoku po niewidzialność.','An alchemist\'s cauldron in the living room: herbs and wonders from Mr Teofil, brewing in a mini-game and 10 power potions — from high jumps to invisibility.','客厅里的炼金锅：泰奥菲尔先生的草药与奇物、小游戏熬药，以及10种能量药水——从高跳到隐身。')],
  ['269','Tort urodzinowy babcia piecze sama: na urodziny Stasia, dziadka Henryka, Oli, Kasi i Tymka trzeba go upiec przy kuchence (mąka, jajka, twaróg i truskawki). Mini-gra ma cztery etapy: ubijanie, pieczenie, krem i świeczki. Bez tortu nie ma przyjęcia, a im lepszy tort, tym większa radość. Można upiec go już dzień wcześniej','Grandma bakes the birthday cake herself: for the birthdays of Stas, Grandpa Henryk, Ola, Kasia and Tymek it has to be baked at the stove (flour, eggs, quark and strawberries). The mini-game has four stages: whisking, baking, cream and candles. No cake means no party, and the better the cake, the greater the joy. It can be baked a day early','生日蛋糕由奶奶亲手烤：斯塔希、亨里克爷爷、奥拉、卡霞和蒂梅克过生日时，要在灶台烤蛋糕（面粉、鸡蛋、奶渣和草莓）。小游戏有四步：搅打、烘烤、抹奶油和插蜡烛。没有蛋糕就没有派对，蛋糕越好大家越开心。可以提前一天烤'],
  ['268','CatBurgers: obok Sklepu u Zenka stanęła burgerownia z kocimi uszkami na bułkach. Można zjeść burgera jako klientka albo zostać pracownicą u pana Bartka — wtedy na zmianach smaży się kotlety na grillu, robi frytki, składa burgery warstwa po warstwie według biletów i wydaje zamówienia klientom (ludziom i kotom) za wypłatę i napiwki. Z kolejnymi zmianami dochodzą nowe burgery: Wege-Miau, Podwójny Kocur i Bekonowy Tygrys','CatBurgers: a burger bar with cat ears on its buns has opened next to Zenek\'s Shop. You can eat as a customer or become an employee at Mr Bartek\'s — then on shifts you grill patties, make fries, build burgers layer by layer from the tickets and serve orders to customers (people and cats) for pay and tips. New burgers unlock with more shifts: Veggie-Meow, Double Tomcat and Bacon Tiger','猫堡：泽内克小店旁开了一家面包上带猫耳朵的汉堡店。可以作为顾客来吃，也可以在巴特克先生那里当员工——值班时要在烤架上煎肉饼、炸薯条、按小票一层层组装汉堡，把订单递给顾客（人和猫），赚取工资和小费。上班越多，解锁越多新汉堡：素食喵堡、双层公猫堡和培根老虎堡'],
  ['267','Biwak nad Bridżanką: szlak z końca parku prowadzi na łąkę nad rzeką z laskiem i leśniczówką. Babcia kupuje namiot, rozbija go (mini-gra ze śledziami i wiatrem), urządza obozowisko, układa krąg ogniska z kamieni znad rzeki, zbiera w lasku gałązki, gałęzie i polana, rozpala ognisko zapałką i dmuchaniem, smaży kiełbaski i opieka pianki na kiju, śpiewa przy ognisku i nocuje w namiocie. Może zabrać Stasia albo Tymka — wnuczek zbiera gałązki, opowiada i słucha historii przy ognisku','Camp by the Bridżanka: a trail from the end of the park leads to a riverside meadow with a wood and a ranger hut. Grandma buys a tent, pitches it (a mini-game with pegs and wind), sets up camp, builds a fire ring from river stones, gathers twigs, branches and logs in the wood, lights a campfire with a match and gentle blowing, roasts sausages and toasts marshmallows on a stick, sings by the fire and sleeps in the tent. She can take Staś or Tymek — the grandson gathers twigs, chats and listens to campfire stories','布里詹卡河边营地：从公园尽头的小路走到河边的草地，那里有小树林和护林站。奶奶买帐篷、搭帐篷（敲地钉和抗风的小游戏）、布置营地、用河边的石头围火圈、在树林里捡细枝、树枝和木柴、用火柴和吹气生篝火、用签子烤香肠和棉花糖、在篝火旁唱歌并在帐篷里过夜。她可以带上斯塔希或蒂梅克——孙子会捡细枝、聊天、听篝火故事'],
@@ -19516,6 +19517,178 @@ CKG.tort={cam:[0,3.7,5.7],look:[0,.95,0],
 w9Ach([['bdcake1','🎂',_t('Tort domowej roboty','Home-made cake','自家烤的蛋糕'),_t('Upiecz sama tort urodzinowy','Bake a birthday cake yourself','亲手烤一个生日蛋糕'),()=>achCnt('bdcake')>=1,'home',['sun','heart'],null],
  ['bdcakeAll','👩‍🍳',_t('Tort dla każdego','A cake for everyone','人人有蛋糕'),_t('Upiecz tort dla Stasia, Henryka, Oli, Kasi i Tymka','Bake a cake for Stas, Henryk, Ola, Kasia and Tymek','给斯塔希、亨里克、奥拉、卡霞和蒂梅克各烤一个蛋糕'),()=>BDC_P.every(b=>(S.bdc||{})[b.id]),'home',['gold','heart'],()=>BDC_P.filter(b=>(S.bdc||{})[b.id]).length/BDC_P.length]]);
 window.__bdc={S:bdcS,need:bdcNeed,bake:bdcBake,goal:bdcGoal,ok:bdcOk,P:BDC_P};
+
+/* ===== v270: KOCIOŁ ALCHEMIKA · MIKSTURY MOCY =====
+   Kocioł w salonie LR (2.2, 1.1), stragan z ziołami u pana Teofila w antykwariacie AN (-3.6, 0).
+   Składniki i mikstury to klucze S.items: 'al_*' (ALC_I) i 'px_*' (ALC_P) — widać je w ekwipunku, mikstury pije się z paska 1–9.
+   Stan alcS() = S.alc {n uwarzone, kinds id→1, best id→gwiazdki, drank, buf id→sekundy}. Picie alcDrink(id), menu alcMenu (Shift+Z, chip #hPot). */
+const ALC_I=[['mint','🌿',_t('Mięta górska','Mountain mint','高山薄荷'),2],['lav','🪻',_t('Lawenda','Lavender','薰衣草'),2],['feath','🪶',_t('Piórko gołębia','Pigeon feather','鸽子羽毛'),3],
+ ['shroom','🍄',_t('Świecący grzybek','Glowing mushroom','发光蘑菇'),4],['cryst','💎',_t('Kryształ górski','Rock crystal','水晶石'),6],['moon','🌙',_t('Pył księżycowy','Moon dust','月尘'),5],
+ ['honey','🍯',_t('Miód wrzosowy','Heather honey','石楠蜂蜜'),3],['pepper','🌶️',_t('Smocza papryczka','Dragon pepper','火龙辣椒'),3],['iron','🧲',_t('Opiłki magnesu','Magnet filings','磁铁屑'),4],
+ ['star','⭐',_t('Cukrowa gwiazdka','Sugar star','糖星星'),2],['dew','💧',_t('Rosa poranna','Morning dew','晨露'),2],['acorn','🌰',_t('Żołądź olbrzyma','Giant\'s acorn','巨人橡子'),3]];
+const ALC_IX={};ALC_I.forEach((q,i)=>ALC_IX[q[0]]=i);
+/* [id, emoji, nazwa, opis mocy, składniki w kolejności, czas s, kolor] — nowe dopisuj NA KOŃCU */
+const ALC_P=[
+ ['jump','🦘',_t('Wysoki Wywar','High Brew','高跳药水'),_t('Wysoki skok — babcia skacze ponad trzy razy wyżej','High jump — Grandma jumps over three times higher','高跳——奶奶跳得高三倍多'),['dew','feath','pepper'],90,'#5ad0ff'],
+ ['str','💪',_t('Magiczny Wywar','Magic Brew','魔法药水'),_t('Nadludzka siła — jeden cios laską i złodziej wylatuje w powietrze','Superhuman strength — one cane hit sends a thief flying','超人力量——拐杖一击，小偷飞上天'),['pepper','acorn','cryst'],75,'#ff6a3a'],
+ ['feath','🪶',_t('Wywar Piórkowy','Feather Brew','羽毛药水'),_t('Lekkość piórka — babcia szybuje i powoli opada po skoku','Light as a feather — Grandma glides and floats down after a jump','轻如羽毛——奶奶跳起后慢慢飘落'),['feath','lav','dew'],100,'#f4f0ff'],
+ ['giant','🗼',_t('Wywar Olbrzymki','Giantess Brew','巨人药水'),_t('Babcia rośnie jak wieża: widzi z góry, chodzi szybciej, złodzieje uciekają','Grandma grows tall as a tower: sees from above, walks faster, thieves run away','奶奶长得像塔一样高：俯瞰一切，走得更快，小偷逃跑'),['acorn','honey','cryst'],60,'#7acf5a'],
+ ['tiny','🐭',_t('Wywar Myszki','Mouse Brew','小老鼠药水'),_t('Babcia maleje do wzrostu kota: świat z kociej perspektywy, nikt jej nie zauważa','Grandma shrinks to cat size: the world from a cat\'s view, nobody notices her','奶奶缩成猫那么大：用猫的视角看世界，谁也注意不到她'),['mint','star','dew'],60,'#ffb0d0'],
+ ['owl','🦉',_t('Wywar Sowich Oczu','Owl Eyes Brew','猫头鹰之眼药水'),_t('Widzenie w ciemności — noc jasna jak dzień','Night vision — night as bright as day','夜视——黑夜如白昼'),['shroom','moon','mint'],150,'#c8ff5a'],
+ ['magnet','🧲',_t('Wywar Magnesowy','Magnet Brew','磁铁药水'),_t('Magnes na słodycze — lindory z całej okolicy same lecą do babci','Sweets magnet — Lindors from all around fly to Grandma','糖果磁铁——附近的瑞士莲自己飞向奶奶'),['iron','star','honey'],90,'#c0c0d8'],
+ ['invis','👻',_t('Wywar Niewidki','Invisibility Brew','隐身药水'),_t('Niewidzialność — złodzieje błądzą i nie mogą znaleźć babci','Invisibility — thieves wander about and can\'t find Grandma','隐身——小偷四处乱转，找不到奶奶'),['moon','lav','cryst'],90,'#b0a0ff'],
+ ['vigor','☕',_t('Wywar Wigoru','Vigour Brew','活力药水'),_t('Niespożyta energia — radość, sytość, czystość i pragnienie nie spadają','Boundless energy — joy, fullness, cleanliness and thirst don\'t drop','无穷精力——快乐、饱腹、清洁和口渴值都不下降'),['honey','mint','shroom'],180,'#ffc040'],
+ ['rainbow','🌈',_t('Wywar Tęczowy','Rainbow Brew','彩虹药水'),_t('Tęczowe ślady — babcia zostawia za sobą tęczę i co chwilę dostaje radości','Rainbow trail — Grandma leaves a rainbow behind and keeps gaining joy','彩虹足迹——奶奶身后留下彩虹，快乐不断增加'),['star','lav','honey'],120,'#ff5ad0']];
+const ALC_PX={};ALC_P.forEach((q,i)=>ALC_PX[q[0]]=i);
+ALC_I.forEach(q=>INV_XN['al_'+q[0]]=[q[1],q[2]]);ALC_P.forEach(q=>INV_XN['px_'+q[0]]=['🧪',q[1]+' '+q[2]]);
+function alcS(){S.alc=S.alc||{n:0,kinds:{},best:{},drank:0,buf:{}};const a=S.alc;a.kinds=a.kinds||{};a.best=a.best||{};a.buf=a.buf||{};S.items=S.items||{};return a}
+const alcHave=id=>Math.max(0,Math.floor((S.items&&S.items[id])||0));
+const alcOn=k=>{const b=S.alc&&S.alc.buf;return !!(b&&b[k]>0)};
+const alcIn=k=>ALC_I[ALC_IX[k]];
+const ALC={gk:0,tk:0,rb:0,rj:0,say:0};
+
+/* --- kocioł w salonie --- */
+{const g=new THREE.Group();g.position.set(2.2,0,1.1);LR.g.add(g);ALC.g=g;
+ [0,1,2].forEach(i=>{const a=i*2.094+.3,l=cyl(g,.035,.035,.5,'#2a2a2e',Math.cos(a)*.3,0,Math.sin(a)*.3,6);l.rotation.z=Math.cos(a)*.2;l.rotation.x=-Math.sin(a)*.2});
+ const pot=new THREE.Mesh(new THREE.SphereGeometry(.42,22,14,0,Math.PI*2,Math.PI*.35,Math.PI*.65),new THREE.MeshLambertMaterial({color:'#2e2e34',side:THREE.DoubleSide}));pot.position.y=.72;g.add(pot);
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(.38,.045,8,26),mat('#45454c'));rim.rotation.x=Math.PI/2;rim.position.y=.96;g.add(rim);
+ [-1,1].forEach(s=>{const h=new THREE.Mesh(new THREE.TorusGeometry(.08,.018,6,12),mat('#45454c'));h.position.set(s*.42,.88,0);h.rotation.y=Math.PI/2;g.add(h)});
+ ALC.liq=new THREE.MeshLambertMaterial({color:'#5ad0ff',emissive:'#1a5a7a'});const lq=new THREE.Mesh(new THREE.CircleGeometry(.36,24),ALC.liq);lq.rotation.x=-Math.PI/2;lq.position.y=.93;g.add(lq);
+ ALC.bub=[0,1,2,3,4].map(i=>{const b=new THREE.Mesh(new THREE.SphereGeometry(.035,8,6),ALC.liq);g.add(b);return b});
+ const wood=[[-.12,0],[.12,.6],[0,-.7]];wood.forEach(([x,r])=>{const w=cyl(g,.04,.04,.42,'#6a4422',x,.06,0,6);w.rotation.z=Math.PI/2;w.rotation.y=r});
+ ALC.fire=[0,1,2].map(i=>{const m=new THREE.Mesh(new THREE.ConeGeometry(.09,.26,8),new THREE.MeshBasicMaterial({color:i?'#ffb030':'#ff6a20',transparent:true,opacity:.85}));m.position.set((i-1)*.09,.2,(i%2)*.05);g.add(m);return m});
+ ALC.lt=new THREE.PointLight('#ff9a40',.45,3.2);ALC.lt.position.set(0,.5,0);g.add(ALC.lt);
+ const sp=cyl(g,.02,.02,.7,'#8a5a32',.14,.95,.05,5);sp.rotation.z=-.5;ALC.spoon=sp;
+ /* stolik z buteleczkami */
+ const tb=new THREE.Group();tb.position.set(-.75,0,.35);g.add(tb);cyl(tb,.28,.28,.05,'#7a4a2a',0,.58,0,14);cyl(tb,.04,.04,.58,'#5a3a1a',0,0,0,6);
+ ALC.bt=ALC_P.map((q,i)=>{const b=new THREE.Group(),a=i/ALC_P.length*Math.PI*2,r=i%2?.17:.09;b.position.set(Math.cos(a)*r,.6,Math.sin(a)*r);tb.add(b);
+   cyl(b,.035,.035,.08,new THREE.MeshLambertMaterial({color:q[6],emissive:q[6],emissiveIntensity:.35}),0,0,0,8);cyl(b,.012,.012,.05,'#e8f0ff',0,.08,0,5);sph(b,.014,'#8a5a32',0,.13,0,5);b.visible=false;return b});
+ LR.circs=LR.circs||[];LR.circs.push({x:2.2,z:1.1,r:.5},{x:1.45,z:1.45,r:.3})}
+function alcSync(){ALC.bt.forEach((b,i)=>b.visible=alcHave('px_'+ALC_P[i][0])>0)}
+{const t0=LR.tick;LR.tick=dt=>{t0&&t0(dt);if(!ALC.g)return;const k=.85+Math.sin(T*9)*.1+Math.sin(T*23)*.06;ALC.fire.forEach((f,i)=>{f.scale.set(1,k+i*.08,1);f.position.y=.2+Math.sin(T*7+i)*.01});ALC.lt.intensity=.35+k*.15;
+  ALC.bub.forEach((b,i)=>{const u=(T*.6+i*.21)%1;b.position.set(Math.cos(i*2.4)*.22*(1-u*.3),.93+u*.06,Math.sin(i*2.4)*.22);b.scale.setScalar(u<.85?1:Math.max(.01,(1-u)*6))});ALC.spoon.rotation.y=T*.4;
+  if((ALC.tk-=dt)<0){ALC.tk=.6;alcSync()}}}
+{const s0=LR.spots;LR.spots=()=>s0().concat([sp3(2.2,.4,_t('⚗️ Kocioł alchemika — uwarz miksturę mocy','⚗️ Alchemist\'s cauldron — brew a power potion','⚗️ 炼金锅——熬制能量药水'),alcMain,.9)])}
+
+/* --- stragan z ziołami u pana Teofila --- */
+{const g=new THREE.Group();g.position.set(-3.6,0,0);AN.g.add(g);box(g,.65,.85,1.3,'#5a3a22',0,0,0);box(g,.72,.05,1.36,'#8a5a32',0,.85,0);
+ ALC_I.forEach((q,i)=>{const z=-.5+(i%6)*.2,x=i<6?-.12:.14,c0=['#5ab04a','#a07ad8','#e8e8e8','#ff8a4a','#c8f0ff','#d8d8ff','#e8a020','#e02a2a','#8a8a98','#ffe04a','#8ad8ff','#8a5a2a'][i];
+   cyl(g,.06,.06,.16,new THREE.MeshLambertMaterial({color:'#dff4ff',transparent:true,opacity:.6}),x,.88,z,8);cyl(g,.05,.05,.1,c0,x,.89,z,8);cyl(g,.04,.04,.03,'#8a5a32',x,1.05,z,6)});
+ const sg=canvasTex(256,64,()=>{R(0,0,256,64,'#3a2a1a');R(4,4,248,56,'#f4e8c8');txt(_t('🌿 ZIOŁA I CUDA','🌿 HERBS & WONDERS','🌿 草药与奇物'),128,34,22,'#5a2a1a','center',900,FD)});
+ const p=plane(g,1.1,.28,new THREE.MeshLambertMaterial({map:sg}),0,1.45,0);p.rotation.y=Math.PI/2;cyl(g,.02,.02,.6,'#5a3a22',0,.9,.5,4);cyl(g,.02,.02,.6,'#5a3a22',0,.9,-.5,4);
+ AN.cols.push({x1:-3.95,x2:-3.25,z1:-.7,z2:.7})}
+{const s0=AN.spots;AN.spots=()=>s0().concat([sp3(-2.8,0,_t('🌿 Zioła i cuda — kup składniki do mikstur','🌿 Herbs & wonders — buy potion ingredients','🌿 草药与奇物——购买药水原料'),alcShop,1.1)])}
+function alcShop(){buyMenu(_t('🌿 Zioła i cuda pana Teofila','🌿 Mr Teofil\'s herbs & wonders','🌿 泰奥菲尔先生的草药与奇物'),_t('Pan Teofil: „Mój dziadek był aptekarzem i alchemikiem. Do kotła, pani Alice, tylko najlepsze!”','Mr Teofil: „My grandfather was an apothecary and an alchemist. Only the best for your cauldron, Mrs Alice!”','泰奥菲尔先生：“我祖父是药剂师兼炼金术士。爱丽丝太太，只把最好的放进锅里！”'),
+  ALC_I.map(q=>({e:q[1],n:q[2],p:q[3],d:ALC_P.filter(r=>r[4].includes(q[0])).map(r=>r[1]).join(' '),have:()=>alcHave('al_'+q[0]),k:q[0]})),it=>{S.items['al_'+it.k]=alcHave('al_'+it.k)+1;achBump('alcBuy');save()},alcShop)}
+
+/* --- menu kotła --- */
+function alcMain(){const a=alcS(),own=ALC_P.filter(q=>alcHave('px_'+q[0])>0);
+ openChoice(_t('⚗️ Kocioł alchemika','⚗️ Alchemist\'s cauldron','⚗️ 炼金锅'),L3(`Uwarzone mikstury: ${a.n} · rodzaje: ${Object.keys(a.kinds).length}/${ALC_P.length}. Składniki kupisz w antykwariacie pana Teofila na ul. Lipowej.`,`Potions brewed: ${a.n} · kinds: ${Object.keys(a.kinds).length}/${ALC_P.length}. Buy ingredients at Mr Teofil's antique shop on Linden Street.`,`已熬药水：${a.n} · 种类：${Object.keys(a.kinds).length}/${ALC_P.length}。原料在椴树街泰奥菲尔先生的古董店购买。`),
+  [{label:_t('🔥 Uwarz miksturę','🔥 Brew a potion','🔥 熬药水'),desc:_t('Dodaj składniki we właściwej kolejności, pilnuj ognia i zamieszaj.','Add the ingredients in the right order, mind the fire and stir.','按正确顺序加入原料，控制火候，再搅拌。'),act:alcBrewMenu},
+   {label:L3(`🧪 Wypij miksturę (${own.reduce((s,q)=>s+alcHave('px_'+q[0]),0)})`,`🧪 Drink a potion (${own.reduce((s,q)=>s+alcHave('px_'+q[0]),0)})`,`🧪 喝药水（${own.reduce((s,q)=>s+alcHave('px_'+q[0]),0)}）`),desc:_t('Mikstury masz też w ekwipunku (Tab) — wypijesz je z paska 1–9 albo przez Shift+Z.','Potions are also in your inventory (Tab) — drink them from the 1–9 hotbar or with Shift+Z.','药水也在背包（Tab）里——可从1–9快捷栏或按 Shift+Z 喝。'),disabled:!own.length,act:alcMenu},
+   {label:_t('📜 Księga mikstur','📜 Book of potions','📜 药水之书'),desc:_t('Wszystkie przepisy i moce.','All recipes and powers.','所有配方和能力。'),act:alcBook}]);$('pClose').textContent=_t('Odejdź od kotła','Step away','离开')}
+function alcMiss(q){return q[4].filter(k=>alcHave('al_'+k)<1)}
+function alcBrewMenu(){const a=alcS();openChoice(_t('🔥 Co uwarzymy?','🔥 What shall we brew?','🔥 熬什么？'),_t('Każda mikstura to 2–4 porcje, zależnie od gwiazdek.','Each potion makes 2–4 doses, depending on the stars.','每锅药水2–4份，取决于星级。'),
+  ALC_P.map(q=>{const m=alcMiss(q);return{label:`${q[1]} ${q[2]} ${a.best[q[0]]?v9Star(a.best[q[0]]):''}`,desc:q[3]+' · '+q[4].map(k=>alcIn(k)[1]).join(' → ')+' · '+(m.length?L3('brakuje: '+m.map(k=>alcIn(k)[2].toLowerCase()).join(', '),'missing: '+m.map(k=>alcIn(k)[2].toLowerCase()).join(', '),'缺少：'+m.map(k=>alcIn(k)[2]).join('、')):_t('masz wszystko!','you have everything!','都齐了！')),disabled:!!m.length,act:()=>alcBrew(q[0])}}));$('pClose').textContent=_t('Później','Later','等会儿')}
+function alcBook(){const a=alcS();openChoice(_t('📜 Księga mikstur','📜 Book of potions','📜 药水之书'),_t('Spisana ręką prapradziadka pana Teofila. Niektóre strony pachną lawendą.','Written by Mr Teofil\'s great-great-grandfather. Some pages smell of lavender.','由泰奥菲尔先生的高祖父亲笔写成。有几页闻起来有薰衣草味。'),
+  ALC_P.map(q=>({label:`${q[1]} ${q[2]}${a.kinds[q[0]]?' ✅':''}`,desc:q[3]+L3(` · ${q[5]} s · `,` · ${q[5]} s · `,` · ${q[5]}秒 · `)+q[4].map(k=>alcIn(k)[1]+' '+alcIn(k)[2]).join(' → '),disabled:true,act:()=>{}})));$('pClose').textContent=_t('Zamknij księgę','Close the book','合上书')}
+function alcMenu(){if(anim||mode!=='play')return;const own=ALC_P.filter(q=>alcHave('px_'+q[0])>0);
+ if(!own.length)return say(_t('Nie mam żadnej mikstury… Uwarzę ją w kotle w salonie!','I have no potions… I\'ll brew one in the cauldron in the living room!','我没有药水……去客厅的锅里熬一锅！'),3.4);
+ openChoice(_t('🧪 Mikstury mocy','🧪 Power potions','🧪 能量药水'),_t('Łyk i babcia ma nową moc! (moce z ciast działają razem z miksturami)','One sip and Grandma has a new power! (cake powers work together with potions)','一口下去，奶奶就有新能力！（蛋糕能力可以和药水同时生效）'),
+  own.map(q=>({label:`${q[1]} ${q[2]} ×${alcHave('px_'+q[0])}`+(alcOn(q[0])?L3(` · działa jeszcze ${Math.ceil(S.alc.buf[q[0]])} s`,` · ${Math.ceil(S.alc.buf[q[0]])} s left`,` · 还剩${Math.ceil(S.alc.buf[q[0]])}秒`):''),desc:q[3]+L3(` (${q[5]} s)`,` (${q[5]} s)`,`（${q[5]}秒）`),act:()=>alcDrink(q[0])})));$('pClose').textContent=_t('Później','Later','等会儿')}
+const ALC_SAY={jump:_t('Hop! Czuję sprężyny w piętach!','Hop! I feel springs in my heels!','跳！我感觉脚跟装了弹簧！'),str:_t('Mogłabym podnieść tramwaj!','I could lift a tram!','我能举起一辆电车！'),feath:_t('Lekka jak piórko… jak za młodu!','Light as a feather… like when I was young!','轻得像羽毛……就像年轻时一样！'),
+ giant:_t('Ojej, widzę dachy! Dzień dobry, gołąbki!','Oh my, I can see the roofs! Hello, pigeons!','哎呀，我能看到屋顶！你们好，鸽子们！'),tiny:_t('Pi-pi! Teraz jestem wzrostu Mruczka!','Squeak! Now I\'m Mruczek\'s height!','吱吱！现在我和米鲁切克一样高了！'),owl:_t('Uhu! Widzę każdy kamyczek w ciemności!','Hoo-hoo! I can see every pebble in the dark!','呜呜！黑暗里每颗小石子都看得见！'),
+ magnet:_t('Czekoladki, do babci marsz!','Chocolates, march to Grandma!','巧克力们，快到奶奶这儿来！'),invis:_t('Psst… nikt mnie nie widzi!','Psst… nobody can see me!','嘘……谁也看不见我！'),vigor:_t('Energia jak u wiewiórki po kawie!','Energy like a squirrel after coffee!','精力像喝了咖啡的松鼠！'),rainbow:_t('Tęcza za mną! Jak pięknie!','A rainbow behind me! How lovely!','身后有彩虹！真美！')};
+function alcDrink(k){const q=ALC_P[ALC_PX[k]];if(!q||alcHave('px_'+k)<1)return;if(anim)return;const a=alcS();
+ if(k==='giant')a.buf.tiny=0;if(k==='tiny')a.buf.giant=0;S.items['px_'+k]--;a.buf[k]=q[5];a.drank++;achBump('alcDrink');a.used=a.used||{};a.used[k]=1;
+ sfx('slurp');setTimeout(()=>sfx('magic'),350);float(q[1],P.x+fwdV()[0],1.5,P.z+fwdV()[1],q[6],30);for(let i=0;i<14;i++)part('bubble',P.x+rand(-.4,.4),rand(.3,1.6),P.z+rand(-.4,.4),rand(-.5,.5),rand(.5,1.4),rand(-.5,.5),.9,q[6]);
+ if(typeof thUp==='function')thUp(8);say(ALC_SAY[k],3);
+ toast(L3(`${q[1]} ${q[2]}: ${q[3].toLowerCase()} — przez ${q[5]} s!`,`${q[1]} ${q[2]}: ${q[3].toLowerCase()} — for ${q[5]} s!`,`${q[1]} ${q[2]}：${q[3]}——持续${q[5]}秒！`),5);alcSync();save();hud()}
+
+/* --- mini-gra warzenia --- */
+function alcBrew(k){const q=ALC_P[ALC_PX[k]];if(alcMiss(q).length)return;let st;
+ const decoy=ALC_I.map(x=>x[0]).filter(x=>!q[4].includes(x)).sort(()=>Math.random()-.5).slice(0,2),opts=q[4].concat(decoy).sort(()=>Math.random()-.5);
+ const pick=(id,U)=>{if(!st||st.ph!=='add')return;const want=q[4][st.ai];const I=alcIn(id);st.drop.push({m:sph(U.sc,.12,I?['#5ab04a','#a07ad8','#f4f4f4','#ff8a4a','#c8f0ff','#d8d8ff','#e8a020','#e02a2a','#8a8a98','#ffe04a','#8ad8ff','#8a5a2a'][ALC_IX[id]]:'#fff',0,2.4,0,10),v:0,ok:id===want});
+   if(id===want){st.ai++;sfx('plop');st.msg=[I[1]+' '+I[2]+' ✓',1.2];if(st.ai>=3){st.ph='heat';st.pt=0;st.msg=[_t('Teraz ogień! Trzymaj spację, żeby wskazówka była w zielonym polu.','Now the fire! Hold Space to keep the needle in the green zone.','现在控制火！按住空格让指针保持在绿色区域。'),3]}}
+   else{st.err++;sfx('boing');st.msg=[_t('Pfff! To nie ten składnik — kocioł kicha dymem.','Pfff! Wrong ingredient — the cauldron sneezes smoke.','噗！放错了——锅里冒出一阵烟。'),1.8];U.puff(0,1.3,0,'#8a8a8a',14,1.2,1.4,.14)}};
+ const stir=(d,U)=>{if(!st||st.ph!=='stir'||d!==st.sd)return;st.sn++;st.sd=-st.sd;st.spin+=1.2;sfx('gloop');U.puff(rand(-.4,.4),1.15,rand(-.4,.4),q[6],3,.6,1.2,.06);if(st.sn>=12)alcBrewEnd(U,st,q)};
+ g3Game(L3(`⚗️ Warzenie: ${q[1]} ${q[2]}`,`⚗️ Brewing: ${q[1]} ${q[2]}`,`⚗️ 熬制：${q[1]} ${q[2]}`),_t('1–5 — wrzuć składnik (kolejność z przepisu) · spacja przytrzymana — ogień · ← → na zmianę — mieszanie','1–5 — add an ingredient (in the recipe order) · hold Space — fire · ← → alternately — stir','1–5——加入原料（按配方顺序）· 按住空格——火 · ← → 交替——搅拌'),
+  {sky:'#1a1428',hemi:.7,sun:.4,fov:48,ground:'#3a2a3a',build:(sc,cam,U)=>{st=U.st={ph:'add',ai:0,err:0,drop:[],heat:.2,inZ:0,ht:0,sn:0,sd:-1,st0:0,spin:0,t:0,msg:[_t('Wrzucaj składniki po kolei — przepis jest na górze.','Add the ingredients in order — the recipe is at the top.','按顺序加入原料——配方在上方。'),3]};
+    box(sc,10,.1,6,'#5a3a2a',0,-.05,0);box(sc,10,4,.2,'#4a3a5a',0,0,-2.6);for(let i=0;i<5;i++){const s=sph(sc,.08,new THREE.MeshBasicMaterial({color:['#ffd84a','#c8ff5a','#5ad0ff','#ff5ad0','#ffffff'][i]}),-3.6+i*1.8,2.6+Math.sin(i)*.4,-2.45,6)}
+    const pot=new THREE.Mesh(new THREE.SphereGeometry(1,28,18,0,Math.PI*2,Math.PI*.35,Math.PI*.65),new THREE.MeshLambertMaterial({color:'#34343c',side:THREE.DoubleSide}));pot.position.y=1.05;sc.add(pot);
+    const rim=new THREE.Mesh(new THREE.TorusGeometry(.9,.1,8,32),mat('#4a4a54'));rim.rotation.x=Math.PI/2;rim.position.y=1.6;sc.add(rim);
+    st.lm=new THREE.MeshLambertMaterial({color:'#4a6a5a',emissive:'#102018'});const lq=new THREE.Mesh(new THREE.CircleGeometry(.86,32),st.lm);lq.rotation.x=-Math.PI/2;lq.position.y=1.5;sc.add(lq);
+    st.fire=[0,1,2,3,4].map(i=>{const m=new THREE.Mesh(new THREE.ConeGeometry(.22,.6,8),new THREE.MeshBasicMaterial({color:i%2?'#ffb030':'#ff5a20',transparent:true,opacity:.85}));m.position.set((i-2)*.26,.25,(i%2)*.15);sc.add(m);return m});
+    st.lt=new THREE.PointLight('#ff9a40',1.2,6);st.lt.position.set(0,.8,1);sc.add(st.lt);
+    st.sp=new THREE.Group();st.sp.position.y=1.5;sc.add(st.sp);const sp=cyl(st.sp,.05,.05,1.8,'#a06a3a',.5,.2,0,6);sp.rotation.z=-.45;
+    cam.position.set(0,4.3,4.1);cam.lookAt(0,1,0)},
+   step:(dt,G,U)=>{dt=Math.max(0,dt);st.t+=dt;if(st.msg){st.msg[1]-=dt;if(st.msg[1]<=0)st.msg=null}
+    for(let i=st.drop.length-1;i>=0;i--){const d=st.drop[i];d.v+=9*dt;d.m.position.y-=d.v*dt;if(d.m.position.y<1.5){U.sc.remove(d.m);st.drop.splice(i,1);if(d.ok){U.puff(0,1.55,0,q[6],10,1,1.4,.09);sfx('splash')}}}
+    const tc=new THREE.Color(q[6]),k=st.ph==='add'?st.ai/3*.6:st.ph==='heat'?.6+Math.min(.3,st.ht/6*.3):1;st.lm.color.copy(new THREE.Color('#4a6a5a').lerp(tc,k));st.lm.emissive.copy(new THREE.Color('#102018').lerp(tc,k*.45));
+    if(Math.random()<dt*(3+k*6))U.puff(rand(-.6,.6),1.55,rand(-.6,.6),q[6],1,.2,1.5,.06);
+    if(st.ph==='heat'){const hold=G.K.Space||G.K.Enter;st.heat=clamp(st.heat+(hold?.5:-.33)*dt,0,1);st.ht+=dt;if(st.heat>=.5&&st.heat<=.82)st.inZ+=dt;if(st.heat>.95&&Math.random()<dt*4)U.puff(rand(-.5,.5),1.7,0,'#666',2,.4,1.5,.1);
+      if(st.ht>=6){st.ph='stir';st.st0=st.t;st.sd=-1;st.msg=[_t('Zamieszaj! Strzałki ← → na zmianę, 12 razy.','Stir! Arrows ← → alternately, 12 times.','搅拌！← → 交替按，共12次。'),2.6];sfx('bubbles')}}
+    const fk=st.ph==='heat'?.4+st.heat*1.4:.8;st.fire.forEach((f,i)=>{f.scale.set(1,fk*(.85+Math.sin(st.t*11+i*2)*.15),1)});st.lt.intensity=.6+fk*.8;
+    st.sp.rotation.y+=(st.spin*dt*3);st.spin=Math.max(0,st.spin-dt*2)},
+   key:(c0,G,U)=>{const m=/^Digit([1-5])$/.exec(c0);if(m)pick(opts[+m[1]-1],U);if(c0==='ArrowLeft'||c0==='KeyA')stir(-1,U);if(c0==='ArrowRight'||c0==='KeyD')stir(1,U)},
+   hud:(G,U)=>{rr(150,8,500,58,14,'rgba(30,20,50,.88)');txt(_t('Przepis:','Recipe:','配方：'),164,22,12,'#d8c8ff','left',800,FB);q[4].forEach((id,i)=>{const I=alcIn(id),dn=i<st.ai,x=180+i*160;txt(I[1],x,46,24,dn?'rgba(255,255,255,.35)':'#fff','center',400,FB);txt((dn?'✓ ':'')+I[2],x+18,46,fitText(I[2],112,12,800,FB),dn?'rgba(180,255,180,.6)':'#ffe8a0','left',800,FB);if(i<2)txt('→',x+140,46,16,'#b8a8e8','center',800,FB)});
+    if(st.ph==='add')opts.forEach((id,i)=>{const I=alcIn(id),hl=id===q[4][st.ai];G.button(110+i*118,372,110,64,(i+1)+'. '+I[1],()=>pick(id,U),hl?'#ffd84a':'rgba(255,255,255,.88)','#1a1a2a');txt(I[2],165+i*118,446,10,'#e8e0ff','center',800,FB)});
+    if(st.ph==='heat'){const X=730,Y=96,h=220;rr(X-10,Y-10,48,h+20,14,'rgba(20,24,44,.85)');rr(X,Y,28,h,8,'#3a2a4a');rr(X,Y+h*(1-.82),28,h*.32,4,'#4ad06a');const y=Y+h*(1-st.heat);rr(X-12,y-4,52,8,4,'#ffffff');txt('🌡️',X+14,Y-24,20,'#fff');
+      v9Bar(250,90,300,st.ht/6,'#ff8a4a',L3(`Ogień: ${Math.max(0,6-st.ht).toFixed(1)} s`,`Fire: ${Math.max(0,6-st.ht).toFixed(1)} s`,`火：${Math.max(0,6-st.ht).toFixed(1)}秒`));G.button(300,372,200,64,'🔥 '+_t('Dmuchaj w ogień','Fan the fire','扇火')+' (␣)',()=>{},st.heat<.5?'#ffd84a':'rgba(255,255,255,.85)','#1a1a2a','Space')}
+    if(st.ph==='stir'){v9Bar(250,90,300,st.sn/12,q[6],L3(`Mieszanie ${st.sn}/12`,`Stirring ${st.sn}/12`,`搅拌 ${st.sn}/12`));G.button(220,372,150,64,'◀ ←',()=>stir(-1,U),st.sd<0?'#ffd84a':'rgba(255,255,255,.6)','#1a1a2a');G.button(430,372,150,64,'→ ▶',()=>stir(1,U),st.sd>0?'#ffd84a':'rgba(255,255,255,.6)','#1a1a2a')}
+    if(st.err)v9Pill(L3(`Pomyłki: ${st.err}`,`Mistakes: ${st.err}`,`失误：${st.err}`),14,80,'left','rgba(80,20,30,.85)');
+    if(st.msg)v9Pill(st.msg[0],400,150,'center','rgba(30,20,50,.88)','#ffe27a')},end:()=>{alcSync();hud();save()}})}
+function alcBrewEnd(U,st,q){if(st.ph==='done')return;st.ph='done';const a=alcS(),k=q[0],sT=st.t-st.st0,heat=st.inZ/6,score=clamp(1-st.err*.18,0,1)*.35+heat*.4+clamp((9-sT)/5,0,1)*.25,s=score>=.7?3:score>=.35?2:1,n=s+1;
+ q[4].forEach(i=>S.items['al_'+i]--);S.items['px_'+k]=alcHave('px_'+k)+n;a.n++;a.kinds[k]=1;a.best[k]=Math.max(a.best[k]||0,s);achBump('alcBrew');if(s===3)achBump('alc3');
+ ALC.liq.color.set(q[6]);ALC.liq.emissive.set(new THREE.Color(q[6]).multiplyScalar(.35));up('ghappy',6+s*2);U.puff(0,1.7,0,q[6],30,2,1.6,.1);sfx('sparkle');
+ U.finish(L3(`${q[1]} ${q[2]} gotowy!`,`${q[1]} ${q[2]} is ready!`,`${q[1]} ${q[2]}熬好了！`),[v9Star(s),L3(`Porcje: ${n} · ogień w zielonym polu: ${Math.round(heat*100)}% · pomyłki: ${st.err}`,`Doses: ${n} · fire in the green: ${Math.round(heat*100)}% · mistakes: ${st.err}`,`份数：${n} · 火候达标：${Math.round(heat*100)}% · 失误：${st.err}`),q[3],_t('Wypijesz ją z ekwipunku (Tab, pasek 1–9) albo przez Shift+Z.','Drink it from the inventory (Tab, hotbar 1–9) or with Shift+Z.','可从背包（Tab，快捷栏1–9）或按 Shift+Z 喝。')],alcMiss(q).length?null:()=>alcBrew(k))}
+
+/* --- działanie mocy --- */
+{const f0=invDef;invDef=function(id){const d=f0(id);if(d&&/^i:px_/.test(id)){const k=id.slice(5),q=ALC_P[ALC_PX[k]];if(q){d.e='🧪';d.n=q[1]+' '+q[2];d.d=q[3]+L3(` (${q[5]} s)`,` (${q[5]} s)`,`（${q[5]}秒）`);d.use=()=>alcDrink(k)}}
+  if(d&&/^i:al_/.test(id)){const I=alcIn(id.slice(5));if(I)d.d=_t('Składnik do mikstur — kocioł alchemika w salonie.','A potion ingredient — the alchemist\'s cauldron in the living room.','药水原料——客厅的炼金锅。')}return d}}
+{const f0=updatePlayer;updatePlayer=function(dt){const j0=P.jy,v0=P.vy;f0(dt);if(!S.alc)return;
+  if(j0===0&&v0===0&&P.vy>3&&!S.flyT){if(alcOn('jump'))P.vy*=1.85;if(alcOn('feath'))P.vy*=1.2;if(alcOn('jump')||alcOn('feath'))sfx('boing')}
+  if(alcOn('feath')&&P.jy>0&&P.vy<-.8&&!(S.flyT>0)){P.vy=-.8;if(Math.random()<dt*4)part('bubble',P.x+rand(-.3,.3),P.jy+.4,P.z+rand(-.3,.3),0,-.2,0,1,'#ffffff')}
+  if(!anim&&!P.drive&&!P.swim&&P.moving&&(alcOn('giant')||alcOn('tiny'))){const L=LV[S.scene],f=alcOn('giant')?.4:-.45;[P.x,P.z]=collide(L,P.x+P.mvx*dt*f,P.z+P.mvz*dt*f)}}}
+{const f0=rideCam;rideCam=function(){f0();const tg=!anim&&!P.swim&&!P.drive&&mode==='play'?(alcOn('giant')?1:alcOn('tiny')?-1:0):0;ALC.gk=lerp(ALC.gk,tg,Math.min(1,1/60*3));
+  if(Math.abs(ALC.gk)>.01&&!(anim&&(anim.cam||anim.dc))){const L=LV[view];camera.position.y+=ALC.gk>0?ALC.gk*(L&&L.indoor?.75:2.6):ALC.gk*.95}}}
+{const f0=updateGM;updateGM=function(){f0();if(typeof GM!=='undefined'&&GM&&GM.g){GM.bs=GM.bs||GM.g.scale.x;const f=1+Math.max(0,ALC.gk)*(LV[view]&&LV[view].indoor?.5:1.8)+Math.min(0,ALC.gk)*.62;GM.g.scale.setScalar(GM.bs*f)}}}
+{const f0=updateEnv;updateEnv=function(){f0();if(!alcOn('owl'))return;const L=LV[view];if(L&&L.hemi)L.hemi.intensity=Math.max(L.hemi.intensity,1.05)}}
+{const f0=doHit;doHit=function(){const st=alcOn('str'),[fx,fz]=fwdV();if(st)thieves.forEach(t=>{const dx=t.x-P.x,dz=t.z-P.z,d=Math.hypot(dx,dz);if(d<3.4&&t.state!=='flee'&&(dx*fx+dz*fz)/Math.max(d,.01)>.4){t.hp=Math.min(t.hp,1);t.__s=1}});
+  f0();if(st)thieves.forEach(t=>{if(t.__s){delete t.__s;if(t.state==='flee'){t.lv=7.5;t.ly=0;t.fx=fx;t.fz=fz;shake=.45;sfx('thump');float(_t('ŁUBUDU!','KA-WHAM!','轰——！'),t.x,2.2,t.z,'#ff6a3a',34);achBump('alcFly')}}})}}
+{const f0=updateThieves;updateThieves=function(dt){const hide=alcOn('invis')||alcOn('tiny'),gi=alcOn('giant'),pre=hide?thieves.map(t=>[t,t.x,t.z,t.state]):null;f0(dt);
+  if(pre)pre.forEach(([t,x,z,s])=>{if(t.state==='come'||t.state==='grab'){t.wa=(t.wa==null?Math.random()*6.3:t.wa)+rand(-1.5,1.5)*dt;t.x=x+Math.cos(t.wa)*1.1*dt;t.z=z+Math.sin(t.wa)*1.1*dt;t.state='come';t.t=0;t.o.g.position.set(t.x,0,t.z);
+    if(!t.say&&Math.random()<dt*.15)t.say={text:[_t('Gdzie ta babcia?!','Where\'s that grandma?!','那个奶奶去哪了？！'),_t('Przed chwilą tu była…','She was right here a moment ago…','刚才还在这儿……'),_t('Coś mi się przywidziało?','Was I seeing things?','我眼花了吗？')][Math.random()*3|0],t:1.8}}});
+  if(gi)thieves.forEach(t=>{const dx=t.x-P.x,dz=t.z-P.z,d=Math.hypot(dx,dz)||.01;if(d<9&&(t.state==='come'||t.state==='grab')){t.state='run';t.fx=dx/d;t.fz=dz/d;t.say={text:_t('Aaa! Olbrzymka!','Aaah! A giantess!','啊！女巨人！'),t:1.8};achBump('alcScare')}});
+  thieves.forEach(t=>{if(t.lv==null)return;t.lv-=16*dt;t.ly+=t.lv*dt;t.x+=t.fx*7*dt;t.z+=t.fz*7*dt;if(t.ly<=0){t.ly=0;t.lv=null;t.o.g.rotation.x=0;part('bubble',t.x,.2,t.z,0,.5,0,.6,'#d8c8a8')}else t.o.g.rotation.x+=dt*9;t.o.g.position.set(t.x,t.ly,t.z)})}}
+
+/* --- tick: czas mocy, magnes, wigor, tęcza --- */
+{const f0=extTick;extTick=function(dt){f0(dt);const a=S.alc;if(!a||paused||mode!=='play')return;let any=0;
+  for(const k in a.buf)if(a.buf[k]>0){const was=a.buf[k];a.buf[k]=Math.max(0,a.buf[k]-dt);any=1;if(was>0&&a.buf[k]===0){const q=ALC_P[ALC_PX[k]];if(q)toast(L3(`${q[1]} ${q[2]} przestał działać.`,`${q[1]} ${q[2]} has worn off.`,`${q[1]} ${q[2]}的效果消失了。`),3)}}
+  if(!any){ALC.vg=null;return}
+  if(alcOn('magnet')&&!anim)try{for(const q of lnS().list){if(q.scene!==view)continue;const dx=P.x-q.x,dz=P.z-q.z,d=Math.hypot(dx,dz);if(d<16&&d>.3){const s=Math.min(d,6*dt);q.x+=dx/d*s;q.z+=dz/d*s;if(Math.random()<dt*6)part('bubble',q.x,.4,q.z,0,.3,0,.4,'#c0c0d8')}}}catch(e){}
+  if(alcOn('vigor')){const ks=['ghappy','gfull','gclean','gthirst'];if(!ALC.vg){ALC.vg={};ks.forEach(k=>ALC.vg[k]=S[k]);ALC.vg.need=S.need}ks.forEach(k=>{if(typeof S[k]==='number'){if(S[k]<ALC.vg[k])S[k]=ALC.vg[k];else ALC.vg[k]=S[k]}});if(typeof S.need==='number'){if(S.need>ALC.vg.need)S.need=ALC.vg.need;else ALC.vg.need=S.need}}else ALC.vg=null;
+  if(alcOn('rainbow')&&!anim){if(P.moving&&Math.random()<dt*14){const cs=['#ff4a4a','#ffa03a','#ffe04a','#5ccf7a','#4aa8ff','#8a5aff'];part('bubble',P.x-fwdV()[0]*.5+rand(-.2,.2),.15+rand(0,.3),P.z-fwdV()[1]*.5+rand(-.2,.2),0,.25,0,1.6,cs[(T*6|0)%6])}if((ALC.rj-=dt)<0){ALC.rj=4;up('ghappy',1)}}
+  if(alcOn('giant')&&P.moving&&!anim&&(ALC.say-=dt)<0){ALC.say=.55;sfx('giantstep');shake=Math.max(shake,.06)}}}
+{const f0=lindorDraw;lindorDraw=function(){f0();const a=S.alc;if(!a||mode!=='play'||view==='dream'||view==='lucid')return;const on=ALC_P.filter(q=>a.buf[q[0]]>0);if(!on.length)return;
+  if(alcOn('owl')&&!anim){c.save();c.fillStyle='rgba(120,255,120,.08)';c.fillRect(0,0,W,H);c.restore()}
+  if(alcOn('invis')&&!anim){c.save();const g=c.createRadialGradient(W/2,H/2,W*.3,W/2,H/2,W*.62);g.addColorStop(0,'rgba(170,160,255,0)');g.addColorStop(1,`rgba(170,160,255,${.22+Math.sin(T*3)*.05})`);c.fillStyle=g;c.fillRect(0,0,W,H);c.restore()}
+  if(anim)return;let x=12;const y=H-76;on.forEach(q=>{const s=`${q[1]} ${Math.ceil(a.buf[q[0]])}s`;c.font=`900 13px ${FB}`;const w=c.measureText(s).width+20;rr(x,y,w,26,12,'rgba(30,20,50,.82)');rr(x+3,y+21,(w-6)*a.buf[q[0]]/q[5],3,2,q[6]);txt(s,x+w/2,y+12,13,'#fff','center',900,FB);x+=w+6})}}
+
+/* --- chip 🧪 i Shift+Z --- */
+{const hc=$('hCake');if(hc){const b=document.createElement('button');b.className='chip';b.id='hPot';b.type='button';b.hidden=true;b.style.cssText='cursor:pointer;font:inherit';b.title=_t('Shift+Z — mikstury mocy','Shift+Z — power potions','Shift+Z — 能量药水');b.textContent='🧪';hc.after(b);
+  b.addEventListener('click',e=>{if(!anim&&mode==='play')alcMenu();e.currentTarget.blur()});
+  setInterval(()=>{const n=ALC_P.reduce((s,q)=>s+alcHave('px_'+q[0]),0);b.hidden=!n||mode!=='play';b.textContent='🧪 '+n},700)}}
+addEventListener('keydown',e=>{if(e.code!=='KeyZ'||!e.shiftKey||e.ctrlKey||e.metaKey||e.repeat)return;const t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;if(mode!=='play'||!startEl.hidden||!panelEl.hidden||anim||paused)return;
+  e.preventDefault();e.stopImmediatePropagation();for(const k in keys)keys[k]=false;alcMenu()},true);
+
+[['alc1','⚗️',_t('Młoda alchemiczka','Young alchemist','年轻炼金术士'),_t('Uwarz pierwszą miksturę w kotle','Brew your first potion in the cauldron','在锅里熬出第一锅药水'),()=>achCnt('alcBrew')>=1,'hobby',['night','wizard'],()=>0],
+ ['alcAll','📜',_t('Księga mikstur','The book of potions','药水之书'),L3(`Uwarz wszystkie ${ALC_P.length} rodzajów mikstur`,`Brew all ${ALC_P.length} kinds of potions`,`熬出全部${ALC_P.length}种药水`),()=>Object.keys((S.alc&&S.alc.kinds)||{}).length>=ALC_P.length,'hobby',['space','wizard'],()=>Object.keys((S.alc&&S.alc.kinds)||{}).length/ALC_P.length],
+ ['alc3','✨',_t('Mistrzyni kotła','Mistress of the cauldron','炼金锅大师'),_t('Uwarz 10 mikstur na trzy gwiazdki','Brew 10 three-star potions','熬出10锅三星药水'),()=>achCnt('alc3')>=10,'hobby',['gold','pot'],()=>achCnt('alc3')/10],
+ ['alcDrink','🧪',_t('Łyk mocy','A sip of power','一口力量'),_t('Wypij 25 mikstur mocy','Drink 25 power potions','喝25瓶能量药水'),()=>achCnt('alcDrink')>=25,'hobby',['pink','bolt'],()=>achCnt('alcDrink')/25],
+ ['alcFly','💪',_t('Babcia z żelaza','Iron grandma','钢铁奶奶'),_t('Po Magicznym Wywarze wyrzuć w powietrze 5 złodziei','After a Magic Brew send 5 thieves flying','喝了魔法药水后把5个小偷打飞'),()=>achCnt('alcFly')>=5,'hobby',['red','hero'],()=>achCnt('alcFly')/5]
+].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
+window.__alc={S:alcS,brew:alcBrew,drink:alcDrink,menu:alcMenu,main:alcMain,P:ALC_P,I:ALC_I,give:()=>{ALC_I.forEach(q=>S.items['al_'+q[0]]=(S.items['al_'+q[0]]||0)+5);save()}};
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
