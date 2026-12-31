@@ -131,7 +131,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='297';
+window.CG_VERSION='298';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -14160,6 +14160,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+['298','Grywalny Mruczek, cz. 1 — kocia zamiana: klawisz H zamienia babcię w Mruczka. Kocie oczy tuż nad podłogą, szybki bieg, wysoki skok, miauczenie (F), pięć codziennych kocich spraw (drapanie fotela, zrzucanie kubka, gapienie się na rybki, drzemka na łóżku, polowanie na myszkę) i powrót do drzemiącej babci.','Playable Mruczek, part 1 — the cat swap: H turns Grandma into Mruczek. Cat eyes just above the floor, fast running, high jumps, meowing (F), five daily bits of cat business (scratching the armchair, knocking off the mug, staring at the fish, a nap on the bed, a mouse hunt) and a return to the dozing Grandma.','可操作的米鲁切克（一）——猫咪互换：按H把奶奶换成米鲁切克。贴近地面的猫眼视角、快速奔跑、高高跳起、喵喵叫（F）、每天五件猫的事务（挠扶手椅、推杯子、盯鱼、在床上打盹、抓老鼠），最后回到打盹的奶奶身边。'],
 ['297','Wielka Tajemnica, rozdział 10 — finał: cała wyspa przy moście Bogumiła, złożenie ośmiu odłamków z iskrą z serca babci, zielona fala, koty wracają do domów, fajerwerki i świecący Kamień Mostu nad mostem w skansenie.','The Great Mystery, chapter 10 — the finale: the whole island at Bogumił’s bridge, assembling eight shards with a spark from Grandma’s heart, a green wave, cats coming home, fireworks and the glowing Bridge Stone above the bridge in the open-air museum.','大谜团第十章——大结局：全岛聚在博古米乌桥边，八块碎片加上奶奶心中的火花合为一体，绿色波浪、猫咪回家、烟花，以及露天博物馆桥上发光的桥石。'],
 ['296','Wielka Tajemnica, rozdział 9: Serce kamienia — fotel „Turbo-Trwała” w Salonie Bena, nić wspomnień do ułożenia w umyśle babci i odkrycie, że serce Kamienia Mostu bije w niej od 1979 roku.','The Great Mystery, chapter 9: The heart of the stone — the „Turbo-Perm” chair in Ben’s Salon, a thread of memories to put in order in Grandma’s mind, and the discovery that the heart of the Bridge Stone has been beating in her since 1979.','大谜团第九章：石之心——本的沙龙里的“涡轮烫发”椅、奶奶心里要排好的记忆之线，以及桥石之心从1979年起就在她心中跳动的发现。'],
 ['295','Wielka Tajemnica, rozdział 8: Kot w Butach — rura z bajkami pod biblioteką i świecąca księga, zaczarowane lustro z pięcioma różnicami w Krainie Baśni i Kot w Butach z ósmym odłamkiem.','The Great Mystery, chapter 8: Puss in Boots — the fairy-tale pipe under the library and a glowing book, the enchanted mirror with five differences in the Land of Fairy Tales, and Puss in Boots with the eighth shard.','大谜团第八章：穿靴子的猫——图书馆地下的童话管道和发光的书、童话王国里有五处不同的魔镜，以及带着第八块碎片的穿靴子的猫。'],
@@ -22389,6 +22390,97 @@ function tjFinMark(){const on=view==='skansen'&&tjS().done[9]!=null&&LV.skansen;
 [['tj10','💎',_t('Strażniczka Kamienia Mostu','Keeper of the Bridge Stone','桥石守护者'),_t('Ukończ całą Wielką Tajemnicę Bridgestone','Complete the whole Great Mystery of Bridgestone','完成整个布里奇斯通大谜团'),()=>tjS().done[9]!=null,['gold','crown'],()=>Math.min(1,(tjS().ch||0)/10)]
 ].forEach(([id,e,n,d,cond,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]='special';ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
 window.__v297={assemble:tjAssemble};
+
+/* ===== v298: GRYWALNY MRUCZEK cz. 1 — KOCIA ZAMIANA =====
+   Klawisz H (gdy babcia nie prowadzi auta) albo chip #hMru: gdy Mruczek idzie z babcią, gracz staje się kotem. Babcia zostaje jako model MRP.gm w swojej scenie (MRP.g = {sc,x,z,yaw}).
+   Stan w pamięci `MRP` (on, g, gm, back, pl0); zapis `mrpS()` = S.mrp (`n` zamiany, `day`, `done` zadania dnia, `pts` kocie punkty, `mice` rekord, `fr` przyjaźnie z kotami).
+   Kot: kamera nisko (opakowany updateCamera), szybciej i wyżej skacze (opakowany updatePlayer), F = miau, Q/Tab/ekwipunek zablokowane, złodzieje nie przychodzą.
+   E działa tylko na drzwi (spoty, których act zawiera go(…)) i na kocie spoty `MRP_SP` (zadania dnia `MRP_Q`). Powrót: H albo spot przy babci (z innej sceny babcia „woła” — go(MRP.g.sc,'def')). */
+const MRP={on:false,g:null,gm:null,back:0,zz:0,meow:0};
+function mrpS(){S.mrp=S.mrp||{n:0,day:-1,done:[],pts:0,mice:0,fr:0};if(S.mrp.day!==S.day){S.mrp.day=S.day;S.mrp.done=[]}return S.mrp}
+const MRP_Q=[['scratch','🛋️',_t('Podrap fotel','Scratch the armchair','挠扶手椅')],['mug','☕',_t('Zrzuć kubek ze stolika','Knock the mug off the table','把杯子推下桌')],['fish','🐟',_t('Pogap się na rybki','Stare at the fish','盯着鱼看')],['nap','☀️',_t('Drzemka na łóżku babci','A nap on Grandma’s bed','在奶奶床上打个盹')],['mouse','🐭',_t('Upoluj myszkę-zabawkę','Hunt the toy mouse','抓玩具老鼠')]];
+function mrpDone(id,msg){const o=mrpS();if(o.done.includes(id)){say(_t('Mrrr… to już dziś zrobione. Kot ma swoje zasady.','Mrrr… already done today. A cat has principles.','呼噜……今天已经做过了。猫有猫的原则。'),2.2);return false}o.done.push(id);o.pts++;achBump('mrpTask');sfx('purr');float('🐾 +1',P.x,.9,P.z,'#ffd84a',22);
+ toast((msg||'')+' '+L3(`🐾 Kocie sprawy: ${o.done.length}/${MRP_Q.length}`,`🐾 Cat business: ${o.done.length}/${MRP_Q.length}`,`🐾 猫的事务：${o.done.length}/${MRP_Q.length}`),3.5);
+ if(o.done.length===MRP_Q.length){achBump('mrpAll');setTimeout(()=>{sfx('fanfare');toast(_t('🏆 Wszystkie kocie sprawy na dziś załatwione! Teraz wypada wrócić do babci na głaskanie (H).','🏆 All of today’s cat business is done! Now it’s time to go back to Grandma for a cuddle (H).','🏆 今天的猫事务全部完成！现在该回奶奶身边讨摸摸了（H）。'),5)},1200)}return true}
+// --- przejście w kota i z powrotem ---
+function mrpCan(){if(MRP.on)return true;if(!S.hasCat)return _t('Najpierw trzeba mieć kota!','First you need a cat!','得先有只猫！');if(C.state!=='follow'||!catHere())return _t('Mruczek musi być przy babci.','Mruczek has to be with Grandma.','米鲁切克得在奶奶身边。');
+ if(anim||paused||P.drive||P.swim||S.flyT>0||fade.dir||(typeof SBT!=='undefined'&&SBT.on)||view==='dream'||view==='lucid')return _t('Nie teraz — babcia jest zajęta.','Not now — Grandma is busy.','现在不行——奶奶正忙。');return true}
+function mrpGran(){const OF=OUT[S.outfit]||OUT[Object.keys(OUT)[0]];const o=makePerson({s:.95,old:1,glasses:1,glassCol:'#bfe4ff',shirt:OF.top,skirt:OF.body,pants:OF.leg,skin:'#f1c7a6',hair:'#dcdcdc',hairType:'perm',extra:'cane',kwNo:1});return o}
+function mrpStart(){const ok=mrpCan();if(ok!==true)return toast('🐈 '+ok,3);if(MRP.on)return mrpEnd();
+ const L=LV[S.scene];MRP.g={sc:S.scene,x:P.x,z:P.z,yaw:P.yaw};MRP.gm=mrpGran();L.g.add(MRP.gm.g);const gH=L.gh?L.gh(P.x,P.z):0;MRP.gm.g.position.set(P.x,gH,P.z);MRP.gm.g.rotation.y=P.yaw+Math.PI/2;
+ P.aggro=false;P.x=C.x;P.z=C.z;MRP.on=true;C.state='mrp';const o=mrpS();o.n++;achBump('mrpSwap');snapCam=true;flashT=.6;sfx('meow');
+ say(_t('Mrrrau! Ale wszystko wielkie! Babcia wygląda jak wieżowiec.','Mrrreow! Everything is huge! Grandma looks like a skyscraper.','喵呜！什么都好大！奶奶看起来像摩天大楼。'),3);
+ if(o.n===1)toast(_t('🐈 Grasz Mruczkiem! WASD — bieg, spacja — koci skok, F — miau, E — kocie sprawy i drzwi. H — wróć do babci.','🐈 You’re playing as Mruczek! WASD — run, Space — cat jump, F — meow, E — cat business and doors. H — back to Grandma.','🐈 你在扮演米鲁切克！WASD——跑，空格——猫跳，F——喵，E——猫的事务和门。H——回到奶奶身边。'),7)}
+function mrpEnd(){if(!MRP.on)return;const g=MRP.g;if(S.scene!==g.sc){if(fade.dir)return;MRP.back=1;toast(_t('🐈 Babcia woła: „Mruczuuuś! Kici kici!” — kot pędzi z powrotem.','🐈 Grandma calls: „Mruczek! Here, kitty kitty!” — the cat dashes back.','🐈 奶奶在叫：“米鲁切克！咪咪咪！”——猫飞奔回去。'),3.5);go(g.sc,'def');return}
+ mrpFinish()}
+function mrpFinish(){const g=MRP.g;MRP.on=false;MRP.back=0;C.state='follow';C.x=P.x;C.z=P.z;P.x=g.x;P.z=g.z;P.yaw=g.yaw;P.pitch=0;if(MRP.gm){MRP.gm.g.parent&&MRP.gm.g.parent.remove(MRP.gm.g);MRP.gm=null}snapCam=true;flashT=.5;sfx('purr');up('ghappy',4);
+ say([_t('Mruczku, gdzie ty się podziewałeś? Masz kurz na wąsach!','Mruczek, where have you been? You’ve got dust on your whiskers!','米鲁切克，你跑哪儿去了？胡子上都是灰！'),_t('Ach, ten kot. Czuję, że coś zbroił.','Oh, that cat. I can tell he’s been up to something.','唉，这只猫。我感觉他干了什么坏事。'),_t('Mrrr? Tak, tak, ja też cię kocham.','Mrrr? Yes, yes, I love you too.','呼噜？好好好，我也爱你。')][Math.random()*3|0],3)}
+let flashT=0;
+// --- kocie spoty ---
+const MRP_SP={living:[[-1.6,-.8,'scratch',()=>mrpAct('scratch')],[-1.1,1.9,'mug',()=>mrpAct('mug')],[-3,1.5,'fish',()=>mrpAct('fish')]],bed:[[.9,-.2,'nap',()=>mrpAct('nap')]],hall:[[1.5,0,'mouse',mrpMouse]]};
+function mrpAct(id){const q=MRP_Q.find(x=>x[0]===id);
+ if(id==='scratch'){activity('mrpscr',2.2,{title:q[1]+' '+q[2],joy:0,look:[-2,.5,-1.35],done:()=>{float(_t('drap-drap-drap!','scratch-scratch!','挠挠挠！'),-2,.8,-1.3,'#ffe2a0',18);mrpDone(id,_t('Fotel ma teraz modne frędzle.','The armchair now has fashionable fringes.','扶手椅现在有了时髦的流苏。'))}})}
+ else if(id==='mug'){activity('mrpmug',1.6,{title:q[1]+' '+q[2],joy:0,look:[-1.1,.6,2.5],done:()=>{sfx('thump');shake=.12;float(_t('BRZDĘK!','CLATTER!','哐当！'),-1.1,.7,2.4,'#ffffff',24);mrpDone(id,_t('Kubek spadł. Na szczęście był pusty. Kot patrzy niewinnie.','The mug fell. Luckily it was empty. The cat looks innocent.','杯子掉了。幸好是空的。猫一脸无辜。'))}})}
+ else if(id==='fish'){activity('mrpfish',3,{title:q[1]+' '+q[2],joy:0,look:[-3.68,.7,1.9],done:()=>mrpDone(id,_t('Rybki udają, że kota nie ma. Kot udaje, że nie jest głodny.','The fish pretend the cat isn’t there. The cat pretends it isn’t hungry.','鱼假装猫不在。猫假装自己不饿。'))})}
+ else if(id==='nap'){activity('mrpnap',3.5,{title:q[1]+' '+q[2],joy:0,look:[0,.4,-1.2],done:()=>{S.time=Math.min(S.time+30,23*60);mrpDone(id,_t('Pół godziny kociej drzemki. Kołdra pachnie babcią.','Half an hour of cat nap. The duvet smells of Grandma.','猫打了半小时盹。被子上有奶奶的味道。'))}})}}
+function mrpMouse(){const o=mrpS();
+ const U=xG2(_t('🐭 Polowanie na myszkę','🐭 Mouse hunt','🐭 抓老鼠'),_t('Myszka-zabawka śmiga po korytarzu. Spacja (albo klik), gdy jest pod łapką! 5 złapań w 30 s.','The toy mouse zips around the hallway. Space (or click) when it’s under the paw! 5 catches in 30 s.','玩具老鼠在走廊里乱窜。它到爪子下面时按空格（或点击）！30秒内抓5次。'),(dt,G,U)=>{const s=U.st;if(s.t==null){s.t=30;s.x=100;s.v=260;s.n=0;s.miss=0;s.paw=0;s.hide=0;s.wob=0}
+  if(!U.over){s.t-=dt;s.paw=Math.max(0,s.paw-dt*3);s.wob+=dt;s.x+=s.v*dt;if(s.x<70||s.x>730){s.v*=-1;s.x=clamp(s.x,70,730)}if(Math.random()<dt*1.1)s.v=(Math.random()<.5?-1:1)*rand(180,330+s.n*30);
+   if(s.t<=0||s.n>=5){const st=s.n>=5?(s.t>=15?3:s.t>=7?2:1):s.n>=3?1:0;o.mice=Math.max(o.mice,s.n);if(s.n>=3)mrpDone('mouse',_t('Myszka złapana! Kot przynosi ją babci jak trofeum.','The mouse is caught! The cat brings it to Grandma like a trophy.','老鼠抓到了！猫像战利品一样把它叼给奶奶。'));U.finish((st?v9Star(st)+' ':'')+L3(`Złapane: ${s.n}`,`Caught: ${s.n}`,`抓到：${s.n}`),[s.n>=3?_t('Prawdziwy łowca!','A true hunter!','真正的猎手！'):_t('Myszka była sprytniejsza. Spróbuj jeszcze raz.','The mouse was smarter. Try again.','老鼠更机灵。再试一次。'),L3(`Pudła: ${s.miss}`,`Misses: ${s.miss}`,`失误：${s.miss}`)],s.n<3?mrpMouse:null)}}
+  const g=c.createLinearGradient(0,0,0,450);g.addColorStop(0,'#e8d4b0');g.addColorStop(1,'#b08a5a');c.fillStyle=g;c.fillRect(0,0,800,450);for(let i=0;i<9;i++)R(i*100,250,4,200,'rgba(90,50,20,.18)');R(0,248,800,6,'#8a5a34');
+  [[150,'#5a7aa8'],[420,'#a85a5a'],[640,'#5a9a6a']].forEach(([x,col])=>{rr(x-40,170,80,80,8,col)});
+  const mx=s.x,my=330;c.fillStyle='#9a9aa8';c.beginPath();c.ellipse(mx,my,30,16,0,0,7);c.fill();circ(mx+(s.v>0?26:-26),my-6,9,'#9a9aa8');circ(mx+(s.v>0?10:-10),my-16,9,'#d8b0b8');circ(mx+(s.v>0?32:-32),my-8,2.5,'#1a1a1a');ln(mx-(s.v>0?28:-28),my,mx-(s.v>0?60:-60),my-10+Math.sin(s.wob*20)*6,'#7a7a88',3);
+  c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(400,350,70,18,0,0,7);c.fill();const py=230+s.paw*120;circ(400,py,46,'#ef9d48');[-28,-9,9,28].forEach(d=>circ(400+d,py+36,13,'#f8c8a0'));circ(400,py+10,18,'#f8c8a0');
+  v9Pill(L3(`🐭 ${s.n}/5`,`🐭 ${s.n}/5`,`🐭 ${s.n}/5`),14,8);v9Pill(`⏱ ${Math.max(0,Math.ceil(s.t))} s`,686,8);G.btn.push([0,0,800,450,()=>pounce(U)])},
+  (k,G,U)=>{if(k==='Space'||k==='Enter')pounce(U)});
+ const pounce=U=>{const s=U.st;if(U.over||s.paw>.3)return;s.paw=1;if(Math.abs(s.x-400)<55){s.n++;sfx('pop');s.x=Math.random()<.5?90:710;s.v*=1.1}else{s.miss++;sfx('beep')}};
+ window.__mrpM=U}
+// --- spoty i E ---
+{const n0=nearSpot;nearSpot=function(){if(!MRP.on)return n0();const[fx,fz]=fwdV();let best=null,bs=1e9;const L=LV[S.scene];const list=[];
+  try{for(const s of L.spots()){let src='';try{src=String(s.act)}catch(e){}if(/\bgo\(/.test(src))list.push(s)}}catch(e){}
+  for(const[x,z,id,fn]of (MRP_SP[S.scene]||[])){const q=MRP_Q.find(v=>v[0]===id);const d=mrpS().done.includes(id);list.push(sp3(x,z,(d?'✅ ':'🐾 ')+q[1]+' '+q[2],fn,1))}
+  const g=MRP.g;if(g&&g.sc===S.scene)list.push(sp3(g.x,g.z,_t('🧡 Otrzyj się o babcię (wróć do babci)','🧡 Rub against Grandma (back to Grandma)','🧡 蹭蹭奶奶（回到奶奶身边）'),mrpFinish,1.3));
+  for(const s of list){const dx=s.x-P.x,dz=s.z-P.z,d=Math.hypot(dx,dz);if(d>s.r)continue;const dot=d<.01?1:(dx*fx+dz*fz)/d;if(dot<.25&&d>.7)continue;const sc=d-dot*.8;if(sc<bs){bs=sc;best=s}}return best}}
+{const a0=act;act=function(){if(!MRP.on)return a0();const s=nearSpot();if(s){s.act();return}mrpMeow()}}
+{const c0=catNear;catNear=function(){return MRP.on?false:c0()}}
+function mrpMeow(){if(MRP.meow>0)return;MRP.meow=.6;sfx('meow');float(['Miau!','Mrrrau!','Miaaau?'][Math.random()*3|0],P.x,.8,P.z,'#ffffff',20);let fr=0;
+ try{if(view==='park'&&S.kitten&&Math.hypot(K.x-P.x,K.z-P.z)<8){K.state='idle';float(_t('Miau! (Cześć, duży kocie!)','Meow! (Hi, big cat!)','喵！（你好，大猫！）'),K.x,.7,K.z,'#ffe2a0',16);fr=1}}catch(e){}
+ try{(S.extra||[]).length&&HOME.has(S.scene)&&(fr=1,float(_t('Miau! (z drugiego pokoju)','Meow! (from the next room)','喵！（从隔壁房间）'),P.x+1,1.1,P.z,'#ffe2a0',14))}catch(e){}
+ try{for(const q of (LV[S.scene].npcs||[])){if(Math.hypot(q.x-P.x,q.z-P.z)<4){float([_t('Kici kici!','Here, kitty!','咪咪咪！'),_t('Jaki śliczny kotek!','What a lovely cat!','多可爱的猫！'),_t('To chyba kot pani Alice?','Isn’t that Mrs Alice’s cat?','这不是爱丽丝太太的猫吗？')][Math.random()*3|0],q.x,2,q.z,'#ffd8f0',15);fr=1;break}}}catch(e){}
+ if(fr){const o=mrpS();if(o.frD!==S.day){o.frD=S.day;o.fr++;achBump('mrpFriend')}}}
+// --- ruch, kamera, model ---
+{const u0=updatePlayer;updatePlayer=function(dt){if(!MRP.on)return u0(dt);if(!anim){take('aggro');take('spin');if(take('swing'))mrpMeow();P.aggro=false}
+  const x0=P.x,z0=P.z,j0=P.jy;u0(dt);if(anim)return;if(j0===0&&P.vy>3)P.vy=5.4;const dx=P.x-x0,dz=P.z-z0;if(dx||dz){[P.x,P.z]=collide(LV[S.scene],P.x+dx*.45,P.z+dz*.45);P.walk+=Math.hypot(dx,dz)*3}
+  MRP.meow=Math.max(0,MRP.meow-dt);C.x=P.x;C.z=P.z;const[fx,fz]=fwdV();C.ry=Math.atan2(-fz,fx);C.moving=P.moving;C.walk+=P.moving?dt*14:0}}
+{const c0=updateCamera;updateCamera=function(dt){c0(dt);if(!MRP.on||(anim&&anim.cam))return;const L=LV[view],gH=L&&L.gh?L.gh(P.x,P.z):0;
+  if(TP&&!tpNear){camera.position.x=P.x+(camera.position.x-P.x)*.6;camera.position.z=P.z+(camera.position.z-P.z)*.6;camera.position.y=Math.max(gH+.3,camera.position.y-.95)}
+  else{camera.position.y=Math.max(gH+.18,camera.position.y-1.12);camera.rotation.z=P.moving?Math.sin(P.walk*2)*.012:0}}}
+{const s0=syncCreatures;syncCreatures=function(){s0();if(!MRP.on)return;cat.g.visible=!!(TP&&!tpNear)&&!anim;cat.g.position.y+=P.jy;if(cat.g.parent!==LV[view].g)LV[view].g.add(cat.g)}}
+{const g0=updateGM;updateGM=function(){g0();if(MRP.on&&GM)GM.g.visible=false}}
+{const t0=updateThieves;updateThieves=function(dt){if(MRP.on)return;return t0(dt)}}
+{const k0=updateKitten;updateKitten=function(dt){if(!MRP.on)return k0(dt);const dx=P.x-K.x,dz=P.z-K.z,d=Math.hypot(dx,dz)||.01;K.moving=false;if(d<7&&d>1){moveK(dx/d*1.6*dt,dz/d*1.6*dt);K.moving=true;K.walk+=dt*14}else K.ry=Math.atan2(-dz,dx)}}
+if(typeof invUse==='function'){const i0=invUse;invUse=function(){if(MRP.on){toast(_t('🐈 Koty nie noszą plecaków. Mają kieszenie… nie, jednak nie mają.','🐈 Cats don’t carry backpacks. They have pockets… no, actually they don’t.','🐈 猫不背背包。它们有口袋……不，其实没有。'),2.5);return}return i0.apply(this,arguments)}}
+{const e0=enter;enter=function(n,en){const r=e0(n,en);if(MRP.on){C.state='mrp';C.x=P.x;C.z=P.z;if(MRP.back&&n===MRP.g.sc)setTimeout(()=>{if(MRP.on)mrpFinish()},50)}return r}}
+// babcia czeka: chrapie i mówi
+function mrpTick(dt){flashT=Math.max(0,flashT-dt);document.body.classList.toggle('mrpcat',MRP.on);if(!MRP.on)return;if(C.state!=='mrp')C.state='mrp';const g=MRP.g,gm=MRP.gm;if(gm&&g.sc===view){MRP.zz-=dt;if(MRP.zz<=0){MRP.zz=3.5;float('💤',g.x,2.1,g.z,'#cfe0ff',18)}gm.g.rotation.y=g.yaw+Math.PI/2+Math.sin(T*.4)*.15}}
+{const f0=extTick;extTick=function(dt){f0(dt);try{mrpTick(dt)}catch(e){window.__cgErr=e.stack}}}
+// HUD
+{const f0=lindorDraw;lindorDraw=function(){f0();try{if(flashT>0){c.fillStyle=`rgba(255,240,200,${flashT})`;c.fillRect(0,0,960,540)}if(!MRP.on||mode!=='play'||view==='dream'||view==='lucid'||paused)return;
+  if(!(TP&&!tpNear)&&!anim){const w=Math.sin(P.walk*2),up0=P.moving?Math.abs(w)*14:0;[[220,1],[740,-1]].forEach(([x,s],i)=>{const y=528-(i?up0:(P.moving?Math.abs(Math.cos(P.walk*2))*14:0));c.fillStyle='#ef9d48';c.beginPath();c.ellipse(x,y,46,30,0,0,7);c.fill();c.fillStyle='#f8c8a0';[-26,-9,9,26].forEach(d=>{c.beginPath();c.arc(x+d,y-24,9,0,7);c.fill()});c.beginPath();c.arc(x,y-4,14,0,7);c.fill()});
+   c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=2;[[-1,0],[1,0]].forEach(([s])=>{for(let k=0;k<3;k++){c.beginPath();c.moveTo(480+s*120,470+k*10);c.lineTo(480+s*300,450+k*24);c.stroke()}})}
+  const o=mrpS();rr(340,500,280,36,14,'rgba(40,24,10,.78)');txt('🐈 '+_t('Mruczek','Mruczek','米鲁切克')+' · '+MRP_Q.map(q=>o.done.includes(q[0])?'✅':q[1]).join(' '),480,516,14,'#ffe2a0','center',800,FB);
+  txt(_t('H — wróć do babci · F — miau · spacja — skok','H — back to Grandma · F — meow · Space — jump','H——回到奶奶身边 · F——喵 · 空格——跳'),480,530,10,'rgba(255,255,255,.85)','center',700,FB)}catch(e){}}}
+try{const st=document.createElement('style');st.textContent='body.mrpcat #invHB{display:none!important}';document.head.appendChild(st)}catch(e){}
+// klawisz H i chip
+addEventListener('keydown',e=>{if(e.code!=='KeyH'||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;if(mode!=='play'||!startEl.hidden||!panelEl.hidden||P.drive)return;e.preventDefault();e.stopImmediatePropagation();mrpStart()},true);
+try{const b=document.createElement('button');b.className='chip';b.id='hMru';b.type='button';b.style.cssText='cursor:pointer;font:inherit';b.textContent='🐈 '+_t('Mruczek (H)','Mruczek (H)','米鲁切克（H）');b.title=_t('Zamień się w Mruczka i zwiedzaj świat kocimi oczami','Turn into Mruczek and explore the world through a cat’s eyes','变成米鲁切克，用猫的眼睛探索世界');b.addEventListener('click',e=>{e.stopPropagation();auInit&&auInit();b.blur();mrpStart()});const rb=$('hRescue');rb.parentNode.insertBefore(b,rb)}catch(e){window.__cgErr=e.stack}
+// Ratunek wyłącza kota
+try{const rb=$('hRescue');rb&&rb.addEventListener('click',()=>{if(MRP.on){MRP.on=false;MRP.back=0;C.state='follow';if(MRP.gm){MRP.gm.g.parent&&MRP.gm.g.parent.remove(MRP.gm.g);MRP.gm=null}}},true)}catch(e){}
+[['mrp1','🐈',_t('Kocim okiem','Through a cat’s eyes','猫的视角'),_t('Pierwszy raz zamień się w Mruczka (H)','Turn into Mruczek for the first time (H)','第一次变成米鲁切克（H）'),()=>achCnt('mrpSwap')>=1,['pink','cat'],()=>achCnt('mrpSwap')],
+ ['mrp5','🐾',_t('Kocie obowiązki','Cat duties','猫的职责'),_t('Załatw wszystkie 5 kocich spraw jednego dnia','Do all 5 bits of cat business in one day','一天之内完成全部5件猫的事务'),()=>achCnt('mrpAll')>=1,['sun','paws'],()=>mrpS().done.length/5],
+ ['mrpm','🐭',_t('Postrach myszek','Terror of mice','老鼠克星'),_t('Złap 5 myszek-zabawek w jednym polowaniu','Catch 5 toy mice in one hunt','一次狩猎抓到5只玩具老鼠'),()=>(S.mrp&&S.mrp.mice||0)>=5,['green','mouse'],()=>(S.mrp&&S.mrp.mice||0)/5]
+].forEach(([id,e,n,d,cond,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]='special';ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
+window.__v298={start:mrpStart,end:mrpEnd,mouse:mrpMouse,MRP};
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
