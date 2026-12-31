@@ -131,7 +131,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='298';
+window.CG_VERSION='299';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -14160,6 +14160,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+['299','Poprawka grywalnego Mruczka: w kocim widoku nie widać już rąk babci, laski, balkonika ani parasola.','Playable Mruczek fix: the cat view no longer shows Grandma’s hands, cane, walking frame or umbrella.','可操作米鲁切克修复：猫的视角里不再出现奶奶的手、拐杖、助行器和雨伞。'],
 ['298','Grywalny Mruczek, cz. 1 — kocia zamiana: klawisz H zamienia babcię w Mruczka. Kocie oczy tuż nad podłogą, szybki bieg, wysoki skok, miauczenie (F), pięć codziennych kocich spraw (drapanie fotela, zrzucanie kubka, gapienie się na rybki, drzemka na łóżku, polowanie na myszkę) i powrót do drzemiącej babci.','Playable Mruczek, part 1 — the cat swap: H turns Grandma into Mruczek. Cat eyes just above the floor, fast running, high jumps, meowing (F), five daily bits of cat business (scratching the armchair, knocking off the mug, staring at the fish, a nap on the bed, a mouse hunt) and a return to the dozing Grandma.','可操作的米鲁切克（一）——猫咪互换：按H把奶奶换成米鲁切克。贴近地面的猫眼视角、快速奔跑、高高跳起、喵喵叫（F）、每天五件猫的事务（挠扶手椅、推杯子、盯鱼、在床上打盹、抓老鼠），最后回到打盹的奶奶身边。'],
 ['297','Wielka Tajemnica, rozdział 10 — finał: cała wyspa przy moście Bogumiła, złożenie ośmiu odłamków z iskrą z serca babci, zielona fala, koty wracają do domów, fajerwerki i świecący Kamień Mostu nad mostem w skansenie.','The Great Mystery, chapter 10 — the finale: the whole island at Bogumił’s bridge, assembling eight shards with a spark from Grandma’s heart, a green wave, cats coming home, fireworks and the glowing Bridge Stone above the bridge in the open-air museum.','大谜团第十章——大结局：全岛聚在博古米乌桥边，八块碎片加上奶奶心中的火花合为一体，绿色波浪、猫咪回家、烟花，以及露天博物馆桥上发光的桥石。'],
 ['296','Wielka Tajemnica, rozdział 9: Serce kamienia — fotel „Turbo-Trwała” w Salonie Bena, nić wspomnień do ułożenia w umyśle babci i odkrycie, że serce Kamienia Mostu bije w niej od 1979 roku.','The Great Mystery, chapter 9: The heart of the stone — the „Turbo-Perm” chair in Ben’s Salon, a thread of memories to put in order in Grandma’s mind, and the discovery that the heart of the Bridge Stone has been beating in her since 1979.','大谜团第九章：石之心——本的沙龙里的“涡轮烫发”椅、奶奶心里要排好的记忆之线，以及桥石之心从1979年起就在她心中跳动的发现。'],
@@ -22457,6 +22458,8 @@ function mrpMeow(){if(MRP.meow>0)return;MRP.meow=.6;sfx('meow');float(['Miau!','
   else{camera.position.y=Math.max(gH+.18,camera.position.y-1.12);camera.rotation.z=P.moving?Math.sin(P.walk*2)*.012:0}}}
 {const s0=syncCreatures;syncCreatures=function(){s0();if(!MRP.on)return;cat.g.visible=!!(TP&&!tpNear)&&!anim;cat.g.position.y+=P.jy;if(cat.g.parent!==LV[view].g)LV[view].g.add(cat.g)}}
 {const g0=updateGM;updateGM=function(){g0();if(MRP.on&&GM)GM.g.visible=false}}
+{const v0=updateVM;updateVM=function(){v0();if(MRP.on){VM.visible=false;WK.visible=false;LH.visible=false}}}
+{const u0=updateUmbrella;updateUmbrella=function(){u0();if(MRP.on&&!(TP&&!tpNear))UMB.visible=false}}
 {const t0=updateThieves;updateThieves=function(dt){if(MRP.on)return;return t0(dt)}}
 {const k0=updateKitten;updateKitten=function(dt){if(!MRP.on)return k0(dt);const dx=P.x-K.x,dz=P.z-K.z,d=Math.hypot(dx,dz)||.01;K.moving=false;if(d<7&&d>1){moveK(dx/d*1.6*dt,dz/d*1.6*dt);K.moving=true;K.walk+=dt*14}else K.ry=Math.atan2(-dz,dx)}}
 if(typeof invUse==='function'){const i0=invUse;invUse=function(){if(MRP.on){toast(_t('🐈 Koty nie noszą plecaków. Mają kieszenie… nie, jednak nie mają.','🐈 Cats don’t carry backpacks. They have pockets… no, actually they don’t.','🐈 猫不背背包。它们有口袋……不，其实没有。'),2.5);return}return i0.apply(this,arguments)}}
