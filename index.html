@@ -131,7 +131,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='285';
+window.CG_VERSION='286';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -14160,6 +14160,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+['286','Karta wyniku po mleku i herbatce ma własne zdania, a nie te z gotowania.','The result card after milk and tea now has its own lines instead of the cooking ones.','牛奶和茶的结果卡片现在有自己的句子，不再用做菜的。'],
 ['285','Ciepłe mleko z ekspresu i herbatka babci to teraz mini-gry: nalewanie i spienianie mleka parą oraz gotowanie wody, nalewanie, parzenie i plasterek cytryny.','Warm milk from the coffee machine and Grandma’s tea are now mini-games: pouring and steaming the milk, and boiling the water, pouring, brewing and adding a lemon slice.','咖啡机热牛奶和奶奶的茶现在是小游戏：倒牛奶、蒸汽打奶泡，以及烧水、倒水、泡茶、放柠檬片。'],
 ['284','Nowe sny: lodowa góra, dżungla, kocia biblioteka, tęczowa wrotkarnia, lampiony i koszmarek ze skarpetkami. Nowe świadome sny: ciasteczka, bałwanki i kłębki.','New dreams: the ice-cream mountain, the jungle, the cats’ library, the rainbow roller rink, lanterns and a sock nightmare. New lucid dreams: cookies, snowmen and yarn balls.','新梦：冰淇淋山、丛林、猫咪图书馆、彩虹轮滑场、灯笼和袜子噩梦。新清醒梦：饼干、雪人和毛线球。'],
  ['283',_t('Konkurs na najwyższą pianę w łazience: prysznic podnosi pianę, trzy płyny do kąpieli, piramida z bąbelków, która zsypuje się, gdy jest za stroma, łapa Mruczka do przepędzenia wodą, czterech rywali i puchary na półce nad wanną.','The tallest-foam contest in the bathroom: the shower raises the foam, three bubble baths, a bubble pyramid that slides when it gets too steep, Mruczek’s paw to chase off with water, four rivals and cups on the shelf above the bath.','浴室里的最高泡沫大赛：花洒让泡沫升高，三种泡泡浴液，太陡就会塌的泡泡金字塔，要用水赶走的米鲁切克爪子，四位对手，以及浴缸上方架子上的奖杯。')],
@@ -16028,7 +16029,7 @@ function ckPlay(id,cb){const o=CKG[id],q=CK[id],s={},on=U=>!U.over&&!U.fin&&U.rd
       U.done=k=>{if(!U.fin)U.fin={t:1,k:clamp(k,0,1)}}},
     step:(dt,G,U)=>{if(U.msg&&(U.msg.k-=dt)<=0)U.msg=null;U.cat.g.position.y=Math.abs(Math.sin(G.t*2))*.03;if(U.rd>0){if(U.go)U.rd-=dt;return}
       if(U.fin){U.fin.t-=dt;o.idle&&o.idle(dt,U,s);if(U.fin.t<=0){const k=U.fin.k,st=U.stars=k>=.7?3:k>=.35?2:1,b=ckS(),nw=st>(b.best[id]||0);b.best[id]=Math.max(b.best[id]||0,st);b.n[id]=(b.n[id]||0)+1;
-        U.finish(v9Star(st)+' '+q.n,[[_t('Trochę przypalone, ale zjadliwe.','A bit burnt, but edible.','有点糊，但还能吃。'),_t('Pyszne, jak u mamy!','Delicious, just like Mum\'s!','真好吃，像妈妈做的！'),_t('Mistrzostwo! Mruczek też chce kawałek.','Masterful! Mruczek wants a bite too.','大师级！米鲁切克也想来一口。')][st-1],L3(`Wynik: ${Math.round(k*100)}%`,`Score: ${Math.round(k*100)}%`,`得分：${Math.round(k*100)}%`)].concat(nw?[_t('⭐ Nowy najlepszy wynik!','⭐ New best result!','⭐ 新的最佳成绩！')]:[]))}return}
+        U.finish(v9Star(st)+' '+q.n,[(q.fin||[_t('Trochę przypalone, ale zjadliwe.','A bit burnt, but edible.','有点糊，但还能吃。'),_t('Pyszne, jak u mamy!','Delicious, just like Mum\'s!','真好吃，像妈妈做的！'),_t('Mistrzostwo! Mruczek też chce kawałek.','Masterful! Mruczek wants a bite too.','大师级！米鲁切克也想来一口。')])[st-1],L3(`Wynik: ${Math.round(k*100)}%`,`Score: ${Math.round(k*100)}%`,`得分：${Math.round(k*100)}%`)].concat(nw?[_t('⭐ Nowy najlepszy wynik!','⭐ New best result!','⭐ 新的最佳成绩！')]:[]))}return}
       o.step(dt,G,U,s)},
     hud:(G,U)=>{if(U.rd>0)G.btn.push([0,0,800,450,()=>skip(U)]);else if(o.act||o.hold)G.btn.push([0,0,800,450,()=>go1(U),o.hold?'Space':null]);
       if(U.rd<=0){o.hud&&o.hud(G,U,s);if(o.hot)o.hot(U,s).forEach(([p,l,r],i)=>{const[x,y]=ckXY(U,p);G.btn.push([x-r,y-r,2*r,2*r,()=>on(U)&&o.hit(i,U,s)]);if(l!=null){circ(x,y+r*.72,12,'rgba(20,24,44,.8)');txt(l,x,y+r*.72+1,14,'#ffffff','center',800,FB)}})}
@@ -21584,6 +21585,8 @@ const drkLbl=(t,y=372)=>{c.font=`800 16px ${FB}`;const w=c.measureText(t).width+
 const drkQ=(v,a,b,f)=>v>=a&&v<=b?1:clamp(1-(v<a?a-v:v-b)/f,0,1);
 CK.milk={e:'🥛',n:_t('Ciepłe mleko z ekspresu','Warm milk from the machine','咖啡机热牛奶'),h:_t('Trzymaj spację i nalej mleko do zielonej kreski. Potem ↑ ↓ trzymaj dyszę tuż pod powierzchnią (rośnie pianka), grzej parą spacją i puść przy 58–72°C. Uwaga, żeby nie wykipiało!','Hold Space and pour milk up to the green line. Then use ↑ ↓ to keep the wand just under the surface (foam grows), steam with Space and let go at 58–72°C. Don’t let it boil over!','按住空格把牛奶倒到绿线。然后用 ↑ ↓ 让蒸汽棒刚好在液面下（起奶泡），按住空格加热，到58–72°C松开。别让它溢出！')};
 CK.tea={e:'🍵',n:_t('Herbatka babci','Grandma’s tea','奶奶的茶'),h:_t('Trzymaj spację: grzej czajnik i puść, gdy gwiżdże. Trzymaj spację: nalej wrzątek do kreski. Naciśnij spację, gdy herbata jest bursztynowa, i jeszcze raz, gdy cytryna jest nad filiżanką.','Hold Space: heat the kettle and let go when it whistles. Hold Space: pour water up to the line. Press Space when the tea is amber, and again when the lemon is over the cup.','按住空格烧水，鸣笛时松开。按住空格倒水到线。茶变成琥珀色时按空格，柠檬在杯子上方时再按一次。')};
+CK.milk.fin=[_t('Trochę za gorące, ale da się wypić.','A bit too hot, but drinkable.','有点烫，但还能喝。'),_t('Ciepłe i pyszne, jak u mamy!','Warm and lovely, just like Mum’s!','暖暖的真好喝，像妈妈做的！'),_t('Mistrzostwo! Pianka jak chmurka, a Mruczek oblizuje wąsy.','Masterful! Foam like a cloud, and Mruczek is licking his whiskers.','大师级！奶泡像云朵，米鲁切克在舔胡子。')];
+CK.tea.fin=[_t('Trochę za mocna, ale rozgrzewa.','A bit strong, but it warms you up.','有点浓，但很暖身。'),_t('Dobra herbatka, tak się parzy!','A good cup of tea, that’s how it’s done!','好茶，就该这样泡！'),_t('Mistrzostwo! Herbatka bursztynowa jak zachód słońca.','Masterful! Tea as amber as a sunset.','大师级！茶像日落一样琥珀色。')];
 CKG.milk={cam:[.8,2.7,5.4],look:[.8,1.25,0],hold:1,
  build(sc,U,s){Object.assign(s,{ph:0,lvl:0,jx:2.4,jy:.1,t:8,foam:0,mv:0,q:[0,0,0],pv:false,st:0,boil:0,scr:0});
   const M=new THREE.Group();sc.add(M);box(M,2.2,2.7,1.4,'#c8ccd4',-.9,0,-.9);boxC(M,2.24,.3,1.44,'#3a3e48',-.9,2.75,-.9);boxC(M,1.6,.08,.9,'#2a2c32',-.9,.05,-.2);boxC(M,1.4,.9,.06,'#1a1c22',-.9,1.9,-.18);
