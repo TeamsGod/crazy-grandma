@@ -131,7 +131,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='284';
+window.CG_VERSION='285';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -14160,6 +14160,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+['285','Ciepłe mleko z ekspresu i herbatka babci to teraz mini-gry: nalewanie i spienianie mleka parą oraz gotowanie wody, nalewanie, parzenie i plasterek cytryny.','Warm milk from the coffee machine and Grandma’s tea are now mini-games: pouring and steaming the milk, and boiling the water, pouring, brewing and adding a lemon slice.','咖啡机热牛奶和奶奶的茶现在是小游戏：倒牛奶、蒸汽打奶泡，以及烧水、倒水、泡茶、放柠檬片。'],
 ['284','Nowe sny: lodowa góra, dżungla, kocia biblioteka, tęczowa wrotkarnia, lampiony i koszmarek ze skarpetkami. Nowe świadome sny: ciasteczka, bałwanki i kłębki.','New dreams: the ice-cream mountain, the jungle, the cats’ library, the rainbow roller rink, lanterns and a sock nightmare. New lucid dreams: cookies, snowmen and yarn balls.','新梦：冰淇淋山、丛林、猫咪图书馆、彩虹轮滑场、灯笼和袜子噩梦。新清醒梦：饼干、雪人和毛线球。'],
  ['283',_t('Konkurs na najwyższą pianę w łazience: prysznic podnosi pianę, trzy płyny do kąpieli, piramida z bąbelków, która zsypuje się, gdy jest za stroma, łapa Mruczka do przepędzenia wodą, czterech rywali i puchary na półce nad wanną.','The tallest-foam contest in the bathroom: the shower raises the foam, three bubble baths, a bubble pyramid that slides when it gets too steep, Mruczek’s paw to chase off with water, four rivals and cups on the shelf above the bath.','浴室里的最高泡沫大赛：花洒让泡沫升高，三种泡泡浴液，太陡就会塌的泡泡金字塔，要用水赶走的米鲁切克爪子，四位对手，以及浴缸上方架子上的奖杯。')],
  ['282',_t('Kasia urodziła Kajtka! Codziennie od 8:00 do 20:00 wnuczek-dzidziuś jest u babci: łóżeczko z karuzelą w sypialni, karmienie butelką, przewijanie, kołysanki, „a kuku”, kąpiel i spacery w wózku. Kajtek ma 9 miesięcy i nigdy nie dorośnie.','Kasia gave birth to Kajtek! Every day from 8:00 to 20:00 the baby grandson stays with Grandma: a cot with a mobile in the bedroom, bottle-feeding, nappy changes, lullabies, peekaboo, baths and pram walks. Kajtek is 9 months old and will never grow up.','卡霞生了开特克！每天8:00到20:00，小孙子都在奶奶家：卧室里带旋转玩具的婴儿床、喂奶、换尿布、摇篮曲、躲猫猫、洗澡和推婴儿车散步。开特克九个月大，永远不会长大。')],
@@ -16168,7 +16169,7 @@ function ckBreakfast(id){const q=CK[id];if(!q.need.every(k=>fr(k)>0))return;ckPl
   startAnim('cook',2.4,()=>{up('gfull',Math.round(q.f*CK_M[st]));up('ghappy',Math.round(q.j*CK_M[st])+(h>=5&&h<11?6:0));sfx('munch');float(_t('Mniam!','Yum!','好吃！'),3.3,1.4,.5,'#ffcf5a');say(q.say,3.5);if(catHere())upc('happy',5)},null,TOASTER)})}
 {const l0=lifeColl;lifeColl=function(){const L=l0();try{const b=ckS().best,ks=Object.keys(CK);L.push({e:'🍳',n:_t('Dania ugotowane przez babcię','Dishes cooked by Grandma','奶奶做过的菜'),list:ks.map(k=>[CK[k].e+' '+CK[k].n+ckBest(k),!!b[k]]),own:ks.filter(k=>b[k]).length})}catch(e){window.__cgErr=e.stack}return L}}
 [['bfast4','🥞',_t('Śniadanie mistrzów','Breakfast of champions','冠军早餐'),_t('Zrób wszystkie 4 śniadania z tostera','Make all 4 toaster breakfasts','做齐烤面包机的4种早餐'),()=>CK_BF.every(k=>ckS().best[k]),'home',['sun','pot'],()=>CK_BF.filter(k=>ckS().best[k]).length/4],
- ['ckall','👩‍🍳',_t('Szefowa kuchni','Head chef','厨房大总管'),_t('Ugotuj każde z 14 dań w mini-grach','Cook each of the 14 mini-game dishes','在小游戏中做齐14道菜'),()=>Object.keys(CK).every(k=>k==='tort'||ckS().best[k]),'home',['gold','pot'],()=>Object.keys(CK).filter(k=>k!=='tort'&&ckS().best[k]).length/14],
+ ['ckall','👩‍🍳',_t('Szefowa kuchni','Head chef','厨房大总管'),_t('Ugotuj każde z 14 dań w mini-grach','Cook each of the 14 mini-game dishes','在小游戏中做齐14道菜'),()=>Object.keys(CK).every(k=>['tort','milk','tea'].includes(k)||ckS().best[k]),'home',['gold','pot'],()=>Object.keys(CK).filter(k=>!['tort','milk','tea'].includes(k)&&ckS().best[k]).length/14],
  ['ckstar','🌟',_t('Gwiazdkowa kuchnia','Star-rated kitchen','星级厨房'),_t('Zdobądź 3 gwiazdki w 7 różnych daniach','Get 3 stars in 7 different dishes','7道不同的菜拿到3星'),()=>Object.values(ckS().best).filter(v=>v>=3).length>=7,'home',['gold','star'],()=>Object.values(ckS().best).filter(v=>v>=3).length/7]
 ].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
 
@@ -20274,7 +20275,7 @@ window.__v273={S:v73S,race:ttRace,hh:hhFeed,sew:fsSew,show:fsShow,dress:fsDress,
 function v74S(){const o=S.v274=S.v274||{};o.ct=o.ct||{d:-1,win:0,n:0,best:0};o.utw=o.utw||{c:{},d:-1,dip:0};o.tm=o.tm||{st:[2,2,2],td:-1,md:-1,lv:0,cups:[]};o.mt=o.mt||{p:0,bd:-1,open:0,rides:0};o.lf=o.lf||{d:-1,ok:0,n:0};return o}
 
 /* ---------- 1. TURNIEJ KUCHNI SĄSIEDZKIEJ ---------- */
-const CT_DISH=()=>Object.keys(CK).filter(k=>CKG[k]&&!['speed','rage','shield','tort'].includes(k));
+const CT_DISH=()=>Object.keys(CK).filter(k=>CKG[k]&&!['speed','rage','shield','tort','milk','tea'].includes(k));
 const CT_RIV=[['👒','Krysia'],['🥩','Bogdan'],['💐','Wiesia']];
 {const g=new THREE.Group();g.position.set(-1.3,0,2.6);CLB.g.add(g);box(g,1.6,.85,.7,'#f4f0e8',0,0,0);box(g,1.65,.05,.75,'#c8a060',0,.85,0);[-.5,0,.5].forEach((x,i)=>{cyl(g,.15,.15,.12,'#8a8a92',x,.9,0,12)});const sg=canvasTex(256,48,()=>{R(0,0,256,48,'#b0587a');txt(_t('🍳 TURNIEJ KUCHNI','🍳 COOKING CONTEST','🍳 厨艺大赛'),128,26,22,'#fff','center',900,FD)});plane(g,1.4,.26,new THREE.MeshLambertMaterial({map:sg}),0,1.5,-.3);CLB.cols.push({x1:-2.15,x2:-.45,z1:2.2,z2:3})}
 {const s0=CLB.spots;CLB.spots=()=>s0().concat([sp3(-1.3,1.7,v74S().ct.d===S.day?_t('🍳 Turniej kuchni (dziś już się odbył)','🍳 Cooking contest (already held today)','🍳 厨艺大赛（今天已举行）'):_t('🍳 Turniej kuchni sąsiedzkiej — 3 dania przed jury','🍳 Neighbourhood cooking contest — 3 dishes for the jury','🍳 邻里厨艺大赛——为评委做3道菜'),ctMenu,.8)])}
@@ -21573,6 +21574,91 @@ LUC_G.push(
  ['luc3new','💭',_t('Mistrzyni świadomych snów','Lucid dream master','清醒梦大师'),_t('Zagraj w świadomym śnie w ciasteczka, bałwanki i kłębki','Play the cookies, snowmen and yarn lucid dreams','在清醒梦里玩饼干、雪人和毛线球'),()=>['cookies','snowmen','yarnball'].every(k=>S.luc&&S.luc.best&&S.luc.best[k]!=null),'special',['night','star'],()=>['cookies','snowmen','yarnball'].filter(k=>S.luc&&S.luc.best&&S.luc.best[k]!=null).length/3]
 ].forEach(([id,e,n,d,cond,cat0,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]=cat0;ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
 window.__v284={dreams:['icemount','jungle','catlib','skate','lantern','nmsocks'],lucid:['cookies','snowmen','yarnball']};
+
+/* ===== v285: CIEPŁE MLEKO Z EKSPRESU · HERBATKA (mini-gry) =====
+   Dwa nowe „dania” w CK/CKG (napoje): milk (nalewanie do dzbanka → spienianie dyszą ekspresu, temperatura 58–72°C), tea (gotowanie wody w czajniku → nalewanie → parzenie torebki → plasterek cytryny).
+   Grane przez ckPlay, ale nie liczą się do „Szefowej kuchni” (ckall) ani turnieju (CT_DISH). Menu napojów drinkMenu opakowane: herbatka = gra, nowa pozycja „ciepłe mleko”. */
+const DRK_ID=['milk','tea'];
+const drkEdge=(G,s)=>{const p=!!G.K.Space&&!s.pv;s.pv=!!G.K.Space;return p};
+const drkLbl=(t,y=372)=>{c.font=`800 16px ${FB}`;const w=c.measureText(t).width+28;rr(400-w/2,y-14,w,28,14,'rgba(20,24,44,.85)');txt(t,400,y+1,16,'#ffffff','center',800,FB)};
+const drkQ=(v,a,b,f)=>v>=a&&v<=b?1:clamp(1-(v<a?a-v:v-b)/f,0,1);
+CK.milk={e:'🥛',n:_t('Ciepłe mleko z ekspresu','Warm milk from the machine','咖啡机热牛奶'),h:_t('Trzymaj spację i nalej mleko do zielonej kreski. Potem ↑ ↓ trzymaj dyszę tuż pod powierzchnią (rośnie pianka), grzej parą spacją i puść przy 58–72°C. Uwaga, żeby nie wykipiało!','Hold Space and pour milk up to the green line. Then use ↑ ↓ to keep the wand just under the surface (foam grows), steam with Space and let go at 58–72°C. Don’t let it boil over!','按住空格把牛奶倒到绿线。然后用 ↑ ↓ 让蒸汽棒刚好在液面下（起奶泡），按住空格加热，到58–72°C松开。别让它溢出！')};
+CK.tea={e:'🍵',n:_t('Herbatka babci','Grandma’s tea','奶奶的茶'),h:_t('Trzymaj spację: grzej czajnik i puść, gdy gwiżdże. Trzymaj spację: nalej wrzątek do kreski. Naciśnij spację, gdy herbata jest bursztynowa, i jeszcze raz, gdy cytryna jest nad filiżanką.','Hold Space: heat the kettle and let go when it whistles. Hold Space: pour water up to the line. Press Space when the tea is amber, and again when the lemon is over the cup.','按住空格烧水，鸣笛时松开。按住空格倒水到线。茶变成琥珀色时按空格，柠檬在杯子上方时再按一次。')};
+CKG.milk={cam:[.8,2.7,5.4],look:[.8,1.25,0],hold:1,
+ build(sc,U,s){Object.assign(s,{ph:0,lvl:0,jx:2.4,jy:.1,t:8,foam:0,mv:0,q:[0,0,0],pv:false,st:0,boil:0,scr:0});
+  const M=new THREE.Group();sc.add(M);box(M,2.2,2.7,1.4,'#c8ccd4',-.9,0,-.9);boxC(M,2.24,.3,1.44,'#3a3e48',-.9,2.75,-.9);boxC(M,1.6,.08,.9,'#2a2c32',-.9,.05,-.2);boxC(M,1.4,.9,.06,'#1a1c22',-.9,1.9,-.18);
+  s.lamp=sph(M,.07,new THREE.MeshLambertMaterial({color:'#3a5a3a',emissive:'#000000'}),-.3,1.95,-.12,8);cyl(M,.12,.12,.25,'#8a8e98',-1.4,1.25,-.2,10);
+  boxC(M,.5,.14,.14,'#a8acb4',.35,2.25,-.4);s.knob=cyl(M,.12,.12,.12,'#d04a3a',.2,2.35,-.25,12);s.knob.rotation.x=Math.PI/2;
+  s.wand=cyl(M,.045,.045,1.25,'#e8ecf2',.9,1.0,-.4,10);sph(M,.06,'#e8ecf2',.9,1.0,-.4,8);
+  const ct=s.cart=nmGrp(sc,2.4,2.3,-.4);box(ct,.5,.9,.4,'#ffffff',0,0,0);box(ct,.52,.25,.42,'#4a90e0',0,.3,0);cone(ct,.3,.25,'#ffffff',0,.9,0,4);s.stream=cyl(sc,.05,.05,1,'#ffffff',2.4,0,-.4,8);s.stream.visible=false;
+  const J=s.jug=nmGrp(sc,s.jx,s.jy,-.4);cyl(J,.44,.36,1.1,new THREE.MeshPhongMaterial({color:'#e4e8f0',transparent:true,opacity:.38,shininess:80}),0,0,0,22);boxC(J,.12,.6,.12,'#c8ccd4',.52,.6,0);
+  s.mk=cyl(J,.39,.34,1,'#fffdf6',0,.02,0,20);s.fm=cyl(J,.395,.395,1,'#f6ead4',0,0,0,20);s.line=new THREE.Mesh(new THREE.TorusGeometry(.43,.02,4,24),mat('#4ac86a',{emissive:'#1a6a2a'}));s.line.rotation.x=Math.PI/2;s.line.position.y=.02+.65;J.add(s.line);
+  s.th=cyl(sc,.05,.05,.01,'#e83a3a',2.0,0,.6,8)},
+ surf(s){return s.jy+.02+s.lvl+s.foam*.22},
+ step(dt,G,U,s){const H=!!G.K.Space;
+  if(s.ph===0){s.cart.rotation.z=H?Math.min(2.2,s.cart.rotation.z+dt*6):Math.max(0,s.cart.rotation.z-dt*6);s.stream.visible=H&&s.cart.rotation.z>1.6;
+   if(s.stream.visible){s.lvl+=dt*.3;s.pour=1;const top=2.3,bot=s.jy+.02+s.lvl;s.stream.scale.y=top-bot;s.stream.position.y=bot}else if(s.pour&&!H){s.pour=0;if(s.lvl>.12){s.q[0]=drkQ(s.lvl,.52,.8,.35);ckGood(U,s.q[0]);s.ph=.5;s.mv=0}}
+   if(s.lvl>1.02){s.pour=0;s.lvl=1.02;s.q[0]=.15;ckPop(U,_t('Przelało się!','It overflowed!','溢出来了！'),'#ff9a8a');sfx('splash');s.stream.visible=false;s.ph=.5;s.mv=0}}
+  else if(s.ph===.5){s.mv+=dt/.9;const k=Math.min(1,s.mv);s.jx=lerp(2.4,.9,k);s.cart.position.y=2.3+k*1.5;s.line.visible=false;if(k>=1){s.ph=1;U.puff(.9,1.3,-.4,'#ffffff',4,.3,1,.1)}}
+  else if(s.ph===1){s.jy=clamp(s.jy+((v9U(G)?1:0)-(v9D(G)?1:0))*dt*.9,0,1.1);const d=this.surf(s)-1.0;
+   s.knob.rotation.z=H?1.2:0;s.lamp.material.emissive.set(H?'#3aff6a':'#000000');
+   if(H){if(d>0){s.t+=dt*(d>.3?11:8);if(d<=.3){s.foam=Math.min(1,s.foam+dt*.2);if(Math.random()<dt*14)U.puff(.9+rand(-.25,.25),this.surf(s)+.05,-.4,'#fffaf0',1,.2,.6,.06)}if(Math.random()<dt*6)sfx('hiss')}
+    else{s.t+=dt*2;s.scr+=dt;if(Math.random()<dt*20)U.puff(.9,1.0,-.4,'#ffffff',2,.8,1.6,.12);if(Math.random()<dt*4)sfx('steam')}
+    if(s.t>=84){s.boil=1;ckPop(U,_t('Wykipiało!','It boiled over!','沸溢了！'),'#ff9a8a');sfx('splash');for(let i=0;i<10;i++)U.puff(.9+rand(-.4,.4),this.surf(s),-.4,'#ffffff',2,.6,1.2,.12);return this.fin(U,s)}}
+   else if(s.st&&s.t>=45)return this.fin(U,s);
+   if(H)s.st=1;if(!H&&s.t<45)s.st=0}
+  s.jug.position.set(s.jx,s.jy,-.4);s.mk.scale.y=Math.max(.001,s.lvl);s.fm.position.y=.02+s.lvl;s.fm.scale.y=Math.max(.001,s.foam*.22);s.fm.visible=s.foam>.01},
+ fin(U,s){s.q[1]=s.boil?.15:drkQ(s.t,58,72,18);s.q[2]=clamp(s.foam/.75,0,1);ckGood(U,s.q[1]);s.ph=2;s.lamp.material.emissive.set('#000000');s.knob.rotation.z=0;U.done((s.q[0]+s.q[1]*1.3+s.q[2]*.7)/3)},
+ hud(G,U,s){ckN(U,s.ph<1?1:2,2);if(s.ph===0){ckGauge(230,404,340,s.lvl/1.1,.52/1.1,.8/1.1);drkLbl(_t('Trzymaj spację — nalewaj mleko do zielonej kreski','Hold Space — pour milk up to the green line','按住空格——倒牛奶到绿线'))}
+  else if(s.ph===1){ckGauge(230,404,340,s.t/90,58/90,72/90);txt(Math.round(s.t)+'°C',600,416,17,'#ffffff','left',800,FB);const d=this.surf(s)-1.0;
+   drkLbl(d<=0?_t('↑ Podnieś dzbanek — dysza jest nad mlekiem!','↑ Raise the jug — the wand is above the milk!','↑ 抬高奶缸——蒸汽棒在牛奶上面！'):d>.3?_t('↓ Opuść trochę — dysza za głęboko, nie ma pianki','↓ Lower it a bit — the wand is too deep, no foam','↓ 放低一点——太深了，没有奶泡'):_t('Pięknie! Trzymaj spację i spieniaj','Lovely! Hold Space and froth','很好！按住空格打奶泡'));
+   v9Pill(L3(`Pianka ${Math.round(s.foam*100)}%`,`Foam ${Math.round(s.foam*100)}%`,`奶泡 ${Math.round(s.foam*100)}%`),640,8)}}};
+CKG.tea={cam:[0,2.9,5.8],look:[0,1.15,0],hold:1,
+ build(sc,U,s){Object.assign(s,{ph:0,h:0,lvl:0,c:0,q:[0,0,0,0],pv:false,mv:0,lx:0,lt:0,ly:2.4,drop:0,wh:0,pour:0});
+  const st=nmGrp(sc,-1.6,0,0);box(st,1.4,.3,1.2,'#e8e8ee',0,0,0);s.plate=ckM('#3a3a40');cyl(st,.48,.48,.05,s.plate,0,.3,0,22);
+  const K=s.ket=nmGrp(sc,-1.6,.35,0);const kb=sph(K,.55,'#e85a6a',0,.55,0,18);kb.scale.y=.95;cyl(K,.5,.55,.1,'#c8404e',0,0,0,18);const sp=cyl(K,.08,.12,.6,'#e85a6a',0,0,0,10);sp.rotation.z=-1;sp.position.set(.55,.55,0);
+  const hd=new THREE.Mesh(new THREE.TorusGeometry(.32,.05,6,18,Math.PI),mat('#4a3a3a'));hd.position.y=.95;K.add(hd);sph(K,.08,'#ffd84a',0,1.08,0,8);s.spout=[.85,.78];
+  const C=s.cup=nmGrp(sc,.6,0,0);cyl(C,.7,.6,.12,'#ffffff',0,0,0,24);cyl(C,.42,.32,.7,new THREE.MeshPhongMaterial({color:'#ffffff',transparent:true,opacity:.45}),0,.12,0,22);const hh=new THREE.Mesh(new THREE.TorusGeometry(.2,.05,6,14),mat('#ffffff'));hh.position.set(.5,.5,0);C.add(hh);
+  s.tm=new THREE.MeshLambertMaterial({color:'#f4f0e0',transparent:true,opacity:.85});s.tw=cyl(C,.39,.31,1,s.tm,0,.13,0,20);s.tw.visible=false;
+  s.line=new THREE.Mesh(new THREE.TorusGeometry(.41,.015,4,24),mat('#4ac86a',{emissive:'#1a6a2a'}));s.line.rotation.x=Math.PI/2;s.line.position.y=.13+.75*.68;C.add(s.line);
+  s.bag=nmGrp(sc,.6,2.2,0);box(s.bag,.24,.3,.06,'#f4e8c8',0,0,0);cyl(s.bag,.008,.008,.8,'#ffffff',0,.3,0,4);box(s.bag,.14,.12,.02,'#e85a6a',0,1.1,0);s.bag.visible=false;
+  s.lem=nmGrp(sc,0,2.4,0);const lc=cyl(s.lem,.26,.26,.05,'#ffe24a',0,0,0,16);cyl(s.lem,.22,.22,.055,'#fff6b0',0,0,0,16);s.lem.rotation.x=1.2;s.lem.visible=false;
+  s.stream=cyl(sc,.04,.04,1,'#d8f0ff',.6,0,0,8);s.stream.visible=false},
+ step(dt,G,U,s){const H=!!G.K.Space,E=drkEdge(G,s);
+  if(s.ph===0){if(H){s.h+=dt*.27;s.plate.emissive&&s.plate.emissive.setRGB(.7,.15,0);if(s.h>.55&&Math.random()<dt*s.h*18)U.puff(-1.6+.85,.35+.85,0,'#ffffff',1,.4,1.2,.1);if(s.h>.8&&!s.wh){s.wh=1;sfx('kettle');sfx('whistle')}s.held=1}
+   else{s.plate.emissive&&s.plate.emissive.setRGB(0,0,0);if(s.held&&s.h>.15){s.q[0]=drkQ(s.h,.8,1.05,.4);ckGood(U,s.q[0]);s.ph=.5;s.mv=0}s.held=0}
+   if(s.h>1.3){s.q[0]=.3;ckPop(U,_t('Woda się wygotowuje!','The water is boiling away!','水快烧干了！'),'#ff9a8a');s.plate.emissive.setRGB(0,0,0);s.ph=.5;s.mv=0}}
+  else if(s.ph===.5){s.mv+=dt/.9;const k=Math.min(1,s.mv);s.ket.position.set(lerp(-1.6,-.35,k),lerp(.35,1.35,k),0);if(k>=1){s.ph=1;s.held=0}}
+  else if(s.ph===1){s.ket.rotation.z=H?Math.max(-.95,s.ket.rotation.z-dt*4):Math.min(0,s.ket.rotation.z+dt*4);s.stream.visible=H&&s.ket.rotation.z<-.7;s.tw.visible=s.lvl>0;
+   if(s.stream.visible){s.lvl+=dt*.33;s.held=1;const bot=.13+s.lvl*.68;s.stream.scale.y=Math.max(.01,1.75-bot);s.stream.position.set(.48,bot,0);if(Math.random()<dt*8)U.puff(.6,bot+.1,0,'#ffffff',1,.3,.8,.08)}
+   else if(s.held&&!H){s.q[1]=drkQ(s.lvl,.66,.9,.35);ckGood(U,s.q[1]);s.ph=1.5;s.mv=0;s.line.visible=false}
+   if(s.lvl>1){s.lvl=1;s.q[1]=.2;ckPop(U,_t('Przelało się!','It overflowed!','溢出来了！'),'#ff9a8a');sfx('splash');s.stream.visible=false;s.ph=1.5;s.mv=0}}
+  else if(s.ph===1.5){s.mv+=dt/.8;const k=Math.min(1,s.mv);s.ket.rotation.z=Math.min(0,s.ket.rotation.z+dt*4);s.ket.position.set(lerp(-.35,-1.6,k),lerp(1.35,.35,k),0);s.bag.visible=true;s.bag.position.y=lerp(2.2,.35,k);if(k>=1){s.ph=2;sfx('plop')}}
+  else if(s.ph===2){s.c+=dt*.19;s.bag.position.y=.35+Math.sin(G.t*3)*.05;if(Math.random()<dt*3)U.puff(.6+rand(-.2,.2),.13+s.lvl*.68+.1,0,'#ffffff',1,.2,.7,.08);
+   if(E||s.c>1.35){s.q[2]=drkQ(s.c,.55,.85,.4);ckGood(U,s.q[2]);s.ph=2.5;s.mv=0}}
+  else if(s.ph===2.5){s.mv+=dt/.6;s.bag.position.y=lerp(.35,2.6,Math.min(1,s.mv));if(s.mv>=1){s.bag.visible=false;s.ph=3;s.lem.visible=true;s.lt=0}}
+  else if(s.ph===3){if(!s.drop){s.lt+=dt;s.lx=.6+Math.sin(s.lt*1.6)*1.7;s.lem.position.set(s.lx,2.4,0);if(E){s.drop=1;s.vy=0;sfx('whoosh')}}
+   else{s.vy-=dt*9;s.lem.position.y+=s.vy*dt;const top=.13+s.lvl*.68+.04;if(s.lem.position.y<=top){const d=Math.abs(s.lx-.6);s.q[3]=d<.25?1:clamp(1-(d-.25)/.9,0,1);if(d<.45){s.lem.position.y=top;s.lem.rotation.x=0;sfx('plop');U.puff(.6,top+.1,0,'#fff6b0',6,.6,1.2,.1)}else{s.lem.visible=false;sfx('beep')}ckGood(U,s.q[3]);s.ph=4;U.done((s.q[0]+s.q[1]+s.q[2]+s.q[3])/4)}}}
+  s.tw.scale.y=Math.max(.001,s.lvl*.68);const tc=s.c<.7?ckC1.set('#f4f0e0').lerp(ckC2.set('#c8742a'),clamp(s.c/.7,0,1)):ckC1.set('#c8742a').lerp(ckC2.set('#3a1a0a'),clamp((s.c-.7)/.6,0,1));s.tm.color.copy(tc);s.tm.opacity=.8+Math.min(.18,s.c*.15)},
+ hud(G,U,s){const n=s.ph<1?1:s.ph<2?2:s.ph<3?3:4;ckN(U,Math.min(4,n),4);
+  if(s.ph===0){ckGauge(230,404,340,s.h/1.3,.8/1.3,1.05/1.3);drkLbl(s.h>.8?_t('Gwiżdże! Puść spację','It’s whistling! Let go of Space','鸣笛了！松开空格'):_t('Trzymaj spację — grzej wodę','Hold Space — heat the water','按住空格——烧水'))}
+  else if(s.ph===1){ckGauge(230,404,340,s.lvl,.66,.9);drkLbl(_t('Trzymaj spację — nalewaj do zielonej kreski','Hold Space — pour up to the green line','按住空格——倒到绿线'))}
+  else if(s.ph===2){const x=230,w=340,y=404;rr(x-4,y-4,w+8,30,14,'rgba(20,24,44,.85)');const gr=c.createLinearGradient(x,0,x+w,0);gr.addColorStop(0,'#f4f0e0');gr.addColorStop(.5,'#c8742a');gr.addColorStop(1,'#3a1a0a');c.fillStyle=gr;c.fillRect(x,y,w,22);c.strokeStyle='#4ac86a';c.lineWidth=3;c.strokeRect(x+w*.55/1.35,y,w*.3/1.35,22);const X=x+w*clamp(s.c/1.35,0,1);poly([[X-9,y-12],[X+9,y-12],[X,y+3]],'#ffffff');
+   drkLbl(_t('Naciśnij spację, gdy herbata jest bursztynowa','Press Space when the tea is amber','茶变成琥珀色时按空格'))}
+  else if(s.ph===3&&!s.drop)drkLbl(_t('Naciśnij spację nad filiżanką — plasterek cytryny!','Press Space over the cup — a lemon slice!','在杯子上方按空格——放柠檬片！'))}};
+// nie licz napojów do „Szefowej kuchni” i turnieju (tekstowe filtry są wcześniej w pliku)
+function drkPlay(id){if(anim||mode!=='play')return;ckPlay(id,st=>{const b=st||1;
+  if(id==='milk')activity('milk',2.6,{title:_t('Ciepłe mleko z pianką','Warm milk with foam','带奶泡的热牛奶'),joy:3+b*2,look:[3.62,1.1,-1.25],after:[_t('Mleko trochę za gorące… dmucham, dmucham.','The milk is a bit too hot… blow, blow.','牛奶有点烫……吹一吹。'),_t('Ciepłe mleczko z pianką — jak w dzieciństwie!','Warm milk with foam — just like when I was little!','带奶泡的热牛奶——跟小时候一样！'),_t('Pianka jak chmurka! Mruczek patrzy z zazdrością, ale dostanie kocie mleko.','Foam like a little cloud! Mruczek looks jealous, but he’s getting cat milk.','奶泡像云朵！米鲁切克很羡慕，不过它只能喝猫奶。')][b-1]});
+  else activity('tea',2.6,{title:_t('Herbatka z cytrynką','Tea with lemon','柠檬茶'),joy:3+b*2,look:[3.62,1.1,-1.25],after:[_t('Trochę za mocna, ale rozgrzewa.','A bit strong, but it warms me up.','有点浓，但很暖身。'),_t('Dobra herbatka z cytrynką. Tak się parzy!','A good cup of tea with lemon. That’s how it’s done!','一杯好柠檬茶。就该这样泡！'),_t('Herbatka idealna! Bursztynowa jak zachód słońca nad Bridgestone.','The perfect cup! Amber like a sunset over Bridgestone.','完美的茶！像布里奇斯通的日落一样琥珀色。')][b-1]});
+  cntUp(id==='milk'?'drkMilk':'drkTea')})}
+{const d0=drinkMenu;drinkMenu=function(){const oc=openChoice;openChoice=function(t,d,opts){openChoice=oc;if(Array.isArray(opts)){opts=opts.slice();const ti=opts.findIndex(o=>o&&/🍵/.test(o.label));if(ti>=0)opts[ti]=Object.assign({},opts[ti],{desc:L3(`mini-gra · najlepiej: ${v9Star(ckS().best.tea||0)}`,`mini-game · best: ${v9Star(ckS().best.tea||0)}`,`小游戏 · 最佳：${v9Star(ckS().best.tea||0)}`),act:()=>drkPlay('tea')});
+   const ci=opts.findIndex(o=>o&&/☕/.test(o.label));opts.splice(ci>=0?ci+1:0,0,{label:_t('🥛 Ciepłe mleko z ekspresu','🥛 Warm milk from the machine','🥛 咖啡机热牛奶'),desc:L3(`mini-gra · spienianie · najlepiej: ${v9Star(ckS().best.milk||0)}`,`mini-game · frothing · best: ${v9Star(ckS().best.milk||0)}`,`小游戏 · 打奶泡 · 最佳：${v9Star(ckS().best.milk||0)}`),act:()=>drkPlay('milk')})}
+   return oc.apply(this,[t,d,opts].concat([].slice.call(arguments,3)))};try{return d0.apply(this,arguments)}finally{openChoice=oc}}}
+[['drkMilk3','🥛',_t('Babcia barista','Grandma barista','咖啡师奶奶'),_t('Zdobądź 3 gwiazdki za ciepłe mleko z ekspresu','Get 3 stars for warm milk from the machine','热牛奶拿到3星'),()=>(ckS().best.milk||0)>=3,['sun','cup'],()=>(ckS().best.milk||0)/3],
+ ['drkTea3','🍵',_t('Mistrzyni herbaty','Tea master','泡茶大师'),_t('Zdobądź 3 gwiazdki za herbatkę babci','Get 3 stars for Grandma’s tea','奶奶的茶拿到3星'),()=>(ckS().best.tea||0)>=3,['pink','cup'],()=>(ckS().best.tea||0)/3],
+ ['drkTea10','🫖',_t('Popołudniowa herbatka','Afternoon tea','下午茶'),_t('Zaparz 10 herbatek w mini-grze','Brew 10 teas in the mini-game','在小游戏里泡10杯茶'),()=>achCnt('drkTea')>=10,['sun','pot'],()=>achCnt('drkTea')/10]
+].forEach(([id,e,n,d,cond,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]='home';ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
+window.__v285={milk:()=>drkPlay('milk'),tea:()=>drkPlay('tea')};
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
