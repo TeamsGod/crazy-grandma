@@ -25,7 +25,7 @@ window.langMenu=function(show){var p=document.getElementById('langPanel');if(!p)
   LS.forEach(function(r){var on=r[0]===L;h+='<button type="button" data-lang="'+r[0]+'" style="font:inherit;font-size:18px;font-weight:800;text-align:left;padding:16px 14px;border-radius:14px;cursor:pointer;border:2px solid '+(on?'#ffd84a':'#3a4462')+';background:'+(on?'#3a3420':'#222a3e')+';color:#f3f1ea"><span style="margin-right:8px">'+fl[r[0]]+'</span>'+r[1]+(on?' ✓':'')+'</button>'});
   p.innerHTML=h+'</div></div>';
   document.body.appendChild(p);
-  p.addEventListener('click',function(e){var b=e.target.closest('[data-lang]');if(b){var c=b.getAttribute('data-lang');if(c===L){langMenu(false);return}try{window.__cgSave&&window.__cgSave()}catch(_){}try{localStorage.setItem('cgLang',c)}catch(_){}try{sessionStorage.setItem('cgLangSw','1')}catch(_){}location.reload();return}if(e.target.id==='langClose'||e.target===p)langMenu(false)})}
+  p.addEventListener('click',function(e){var b=e.target.closest('[data-lang]');if(b){var c=b.getAttribute('data-lang');if(c===L){langMenu(false);return}try{window.__cgSave&&window.__cgSave()}catch(_){}try{localStorage.setItem('cgLang',c)}catch(_){}location.reload();return}if(e.target.id==='langClose'||e.target===p)langMenu(false)})}
  window.langOpen=show;p.hidden=!show};
 addEventListener('keydown',function(e){var tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;
  if(e.code==='KeyL'&&!e.repeat){langMenu(!window.langOpen);e.preventDefault();e.stopImmediatePropagation();return}
@@ -131,7 +131,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='302';
+window.CG_VERSION='303';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -397,7 +397,9 @@ const K={x:55,z:3,ry:0,walk:0,vx:0,vz:0,t:0,state:'idle',moving:false,fx:0,fz:0}
 let thieves=[],floats=[],coins=[],parts=[];
 let toastM=null,banner=null,anim=null,fade={a:0,dir:0,cb:null};
 let mode='intro',introT=0,shake=0,paused=false,thiefT=45,saveT=0,hudT=0,petCd=0,forcing=false,touchSneak=false,gWarnT=10,view=null;
-function save(){if(window.LUCID)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+// v303: przed wejściem do gry S to świeży DEF() — zapis z ekranu startowego (np. SMS o Kajtku po ok. 15 s, zmiana języka) kasował postęp
+let saveBad=false;
+function save(){if(window.LUCID||mode!=='play')return;try{localStorage.setItem(KEY,JSON.stringify(S));saveBad=false}catch(e){if(!saveBad){saveBad=true;console.warn('save',e);try{toast(_t('⚠️ Gra nie może zapisać postępu! Usuń kilka zdjęć z albumu albo otwórz grę w zwykłym oknie przeglądarki.','⚠️ The game can\'t save your progress! Delete a few photos from the album or open the game in a normal browser window.','⚠️ 游戏无法保存进度！请从相册删除几张照片，或在普通浏览器窗口中打开游戏。'),8)}catch(_){}}}}
 window.__cgSave=save;try{_domT();var hl=document.getElementById('hLang');if(hl)hl.textContent='🌐 '+(LANGS.find(function(r){return r[0]===LANG})||[0,''])[1]}catch(e){}
 function loadSave(){try{const s=localStorage.getItem(KEY);return s?JSON.parse(s):null}catch(e){return null}}
 
@@ -5200,7 +5202,7 @@ const startEl=document.getElementById('start'),panelEl=document.getElementById('
 addEventListener('keydown',e=>{
   if(anim&&anim.type==='rock'&&!e.repeat){const li=RG.codes.indexOf(e.code);if(li>=0){rockHit(li);e.preventDefault();return}}
   if(mode==='play'&&startEl.hidden&&panelEl.hidden&&!e.repeat&&!fade.dir){if(e.code==='KeyC'){toggleCam();e.preventDefault();return}if(e.code==='KeyP'){toggleMap();e.preventDefault();return}if(e.code==='KeyM'){sndToggle();e.preventDefault();return}if(e.code==='KeyS'&&S.cape){const t0=performance.now();if(t0-lastSKey<320){lastSKey=0;capeFly()}else lastSKey=t0}if(e.code==='KeyH'&&P.drive){sfx('carhorn');e.preventDefault();return}if(e.code==='KeyF'&&!anim){if(P.drive){getOut();e.preventDefault();return}if(S.carAt&&S.carAt.scene===S.scene&&Math.hypot(S.carAt.x-P.x,S.carAt.z-P.z)<3){getIn(false);e.preventDefault();return}}if(e.code==='KeyJ'&&!anim){for(const k in keys)keys[k]=false;candyMenu();e.preventDefault();return}if(e.code==='KeyK'&&!anim&&!paused&&!achOpen){for(const k in keys)keys[k]=false;slpKey();e.preventDefault();return}if(e.code==='KeyZ'&&!anim&&!paused&&!e.ctrlKey&&!e.metaKey){for(const k in keys)keys[k]=false;cakeMenu();e.preventDefault();return}if(e.code==='KeyG'&&!anim){if(!aqThreaten())catCmd();e.preventDefault();return}if(e.code==='KeyN'){for(const k in keys)keys[k]=false;askNewGame();e.preventDefault();return}}
-  if(mode==='intro'&&(e.code==='Enter'||e.code==='Space')){skipIntro();e.preventDefault();return}
+  if(mode==='intro'&&startEl.hidden&&(e.code==='Enter'||e.code==='Space')){skipIntro();e.preventDefault();return}
   const k=KM[e.code];if(!k||!startEl.hidden||!panelEl.hidden)return;
   if(k==='fwd'&&!e.repeat)fwdTap();
   if(!keys[k])pressed.add(k);keys[k]=true;e.preventDefault();
@@ -5516,9 +5518,10 @@ function openChoice(title,sub,opts){
 /* ================= start ================= */
 function skipIntro(){if(introT<6.6)introT=6.6}
 function showStart(){startEl.hidden=false;const sv=loadSave(),b=$('bCont');if(sv&&sv.day){b.hidden=false;b.textContent=(LANG==='pl'?`Kontynuuj · dzień ${sv.day}`:LANG==='zh'?`继续 · 第 ${sv.day} 天`:_x(`Continue · day ${sv.day}`))}
-  // v209: po zmianie języka domyślny (wyróżniony i z fokusem) jest „Kontynuuj”, nie „Nowa gra”
-  let lsw=false;try{lsw=sessionStorage.getItem('cgLangSw')==='1';sessionStorage.removeItem('cgLangSw')}catch(e){}
-  if(lsw&&!b.hidden){b.classList.remove('ghost');$('bNew').classList.add('ghost');b.focus()}else $('bNew').focus()}
+  // v303: gdy jest zapis, pierwszy, wyróżniony i z fokusem jest zawsze „Kontynuuj”, a „Nowa gra” najpierw pyta (przy sekcji v208)
+  if(!b.hidden){b.classList.remove('ghost');$('bNew').classList.add('ghost');b.style.order=-1;b.focus()}else $('bNew').focus();
+  let ok=false;try{const k=KEY+'.test';localStorage.setItem(k,'1');ok=localStorage.getItem(k)==='1';localStorage.removeItem(k)}catch(e){}
+  if(!ok&&!$('noSave')){const n=document.createElement('p');n.id='noSave';n.className='sub';n.style.color='#ffb0a0';n.textContent=_t('⚠️ W tym oknie gra nie może zapisywać postępu. Otwórz ją w zwykłym oknie Chrome, Edge albo Firefox (nie w podglądzie i nie w trybie prywatnym).','⚠️ The game can\'t save your progress in this window. Open it in a normal Chrome, Edge or Firefox window (not in a preview or private mode).','⚠️ 在此窗口中游戏无法保存进度。请在普通的 Chrome、Edge 或 Firefox 窗口中打开（不要用预览或无痕模式）。');b.parentNode.after(n)}}
 $('bNew').onclick=()=>{S=DEF();begin('living','hall');setTimeout(()=>{toast(_t('Budka w salonie jest pusta… Trzeba znaleźć nowego pupila dla babci!','The cat house in the living room is empty… Grandma needs a new pet!','客厅的猫窝空了……奶奶需要一只新宠物！'),5);say(_t('Gdzie mój kotek? Trzeba poszukać na mieście!','Where\'s my kitty? I need to search the town!','我的小猫在哪儿？得去镇上找找！'),4)},450)};
 $('bCont').onclick=()=>{const sv=loadSave();S=Object.assign(DEF(),sv||{});S.cat=Object.assign(DEF().cat,S.cat);S.items=Object.assign(DEF().items,S.items);
   begin(LV[S.scene]&&!['ride','space','b6warp'].includes(S.scene)?S.scene:'street','def');setTimeout(()=>toast((LANG==='pl'?`Witaj z powrotem! Dzień ${S.day}.`:LANG==='zh'?`欢迎回来！第 ${S.day} 天。`:_x(`Welcome back! Day ${S.day}.`))),450)};
@@ -14160,6 +14163,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+['303','Postęp już nie znika: ekran startowy nie nadpisuje zapisu, po włączeniu gry pierwszy i wyróżniony jest przycisk „Kontynuuj”, a „Nowa gra” najpierw pyta, czy na pewno usunąć zapis. Gra zapisuje się też w chwili zamknięcia i ostrzega, gdy nie może zapisać postępu.','Progress no longer disappears: the start screen doesn\'t overwrite your save, when you open the game, “Continue” comes first and is highlighted, and “New game” asks before deleting your save. The game also saves the moment you close it and warns you when it can\'t save.','进度不再消失：开始界面不会覆盖存档，打开游戏时，“继续”按钮排在最前并高亮显示，“新游戏”会先询问是否删除存档。关闭游戏时也会自动保存，无法保存时会发出提醒。'],
 ['302','Grywalny Mruczek, cz. 4 — nocne życie: w nocy kocie oczy widzą w ciemności, nad Kocimi Dachami świecą księżyc i gwiazdy, czeka nocny patrol sześciu latarenek, a koty schodzą się na Kocie Spotkanie z koncertem miauczenia do księżyca (mini-gra rytmiczna).','Playable Mruczek, part 4 — night life: at night cat eyes see in the dark, the moon and stars shine over the Cat Rooftops, a night patrol of six lanterns awaits, and the cats gather for a Cat Gathering with a meowing concert to the moon (a rhythm mini-game).','可操作的米鲁切克（四）——夜生活：夜里猫眼能在黑暗中看见东西，猫咪屋顶上方月亮和星星闪耀，六盏灯笼的夜间巡逻等着你，猫咪们聚在一起举行对着月亮的喵喵音乐会（节奏小游戏）。'],
 ['301','Grywalny Mruczek, cz. 3 — kot na posyłki: przy zamianie babcia prosi Mruczka o pomoc. Okulary spod łóżka, pilot spod kanapy, kłębek zza szafy, kapelusz porwany na Kocie Dachy (zanosi się je w pyszczku do drzemiącej babci) albo złodziejaszek skradający się do babci na dworze, którego przegania miauknięcie.','Playable Mruczek, part 3 — the errand cat: when you swap, Grandma asks Mruczek for help. Glasses from under the bed, the remote from under the sofa, the yarn from behind the wardrobe, the hat blown onto the Cat Rooftops (carried in his mouth to the dozing Grandma) or a pickpocket sneaking up on Grandma outdoors, chased off with a meow.','可操作的米鲁切克（三）——跑腿的猫：变身时奶奶会请米鲁切克帮忙。床底下的眼镜、沙发底下的遥控器、衣柜后的毛线团、被风吹到猫咪屋顶上的帽子（叼在嘴里送给打盹的奶奶），或者在户外偷偷靠近奶奶的小偷，喵一声就把他吓跑。'],
 ['300','Grywalny Mruczek, cz. 2 — Kocie Dachy: kocia ścieżka z ogródka i rynna z ulicy Morskiej prowadzą na dachy dostępne tylko dla kota. Skakanie po stopniach coraz wyżej aż na wieżę ciśnień, szczelina między dachami, 8 rybek do zebrania, gołębie i Kocia Rada: cztery koty do rozmowy w kociej mowie.','Playable Mruczek, part 2 — the Cat Rooftops: a cat path from the garden and a drainpipe from Sea Street lead to rooftops only a cat can reach. Hopping step by step up to the water tower, a gap between the roofs, 8 fish to collect, pigeons and the Cat Council: four cats to chat with in cat-speak.','可操作的米鲁切克（二）——猫咪屋顶：从小菜园的猫咪小路和海街的水管可以爬上只有猫能去的屋顶。一级一级跳上水塔，跳过屋顶间的缝隙，收集8条小鱼，看鸽子，还有猫咪议会：四只猫可以用猫语聊天。'],
@@ -22745,6 +22749,16 @@ try{const rb=$('hRescue'),mk=(id,txt,fn)=>{const b=document.createElement('butto
    try{SVL.auto=true;$('bCont').onclick();SVL.auto=false;const f=fade.cb;fade.cb=()=>{f&&f();try{if(pos.scene===view&&isFinite(pos.x)&&isFinite(pos.z)){[P.x,P.z]=collide(LV[view],pos.x,pos.z);P.yaw=pos.yaw||0;P.pitch=pos.pitch||0;snapCam=true;try{if(S.hasCat&&C.state==='follow'){C.x=P.x+.6;C.z=P.z+.4}}catch(e){}}}catch(e){window.__cgErr=e.stack}
      setTimeout(()=>toast(_t('📂 Wczytano zapisany moment: ','📂 Loaded the saved moment: ','📂 已读取保存的时刻：')+svlWhen({S}),4),900)}}catch(e){SVL.auto=false;window.__cgErr=e.stack}return r};
    try{skipIntro()}catch(e){}}}
+
+/* ===== v303: POSTĘP NIE ZNIKA ===== */
+// „Nowa gra” na ekranie startowym pyta, zanim zastąpi istniejący zapis
+{const nb=$('bNew'),_n=nb.onclick;nb.onclick=function(){const sv=mode==='intro'&&loadSave();if(!sv||!sv.day)return _n.call(nb);
+  openChoice(_t('Zacząć nową grę?','Start a new game?','开始新游戏？'),(LANG==='pl'?`Masz zapisaną grę (dzień ${sv.day}). Nowa gra usunie ten postęp.`:LANG==='zh'?`你有一个存档（第 ${sv.day} 天）。新游戏会删除这个进度。`:_x(`You have a saved game (day ${sv.day}). A new game will delete that progress.`)),
+    [{label:$('bCont').textContent,desc:_t('Gram dalej, nic nie zniknie.','Keep playing, nothing is lost.','继续玩，什么都不会丢失。'),act:()=>$('bCont').onclick()},
+     {label:_t('Tak, zaczynam od nowa','Yes, start over','是的，重新开始'),desc:_t('Obecny postęp zostanie usunięty.','Current progress will be deleted.','当前进度会被删除。'),act:()=>_n.call(nb)}])}}
+// zapis przy zamknięciu albo schowaniu karty (autozapis co 5 s nie działa w mini-grach i otwartych oknach)
+const saveOnExit=()=>save();
+addEventListener('pagehide',saveOnExit);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveOnExit()});
 
 /* ================= loop ================= */
 let last=performance.now();
