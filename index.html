@@ -131,7 +131,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='309';
+window.CG_VERSION='310';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -423,6 +423,8 @@ function fit(){const r=stage.getBoundingClientRect();DPR=Math.min(1.5,window.dev
 fit();addEventListener('resize',fit);
 
 const MC={};
+// v310: kosmo-koty — kolor futra → kolor kulek na czułkach
+const COS_COL={'#2fd6c8':'#ffd84a','#ff7ad0':'#7dffe8','#ffe04a':'#ff9ae8','#7ee06a':'#ffd84a','#4a7aff':'#7dffe8','#c8a0ff':'#7dff8a','#ff6a5a':'#ffe8a8'};
 function mat(col,opts){const k=col+(opts?JSON.stringify(opts):'');return MC[k]||(MC[k]=new THREE.MeshLambertMaterial(Object.assign({color:col},opts||{})))}
 const M=x=>typeof x==='string'?mat(x):x;
 const GRASS_M=[];{const _pm=patMat;patMat=function(kind,...a){const m=_pm(kind,...a);if(kind==='grass'&&!GRASS_M.includes(m))GRASS_M.push(m);return m}}
@@ -4094,9 +4096,10 @@ function makeCat(col,small){
   const tail=new THREE.Group();tail.position.set(-.18,.26,0);b.add(tail);cyl(tail,.018,.022,.3,col,0,0,0,8);
   const coat=sph(b,1,'#d0243a',0,.225,0);coat.scale.set(.15,.118,.122);
   const dirt=new THREE.Group();b.add(dirt);[[.05,.31,.06],[-.08,.28,-.08],[0,.24,.11],[.2,.33,.07]].forEach(p=>sph(dirt,.03,'#6b4a2a',...p,8));
-  return {g,b,head,legs,tail,coat,dirt,body};
+  const ant=COS_COL[col]?[-1,1].map(s=>{const a=new THREE.Group();a.position.set(.045,.078,s*.02);head.add(a);cyl(a,.006,.008,.13,col,0,0,0,6);sph(a,.02,mat(COS_COL[col],{emissive:COS_COL[col]}),0,.14,0,8);a.s=s;return a}):null;
+  return {g,b,head,legs,tail,coat,dirt,body,ant};
 }
-function poseCat(k,st,walk,moving){
+function poseCat(k,st,walk,moving){if(k.ant)k.ant.forEach(a=>a.rotation.set(a.s*(.3+Math.sin(T*2.6+a.s)*.09),0,-.28+Math.sin(T*2+a.s)*.08));
   const sleep=st==='sleep'||st==='nap'||st==='tv';
   k.legs.forEach((l,i)=>{l.visible=!sleep;l.rotation.z=moving?Math.sin(walk+((i===0||i===3)?0:Math.PI))*.55:0});
   if(sleep){k.b.position.y=-.13;k.body.scale.set(.17,.1,.16);k.head.position.set(.13,.21,.07);k.head.rotation.z=-.35;k.tail.rotation.set(1.4,0,1.5)}
@@ -4110,7 +4113,7 @@ function kitColour(){const col=S.hasCat?(nextCat()||CAT_POOL[0]).col:'#ef9d48';i
 const XC=[];
 function xcModel(i){const e=S.extra[i];if(!XC[i]||XC[i].col!==e.col){if(XC[i])XC[i].g.parent&&XC[i].g.parent.remove(XC[i].g);const k=makeCat(e.col,true);k.col=e.col;k.coat.visible=false;k.dirt.visible=false;
   XC[i]=Object.assign(k,{x:P.x,z:P.z,ry:0,walk:0,moving:false})}return XC[i]}
-const catCount=()=>S.hasCat?1+(S.extra||[]).length:0;
+const catCount=()=>S.hasCat?1+(S.extra||[]).filter(e=>!e.cos).length:0; // kosmo-koty nie zajmują miejsca w limicie 5
 function makeThief(){
   const g=new THREE.Group(),legs=[],arms=[];
   [-.1,.1].forEach(z=>{const pv=new THREE.Group();pv.position.set(0,.85,z);g.add(pv);box(pv,.15,.85,.15,'#2c3550',0,-.85,0);box(pv,.25,.1,.17,'#e8e8e8',.04,-.85,0);legs.push(pv)});
@@ -5733,7 +5736,7 @@ function hud(){
   {const ex=S.extra||[],f=$('cFamily'),xc=$('xCats');f.hidden=!ex.length;f.textContent=(LANG==='pl'?`Koty w rodzinie: ${catCount()}/5`:LANG==='zh'?`家里的猫：${catCount()}/5`:_x(`Cats in the family: ${catCount()}/5`));
     if(xc.dataset.n!==String(ex.length)){xc.dataset.n=ex.length;xc.innerHTML=ex.map((e,i)=>`<div class="catname" style="margin-top:12px;display:flex;align-items:center;gap:8px"><span style="width:12px;height:12px;border-radius:50%;background:${e.col};border:1px solid var(--line);display:inline-block"></span>${e.name} <span class="outfit" id="xst${i}"></span></div><div class="bars">${barHTML(BARS,'x'+i)}</div>`).join('')}
     ex.forEach((e,i)=>{for(const[k]of BARS){const v=e[k]??(k==='clean'?70:90);setBar('x'+i+k,v,v)}$('xst'+i).textContent=_t('· kot','· cat','· 猫')+' '+(e.sick?_t('· 🤒 chory!','· 🤒 sick!','· 🤒 生病了！'):C.state==='nap'?_t('· drzemie','· napping','· 打盹中'):S.catCoat?_t('· w kubraczku','· in a jacket','· 穿着小外套'):'')})}
-  {const dc=$('dogCard'),dg=S.dog;dc.hidden=!dg;if(dg){for(const[k]of BARS){const v=dg[k]??(k==='health'?100:70);setBar('d'+k,v,v)}$('dSt').textContent=_t('· pies','· dog','· 狗')+(dg.sick?_t(' · 🤒 chora!',' · 🤒 sick!',' · 🤒 生病了！'):'')}const f=$('cFamily');if(dg){f.hidden=false;f.textContent=(LANG==='pl'?`Zwierzaki w rodzinie: ${catCount()+1}/6 (koty ${catCount()}/5 + pies)`:LANG==='zh'?`家里的宠物：${catCount()+1}/6（猫 ${catCount()}/5 + 狗）`:_x(`Pets in the family: ${catCount()+1}/6 (cats ${catCount()}/5 + dog)`))}}
+  {const dc=$('dogCard'),dg=S.dog;dc.hidden=!dg;if(dg){for(const[k]of BARS){const v=dg[k]??(k==='health'?100:70);setBar('d'+k,v,v)}$('dSt').textContent=_t('· pies','· dog','· 狗')+(dg.sick?_t(' · 🤒 chora!',' · 🤒 sick!',' · 🤒 生病了！'):'')}const f=$('cFamily');if(dg){f.hidden=false;f.textContent=(LANG==='pl'?`Zwierzaki w rodzinie: ${catCount()+1}/6 (koty ${catCount()}/5 + pies)`:LANG==='zh'?`家里的宠物：${catCount()+1}/6（猫 ${catCount()}/5 + 狗）`:_x(`Pets in the family: ${catCount()+1}/6 (cats ${catCount()}/5 + dog)`))}const nc=(S.extra||[]).filter(e=>e.cos).length;if(nc)f.textContent+=L3(` · kosmo-koty ${nc}/2`,` · cosmo-cats ${nc}/2`,` · 宇宙猫 ${nc}/2`)}
   const tb=$('bTreat'),nCh=catsHereList().length+(dogHere()?1:0);tb.disabled=S.items.treat<=0||!nCh;tb.textContent=S.items.treat<=0?_t('Brak smakołyków','No treats','没有零食'):nCh>1?(LANG==='pl'?`Daj smakołyk wszystkim zwierzakom (${nCh}) · masz ${S.items.treat}`:LANG==='zh'?`给所有宠物零食（${nCh}）· 你有 ${S.items.treat}`:_x(`Give a treat to all pets (${nCh}) · you have ${S.items.treat}`)):(LANG==='pl'?`Daj smakołyk (${S.items.treat})`:LANG==='zh'?`给零食（${S.items.treat}）`:_x(`Give a treat (${S.items.treat})`));
 }
 
@@ -5798,13 +5801,13 @@ function updateEnv(){
 }
 function updateExtras(dt){const ex=S.extra||[];if(!ex.length)return;const L=LV[view],st=C.state,follow=S.hasCat&&(st==='follow'||st==='watch'||st==='eat'),home=view==='living';
   const[fx,fz]=fwdV(),rx=Math.cos(P.yaw),rz=-Math.sin(P.yaw);
-  ex.forEach((e,i)=>{const k=xcModel(i);if(k.g.parent!==L.g)L.g.add(k.g);let show=follow&&!(anim&&anim.type==='clean');
-    if(follow){const side=[1,-1,1.9,-1.9][i]||1,ah=(L.indoor?1.5:1.9)-(i>>1)*.35,[tx,tz]=keepDry(L,...collide(L,P.x+fx*ah+rx*side*.8,P.z+fz*ah+rz*side*.8)),dx=tx-k.x,dz=tz-k.z,d=Math.hypot(dx,dz);
+  ex.forEach((e,i)=>{const k=xcModel(i);if(k.g.parent!==L.g)L.g.add(k.g);const fl=follow||!!(e.trip&&!home&&st!=="mrp"&&!P.drive&&(view==="b675"||!KW_NO.has(view)));let show=fl&&!(anim&&anim.type==='clean');
+    if(fl){const side=[1,-1,1.9,-1.9,1.3,-1.3][i]||1,ah=i>3?(L.indoor?2.1:2.9):(L.indoor?1.5:1.9)-(i>>1)*.35,[tx,tz]=keepDry(L,...collide(L,P.x+fx*ah+rx*side*.8,P.z+fz*ah+rz*side*.8)),dx=tx-k.x,dz=tz-k.z,d=Math.hypot(dx,dz);
       if(d>8){k.x=tx;k.z=tz}else if(d>.15){const sp=Math.min(e.sick?2.2:4.4,d*3);k.x+=dx/d*sp*dt;k.z+=dz/d*sp*dt;k.ry=Math.atan2(-dz,dx);k.walk+=dt*sp*6;k.moving=true}
       else{k.moving=false;k.ry=Math.atan2(-(P.z-k.z),P.x-k.x)}poseCat(k,'follow',k.walk,k.moving)}
     else if(home&&S.hasCat){show=true;k.x=-1.6+i*.7;k.z=-2.2+(i%2)*.4;k.ry=Math.PI*.5+i;k.moving=false;poseCat(k,'nap',0,false)}
     k.coat.visible=!!S.catCoat;if(k.sickMark===undefined){k.sickMark=sph(k.head,.05,mat('#9ad070',{emissive:'#3a6a20'}),.1,.1,0,8);k.sickMark.scale.set(.4,1,2.4)}k.sickMark.visible=!!e.sick;const y=L.gh?L.gh(k.x,k.z):0;k.g.position.set(k.x,y,k.z);k.g.rotation.y=k.ry;k.g.visible=show&&view!=='space'})}
-function extraNear(){const ex=S.extra||[];if(!ex.length||!(C.state==='follow'||view==='living'))return -1;const[fx,fz]=fwdV();let best=-1,bd=2.6;
+function extraNear(){const ex=S.extra||[];if(!ex.length||!(C.state==='follow'||view==='living'||ex.some(e=>e.trip)))return -1;const[fx,fz]=fwdV();let best=-1,bd=2.6;
   ex.forEach((e,i)=>{const k=XC[i];if(!k||!k.g.visible)return;const dx=k.x-P.x,dz=k.z-P.z,d=Math.hypot(dx,dz);if(d<bd&&(dx*fx+dz*fz)/Math.max(d,.01)>.3){bd=d;best=i}});return best}
 function petExtra(i){if(petCd>0)return;petCd=1.1;const e=S.extra[i],k=XC[i];e.happy=Math.min(100,e.happy+8);up('ghappy',3);hearts(k.x,.6,k.z,3);
   say([(LANG==='pl'?`Kto tu jest najsłodszy? ${e.name}!`:LANG==='zh'?`谁最可爱？${e.name}！`:_x(`Who\'s the sweetest? ${e.name}!`)),(LANG==='pl'?`Mrrr… ${e.name} mruczy jak traktor.`:LANG==='zh'?`喵呜……${e.name}呼噜得像拖拉机。`:_x(`Mrrr… ${e.name} purrs like a tractor.`)),(LANG==='pl'?`Dobry kotek, ${e.name}!`:LANG==='zh'?`好猫咪，${e.name}！`:_x(`Good kitty, ${e.name}!`))][Math.random()*3|0],2)}
@@ -10200,10 +10203,10 @@ function shtConfirm(name,act){openChoice(L3(`Oddać ${name} do schroniska?`,`Giv
    {label:_t('❤️ Nie, zostaje ze mną','❤️ No, it stays with me','❤️ 不，留在我身边'),desc:'',act:()=>say(_t('Nie oddam cię nikomu, futrzaku!','I won\'t give you to anyone, furball!','我不会把你交给任何人的，小毛球！'))}])}
 function shtMenu(){const o=[];
   if(S.hasCat)o.push({label:'🐱 Mruczek',desc:_t('Mruczek zostaje z babcią na zawsze ♥','Mruczek stays with Grandma forever ♥','米鲁切克永远陪着奶奶 ♥'),disabled:true,act:()=>{}});
-  (S.extra||[]).forEach((e,i)=>o.push({label:L3(`🐱 Oddaj: ${e.name}`,`🐱 Give up: ${e.name}`,`🐱 送走：${e.name}`),desc:_t('Wróci do parku jako dziki kotek','Goes back to the park as a stray kitten','回到公园当流浪小猫'),act:()=>shtConfirm(e.acc||e.name,()=>shtGiveCat(S.extra.indexOf(e)))}));
+  (S.extra||[]).filter(e=>!e.cos).forEach(e=>o.push({label:L3(`🐱 Oddaj: ${e.name}`,`🐱 Give up: ${e.name}`,`🐱 送走：${e.name}`),desc:_t('Wróci do parku jako dziki kotek','Goes back to the park as a stray kitten','回到公园当流浪小猫'),act:()=>shtConfirm(e.acc||e.name,()=>shtGiveCat(S.extra.indexOf(e)))}));
   if(S.dog)o.push({label:_t('🐶 Oddaj: Kostka','🐶 Give up: Kostka','🐶 送走：科斯特卡'),desc:_t('Wróci do parku jako bezdomny piesek','Goes back to the park as a stray dog','回到公园当流浪狗'),act:()=>shtConfirm(_t('Kostkę','Kostka','科斯特卡'),shtGiveDog)});
   o.push({label:_t('🪙 Wrzuć 5 zł do skarbonki dla zwierzaków','🪙 Put 5 zł in the animals\' collection box','🪙 往动物募捐箱投5兹罗提'),desc:_t('Radość babci +6','Grandma\'s joy +6','奶奶快乐 +6'),disabled:S.money<5,act:()=>{S.money-=5;up('ghappy',6);sfx('chaching');hearts(71,1.4,17.6,5);say(_t('Na karmę dla piesków i kotków ze schroniska!','For food for the shelter\'s dogs and cats!','给收容所的猫狗买粮食！'));hud();save()}});
-  const n=(S.extra||[]).length+(S.dog?1:0);
+  const n=(S.extra||[]).filter(e=>!e.cos).length+(S.dog?1:0);
   openChoice(_t('🐾 Schronisko „Łapka”','🐾 “Little Paw” Animal Shelter','🐾 “小爪子”动物收容所'),n?_t('Pani Ola: Możesz tu oddać zwierzaka. Wróci do parku jako przybłęda — jeśli zatęsknisz, oswoisz go od nowa.','Mrs Ola: You can give up a pet here. It\'ll go back to the park as a stray — if you miss it, you can tame it again.','奥拉太太：你可以把宠物送到这里。它会回到公园当流浪动物——想它了，可以重新驯服它。'):_t('Pani Ola: Nie masz jeszcze zwierzaka, którego można by tu oddać.','Mrs Ola: You don\'t have a pet that could be given up here yet.','奥拉太太：你还没有可以送到这里的宠物。'),o)}
 {const s0=PK.spots;PK.spots=()=>s0().concat([sp3(71,17.2,_t('🐾 Schronisko „Łapka” — oddaj zwierzaka','🐾 “Little Paw” Shelter — give up a pet','🐾 “小爪子”收容所 — 送走宠物'),shtMenu,1.6)])}
 // ponowne oswojenie zwierzaka ze schroniska
@@ -14163,6 +14166,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+ ['310','Na planecie B675 mieszkają kosmo-koty: kolorowe, ze świecącymi czułkami. Na Kociej Polanie babcia może oswoić Kosmka (gwiezdnym kłębkiem) i nieśmiałego Kośmisia (cierpliwością). Oba wracają z nią na Ziemię.','Cosmo-cats live on planet B675: colourful, with glowing antennae. In the Cat Meadow Grandma can tame Kosmek (with star yarn) and shy Kośmiś (with patience). Both go back to Earth with her.','B675行星上住着宇宙猫：五颜六色，触角会发光。在猫咪草地上，奶奶可以用星星毛线球驯服 Kosmek，用耐心驯服害羞的 Kośmiś。两只都会跟她回地球。'],
  ['309','Straż Strumyka ma nowe mundury: żółte szaliki i kalosze, a dzioby dziobaków są teraz malinowo-czerwone.','The Brook Guard has new uniforms: yellow scarves and wellies, and the platypuses now have raspberry-red bills.','小溪卫队换了新制服：黄色的围巾和雨靴，鸭嘴兽的嘴也变成了树莓红。'],
  ['308','Dziobaki z Pluskowiska mają teraz niebieskie futerka, każdy w innym odcieniu: od jasnego błękitu po granat.','The platypuses of Splash Hollow now have blue fur, each in a different shade, from pale sky blue to navy.','扑通洼的鸭嘴兽换上了蓝色皮毛，每只深浅不同，从浅天蓝到藏青。'],
 ['307','Nowa wielka zagadka „Koci Spryt”: kontinuum czasoprzestrzeni trzyma się na sprycie kotów, a koty powoli go tracą. Na niebie pojawia się szrama, herbata wraca do czajnika, a babcia uczy koty podstępu, cierpliwości i ciekawości. Pięć rozdziałów, pięć łamigłówek i Księga Sprytu (⏳).','A new great mystery, “Cat Cleverness”: the space-time continuum is held together by the cleverness of cats, and the cats are slowly losing it. A tear appears in the sky, tea flows back into the pot, and Grandma teaches the cats trickery, patience and curiosity. Five chapters, five puzzles and the Book of Cleverness (⏳).','全新大谜团“猫的机灵”：时空连续体靠猫的机灵维系，而猫咪正慢慢失去它。天上出现裂缝，茶流回茶壶，奶奶教猫咪计谋、耐心和好奇。五个章节、五道谜题，还有机灵之书（⏳）。'],
@@ -23369,6 +23373,74 @@ w9Ach([['kcs1','🌙',_t('Kot kontra robot','Cat versus robot','猫咪大战机�
  ['kcs5','🧶',_t('Krawcowa czasu','The seamstress of time','时间裁缝'),_t('Zszyj kontinuum czasoprzestrzeni i ukończ zagadkę Koci Spryt','Sew up the space-time continuum and finish the Cat Cleverness mystery','缝好时空连续体，完成“猫的机灵”谜团'),()=>kcFin(),'special',['gold','yarn'],()=>kcS().ch/5],
  ['kcs15','😼',_t('Profesor kociego sprytu','Professor of cat cleverness','猫咪机灵学教授'),_t('Zdobądź 3 gwiazdki we wszystkich pięciu grach na spryt','Get 3 stars in all five cleverness games','在五个机灵游戏中都拿到3颗星'),()=>Object.keys(KCS_G).every(k=>kcS().best[k]>=3),'special',['fest','cats3'],()=>Object.keys(KCS_G).reduce((a,k)=>a+(kcS().best[k]||0),0)/15]]);
 window.__kcs={S:kcS,cur:kcCur,next:kcNext,act:kcAct,book:kcBook,start:kcStart,G:KCS_G,CH:KCS_CH,solve:kcSolve,LV:KCS_LV,puz:kcPuz,FIG:KCS_FIG,bad:kcBad,glitch:()=>{KCF.next=0},jump:(ch,st)=>{const o=kcS();o.on=o.on||S.day||1;o.ch=ch;o.st=st||0;save();hud()}};
+
+/* ================= v310: KOSMO-KOTY Z B675 =================
+   Stan cosS() = S.cos {kosmek: dzień, kosmis: dzień, pet, hint}. Kolory i czułki: COS_COL (przy makeCat) — makeCat() z takim kolorem sam dokłada czułki.
+   Oswojony kot = wpis w S.extra z cos:1 (poza limitem 5 kotów i poza schroniskiem); trip:1 = idzie za babcią nawet bez Mruczka, aż wejdzie do salonu. */
+function cosS(){return S.cos=S.cos||{}}
+const COS_P={kosmek:{n:'Kosmek',acc:'Kosmka',col:'#2fd6c8'},kosmis:{n:'Kośmiś',acc:'Kośmisia',col:'#ff7ad0'}};
+const COS_XZ=[-26.5,1.6],COS_BOX=[-29.4,5.4];
+const COS_C=[{id:'kosmek',col:'#2fd6c8',x:-25,z:3,r:2.4},{id:'kosmis',col:'#ff7ad0',x:COS_BOX[0],z:COS_BOX[1],r:0},
+ {n:'Neonka',col:'#ffe04a',x:-27,z:0,r:2.6},{n:'Kometek',col:'#7ee06a',x:3,z:3,r:4},{n:'Plutek',col:'#4a7aff',x:9,z:-17,r:3.5},{n:_t('Mgławka','Nebula','星云'),col:'#c8a0ff',x:25,z:-1,r:3},{n:'Meteorka',col:'#ff6a5a',x:-9,z:-19,r:3.5}];
+{const g=B6P.g,[X,Z]=COS_XZ,E=(q,e)=>mat(q,{emissive:e||q});
+  const d=new THREE.Mesh(new THREE.CircleGeometry(3.6,40),mat('#6a5ac8',{emissive:'#1c1450'}));d.rotation.x=-Math.PI/2;d.position.set(X,.014,Z);g.add(d);
+  const t=new THREE.Mesh(new THREE.TorusGeometry(3.6,.06,6,48),E('#7dffe8'));t.rotation.x=Math.PI/2;t.position.set(X,.05,Z);g.add(t);
+  obSign(g,_t('KOCIA POLANA','CAT MEADOW','猫咪草地'),3,.5,'#34246e','#7dffe8',-30.4,2.9,Z-.6,Math.PI/2);[-1.2,1.2].forEach(k=>cyl(g,.05,.05,2.8,'#8a7ad8',-30.45,0,Z-.6+k,6));
+  // kryształowy drapak
+  cyl(g,.5,.6,.12,'#a89ae8',-28,0,-.6,18);cyl(g,.13,.13,1.1,mat('#ffcf8a',{emissive:'#5a3a10'}),-28,.12,-.6,12);cyl(g,.5,.5,.1,'#ff9ae8',-28,1.22,-.6,18);B6P.circs.push({x:-28,z:-.6,r:.55});
+  // poduszki i miska z gwiezdnym pyłem
+  [[-24.6,.2,'#ff9ae8'],[-27.4,3.6,'#ffd84a'],[-25.4,4.2,'#7dffe8']].forEach(([x,z,q])=>sph(g,.42,q,x,.08,z,14).scale.set(1,.3,1));
+  cyl(g,.24,.17,.12,'#e4dcff',-26.2,0,1.2,16);cyl(g,.2,.2,.03,E('#ffd84a'),-26.2,.1,1.2,16);
+  // pudełko Kośmisia
+  const b=new THREE.Group();b.position.set(COS_BOX[0],0,COS_BOX[1]);b.rotation.y=.5;g.add(b);const q='#c89a62';boxC(b,.8,.04,.7,q,0,.03,0);[[0,.35,.8,.04],[0,-.35,.8,.04]].forEach(([x,z,w,p])=>boxC(b,w,.24,p,q,x,.14,z));[-.4,.4].forEach(x=>boxC(b,.04,.24,.7,q,x,.14,0));B6P.circs.push({x:COS_BOX[0],z:COS_BOX[1],r:.5});
+  COS_C.forEach(o=>{const k=o.k=makeCat(o.col,true);k.coat.visible=false;k.dirt.visible=false;g.add(k.g);Object.assign(o,{cx:o.x,cz:o.z,ry:rand(0,6),walk:0,w:rand(0,3),tx:o.x,tz:o.z})})}
+const cosTame=id=>!!cosS()[id];
+{const t0=B6P.tick;B6P.tick=dt=>{t0(dt);COS_C.forEach(o=>{const k=o.k;k.g.visible=!(o.id&&cosTame(o.id));if(!k.g.visible)return;const d=Math.hypot(P.x-o.x,P.z-o.z),near=d<2.4;let mv=false;
+  if(near)o.ry=angLerp(o.ry,Math.atan2(-(P.z-o.z),P.x-o.x),Math.min(1,dt*4));
+  else if(o.r){if((o.w-=dt)<0){const dx=o.tx-o.x,dz=o.tz-o.z,l=Math.hypot(dx,dz);if(l<.12){o.w=rand(1.5,5);const a=rand(0,6.283),r=rand(.6,o.r);[o.tx,o.tz]=collide(B6P,o.cx+Math.cos(a)*r,o.cz+Math.sin(a)*r)}else{const s=Math.min(l,dt*1.1),[nx,nz]=collide(B6P,o.x+dx/l*s,o.z+dz/l*s);if(Math.hypot(nx-o.x,nz-o.z)<s*.3)o.tx=o.x,o.tz=o.z;o.x=nx;o.z=nz;o.walk+=dt*7;o.ry=angLerp(o.ry,Math.atan2(-dz,dx),Math.min(1,dt*6));mv=true}}}
+  poseCat(k,'follow',o.walk,mv);k.g.position.set(o.x,o.id==='kosmis'?.05:0,o.z);k.g.rotation.y=o.ry})}}
+const COS_SAY=[_t('Mrrr-bip! Czułki świecą, kiedy mruczy.','Purr-beep! The antennae glow when it purrs.','呼噜——哔！一打呼噜，触角就发光。'),_t('Futerko pachnie gwiazdami i trochę tuńczykiem.','The fur smells of stars and a little of tuna.','毛有星星的味道，还有一点金枪鱼味。'),_t('Kosmos kosmosem, a za uchem drapać trzeba tak samo.','Outer space or not, you scratch behind the ears just the same.','就算在外太空，耳朵后面也一样要挠。'),_t('Mieszka w Mieście Światła i nigdzie się nie wybiera.','This one lives in the City of Light and isn’t going anywhere.','这只住在光之城，哪儿也不去。')];
+function cosPet(o){if(petCd>0)return;petCd=1.1;const s=cosS();s.pet=(s.pet||0)+1;up('ghappy',3);hearts(o.x,.6,o.z,4);sfx('purr');say(`${o.n}: ${COS_SAY[s.pet%COS_SAY.length]}`,3.5)}
+{const s0=B6P.spots;B6P.spots=()=>{const r=s0();COS_C.forEach(o=>{if(o.id&&cosTame(o.id))return;if(Math.hypot(o.x-P.x,o.z-P.z)>2.6)return;
+  r.push(o.id==='kosmek'?sp3(o.x,o.z,_t('🧶 Oswój Kosmka','🧶 Tame Kosmek','🧶 驯服 Kosmek'),cosYarn,2):o.id?sp3(o.x,o.z,_t('🤲 Oswój Kośmisia','🤲 Tame Kośmiś','🤲 驯服 Kośmiś'),cosShy,2):sp3(o.x,o.z,L3(`🐾 Pogłaszcz kosmo-kota: ${o.n}`,`🐾 Stroke the cosmo-cat: ${o.n}`,`🐾 摸摸宇宙猫：${o.n}`),()=>cosPet(o),1.8))});return r}}
+/* ---------- oswajanie ---------- */
+function cosWin(id){if(cosTame(id))return;const s=cosS(),p=COS_P[id],o=COS_C.find(q=>q.id===id);s[id]=S.day;S.extra=S.extra||[];S.extra.push({name:p.n,acc:p.acc,col:p.col,cos:1,trip:1,happy:90,full:80,clean:90,health:100});const k=xcModel(S.extra.length-1);k.x=o.x;k.z=o.z;
+  up('ghappy',20);hearts(o.x,.6,o.z,12);sfx('fanfare');const both=cosTame('kosmek')&&cosTame('kosmis'),ot=COS_P[id==='kosmek'?'kosmis':'kosmek'];
+  toast(both?_t('💫 Kosmek i Kośmiś są oswojeni! Oba koty wrócą z babcią na Ziemię.','💫 Kosmek and Kośmiś are tamed! Both cats will go back to Earth with Grandma.','💫 Kosmek 和 Kośmiś 都驯服了！两只猫会和奶奶一起回地球。'):L3(`💫 ${p.n} oswojony! Wróci z babcią na Ziemię. Na Kociej Polanie czeka jeszcze ${ot.n}.`,`💫 ${p.n} is tamed and will go back to Earth with Grandma. ${ot.n} is still waiting in the Cat Meadow.`,`💫 ${p.n}驯服了！会和奶奶一起回地球。猫咪草地上还有${ot.n}在等着。`),6);
+  say(id==='kosmek'?_t('Chodź, Kosmku! W domu mam całą szufladę włóczki.','Come on, Kosmek! I’ve a whole drawer of yarn at home.','来吧，Kosmek！家里有一整抽屉毛线。'):_t('No widzisz, Kośmisiu, babcia nie gryzie. Pudełek w domu też nie brakuje!','See, Kośmiś, Grandma doesn’t bite. And there are plenty of boxes at home!','你看，Kośmiś，奶奶不咬人。家里纸箱也多得很！'),4.5);
+  diaryAdd('💫',L3(`${p.n} z planety B675`,`${p.n} from planet B675`,`来自B675的${p.n}`),L3(`Oswoiłam kosmo-kota! ${p.n} ma czułki, które świecą, kiedy mruczy. Poza tym kot jak kot: od razu usiadł mi na kapciu.`,`I tamed a cosmo-cat! ${p.n} has antennae that glow when he purrs. Otherwise he’s just a cat: he sat on my slipper at once.`,`我驯服了一只宇宙猫！${p.n}的触角一打呼噜就发光。除此之外就是只普通的猫：马上坐到了我的拖鞋上。`),{delay:2});hud();save()}
+/* kot od przodu na kanwie: ant = kolor kulek na czułkach */
+function cosCat2(x,y,s,col,ant,o={}){c.save();c.translate(x,y);c.scale(s,s);c.strokeStyle=col;c.lineCap='round';c.lineWidth=15;c.beginPath();c.moveTo(44,20);c.quadraticCurveTo(92,20,82+Math.sin(T*3)*8,-32);c.stroke();ell(0,8,48,44,col);ell(0,16,27,28,'rgba(255,255,255,.28)');[-18,18].forEach(k=>ell(k,46,15,9,col));
+  [-1,1].forEach(k=>{const w=Math.sin(T*4+k)*4;c.strokeStyle=col;c.lineWidth=5;c.beginPath();c.moveTo(k*10,-88);c.quadraticCurveTo(k*14,-116,k*26+w,-130);c.stroke();obAdd(()=>obGl(k*26+w,-132,26,ant,.8));circ(k*26+w,-132,8,ant);poly([[k*44,-62],[k*38,-108],[k*12,-84]],col);poly([[k*37,-70],[k*34,-95],[k*20,-82]],'rgba(255,255,255,.4)')});ell(0,-52,46,39,col);
+  [-1,1].forEach(k=>{if(o.happy){c.strokeStyle='#1a1230';c.lineWidth=4;c.beginPath();c.arc(k*18,-52,8,Math.PI,0);c.stroke()}else{ell(k*18,-56,8,o.scared?12:10,'#1a1230');circ(k*18+3,-60,3,'#ffffff')}ell(k*31,-40,7,4,'rgba(255,120,160,.5)')});poly([[-5,-44],[5,-44],[0,-38]],'#e8508a');c.strokeStyle='#1a1230';c.lineWidth=2.5;[-1,1].forEach(k=>{c.beginPath();c.arc(k*6,-37,6,0,Math.PI);c.stroke()});c.restore()}
+function cosBg(){const g=c.createLinearGradient(0,0,0,450);g.addColorStop(0,'#241a5a');g.addColorStop(1,'#7a5ac0');c.fillStyle=g;c.fillRect(0,0,800,450);for(let i=0;i<50;i++)circ((i*137)%800,(i*71)%270,1+i%2,'rgba(255,255,255,.6)');circ(660,80,34,'#ff9ac0');ell(400,440,560,100,'#4a3a9a');ell(400,452,520,88,'#6a5ac8')}
+/* Kosmek: rzut gwiezdnym kłębkiem — spacja, gdy kłębek jest w świecącym kole */
+function cosYarn(){const RX=[540,300,580,400],NEED=4;
+  const U=xG2(_t('🧶 Oswajanie Kosmka','🧶 Taming Kosmek','🧶 驯服 Kosmek'),_t('Spacja albo kliknięcie, gdy gwiezdny kłębek jest w świecącym kole','Space or click when the star yarn is inside the glowing ring','星星毛线球进入发光圆圈时按空格或点击'),(dt,G,U)=>{const s=U.st;s.t+=dt;s.j=Math.max(0,s.j-dt*1.6);s.mt-=dt;if(!s.j)s.a+=dt;const rx=RX[Math.min(s.n,NEED-1)],bx=400+270*Math.sin(s.a*1.25);s.bx=bx;s.in=Math.abs(bx-rx)<66;s.cx=lerp(s.cx,s.j?s.cx:rx,Math.min(1,dt*4));cosBg();
+    const jy=Math.sin(s.j*Math.PI)*95;ell(s.cx,390,60,12,'rgba(20,10,60,.35)');cosCat2(s.cx,335-jy,1.05,COS_P.kosmek.col,s.j||s.in?'#ffd84a':'#7dffe8',{happy:s.j>0||s.n>=NEED});
+    const by=138;c.strokeStyle=s.in?'#ffd84a':'rgba(255,255,255,.6)';c.lineWidth=s.in?8:4;c.beginPath();c.arc(rx,by,58,0,7);c.stroke();if(!s.j){obAdd(()=>obGl(bx,by,50,'#ffd84a',.6));circ(bx,by,25,'#ffcf5a');c.strokeStyle='#e08a30';c.lineWidth=3;[-10,0,10].forEach(k=>{c.beginPath();c.arc(bx+k,by,18,-1,1);c.stroke()})}else txt('🧶',s.cx+30,300-jy,34);
+    for(let i=0;i<NEED;i++)txt(i<s.n?'💙':'🤍',340+i*40,34,26);if(s.mt>0)txt(s.msg,400,428,20,'#ffffff','center',900,FB);if(s.n>=NEED&&!s.j&&!s.win){s.win=1;U.finish(_t('💫 Kosmek oswojony!','💫 Kosmek is tamed!','💫 Kosmek 驯服了！'),[_t('Przyniósł kłębek i położył go babci na kapciach.','He brought the yarn back and laid it on Grandma’s slippers.','他把毛线球叼回来，放在奶奶的拖鞋上。'),_t('Wróci z tobą na Ziemię.','He’ll go back to Earth with you.','他会和你一起回地球。')])}},
+   k=>{if(k==='Space'||k==='Enter')hit()},{tap:()=>hit(),end:()=>{if(U.st.win)cosWin('kosmek')}});
+  Object.assign(U.st,{t:0,a:-1.2,n:0,j:0,cx:540,mt:0,msg:''});function hit(){const s=U.st;if(s.j||s.win||s.n>=NEED)return;if(s.in){s.n++;s.j=1;s.msg=_t('Hop! Złapał!','Hop! Caught it!','跳！接住了！');sfx('mrrp',1.3)}else{s.msg=_t('Jeszcze nie… poczekaj, aż kłębek wleci w koło.','Not yet… wait for the yarn to enter the ring.','还没到……等毛线球进圈。');sfx('pop')}s.mt=1.4}return U}
+/* Kośmiś: przytrzymaj, gdy czułki są zielone, puść, gdy robią się czerwone */
+function cosShy(){const U=xG2(_t('🤲 Oswajanie Kośmisia','🤲 Taming Kośmiś','🤲 驯服 Kośmiś'),_t('Trzymaj spację (albo ekran), gdy czułki są zielone. Puść, gdy robią się czerwone!','Hold Space (or the screen) while the antennae are green. Let go when they turn red!','触角是绿色时按住空格（或屏幕），变红时松开！'),(dt,G,U)=>{const s=U.st,hold=!!(G.K.Space||G.K.Enter||G.ptr);s.pt-=dt;if(s.pt<=0&&!s.win){s.ph=(s.ph+1)%3;s.pt=[rand(1.8,3),.9,rand(1.1,1.7)][s.ph];s.bad=0;if(s.ph===2)sfx('pop')}
+    s.hd=Math.max(0,s.hd-dt);if(!s.win&&!s.hd&&hold){if(s.ph===2){s.bad+=dt;if(s.bad>.35){s.hd=1.4;s.p=Math.max(0,s.p-12);s.pt=Math.max(s.pt,1);s.bad=0;sfx('hiss')}}else s.p=Math.min(100,s.p+dt*14)}
+    cosBg();const col=['#7dff8a','#ffd84a','#ff5a5a'][s.ph],dn=s.hide=lerp(s.hide,s.hd?1:0,Math.min(1,dt*9)),x=540;cosCat2(x,330+dn*92,1.05,COS_P.kosmis.col,col,{happy:s.win||s.p>85&&s.ph<2,scared:s.ph===2});rr(x-88,336,176,84,8,'#c89a62');R(x-88,336,176,10,'#a87a44');txt('🌟',x,384,34);
+    const hx=lerp(90,x-96,s.p/100)-dn*50;c.strokeStyle='#8a5ac0';c.lineWidth=44;c.lineCap='round';c.beginPath();c.moveTo(-30,400);c.lineTo(hx-34,322);c.stroke();ell(hx,314,30,17,'#f1c7a6');[-9,0,9].forEach((k,i)=>{c.strokeStyle='#f1c7a6';c.lineWidth=10;c.beginPath();c.moveTo(hx+18,314+k);c.lineTo(hx+42-Math.abs(k)*.6,312+k*1.2);c.stroke()});
+    rr(200,24,400,24,12,'rgba(10,5,40,.55)');rr(203,27,Math.max(18,394*s.p/100),18,9,'#ff7ad0');txt(_t('Zaufanie','Trust','信任'),400,37,14,'#ffffff','center',900,FB);
+    txt(s.hd?_t('Schował się! Spokojnie, zaraz wyjrzy.','He’s hiding! Easy now, he’ll peek out soon.','躲起来了！别急，马上会探出头。'):s.ph===0?_t('🟢 Teraz, powolutku…','🟢 Now, nice and slow…','🟢 现在，慢慢来……'):s.ph===1?_t('🟡 Uwaga, zaraz się spłoszy…','🟡 Careful, he’s about to startle…','🟡 小心，他快受惊了……'):_t('🔴 Stój! Puść!','🔴 Stop! Let go!','🔴 停！松手！'),400,78,21,'#ffffff','center',900,FB);
+    if(s.p>=100&&!s.win){s.win=1;s.ph=0;sfx('purr');U.finish(_t('💫 Kośmiś oswojony!','💫 Kośmiś is tamed!','💫 Kośmiś 驯服了！'),[_t('Wyszedł z pudełka i mruczy na dwa czułki.','He’s out of the box, purring with both antennae.','他走出纸箱，两根触角一起呼噜。'),_t('Wróci z tobą na Ziemię.','He’ll go back to Earth with you.','他会和你一起回地球。')])}},()=>{},{end:()=>{if(U.st.win)cosWin('kosmis')}});
+  Object.assign(U.st,{p:0,ph:0,pt:2.4,hd:0,hide:0,bad:0});return U}
+/* ---------- podróż: oba koty unoszą się w kabinie, potem witają się z Ziemią ---------- */
+{const f0=extTick;extTick=function(dt){f0(dt);try{if(mode!=='play')return;const ex=S.extra||[],s=cosS();
+  if(view==='b6warp'&&anim&&anim.type==='b6fly'){let n=0;ex.forEach((e,i)=>{if(!e.cos||!(e.trip||anim.wc))return;const k=xcModel(i),q=n++?1:-1;if(k.g.parent!==LV.b6warp.g)LV.b6warp.g.add(k.g);k.g.visible=true;poseCat(k,'follow',T*3,true);k.g.position.set(q*.85,1.15+Math.sin(T*1.1+q)*.14,-2.3);k.g.rotation.set(Math.sin(T*.7+q)*.25,-Math.PI/2+q*.5+Math.sin(T*.5)*.4,Math.sin(T*.9+q)*.3)})}
+  else ex.forEach((e,i)=>{const k=XC[i];if(e.cos&&k&&(k.g.rotation.x||k.g.rotation.z))k.g.rotation.x=k.g.rotation.z=0});
+  if(view==='living')ex.forEach(e=>{if(e.trip)e.trip=0});
+  if(anim||paused||fade.dir||(toastM&&toastM.t>0))return;
+  if(view==='b675'&&!s.hint){s.hint=1;toast(_t('🐾 W Mieście Światła mieszkają kosmo-koty! Dwa z nich da się oswoić: szukaj Kociej Polany na zachodzie, za teleporterem.','🐾 Cosmo-cats live in the City of Light! Two of them can be tamed: look for the Cat Meadow in the west, past the teleporter.','🐾 光之城里住着宇宙猫！其中两只可以驯服：去西边传送器后面找猫咪草地。'),7)}
+  else if(view!=='b675'&&view!=='b6warp'){const l=ex.filter((e,i)=>e.cos&&!e.earth&&XC[i]&&XC[i].g.visible);if(l.length){l.forEach(e=>e.earth=1);const n=l.map(e=>e.name).join(_t(' i ',' and ','和'));toast(L3(`🌍 ${n} pierwszy raz na Ziemi! Czułki aż świecą z ciekawości.`,`🌍 ${n}: first time on Earth! Antennae glowing with curiosity.`,`🌍 ${n}第一次来到地球！触角好奇得闪闪发光。`),5.5);sfx('mrrp',1.3);save()}}}catch(e){window.__cgErr=e.stack}}}
+w9Ach([['cos2','💫',_t('Babcia i B675 – międzyplanetarne oswojenie','Grandma and B675: an Interplanetary Taming','奶奶与B675：跨星球驯服'),_t('Oswój oba kosmo-koty z planety B675: Kosmka i Kośmisia','Tame both cosmo-cats from planet B675: Kosmek and Kośmiś','驯服B675行星的两只宇宙猫：Kosmek 和 Kośmiś'),()=>cosTame('kosmek')&&cosTame('kosmis'),'pets',['space','cats3'],()=>(cosTame('kosmek')+cosTame('kosmis'))/2]]);
+window.__cos={S:cosS,C:COS_C,yarn:cosYarn,shy:cosShy,win:cosWin};
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
