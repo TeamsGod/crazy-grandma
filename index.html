@@ -22755,7 +22755,9 @@ try{const rb=$('hRescue'),mk=(id,txt,fn)=>{const b=document.createElement('butto
 {const nb=$('bNew'),_n=nb.onclick;nb.onclick=function(){const sv=mode==='intro'&&loadSave();if(!sv||!sv.day)return _n.call(nb);
   openChoice(_t('Zacząć nową grę?','Start a new game?','开始新游戏？'),(LANG==='pl'?`Masz zapisaną grę (dzień ${sv.day}). Nowa gra usunie ten postęp.`:LANG==='zh'?`你有一个存档（第 ${sv.day} 天）。新游戏会删除这个进度。`:_x(`You have a saved game (day ${sv.day}). A new game will delete that progress.`)),
     [{label:$('bCont').textContent,desc:_t('Gram dalej, nic nie zniknie.','Keep playing, nothing is lost.','继续玩，什么都不会丢失。'),act:()=>$('bCont').onclick()},
-     {label:_t('Tak, zaczynam od nowa','Yes, start over','是的，重新开始'),desc:_t('Obecny postęp zostanie usunięty.','Current progress will be deleted.','当前进度会被删除。'),act:()=>_n.call(nb)}])}}
+     {label:_t('Tak, zaczynam od nowa','Yes, start over','是的，重新开始'),desc:_t('Obecny postęp zostanie usunięty.','Current progress will be deleted.','当前进度会被删除。'),act:()=>_n.call(nb)}]);
+  // kursor stoi po kliknięciu nad „Tak…” — podwójny klik nie może skasować zapisu
+  const y=$('pList').querySelectorAll('button')[1];y.disabled=true;setTimeout(()=>{y.disabled=false},900)}}
 // zapis przy zamknięciu albo schowaniu karty (autozapis co 5 s nie działa w mini-grach i otwartych oknach)
 const saveOnExit=()=>save();
 addEventListener('pagehide',saveOnExit);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveOnExit()});
