@@ -131,7 +131,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='289';
+window.CG_VERSION='290';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -14160,6 +14160,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+['290','Wielka Tajemnica, rozdział 3: Druga Alice — przez portal do Kociego Królestwa, „Kocie echo” u Króla Mruczka I i mapa z trzech odłamków prowadząca do roku 1268.','The Great Mystery, chapter 3: The second Alice — through the portal to the Cat Kingdom, the „Cat echo” with King Mruczek I and a three-shard map leading to the year 1268.','大谜团第三章：另一个爱丽丝——穿过传送门去猫王国，与米鲁切克一世玩“猫咪回声”，三块碎片拼出指向1268年的地图。'],
 ['289','Wielka Tajemnica, rozdział 2: Kocie drogi — schronisko „Łapka”, mini-gra z odprowadzaniem zagubionych kotów do domów i mewa Kapitan z drugim odłamkiem na molo.','The Great Mystery, chapter 2: Cat roads — the „Paw” shelter, a mini-game walking lost cats home and Captain the seagull with the second shard on the pier.','大谜团第二章：猫之路——“小爪”收容所、送走失猫咪回家的小游戏，以及码头上叼着第二块碎片的海鸥船长。'],
 ['288','Wielka Tajemnica Bridgestone, rozdział 1: list Bogumiła w skansenie, album z 1979 roku i kopalnia, w której wybuchł radioaktywny dynamit — od tamtej pory babcia jest szalona. Scenki filmowe i Księga Tajemnicy. Dzień zamiany z Mruczkiem usunięty.','The Great Mystery of Bridgestone, chapter 1: Bogumił’s letter in the open-air museum, the 1979 album and the mine where radioactive dynamite exploded — that’s why Grandma is crazy. Cut-scenes and the Mystery Book. The swap day with Mruczek has been removed.','布里奇斯通大谜团第一章：露天博物馆里博古米乌的信、1979年的相册，以及放射性炸药爆炸的矿井——奶奶就是从那时起变疯的。过场动画和谜团之书。与米鲁切克互换的日子已删除。'],
 ['287','Poprawka: dźwięk nie może już wywołać błędu przy starcie gry (SMS od Kasi o narodzinach Kajtka).','Fix: sound can no longer cause an error when the game starts (Kasi’s text about Kajtek’s birth).','修复：声音不会再在游戏启动时报错（卡霞关于开特克出生的短信）。'],
@@ -21856,6 +21857,78 @@ TJ_SC.tj2c={t:_t('💚 Coś zielonego na molo','💚 Something green on the pier
 [['tj2','🐾',_t('Kocie drogi','Cat roads','猫之路'),_t('Ukończ 2. rozdział Wielkiej Tajemnicy Bridgestone','Complete chapter 2 of the Great Mystery of Bridgestone','完成布里奇斯通大谜团第二章'),()=>tjS().done[1]!=null,['sun','paws'],()=>tjS().ch>1?1:tjS().ch===1?tjS().st/3:0]
 ].forEach(([id,e,n,d,cond,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]='special';ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
 window.__v289={guide:tjCatGuide,jump:(ch,st)=>{const o=tjS();o.on=1;o.ch=ch;o.st=st||0;save()}};
+
+/* ===== v290: WIELKA TAJEMNICA — Rozdział 3: Druga Alice =====
+   Kroki z warunkiem wymiaru: getter `sc` zwraca poziom tylko po właściwej stronie portalu (kwS().on), inaczej '__kw' — znacznik i spot znikają, cel w objective zostaje.
+   Gra rozdziału: tjEcho(cb) — „Kocie echo” u Króla Mruczka I (xG2, powtarzanie sekwencji miau/mrrr/prrr/fff, 5 rund, 3 życia). */
+Object.assign(TJ_CL,{
+ cloud:['🌀',_t('Prawda o Kocim Królestwie','The truth about the Cat Kingdom','猫王国的真相'),_t('Druga Alice mówi, że wymiar kotów powstał w 1979 roku — w tej samej zielonej chmurze. Wybuch rozdzielił świat na dwa, a ona czeka po tamtej stronie od ponad czterdziestu lat.','The second Alice says the cat dimension was born in 1979 — in that same green cloud. The explosion split the world in two, and she has been waiting on the other side for more than forty years.','另一个爱丽丝说，猫咪次元诞生于1979年——就在那团绿云里。爆炸把世界一分为二，她在另一边等了四十多年。')],
+ shard3:['💚',_t('Trzeci odłamek','The third shard','第三块碎片'),_t('Najcenniejszy klejnot w koronie Króla Mruczka I. Oddał go babci po „Kocim echu” — bo, jak powiedział, „nikt jeszcze tak pięknie nie zasyczał”.','The most precious jewel in King Mruczek I’s crown. He gave it to Grandma after the „Cat echo” — because, as he said, „nobody has ever hissed so beautifully”.','米鲁切克一世王冠上最珍贵的宝石。“猫咪回声”之后他把它给了奶奶——因为他说：“从来没有人嘶得这么好听。”')],
+ map3:['🗺️',_t('Mapa z trzech odłamków','The three-shard map','三块碎片拼成的地图'),_t('Trzy odłamki ułożone razem świecą jak mapa: kamienny most, rybacka łódź i data 1268. Ostatnie kawałki zostały w przeszłości — trzeba tam wrócić maszyną czasu.','Put together, the three shards glow like a map: a stone bridge, a fishing boat and the date 1268. The last pieces stayed in the past — the time machine has to take Grandma there.','三块碎片拼在一起像地图一样发光：一座石桥、一条渔船和日期1268。最后几块留在了过去——得坐时光机回去。')]});
+const tjKw=(sc,need)=>({get sc(){return !!(S.kw&&S.kw.on)===!!need?sc:'__kw'}});
+TJ_CH.push({e:'🌀',n:_t('Rozdział 3: Druga Alice','Chapter 3: The second Alice','第三章：另一个爱丽丝'),d:_t('Przez portal do Kociego Królestwa, audiencja u Króla Mruczka I i mapa z odłamków.','Through the portal to the Cat Kingdom, an audience with King Mruczek I and a map made of shards.','穿过传送门去猫王国，觐见米鲁切克一世，用碎片拼地图。'),cl:['cloud','shard3','map3'],steps:[
+ Object.assign(tjKw('living',1),{x:-1,z:.1,s:'tj3a',goal:_t('📜 Wielka Tajemnica: otwórz portal (🌀 Portal) i przejdź do wymiaru kotów. Druga Alice czeka w twoim salonie po tamtej stronie.','📜 The Great Mystery: open the portal (🌀 Portal) and step into the cat dimension. The second Alice is waiting in your living room on the other side.','📜 大谜团：打开传送门（🌀 传送门），走进猫咪次元。另一个爱丽丝在那边你家的客厅里等着。'),label:_t('📜 Druga Alice','📜 The second Alice','📜 另一个爱丽丝')}),
+ Object.assign(tjKw('living',1),{x:1.2,z:-1.7,s:'tj3b',goal:_t('📜 Wielka Tajemnica: w wymiarze kotów poproś Króla Mruczka I (na sofie w salonie) o odłamek z jego korony.','📜 The Great Mystery: in the cat dimension, ask King Mruczek I (on the living-room sofa) for the shard in his crown.','📜 大谜团：在猫咪次元，向米鲁切克一世（客厅沙发上）讨要他王冠上的碎片。'),label:_t('📜 Audiencja u króla','📜 An audience with the king','📜 觐见国王')}),
+ Object.assign(tjKw('bed',0),{x:-1,z:0,s:'tj3c',goal:_t('📜 Wielka Tajemnica: wróć przez portal do swojego świata i w sypialni ułóż trzy odłamki obok siebie.','📜 The Great Mystery: go back through the portal to your own world and lay the three shards side by side in the bedroom.','📜 大谜团：穿过传送门回到你的世界，在卧室里把三块碎片并排摆好。'),label:_t('📜 Ułóż odłamki','📜 Lay out the shards','📜 摆好碎片')})]});
+const tjShard=(p,x,y,z,s=1)=>{const g=nmGrp(p,x,y,z);const m=sph(g,.12*s,new THREE.MeshLambertMaterial({color:'#5aff8a',emissive:'#2aaa5a'}),0,0,0,8);m.scale.set(1,.7,1.25);return g};
+const tjKwTint=sc=>{const l=new THREE.HemisphereLight('#ff9ad8','#3a1a6a',.45);sc.add(l)};
+const tjRoom=(sc,wall,floor)=>{const f=plane(sc,10,8,mat(floor),0,0,0);f.rotation.x=-Math.PI/2;plane(sc,10,3.2,mat(wall),0,1.6,-3);const w2=plane(sc,8,3.2,mat(wall),-5,1.6,1);w2.rotation.y=Math.PI/2};
+// --- 3a: druga Alice ---
+TJ_SC.tj3a={t:_t('🌀 Druga Alice','🌀 The second Alice','🌀 另一个爱丽丝'),sky:'#5a2a7a',hemi:.8,
+ build(sc,U,D){tjRoom(sc,'#c8a0ff','#7a5aa0');tjKwTint(sc);box(sc,2.6,.5,.9,'#3ac0a0',0,0,-2.4);box(sc,2.6,.8,.2,'#3ac0a0',0,.4,-2.8);
+  D.al=v9Gran(sc,1.2,0,.4,2.8);D.a2=tjPerson(sc,-1.2,0,-.5,{shirt:'#2ac0a0',skirt:'#7a3ad0',skin:'#f1c7a6',hair:'#ff9ad8',hairType:'perm',glasses:1,old:1});D.a2.g.rotation.y=-.36;
+  [-1,1].forEach(s=>{const e=cone(D.a2.head||D.a2.g,.06,.14,'#ff9ad8',0,.14,s*.13,4);e.rotation.x=s*.5});
+  D.cats=[0,1,2].map(k=>v9Cat(sc,-3+k*.9,0,1.6,0,['#ffd84a','#ff8ad8','#8ad8ff'][k],1.1))},
+ u(D,T){tjBob(D.a2,T,2,.012);D.cats.forEach((q,k)=>{poseCat(q,'sit',0,false);q.g.rotation.y=Math.sin(T+k)*.4})},
+ L:[{w:_t('👵 Alice z drugiej strony','👵 Alice from the other side','👵 另一边的爱丽丝'),x:_t('Nareszcie! Czekałam na ciebie od 1979 roku. Wiesz, ile to sweterków na drutach?','At last! I’ve been waiting for you since 1979. Do you know how many cardigans that is?','你终于来了！我从1979年就在等你。你知道我织了多少件毛衣吗？'),c:[0,2.2,4.4,-.4,1.2,-.4]},
+  {w:_t('👵 Babcia Alice','👵 Grandma Alice','👵 爱丽丝奶奶'),x:_t('Od 1979? Od wybuchu w „Krystynce”?!','Since 1979? Since the explosion in the „Crystal” mine?!','从1979年？从“水晶”矿爆炸开始？！'),c:[2.6,1.7,2,1.2,1.3,.4]},
+  {w:_t('👵 Alice z drugiej strony','👵 Alice from the other side','👵 另一边的爱丽丝'),x:_t('Właśnie. Zielona chmura rozdzieliła świat na dwa. Ty zostałaś tam, ja tutaj — a koty przejęły władzę. Nie narzekam, mają świetne drzemki.','Exactly. The green cloud split the world in two. You stayed there, I stayed here — and the cats took over. I’m not complaining, they have excellent naps.','没错。绿云把世界一分为二。你留在那边，我留在这边——猫咪接管了一切。我不抱怨，它们的午睡可太棒了。'),c:[-1.4,1.8,1.8,-1.2,1.4,-.5]},
+  {w:_t('👵 Alice z drugiej strony','👵 Alice from the other side','👵 另一边的爱丽丝'),x:_t('Jeden odłamek Kamienia Mostu wpadł tutaj. Król Mruczek I nosi go w koronie i odda tylko temu, kto wygra „Kocie echo”.','One shard of the Bridge Stone fell over here. King Mruczek I wears it in his crown and will only give it to whoever wins the „Cat echo”.','桥石的一块碎片掉到了这边。米鲁切克一世把它戴在王冠上，只给赢了“猫咪回声”的人。'),c:[0,2.4,4,0,1.2,-1.5]},
+  {w:_t('👵 Babcia Alice','👵 Grandma Alice','👵 爱丽丝奶奶'),x:_t('Kocie echo? To ja całe życie ćwiczę! Miau, mrrr, prrr… i fff, jak Mruczek zobaczy odkurzacz.','Cat echo? I’ve been practising all my life! Meow, mrrr, prrr… and fff, when Mruczek sees the vacuum cleaner.','猫咪回声？我练了一辈子！喵、呼噜、咕噜……还有米鲁切克看见吸尘器时的“嘶——”。'),c:[2.4,1.6,2.4,1.2,1.3,.4]}]};
+// --- 3b: król + gra ---
+TJ_SC.tj3b={t:_t('👑 Audiencja u króla','👑 An audience with the king','👑 觐见国王'),sky:'#5a2a7a',hemi:.8,
+ build(sc,U,D){tjRoom(sc,'#c8a0ff','#7a5aa0');tjKwTint(sc);box(sc,2.6,.5,.9,'#3ac0a0',0,0,-2.4);box(sc,2.6,.8,.2,'#3ac0a0',0,.4,-2.8);
+  const k=D.king=v9Cat(sc,0,.5,-2.4,-Math.PI/2,'#ef9d48',2.4);const cr=nmGrp(k.head,0,.1,0);cyl(cr,.06,.055,.04,mat('#ffd84a',{emissive:'#8a6a10'}),0,0,0,10);D.gem=tjShard(cr,.065,.01,0,.25);
+  D.al=v9Gran(sc,.4,0,.6,Math.PI/2+.2);D.k=v9Cat(sc,1.2,0,.9,Math.PI/2+.3,'#ef9d48',1.1)},
+ u(D,T){poseCat(D.king,'sit',0,false);poseCat(D.k,'sit',0,false);D.king.head.rotation.z=Math.sin(T*.8)*.06},
+ L:[{w:_t('👑 Król Mruczek I','👑 King Mruczek I','👑 米鲁切克一世'),x:_t('Człowieku z drugiej strony. Słyszałem, że chcesz mój zielony klejnot. Wszyscy chcą. Nikt nie umie miauczeć.','Human from the other side. I hear you want my green jewel. Everyone does. Nobody can meow.','来自另一边的人类。听说你想要我的绿宝石。人人都想要。可没人会喵。'),c:[1.6,1.6,1.6,0,1.1,-2.4]},
+  {w:_t('👵 Babcia Alice','👵 Grandma Alice','👵 爱丽丝奶奶'),x:_t('Wasza Wysokość, proszę o „Kocie echo”. Ja powtarzam, Wasza Wysokość miauczy.','Your Majesty, I ask for the „Cat echo”. Your Majesty meows, and I repeat.','陛下，我请求“猫咪回声”。陛下喵，我来学。'),c:[2,1.5,2.6,.4,1.2,.6]},
+  {w:_t('👑 Król Mruczek I','👑 King Mruczek I','👑 米鲁切克一世'),x:_t('Dobrze. Pięć rund. Pomylisz się trzy razy — dostaniesz tylko smakołyk. Mój smakołyk. Więc się nie myl.','Very well. Five rounds. Get it wrong three times — and you only get a treat. My treat. So don’t get it wrong.','好吧。五轮。错三次——你只能得到零食。我的零食。所以别错。'),c:[.8,1.3,.6,0,1.2,-2.4]}],
+ game:cb=>tjEcho(cb)};
+const TJE=[['🐱',_t('Miau','Meow','喵'),'#ff6a8a',660],['😺',_t('Mrrr','Mrrr','呼噜'),'#ffc84a',440],['😸',_t('Prrr','Prrr','咕噜'),'#5ab0ff',550],['🙀',_t('Fff!','Hiss!','嘶！'),'#5ccf7a',330]];
+function tjEcho(cb){const st={r:0,seq:[],pos:0,ph:'show',t:0,i:0,lit:-1,lt:0,hp:3,ok:0,msg:'',mt:0};
+ const snd=k=>{const q=TJE[k];v78Tone(q[3],.28,{type:k===3?'sawtooth':'triangle',v:.07});if(k===3)sfx('hiss');else if(k===0)sfx('meow')};
+ const nextRound=()=>{st.seq=[];const n=3+st.r;for(let i=0;i<n;i++)st.seq.push(Math.random()*4|0);st.ph='show';st.i=-1;st.t=-.6;st.pos=0};
+ const press=(k,U)=>{if(st.ph!=='play')return;st.lit=k;st.lt=.25;snd(k);if(k===st.seq[st.pos]){st.pos++;if(st.pos>=st.seq.length){st.r++;st.msg=_t('Mrrr! Dobrze!','Mrrr! Well done!','呼噜！很好！');st.mt=1.2;sfx('coin');if(st.r>=5){st.ok=1;st.ph='end';achBump('tjGame');U.finish(v9Star(st.hp)+' '+_t('Kocie echo!','Cat echo!','猫咪回声！'),[_t('Król Mruczek I oddaje zielony klejnot!','King Mruczek I hands over the green jewel!','米鲁切克一世交出了绿宝石！'),L3(`Życia: ${st.hp}/3`,`Lives: ${st.hp}/3`,`生命：${st.hp}/3`)])}else{st.ph='wait';st.t=0}}}
+  else{st.hp--;sfx('beep');st.msg=_t('Fff! Nie tak!','Hiss! Not like that!','嘶！不对！');st.mt=1.2;if(st.hp<=0){st.ph='end';U.finish(_t('Król ziewa…','The king yawns…','国王打了个哈欠……'),[_t('Spróbuj jeszcze raz — król lubi uparte babcie.','Try again — the king likes stubborn grannies.','再试一次——国王喜欢倔强的奶奶。')])}else{st.ph='wait';st.t=-.4;st.redo=1}}};
+ nextRound();
+ xG2(_t('👑 Kocie echo','👑 Cat echo','👑 猫咪回声'),_t('Król miauczy sekwencję — powtórz ją klawiszami 1–4 albo klikając łapki. Pięć rund, coraz dłuższe.','The king meows a sequence — repeat it with keys 1–4 or by clicking the paws. Five rounds, each one longer.','国王喵出一串声音——用1–4键或点击爪子重复。共五轮，越来越长。'),(dt,G,U)=>{st.t+=dt;st.lt-=dt;st.mt-=dt;
+  if(st.ph==='show'&&st.t>=0){const k=Math.floor(st.t/.75);if(k>=st.seq.length){st.ph='play';st.lit=-1}else if(k!==st.i){st.i=k;st.lit=st.seq[k];st.lt=.5;snd(st.seq[k])}}
+  else if(st.ph==='wait'&&st.t>.9){if(st.redo){st.redo=0;st.ph='show';st.i=-1;st.t=-.3;st.pos=0}else nextRound()}
+  const g=c.createLinearGradient(0,0,0,450);g.addColorStop(0,'#5a2a7a');g.addColorStop(1,'#2a1a4a');c.fillStyle=g;c.fillRect(0,0,800,450);
+  circ(400,120,70,'#ef9d48');poly([[340,80],[350,30],[380,64]],'#ef9d48');poly([[460,80],[450,30],[420,64]],'#ef9d48');const sing=st.ph==='show'&&st.lt>0;[-1,1].forEach(s=>{circ(400+s*26,110,sing?6:10,'#2a1a1a')});c.fillStyle='#a8303a';c.beginPath();c.ellipse(400,145,sing?14:8,sing?12:4,0,0,Math.PI*2);c.fill();
+  poly([[360,52],[372,22],[386,46],[400,16],[414,46],[428,22],[440,52]],'#ffd84a');circ(400,38,7,'#5aff8a');
+  txt(st.ph==='show'?_t('Król miauczy… słuchaj!','The king meows… listen!','国王在喵……仔细听！'):st.ph==='play'?L3(`Twoja kolej! ${st.pos}/${st.seq.length}`,`Your turn! ${st.pos}/${st.seq.length}`,`轮到你了！${st.pos}/${st.seq.length}`):'',400,220,20,'#ffffff','center',900,FD);
+  TJE.forEach((q,k)=>{const x=130+k*180,y=330,on=st.lit===k&&st.lt>0;rr(x-70,y-60,140,120,24,on?q[2]:'rgba(255,255,255,.12)');txt(q[0],x,y-10,on?52:44,'#000','center');txt((k+1)+' · '+q[1],x,y+40,16,on?'#1a1030':'#ffffff','center',900,FB);G.btn.push([x-70,y-60,140,120,()=>press(k,U)])});
+  v9Pill(L3(`Runda ${Math.min(5,st.r+1)}/5`,`Round ${Math.min(5,st.r+1)}/5`,`第 ${Math.min(5,st.r+1)}/5 轮`),14,8);v9Pill('❤️'.repeat(Math.max(0,st.hp)),700,8);
+  if(st.mt>0)txt(st.msg,400,250,24,'#ffd84a','center',900,FD)},
+  (k,G,U)=>{const d=/^(?:Digit|Numpad)([1-4])$/.exec(k);if(d)press(+d[1]-1,U)},{end:()=>cb(!!st.ok)});window.__tje=st}
+// --- 3c: mapa z odłamków ---
+TJ_SC.tj3c={t:_t('🗺️ Mapa z odłamków','🗺️ The shard map','🗺️ 碎片地图'),sky:'#1a1a3a',hemi:.5,
+ build(sc,U,D){tjRoom(sc,'#d8c0a0','#a07850');box(sc,2,.6,2.4,'#ffffff',1.6,0,-1.6);box(sc,1.4,.08,1,'#8a6444',-.6,.75,-.6);box(sc,.08,.75,.08,'#6a4426',-1.2,0,-1);box(sc,.08,.75,.08,'#6a4426',0,0,-1);box(sc,.08,.75,.08,'#6a4426',-1.2,0,-.2);box(sc,.08,.75,.08,'#6a4426',0,0,-.2);
+  D.sh=[-.3,0,.3].map((x,k)=>tjShard(sc,-.6+x,.88,-.6,1));D.al=v9Gran(sc,-.6,0,.6,Math.PI/2);D.k=v9Cat(sc,.4,.83,-.4,Math.PI,'#ef9d48',1);
+  D.lt=new THREE.PointLight('#5aff8a',0,5);D.lt.position.set(-.6,1.4,-.6);sc.add(D.lt);
+  D.map=plane(sc,1.8,1.2,new THREE.MeshBasicMaterial({map:canvasTex(320,210,()=>{c.clearRect(0,0,320,210);c.strokeStyle='#7aff9a';c.lineWidth=5;c.beginPath();c.moveTo(40,130);c.quadraticCurveTo(160,40,280,130);c.stroke();for(let i=0;i<5;i++){c.strokeRect(60+i*45,128,10,40)}
+   c.beginPath();c.moveTo(120,180);c.lineTo(200,180);c.lineTo(185,195);c.lineTo(135,195);c.closePath();c.stroke();c.beginPath();c.moveTo(160,180);c.lineTo(160,150);c.lineTo(185,175);c.stroke();txt('1268',160,30,28,'#7aff9a','center',900,FD)}),transparent:true,opacity:0,side:THREE.DoubleSide}),-.6,1.7,-.9);D.map.visible=false},
+ u(D,T){poseCat(D.k,'sit',0,false);D.sh.forEach((s,k)=>{s.rotation.y=T*(1+k*.3)})},
+ L:[{w:_t('👵 Babcia Alice','👵 Grandma Alice','👵 爱丽丝奶奶'),x:_t('Trzy odłamki: z kopalni, od mewy Kapitan i z korony króla. Ułożę je obok siebie…','Three shards: from the mine, from Captain the seagull and from the king’s crown. Let me lay them side by side…','三块碎片：矿里的、海鸥船长的、国王王冠上的。把它们并排摆好……'),c:[1.4,1.6,1.4,-.6,.9,-.6]},
+  {w:'✨',x:_t('Odłamki zbliżają się same, jak magnesy — i rzucają w powietrze świecącą mapę.','The shards slide together on their own, like magnets — and cast a glowing map into the air.','碎片像磁铁一样自己靠拢——在空中投出一幅发光的地图。'),c:[0,1.5,2.4,-.6,1.4,-.8],f(D,t){const k=Math.min(1,t/1.2);D.sh.forEach((s,i)=>s.position.x=-.6+(i-1)*.3*(1-k*.6));D.lt.intensity=k*1.4;D.map.visible=true;D.map.material.opacity=Math.max(0,(t-.6)/1)}},
+  {w:_t('👵 Babcia Alice','👵 Grandma Alice','👵 爱丽丝奶奶'),x:_t('Kamienny most… łódź rybacka… i rok 1268! To czasy Bogumiła. Reszta kamienia została w przeszłości.','A stone bridge… a fishing boat… and the year 1268! That’s Bogumił’s time. The rest of the stone stayed in the past.','石桥……渔船……还有1268年！那是博古米乌的年代。石头的其余部分留在了过去。'),c:[.6,1.5,1.8,-.6,1.6,-.9],f(D){D.map.material.opacity=1;D.lt.intensity=1.4}},
+  {w:_t('🐈 Mruczek','🐈 Mruczek','🐈 米鲁切克'),x:_t('Mrrrau! (Tłumaczenie babci: „Tylko nie mów, że znowu wsiadamy do tej trzeszczącej maszyny czasu”.)','Mrrrow! (Grandma’s translation: „Don’t tell me we’re getting into that creaky time machine again”.)','喵呜！（奶奶的翻译：“别告诉我我们又要坐那台吱吱响的时光机。”）'),c:[1.2,1.2,.6,.4,1,-.4],f(D){D.map.material.opacity=1;D.lt.intensity=1.4}},
+  {w:_t('👵 Babcia Alice','👵 Grandma Alice','👵 爱丽丝奶奶'),x:_t('Wsiadamy, Mruczku. Do roku 1268 — po resztę Kamienia Mostu!','We are, Mruczek. To the year 1268 — for the rest of the Bridge Stone!','我们要坐，米鲁切克。去1268年——找回桥石的其余部分！'),c:[0,1.8,2.6,-.6,1.4,-.6],f(D){D.map.material.opacity=1;D.lt.intensity=1.4}}]};
+[['tj3','🌀',_t('Druga Alice','The second Alice','另一个爱丽丝'),_t('Ukończ 3. rozdział Wielkiej Tajemnicy Bridgestone','Complete chapter 3 of the Great Mystery of Bridgestone','完成布里奇斯通大谜团第三章'),()=>tjS().done[2]!=null,['night','crown'],()=>tjS().ch>2?1:tjS().ch===2?tjS().st/3:0]
+].forEach(([id,e,n,d,cond,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]='special';ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
+window.__v290={echo:tjEcho};
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
