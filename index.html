@@ -131,7 +131,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='299';
+window.CG_VERSION='300';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -6218,8 +6218,8 @@ function drawUI(){
   if(!anim&&!fade.dir&&!P.swim){circ(W/2,H/2,2.6,'rgba(255,255,255,.75)');
     const s=nearSpot();let label=s?s.label:null;if(!label&&catNear())label=_t('Pogłaszcz Mruczka','Pet Mruczek','摸摸米鲁切克');if(!label){const xi=extraNear();if(xi>=0)label=(LANG==='pl'?`Pogłaszcz ${S.extra[xi].acc}`:LANG==='zh'?`摸摸${S.extra[xi].acc}`:_x(`Pet ${S.extra[xi].acc}`))}
     if(label){c.font=`800 15px ${FB}`;const w=c.measureText(label).width+52,x=W/2,HB=window.__invHB?24:0;rr(x-w/2,H-78-HB,w,32,16,'rgba(26,31,46,.88)');circ(x-w/2+17,H-62-HB,11,'#ffcf5a');txt('E',x-w/2+17,H-61.5-HB,13,'#2a1a00','center',900,FB);txt(label,x+12,H-61.5-HB,15,'#fff7e6','center',800,FB)}}
-  if(P.say&&view!=='dream'&&!(anim&&['sleep','wc','clean'].includes(anim.type))){c.font=`700 16px ${FB}`;const t=_t('Alice: ','Alice: ','爱丽丝：')+P.say.text,w=Math.min(W-40,c.measureText(t).width+30);
-    rr(W/2-w/2,H-124,w,34,10,'rgba(255,247,230,.94)');txt(_t('Alice:','Alice:','爱丽丝：'),W/2-w/2+15,H-106.5,16,'#c0485a','left',900,FB);txt(P.say.text,W/2-w/2+15+c.measureText(_t('Alice: ','Alice: ','爱丽丝：')).width,H-106.5,16,'#2a1a2a','left',700,FB)}
+  if(P.say&&view!=='dream'&&!(anim&&['sleep','wc','clean'].includes(anim.type))){c.font=`700 16px ${FB}`;const t=sayWho(0)+P.say.text,w=Math.min(W-40,c.measureText(t).width+30);
+    rr(W/2-w/2,H-124,w,34,10,'rgba(255,247,230,.94)');txt(sayWho(1),W/2-w/2+15,H-106.5,16,'#c0485a','left',900,FB);txt(P.say.text,W/2-w/2+15+c.measureText(sayWho(0)).width,H-106.5,16,'#2a1a2a','left',700,FB)}
   if(toastM&&view!=='dream'&&!(anim&&anim.type==='flight')){c.globalAlpha=Math.min(1,toastM.t*3);c.font=`800 16px ${FB}`;const w=Math.min(900,c.measureText(toastM.text).width+36);rr(W/2-w/2,16,w,38,12,'rgba(26,31,46,.9)');txt(toastM.text,W/2,35.5,16,'#fff7e6','center',800,FB);c.globalAlpha=1}
   if(banner&&view!=='space'&&view!=='dream'){c.globalAlpha=Math.min(1,banner.t*2);c.font=`800 18px ${FD}`;const w=c.measureText(banner.text).width+30;rr(16,64,w,34,10,'rgba(26,31,46,.8)');txt(banner.text,31,81.5,18,'#ffcf5a','left',800);c.globalAlpha=1}
   if(!locked&&mode==='play'&&!anim&&matchMedia('(hover:hover)').matches)txt(_t('Kliknij planszę, by rozglądać się myszą','Click the board to look around with the mouse','点击画面用鼠标环顾四周'),W-16,H-14,12,'rgba(255,255,255,.7)','right',700,FB);
@@ -14160,6 +14160,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+['300','Grywalny Mruczek, cz. 2 — Kocie Dachy: kocia ścieżka z ogródka i rynna z ulicy Morskiej prowadzą na dachy dostępne tylko dla kota. Skakanie po stopniach coraz wyżej aż na wieżę ciśnień, szczelina między dachami, 8 rybek do zebrania, gołębie i Kocia Rada: cztery koty do rozmowy w kociej mowie.','Playable Mruczek, part 2 — the Cat Rooftops: a cat path from the garden and a drainpipe from Sea Street lead to rooftops only a cat can reach. Hopping step by step up to the water tower, a gap between the roofs, 8 fish to collect, pigeons and the Cat Council: four cats to chat with in cat-speak.','可操作的米鲁切克（二）——猫咪屋顶：从小菜园的猫咪小路和海街的水管可以爬上只有猫能去的屋顶。一级一级跳上水塔，跳过屋顶间的缝隙，收集8条小鱼，看鸽子，还有猫咪议会：四只猫可以用猫语聊天。'],
 ['299','Poprawka grywalnego Mruczka: w kocim widoku nie widać już rąk babci, laski, balkonika ani parasola.','Playable Mruczek fix: the cat view no longer shows Grandma’s hands, cane, walking frame or umbrella.','可操作米鲁切克修复：猫的视角里不再出现奶奶的手、拐杖、助行器和雨伞。'],
 ['298','Grywalny Mruczek, cz. 1 — kocia zamiana: klawisz H zamienia babcię w Mruczka. Kocie oczy tuż nad podłogą, szybki bieg, wysoki skok, miauczenie (F), pięć codziennych kocich spraw (drapanie fotela, zrzucanie kubka, gapienie się na rybki, drzemka na łóżku, polowanie na myszkę) i powrót do drzemiącej babci.','Playable Mruczek, part 1 — the cat swap: H turns Grandma into Mruczek. Cat eyes just above the floor, fast running, high jumps, meowing (F), five daily bits of cat business (scratching the armchair, knocking off the mug, staring at the fish, a nap on the bed, a mouse hunt) and a return to the dozing Grandma.','可操作的米鲁切克（一）——猫咪互换：按H把奶奶换成米鲁切克。贴近地面的猫眼视角、快速奔跑、高高跳起、喵喵叫（F）、每天五件猫的事务（挠扶手椅、推杯子、盯鱼、在床上打盹、抓老鼠），最后回到打盹的奶奶身边。'],
 ['297','Wielka Tajemnica, rozdział 10 — finał: cała wyspa przy moście Bogumiła, złożenie ośmiu odłamków z iskrą z serca babci, zielona fala, koty wracają do domów, fajerwerki i świecący Kamień Mostu nad mostem w skansenie.','The Great Mystery, chapter 10 — the finale: the whole island at Bogumił’s bridge, assembling eight shards with a spark from Grandma’s heart, a green wave, cats coming home, fireworks and the glowing Bridge Stone above the bridge in the open-air museum.','大谜团第十章——大结局：全岛聚在博古米乌桥边，八块碎片加上奶奶心中的火花合为一体，绿色波浪、猫咪回家、烟花，以及露天博物馆桥上发光的桥石。'],
@@ -22397,10 +22398,13 @@ window.__v297={assemble:tjAssemble};
    Stan w pamięci `MRP` (on, g, gm, back, pl0); zapis `mrpS()` = S.mrp (`n` zamiany, `day`, `done` zadania dnia, `pts` kocie punkty, `mice` rekord, `fr` przyjaźnie z kotami).
    Kot: kamera nisko (opakowany updateCamera), szybciej i wyżej skacze (opakowany updatePlayer), F = miau, Q/Tab/ekwipunek zablokowane, złodzieje nie przychodzą.
    E działa tylko na drzwi (spoty, których act zawiera go(…)) i na kocie spoty `MRP_SP` (zadania dnia `MRP_Q`). Powrót: H albo spot przy babci (z innej sceny babcia „woła” — go(MRP.g.sc,'def')). */
+function mrpSay(t,d){MRP.cs=1;try{say(t,d)}finally{MRP.cs=0}}
+function sayWho(c){const m=typeof MRP!=='undefined'&&MRP.on;return c?(m?_t('Mruczek:','Mruczek:','米鲁切克：'):_t('Alice:','Alice:','爱丽丝：')):(m?_t('Mruczek: ','Mruczek: ','米鲁切克：'):_t('Alice: ','Alice: ','爱丽丝：'))}
+{const s0=say;say=function(t,d){if(typeof MRP!=='undefined'&&MRP.on&&!MRP.cs)return;return s0(t,d)}}
 const MRP={on:false,g:null,gm:null,back:0,zz:0,meow:0};
 function mrpS(){S.mrp=S.mrp||{n:0,day:-1,done:[],pts:0,mice:0,fr:0};if(S.mrp.day!==S.day){S.mrp.day=S.day;S.mrp.done=[]}return S.mrp}
 const MRP_Q=[['scratch','🛋️',_t('Podrap fotel','Scratch the armchair','挠扶手椅')],['mug','☕',_t('Zrzuć kubek ze stolika','Knock the mug off the table','把杯子推下桌')],['fish','🐟',_t('Pogap się na rybki','Stare at the fish','盯着鱼看')],['nap','☀️',_t('Drzemka na łóżku babci','A nap on Grandma’s bed','在奶奶床上打个盹')],['mouse','🐭',_t('Upoluj myszkę-zabawkę','Hunt the toy mouse','抓玩具老鼠')]];
-function mrpDone(id,msg){const o=mrpS();if(o.done.includes(id)){say(_t('Mrrr… to już dziś zrobione. Kot ma swoje zasady.','Mrrr… already done today. A cat has principles.','呼噜……今天已经做过了。猫有猫的原则。'),2.2);return false}o.done.push(id);o.pts++;achBump('mrpTask');sfx('purr');float('🐾 +1',P.x,.9,P.z,'#ffd84a',22);
+function mrpDone(id,msg){const o=mrpS();if(o.done.includes(id)){mrpSay(_t('Mrrr… to już dziś zrobione. Kot ma swoje zasady.','Mrrr… already done today. A cat has principles.','呼噜……今天已经做过了。猫有猫的原则。'),2.2);return false}o.done.push(id);o.pts++;achBump('mrpTask');sfx('purr');float('🐾 +1',P.x,.9,P.z,'#ffd84a',22);
  toast((msg||'')+' '+L3(`🐾 Kocie sprawy: ${o.done.length}/${MRP_Q.length}`,`🐾 Cat business: ${o.done.length}/${MRP_Q.length}`,`🐾 猫的事务：${o.done.length}/${MRP_Q.length}`),3.5);
  if(o.done.length===MRP_Q.length){achBump('mrpAll');setTimeout(()=>{sfx('fanfare');toast(_t('🏆 Wszystkie kocie sprawy na dziś załatwione! Teraz wypada wrócić do babci na głaskanie (H).','🏆 All of today’s cat business is done! Now it’s time to go back to Grandma for a cuddle (H).','🏆 今天的猫事务全部完成！现在该回奶奶身边讨摸摸了（H）。'),5)},1200)}return true}
 // --- przejście w kota i z powrotem ---
@@ -22410,12 +22414,12 @@ function mrpGran(){const OF=OUT[S.outfit]||OUT[Object.keys(OUT)[0]];const o=make
 function mrpStart(){const ok=mrpCan();if(ok!==true)return toast('🐈 '+ok,3);if(MRP.on)return mrpEnd();
  const L=LV[S.scene];MRP.g={sc:S.scene,x:P.x,z:P.z,yaw:P.yaw};MRP.gm=mrpGran();L.g.add(MRP.gm.g);const gH=L.gh?L.gh(P.x,P.z):0;MRP.gm.g.position.set(P.x,gH,P.z);MRP.gm.g.rotation.y=P.yaw+Math.PI/2;
  P.aggro=false;P.x=C.x;P.z=C.z;MRP.on=true;C.state='mrp';const o=mrpS();o.n++;achBump('mrpSwap');snapCam=true;flashT=.6;sfx('meow');
- say(_t('Mrrrau! Ale wszystko wielkie! Babcia wygląda jak wieżowiec.','Mrrreow! Everything is huge! Grandma looks like a skyscraper.','喵呜！什么都好大！奶奶看起来像摩天大楼。'),3);
+ mrpSay(_t('Mrrrau! Ale wszystko wielkie! Babcia wygląda jak wieżowiec.','Mrrreow! Everything is huge! Grandma looks like a skyscraper.','喵呜！什么都好大！奶奶看起来像摩天大楼。'),3);
  if(o.n===1)toast(_t('🐈 Grasz Mruczkiem! WASD — bieg, spacja — koci skok, F — miau, E — kocie sprawy i drzwi. H — wróć do babci.','🐈 You’re playing as Mruczek! WASD — run, Space — cat jump, F — meow, E — cat business and doors. H — back to Grandma.','🐈 你在扮演米鲁切克！WASD——跑，空格——猫跳，F——喵，E——猫的事务和门。H——回到奶奶身边。'),7)}
 function mrpEnd(){if(!MRP.on)return;const g=MRP.g;if(S.scene!==g.sc){if(fade.dir)return;MRP.back=1;toast(_t('🐈 Babcia woła: „Mruczuuuś! Kici kici!” — kot pędzi z powrotem.','🐈 Grandma calls: „Mruczek! Here, kitty kitty!” — the cat dashes back.','🐈 奶奶在叫：“米鲁切克！咪咪咪！”——猫飞奔回去。'),3.5);go(g.sc,'def');return}
  mrpFinish()}
 function mrpFinish(){const g=MRP.g;MRP.on=false;MRP.back=0;C.state='follow';C.x=P.x;C.z=P.z;P.x=g.x;P.z=g.z;P.yaw=g.yaw;P.pitch=0;if(MRP.gm){MRP.gm.g.parent&&MRP.gm.g.parent.remove(MRP.gm.g);MRP.gm=null}snapCam=true;flashT=.5;sfx('purr');up('ghappy',4);
- say([_t('Mruczku, gdzie ty się podziewałeś? Masz kurz na wąsach!','Mruczek, where have you been? You’ve got dust on your whiskers!','米鲁切克，你跑哪儿去了？胡子上都是灰！'),_t('Ach, ten kot. Czuję, że coś zbroił.','Oh, that cat. I can tell he’s been up to something.','唉，这只猫。我感觉他干了什么坏事。'),_t('Mrrr? Tak, tak, ja też cię kocham.','Mrrr? Yes, yes, I love you too.','呼噜？好好好，我也爱你。')][Math.random()*3|0],3)}
+ mrpSay([_t('Mruczku, gdzie ty się podziewałeś? Masz kurz na wąsach!','Mruczek, where have you been? You’ve got dust on your whiskers!','米鲁切克，你跑哪儿去了？胡子上都是灰！'),_t('Ach, ten kot. Czuję, że coś zbroił.','Oh, that cat. I can tell he’s been up to something.','唉，这只猫。我感觉他干了什么坏事。'),_t('Mrrr? Tak, tak, ja też cię kocham.','Mrrr? Yes, yes, I love you too.','呼噜？好好好，我也爱你。')][Math.random()*3|0],3)}
 let flashT=0;
 // --- kocie spoty ---
 const MRP_SP={living:[[-1.6,-.8,'scratch',()=>mrpAct('scratch')],[-1.1,1.9,'mug',()=>mrpAct('mug')],[-3,1.5,'fish',()=>mrpAct('fish')]],bed:[[.9,-.2,'nap',()=>mrpAct('nap')]],hall:[[1.5,0,'mouse',mrpMouse]]};
@@ -22438,8 +22442,8 @@ function mrpMouse(){const o=mrpS();
  window.__mrpM=U}
 // --- spoty i E ---
 {const n0=nearSpot;nearSpot=function(){if(!MRP.on)return n0();const[fx,fz]=fwdV();let best=null,bs=1e9;const L=LV[S.scene];const list=[];
-  try{for(const s of L.spots()){let src='';try{src=String(s.act)}catch(e){}if(/\bgo\(/.test(src))list.push(s)}}catch(e){}
-  for(const[x,z,id,fn]of (MRP_SP[S.scene]||[])){const q=MRP_Q.find(v=>v[0]===id);const d=mrpS().done.includes(id);list.push(sp3(x,z,(d?'✅ ':'🐾 ')+q[1]+' '+q[2],fn,1))}
+  try{for(const s of L.spots()){let src='';try{src=String(s.act)}catch(e){}if(s.cat||/\bgo\(/.test(src))list.push(s)}}catch(e){}
+  for(const[x,z,id,fn]of (MRP_SP[S.scene]||[])){const q=MRP_Q.find(v=>v[0]===id);if(!q)continue;const d=mrpS().done.includes(id);list.push(sp3(x,z,(d?'✅ ':'🐾 ')+q[1]+' '+q[2],fn,1))}
   const g=MRP.g;if(g&&g.sc===S.scene)list.push(sp3(g.x,g.z,_t('🧡 Otrzyj się o babcię (wróć do babci)','🧡 Rub against Grandma (back to Grandma)','🧡 蹭蹭奶奶（回到奶奶身边）'),mrpFinish,1.3));
   for(const s of list){const dx=s.x-P.x,dz=s.z-P.z,d=Math.hypot(dx,dz);if(d>s.r)continue;const dot=d<.01?1:(dx*fx+dz*fz)/d;if(dot<.25&&d>.7)continue;const sc=d-dot*.8;if(sc<bs){bs=sc;best=s}}return best}}
 {const a0=act;act=function(){if(!MRP.on)return a0();const s=nearSpot();if(s){s.act();return}mrpMeow()}}
@@ -22484,6 +22488,95 @@ try{const rb=$('hRescue');rb&&rb.addEventListener('click',()=>{if(MRP.on){MRP.on
  ['mrpm','🐭',_t('Postrach myszek','Terror of mice','老鼠克星'),_t('Złap 5 myszek-zabawek w jednym polowaniu','Catch 5 toy mice in one hunt','一次狩猎抓到5只玩具老鼠'),()=>(S.mrp&&S.mrp.mice||0)>=5,['green','mouse'],()=>(S.mrp&&S.mrp.mice||0)/5]
 ].forEach(([id,e,n,d,cond,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]='special';ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
 window.__v298={start:mrpStart,end:mrpEnd,mouse:mrpMouse,MRP};
+
+/* ===== v300: GRYWALNY MRUCZEK cz. 2 — KOCIE DACHY =====
+   Poziom `dachy` (`DCH`, tylko dla kota): wejście kocią ścieżką z ogródka (-7, -4) i po rynnie z ulicy (15, -2.9) — spoty w `MRP_SP`. Babcia, która wczyta zapis na dachu, schodzi do ogródka (opakowany `enter`).
+   Wysokości: `MRP_PER[scena]` = [[x1,x2,z1,z2,h]] — w trybie kota opakowany `updatePlayer` blokuje wejście w bok wyższej bryły i ustawia podłogę na jej wierzchu (`mrpFloor`); skok z podestu też przez `MRP_JUMP`. Szczeliny `MRP_GAP[scena]` = upadek → powrót na ostatnie bezpieczne miejsce (`MRP.safe`).
+   Koty na dachach `DCH_CATS` (rozmowy w kociej mowie `dchTalk`, pytania w `q`), rybki `DCH_FISH` (zbierane dotykiem, raz dziennie, `mrpS().fish={d,got}`), licznik pogawędek `mrpS().talk` (id → 1). */
+SC.dachy={indoor:0,name:_t('Kocie Dachy','The Cat Rooftops','猫咪屋顶')};
+const DCH=mkLevel('dachy',false);outdoorLights(DCH,0);DCH.bounds={x1:-19.6,x2:19.6,z1:-13.6,z2:13.6};DCH.spawn={garden:[-16.5,-2,-Math.PI/2],street:[16.5,0,Math.PI/2],def:[-16.5,-2,-Math.PI/2]};
+GDN.spawn.dachy=[-6.4,-3.4,Math.PI*.75];ST.spawn.dachy=[15,-1.8,0];
+const MRP_PER={dachy:[[-16,-13,-10,-7,.5],[-10,-9,4,5,.6],[-9,-7,4,6,1.4],[-18,-17,9,10,1.2],[-14,-11,9,12,1.1],
+ [2,3,-10,-9,.6],[3,5,-11,-9,1.5],[5,10,-13,-9,2.5],[10,11,-11,-10,3.4],[12,15,-13,-10,4.4],[4,14,4,6,.7],[-1,-.6,-1,-.6,6],[17,17.4,-7,-6.6,6],[-6,-5,-13,-12,.9]]};
+const MRP_GAP={dachy:[[-4,-2,-14,7.6],[-4,-2,9.4,14]]};
+const DCH_CATS=[
+ {id:'puszka',n:_t('Szefowa Puszka','Boss Puszka','老大普什卡'),c:'#d8d8d8',x:13.5,z:-11.5,h:4.4,q:[
+  [_t('Kim jesteś?','Who are you?','你是谁？'),_t('Mrrau. Przewodniczę Kociej Radzie Dachów. Ostatnie słowo zawsze należy do mnie. Nawet gdy nikt nic nie mówił.','Mrreow. I chair the Rooftop Cat Council. The last word is always mine. Even when nobody said anything.','喵呜。我是屋顶猫咪议会的主席。最后一句话总是我的。哪怕谁都没说话。')],
+  [_t('Co widać stąd?','What can you see from here?','从这儿能看到什么？'),_t('Całą wyspę. Most Bogumiła świeci, sklep u Zenka ma dziś świeże rybki, a twoja babcia drzemie z otwartą buzią.','The whole island. Bogumił’s bridge glows, Zenek’s shop has fresh fish today, and your grandma is dozing with her mouth open.','整座岛。博古米乌的桥在发光，泽内克的店今天有新鲜的鱼，你奶奶张着嘴在打盹。')],
+  [_t('Mogę dołączyć do Rady?','Can I join the Council?','我能加入议会吗？'),_t('Porozmawiaj z całą trójką na dachach i zbierz rybki. Wtedy się zastanowię. Przez trzy drzemki.','Talk to all three on the rooftops and collect the fish. Then I’ll think about it. For three naps.','先和屋顶上那三位都聊聊，再把鱼收齐。然后我考虑考虑。考虑三个盹的时间。')]]},
+ {id:'bolek',n:_t('Stary Kocur Bolek','Old Tomcat Bolek','老公猫博莱克'),c:'#5a4a3a',x:-12.5,z:10.5,h:1.1,q:[
+  [_t('Co tu robisz?','What are you doing here?','你在这儿干嘛？'),_t('Pilnuję gołębi. One pilnują mnie. Tak mijają nam dni od dwunastu lat.','I watch the pigeons. They watch me. That’s how we’ve spent our days for twelve years.','我看着鸽子。鸽子看着我。我们就这样过了十二年。')],
+  [_t('Pamiętasz rok 1979?','Do you remember 1979?','你记得1979年吗？'),_t('Mój dziadek pamiętał. Mówił, że tamtej nocy wszystkie koty na wyspie naraz kichnęły na zielono.','My grandad did. He said that night every cat on the island sneezed green at the same time.','我爷爷记得。他说那天夜里岛上所有的猫同时打了个绿色的喷嚏。')],
+  [_t('Jaka jest najlepsza drzemka?','What’s the best nap?','最好的盹是哪种？'),_t('Ta, której nie planowałeś. I ta po obiedzie. I ta przed kolacją.','The one you didn’t plan. And the one after lunch. And the one before dinner.','没计划的那个。还有午饭后那个。还有晚饭前那个。')]]},
+ {id:'mgielka',n:_t('Kotka Mgiełka','Mgiełka the cat','小雾猫'),c:'#a8b8d0',x:-14.5,z:-8.5,h:.5,q:[
+  [_t('Czemu siedzisz na świetliku?','Why are you sitting on the skylight?','你为什么坐在天窗上？'),_t('Bo jest ciepły. I widać przez niego kuchnię pani Krysi. Właśnie smaży naleśniki.','Because it’s warm. And you can see Mrs Krysia’s kitchen through it. She’s frying pancakes right now.','因为它暖和。还能透过它看到克丽霞太太的厨房。她正在煎薄饼。')],
+  [_t('Masz jakąś radę?','Any advice?','有什么建议吗？'),_t('Szczelinę między dachami przeskocz z rozbiegu. Albo idź po desce, jak tchórz. Ja chodzę po desce.','Jump the gap between the roofs with a run-up. Or walk the plank, like a coward. I walk the plank.','屋顶之间的缝要助跑跳过去。或者像胆小鬼一样走木板。我就走木板。')],
+  [_t('Lubisz ludzi?','Do you like people?','你喜欢人吗？'),_t('Lubię tych, którzy mają kolana i koc. Twoja babcia ma jedno i drugie. Zazdroszczę.','I like the ones with laps and blankets. Your grandma has both. I’m jealous.','我喜欢有膝盖和毯子的人。你奶奶两样都有。我好羡慕。')]]},
+ {id:'rysio',n:_t('Rudy Rysio','Ginger Rysio','姜黄小里西奥'),c:'#e8802a',x:9,z:5,h:.7,q:[
+  [_t('Co robisz na panelach?','What are you doing on the panels?','你在太阳能板上干嘛？'),_t('Ładuję się. Słońce, panele, kot. Proste. Za godzinę będę świecił w ciemności.','Charging. Sun, panels, cat. Simple. In an hour I’ll glow in the dark.','充电。太阳、电池板、猫。很简单。一小时后我就能在黑暗里发光了。')],
+  [_t('Ścigamy się?','Race you?','比赛吗？'),_t('Na wieżę ciśnień? Ja wygrywam zawsze. Głównie dlatego, że nigdy nie startuję.','To the water tower? I always win. Mostly because I never start.','到水塔那儿？我总是赢。主要是因为我从不出发。')],
+  [_t('Kto rządzi dachami?','Who runs the rooftops?','谁管屋顶？'),_t('Szefowa Puszka, tam na wieży. Wskakuj po skrzynce, klimatyzatorze, szopie i kominie. Tylko nie patrz w dół.','Boss Puszka, up on the tower. Hop up via the crate, the air conditioner, the shed and the chimney. Just don’t look down.','普什卡老大，在水塔上。踩着箱子、空调、小屋和烟囱跳上去。就是别往下看。')]]}];
+const DCH_FISH=[[-13.6,-7.6,.5],[-8,5,1.4],[-17.5,9.5,1.2],[-3,8.5,0],[7.5,-11,2.5],[10.5,-10.5,3.4],[13,5,.7],[16,10,0]];
+// --- budowa dachów ---
+{const g=DCH.g;
+ const roof=(x1,x2,z1,z2,col)=>{const p=plane(g,x2-x1,z2-z1,mat(col),(x1+x2)/2,0,(z1+z2)/2);p.rotation.x=-Math.PI/2;
+  [[x1,(z1+z2)/2,.2,z2-z1],[x2,(z1+z2)/2,.2,z2-z1],[(x1+x2)/2,z1,x2-x1,.2],[(x1+x2)/2,z2,x2-x1,.2]].forEach(([x,z,w,d])=>box(g,w,.3,d,'#8a6a5a',x,0,z));box(g,x2-x1,6,z2-z1,col==='#8a8a90'?'#c8a888':'#d8b898',(x1+x2)/2,-6.02,(z1+z2)/2)};
+ roof(-20,-4,-14,14,'#8a8a90');roof(-2,20,-14,14,'#7a7a82');
+ const al=plane(g,2,28,mat('#2a2a34'),-3,-6,0);al.rotation.x=-Math.PI/2;
+ box(g,2.4,.08,1.8,'#a8784a',-3,-.04,8.5);[-.6,0,.6].forEach(dz=>box(g,2.4,.02,.06,'#7a5030',-3,.01,8.5+dz));
+ // podesty
+ const bx=(x1,x2,z1,z2,h,col)=>box(g,x2-x1,h,z2-z1,col,(x1+x2)/2,0,(z1+z2)/2);
+ bx(-16,-13,-10,-7,.5,'#6a7a8a');const sk=plane(g,2.6,2.6,new THREE.MeshLambertMaterial({color:'#9ad0f0',emissive:'#2a4a5a'}),-14.5,.51,-8.5);sk.rotation.x=-Math.PI/2;
+ bx(-10,-9,4,5,.6,'#a8784a');bx(-9,-7,4,6,1.4,'#c8ccd2');[-8.5,-7.5].forEach(x=>{const f=cyl(g,.35,.35,.05,'#5a5a62',x,1.4,5,12)});
+ bx(-18,-17,9,10,1.2,'#a84a3a');bx(-14,-11,9,12,1.1,'#d8c8a0');box(g,3.2,.12,3.2,'#8a3a2a',-12.5,1.1,10.5);for(let k=0;k<4;k++)box(g,.4,.35,.05,'#2a1a1a',-13.6+k*.75,.55,8.97);
+ bx(2,3,-10,-9,.6,'#a8784a');bx(3,5,-11,-9,1.5,'#c8ccd2');bx(5,10,-13,-9,2.5,'#9a7a5a');box(g,5.4,.15,4.4,'#6a4a3a',7.5,2.5,-11);bx(10,11,-11,-10,3.4,'#a84a3a');
+ [[12.2,-12.8],[14.8,-12.8],[12.2,-10.2],[14.8,-10.2]].forEach(([x,z])=>cyl(g,.12,.12,3.2,'#5a5a62',x,0,z,6));cyl(g,1.7,1.7,1.4,'#7a8aa0',13.5,3,-11.5,16);const tl=cyl(g,1.75,1.75,.08,'#5a6a80',13.5,4.4,-11.5,16);
+ box(g,10,.7,2,'#3a4a6a',9,0,5);for(let k=0;k<5;k++){const p=box(g,1.8,.05,1.8,'#2a3a8a',4.9+k*2,.72,5);}
+ cyl(g,.15,.15,6,'#8a8a90',-.8,0,-.8,6);for(let k=0;k<3;k++)box(g,1.2-k*.3,.05,.05,'#8a8a90',-.8,4+k*.6,-.8);cyl(g,.15,.15,6,'#8a8a90',17.2,0,-6.8,6);box(g,.05,.05,1.6,'#8a8a90',17.2,5.6,-6.8);
+ bx(-6,-5,-13,-12,.9,'#3a6a3a');
+ [[-2,6],[18,6]].forEach(([x])=>{});cyl(g,.05,.05,1.8,'#7a7a7a',2,0,10,6);cyl(g,.05,.05,1.8,'#7a7a7a',12,0,10,6);const ln=box(g,10,.02,.02,'#e8e8e8',7,1.75,10);
+ ['#ff8a8a','#8ad0ff','#ffd84a','#a8e88a'].forEach((col,k)=>{box(g,.8,.9,.03,col,3.5+k*2.2,1.25,10)});
+ // panorama wyspy w dole
+ for(let i=0;i<46;i++){const a=i/46*Math.PI*2,r=rand(38,60),x=Math.cos(a)*r,z=Math.sin(a)*r,h=rand(4,14),w=rand(4,9);box(g,w,h,w,['#e8c8a8','#c8d8e8','#e8d8a8','#d8a898','#b8c8a8'][i%5],x,-12,z);box(g,w+.4,.8,w+.4,['#a84a3a','#5a5a62','#8a3a2a'][i%3],x,-12+h,z)}
+ const sea=plane(g,400,400,mat('#3a7ab0'),0,-12.5,0);sea.rotation.x=-Math.PI/2;
+ DCH.cats=DCH_CATS.map(k=>{const q=makeCat(k.c,.9);q.g.position.set(k.x,k.h,k.z);q.g.rotation.y=rand(0,6);g.add(q.g);return q});
+ DCH.fish=DCH_FISH.map(([x,z,h])=>{const f=new THREE.Group();f.position.set(x,h+.25,z);const b=sph(f,.16,'#8ac0e0',0,0,0,8);b.scale.set(1.6,.7,.5);const t=cone(f,.12,.18,'#8ac0e0',-.28,0,0,4);t.rotation.z=Math.PI/2;g.add(f);return f});
+ DCH.pig=[];for(let i=0;i<5;i++){const p=new THREE.Group();const b=sph(p,.14,'#8a8a9a',0,0,0,8);b.scale.set(1.3,.9,.9);sph(p,.08,'#6a7a8a',.16,.1,0,6);g.add(p);DCH.pig.push(p)}}
+DCH.tick=dt=>{const o=mrpS().fish||{got:[]};DCH.fish.forEach((f,i)=>{f.visible=!o.got.includes(i);f.rotation.y+=dt*2;f.position.y=DCH_FISH[i][2]+.25+Math.sin(T*3+i)*.06});
+ DCH.cats.forEach((q,i)=>{try{poseCat(q,i===1?'nap':'sit',0,false)}catch(e){}const k=DCH_CATS[i];if(MRP.on){const dx=P.x-k.x,dz=P.z-k.z;if(Math.hypot(dx,dz)<5)q.g.rotation.y=Math.atan2(-dz,dx)}});
+ DCH.pig.forEach((p,i)=>{const a=T*.4+i*1.2;p.position.set(-12.5+Math.cos(a)*(3+i*.4),3.5+Math.sin(T*2+i)*.4,10.5+Math.sin(a)*(3+i*.4));p.rotation.y=-a})};
+function dchTalk(i){const k=DCH_CATS[i];if(Math.abs(P.jy-k.h)>.6){mrpSay(_t('Mrrr! (Za nisko. Wskocz do mnie, młody.)','Mrrr! (Too low. Hop up to me, youngster.)','呼噜！（太低了。跳上来，小子。）'),2.5);return}
+ const o=mrpS();o.talk=o.talk||{};if(!o.talk[k.id]){o.talk[k.id]=1;achBump('mrpTalk');up('ghappy',2)}sfx('meow');
+ openChoice('🐈 '+k.n,_t('„Miau, mrrr, miau?” (Mruczek rozumie każde słowo.)','„Meow, mrrr, meow?” (Mruczek understands every word.)','“喵，呼噜，喵？”（米鲁切克每个字都听得懂。）'),k.q.map(([q,a])=>({label:'🐾 '+q,desc:'',act:()=>{closePanel();sfx('purr');mrpSay(k.n+': '+a,6)}})))}
+DCH.spots=()=>{const r=[sp3(-18.6,-2,_t('🐾 Zejdź po rynnie do ogródka','🐾 Climb down the drainpipe to the garden','🐾 顺着水管下到小菜园'),()=>go('garden','dachy'),1.3),sp3(18.6,0,_t('🐾 Zejdź po rynnie na ulicę Morską','🐾 Climb down the drainpipe to Sea Street','🐾 顺着水管下到海街'),()=>go('street','dachy'),1.3)];
+ DCH_CATS.forEach((k,i)=>{const s0=sp3(k.x,k.z,(mrpS().talk&&mrpS().talk[k.id]?'💬 ':'🐈 ')+k.n+' — '+_t('pogadaj po kociemu','have a chat in cat-speak','用猫语聊聊'),()=>dchTalk(i),1.6);s0.cat=1;r.push(s0)});return r};
+// wejścia (kocie spoty) i nie-kot na dachu
+MRP_SP.garden=[[-7,-4,null,()=>go('dachy','garden')]];MRP_SP.street=[[15,-2.9,null,()=>go('dachy','street')]];
+// --- podesty, podłoga, szczeliny ---
+const mrpIn=(r,x,z)=>x>r[0]&&x<r[1]&&z>r[2]&&z<r[3];
+function mrpFloor(sc,x,z,top){let f=0;for(const r of (MRP_PER[sc]||[]))if(mrpIn(r,x,z)&&r[4]<=top+.06&&r[4]>f)f=r[4];return f}
+function mrpWall(sc,x,z,y){for(const r of (MRP_PER[sc]||[]))if(mrpIn(r,x,z)&&r[4]>y+.06)return true;return false}
+{const u1=updatePlayer;updatePlayer=function(dt){if(!MRP.on||!MRP_PER[S.scene]||anim)return u1(dt);const sc=S.scene,x0=P.x,z0=P.z,j0=P.jy,fl0=mrpFloor(sc,x0,z0,j0);
+  if(fl0>0&&Math.abs(j0-fl0)<.02&&pressed.has('jump')){pressed.delete('jump');P.vy=5.4;P.jy=fl0+.001;sfx('pop')}
+  u1(dt);const top=Math.max(j0,P.jy);
+  if(mrpWall(sc,P.x,P.z,top)){if(!mrpWall(sc,P.x,z0,top))P.z=z0;else if(!mrpWall(sc,x0,P.z,top))P.x=x0;else{P.x=x0;P.z=z0}}
+  const fl=mrpFloor(sc,P.x,P.z,top);if(P.jy<fl&&P.vy<=0){if(P.vy<-6)shake=Math.max(shake,.05);P.jy=fl;P.vy=0}
+  if(P.jy<.02){let gap=false;for(const r of (MRP_GAP[sc]||[]))if(mrpIn(r,P.x,P.z))gap=true;
+   if(gap&&MRP.safe){P.x=MRP.safe[0];P.z=MRP.safe[1];P.jy=0;P.vy=0;sfx('meow');float(_t('MIAU! Prawie…','MEOW! Almost…','喵！差一点……'),P.x,1,P.z,'#ffe2a0',20);achBump('mrpFall');mrpSay(_t('Uff. Kot zawsze spada na cztery łapy… ale wolę nie sprawdzać.','Phew. A cat always lands on its feet… but I’d rather not check.','呼。猫总是四脚着地……但我还是不试了。'),2.5)}
+   else if(!gap){let nr=false;for(const r of (MRP_GAP[sc]||[]))if(mrpIn([r[0]-1.2,r[1]+1.2,r[2]-1.2,r[3]+1.2],P.x,P.z))nr=true;if(!nr||!MRP.safe)MRP.safe=[P.x,P.z]}}
+  C.x=P.x;C.z=P.z;
+  const o=mrpS();if(sc==='dachy'){if(!o.fish||o.fish.d!==S.day)o.fish={d:S.day,got:[]};DCH_FISH.forEach(([x,z,h],i)=>{if(!o.fish.got.includes(i)&&Math.hypot(P.x-x,P.z-z)<.7&&Math.abs(P.jy-h)<.45){o.fish.got.push(i);sfx('chime');float('🐟 '+o.fish.got.length+'/'+DCH_FISH.length,x,h+.8,z,'#8ad0ff',22);achBump('mrpFish');
+    if(o.fish.got.length===DCH_FISH.length){achBump('mrpFishAll');toast(_t('🐟 Wszystkie rybki z dachów zebrane! Szefowa Puszka kiwa głową z uznaniem.','🐟 All the rooftop fish collected! Boss Puszka nods approvingly.','🐟 屋顶上的鱼全收齐了！普什卡老大赞许地点点头。'),4.5)}}})}}}
+{const e1=enter;enter=function(n,en){const r=e1(n,en);if(n==='dachy'){MRP.safe=null;if(!MRP.on)setTimeout(()=>{if(!MRP.on&&S.scene==='dachy'){toast(_t('Babcia na dachu?! Lepiej zejść po drabinie do ogródka…','Grandma on the roof?! Better climb down the ladder to the garden…','奶奶在屋顶上？！还是顺着梯子下到小菜园吧……'),3.5);go('garden','dachy')}},400);else{toast(_t('🐾 Kocie Dachy! Spacja — skok, z rozbiegu dalej. Wskakuj stopniami coraz wyżej, zbieraj rybki 🐟 i pogadaj z kotami.','🐾 The Cat Rooftops! Space — jump, further with a run-up. Hop up step by step, collect the fish 🐟 and chat with the cats.','🐾 猫咪屋顶！空格——跳，助跑跳得更远。一级一级往上跳，收集小鱼🐟，和猫咪们聊天。'),6)}}if(MRP.on&&!MRP_PER[n])P.jy=0;return r}}
+// przy powrocie do babci na zwykłym poziomie wyzeruj wysokość
+{const f1=mrpFinish;mrpFinish=function(){P.jy=0;P.vy=0;return f1()}}
+// etykiety wejść: MRP_SP wymaga id z MRP_Q — dopisz obsługę pustego id
+{const n3=nearSpot;nearSpot=function(){if(!MRP.on)return n3();const[fx,fz]=fwdV();const L0=[];for(const[x,z,id,fn]of (MRP_SP[S.scene]||[]))if(id===null)L0.push(sp3(x,z,S.scene==='garden'?_t('🐾 Kocia ścieżka: płot → szopa → dachy','🐾 Cat path: fence → shed → rooftops','🐾 猫的小路：篱笆→小棚→屋顶'):_t('🐾 Wspinaczka po rynnie na Kocie Dachy','🐾 Climb the drainpipe to the Cat Rooftops','🐾 顺着水管爬上猫咪屋顶'),fn,1.2));
+  for(const s of L0){const dx=s.x-P.x,dz=s.z-P.z,d=Math.hypot(dx,dz);if(d<s.r)return s}return n3()}}
+window.__v300={DCH,floor:mrpFloor,cats:DCH_CATS,fish:DCH_FISH};
+[['mrpdach','🏠',_t('Dachowiec','Rooftop cat','屋顶猫'),_t('Zbierz wszystkie 8 rybek na Kocich Dachach jednego dnia','Collect all 8 fish on the Cat Rooftops in one day','一天之内收齐猫咪屋顶上的全部8条鱼'),()=>achCnt('mrpFishAll')>=1,['sun','fish'],()=>((S.mrp&&S.mrp.fish&&S.mrp.fish.d===S.day?S.mrp.fish.got.length:0)/8)],
+ ['mrprada','👑',_t('Kocia Rada','The Cat Council','猫咪议会'),_t('Porozmawiaj po kociemu ze wszystkimi czterema kotami z dachów','Chat in cat-speak with all four rooftop cats','用猫语和屋顶上的四只猫都聊一聊'),()=>Object.keys((S.mrp&&S.mrp.talk)||{}).length>=4,['night','crown'],()=>Object.keys((S.mrp&&S.mrp.talk)||{}).length/4]
+].forEach(([id,e,n,d,cond,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]='special';ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
