@@ -131,7 +131,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='301';
+window.CG_VERSION='302';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -14160,6 +14160,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+['302','Grywalny Mruczek, cz. 4 — nocne życie: w nocy kocie oczy widzą w ciemności, nad Kocimi Dachami świecą księżyc i gwiazdy, czeka nocny patrol sześciu latarenek, a koty schodzą się na Kocie Spotkanie z koncertem miauczenia do księżyca (mini-gra rytmiczna).','Playable Mruczek, part 4 — night life: at night cat eyes see in the dark, the moon and stars shine over the Cat Rooftops, a night patrol of six lanterns awaits, and the cats gather for a Cat Gathering with a meowing concert to the moon (a rhythm mini-game).','可操作的米鲁切克（四）——夜生活：夜里猫眼能在黑暗中看见东西，猫咪屋顶上方月亮和星星闪耀，六盏灯笼的夜间巡逻等着你，猫咪们聚在一起举行对着月亮的喵喵音乐会（节奏小游戏）。'],
 ['301','Grywalny Mruczek, cz. 3 — kot na posyłki: przy zamianie babcia prosi Mruczka o pomoc. Okulary spod łóżka, pilot spod kanapy, kłębek zza szafy, kapelusz porwany na Kocie Dachy (zanosi się je w pyszczku do drzemiącej babci) albo złodziejaszek skradający się do babci na dworze, którego przegania miauknięcie.','Playable Mruczek, part 3 — the errand cat: when you swap, Grandma asks Mruczek for help. Glasses from under the bed, the remote from under the sofa, the yarn from behind the wardrobe, the hat blown onto the Cat Rooftops (carried in his mouth to the dozing Grandma) or a pickpocket sneaking up on Grandma outdoors, chased off with a meow.','可操作的米鲁切克（三）——跑腿的猫：变身时奶奶会请米鲁切克帮忙。床底下的眼镜、沙发底下的遥控器、衣柜后的毛线团、被风吹到猫咪屋顶上的帽子（叼在嘴里送给打盹的奶奶），或者在户外偷偷靠近奶奶的小偷，喵一声就把他吓跑。'],
 ['300','Grywalny Mruczek, cz. 2 — Kocie Dachy: kocia ścieżka z ogródka i rynna z ulicy Morskiej prowadzą na dachy dostępne tylko dla kota. Skakanie po stopniach coraz wyżej aż na wieżę ciśnień, szczelina między dachami, 8 rybek do zebrania, gołębie i Kocia Rada: cztery koty do rozmowy w kociej mowie.','Playable Mruczek, part 2 — the Cat Rooftops: a cat path from the garden and a drainpipe from Sea Street lead to rooftops only a cat can reach. Hopping step by step up to the water tower, a gap between the roofs, 8 fish to collect, pigeons and the Cat Council: four cats to chat with in cat-speak.','可操作的米鲁切克（二）——猫咪屋顶：从小菜园的猫咪小路和海街的水管可以爬上只有猫能去的屋顶。一级一级跳上水塔，跳过屋顶间的缝隙，收集8条小鱼，看鸽子，还有猫咪议会：四只猫可以用猫语聊天。'],
 ['299','Poprawka grywalnego Mruczka: w kocim widoku nie widać już rąk babci, laski, balkonika ani parasola.','Playable Mruczek fix: the cat view no longer shows Grandma’s hands, cane, walking frame or umbrella.','可操作米鲁切克修复：猫的视角里不再出现奶奶的手、拐杖、助行器和雨伞。'],
@@ -22540,7 +22541,7 @@ const DCH_FISH=[[-13.6,-7.6,.5],[-8,5,1.4],[-17.5,9.5,1.2],[-3,8.5,0],[7.5,-11,2
  // panorama wyspy w dole
  for(let i=0;i<46;i++){const a=i/46*Math.PI*2,r=rand(38,60),x=Math.cos(a)*r,z=Math.sin(a)*r,h=rand(4,14),w=rand(4,9);box(g,w,h,w,['#e8c8a8','#c8d8e8','#e8d8a8','#d8a898','#b8c8a8'][i%5],x,-12,z);box(g,w+.4,.8,w+.4,['#a84a3a','#5a5a62','#8a3a2a'][i%3],x,-12+h,z)}
  const sea=plane(g,400,400,mat('#3a7ab0'),0,-12.5,0);sea.rotation.x=-Math.PI/2;
- DCH.cats=DCH_CATS.map(k=>{const q=makeCat(k.c,.9);q.g.position.set(k.x,k.h,k.z);q.g.rotation.y=rand(0,6);g.add(q.g);return q});
+ DCH.cats=DCH_CATS.map(k=>{const q=makeCat(k.c,.9);q.coat.visible=false;q.dirt.visible=false;q.g.position.set(k.x,k.h,k.z);q.g.rotation.y=rand(0,6);g.add(q.g);return q});
  DCH.fish=DCH_FISH.map(([x,z,h])=>{const f=new THREE.Group();f.position.set(x,h+.25,z);const b=sph(f,.16,'#8ac0e0',0,0,0,8);b.scale.set(1.6,.7,.5);const t=cone(f,.12,.18,'#8ac0e0',-.28,0,0,4);t.rotation.z=Math.PI/2;g.add(f);return f});
  DCH.pig=[];for(let i=0;i<5;i++){const p=new THREE.Group();const b=sph(p,.14,'#8a8a9a',0,0,0,8);b.scale.set(1.3,.9,.9);sph(p,.08,'#6a7a8a',.16,.1,0,6);g.add(p);DCH.pig.push(p)}}
 DCH.tick=dt=>{const o=mrpS().fish||{got:[]};DCH.fish.forEach((f,i)=>{f.visible=!o.got.includes(i);f.rotation.y+=dt*2;f.position.y=DCH_FISH[i][2]+.25+Math.sin(T*3+i)*.06});
@@ -22550,7 +22551,7 @@ function dchTalk(i){const k=DCH_CATS[i];if(Math.abs(P.jy-k.h)>.6){mrpSay(_t('Mrr
  const o=mrpS();o.talk=o.talk||{};if(!o.talk[k.id]){o.talk[k.id]=1;achBump('mrpTalk');up('ghappy',2)}sfx('meow');
  openChoice('🐈 '+k.n,_t('„Miau, mrrr, miau?” (Mruczek rozumie każde słowo.)','„Meow, mrrr, meow?” (Mruczek understands every word.)','“喵，呼噜，喵？”（米鲁切克每个字都听得懂。）'),k.q.map(([q,a])=>({label:'🐾 '+q,desc:'',act:()=>{closePanel();sfx('purr');mrpSay(k.n+': '+a,6)}})))}
 DCH.spots=()=>{const r=[sp3(-18.6,-2,_t('🐾 Zejdź po rynnie do ogródka','🐾 Climb down the drainpipe to the garden','🐾 顺着水管下到小菜园'),()=>go('garden','dachy'),1.3),sp3(18.6,0,_t('🐾 Zejdź po rynnie na ulicę Morską','🐾 Climb down the drainpipe to Sea Street','🐾 顺着水管下到海街'),()=>go('street','dachy'),1.3)];
- DCH_CATS.forEach((k,i)=>{const s0=sp3(k.x,k.z,(mrpS().talk&&mrpS().talk[k.id]?'💬 ':'🐈 ')+k.n+' — '+_t('pogadaj po kociemu','have a chat in cat-speak','用猫语聊聊'),()=>dchTalk(i),1.6);s0.cat=1;r.push(s0)});return r};
+ DCH_CATS.forEach((k,i)=>{const s0=sp3(k.x,k.z,(mrpS().talk&&mrpS().talk[k.id]?'💬 ':'🐈 ')+k.n+' — '+_t('pogadaj po kociemu','have a chat in cat-speak','用猫语聊聊'),()=>dchTalk(i),1.6);s0.cat=1;s0.dch=1;r.push(s0)});return r};
 // wejścia (kocie spoty) i nie-kot na dachu
 MRP_SP.garden=[[-7,-4,null,()=>go('dachy','garden')]];MRP_SP.street=[[15,-2.9,null,()=>go('dachy','street')]];
 // --- podesty, podłoga, szczeliny ---
@@ -22649,6 +22650,53 @@ function mrpThiefTick(dt){const h=mrpHelpCur();if(!MRP.on||!h||h.id!=='thief'||S
  ['mrph10','🦸',_t('Niezastąpiony Mruczek','Irreplaceable Mruczek','不可替代的米鲁切克'),_t('Spełnij 10 próśb babci jako Mruczek','Fulfil 10 of Grandma’s requests as Mruczek','作为米鲁切克完成奶奶的10个请求'),()=>achCnt('mrpHelp')>=10,['gold','hero'],()=>achCnt('mrpHelp')/10]
 ].forEach(([id,e,n,d,cond,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]='special';ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
 window.__v301={H:MRP_H,pick:mrpHelpPick,cur:mrpHelpCur,T:MRPT};
+
+/* ===== v302: GRYWALNY MRUCZEK cz. 4 — NOCNE ŻYCIE =====
+   Noc (`isNight()`) w trybie kota: kocie oczy (opakowany `updateEnv` podnosi `L.hemi`), na Kocich Dachach latarenki, księżyc, nocny patrol `DCH_PAT` (6 latarni, `mrpS().pat={n: noc, got}`, noc = `mrpNight()`), a koty z dachów schodzą się w krąg wokół `DCH_MEET` na Kocie Spotkanie (rozmowy zastępuje spot koncertu).
+   Koncert miauczenia `mrpConcert()` (xG2): 4 tory (1–4 / strzałki / klik), nuty spadają do linii, wynik `mrpS().conc` (najlepszy procent), licznik `mrpConcert`. */
+const DCH_PAT=[[-15,-12,0],[-12.5,10.5,1.1],[-3,8.5,0],[7.5,-11,2.5],[13.5,-11.5,4.4],[16,12,0]];
+const DCH_MEET=[4,0];
+const mrpNight=()=>S.time<5*60?S.day-1:S.day;
+// nocne dekoracje dachów
+{const g=DCH.g;DCH.lan=DCH_PAT.map(([x,z,h])=>{const l=new THREE.Group();l.position.set(x,h,z);g.add(l);cyl(l,.04,.04,.7,'#3a3a3a',0,0,0,6);const b=new THREE.Mesh(new THREE.SphereGeometry(.13,10,8),new THREE.MeshLambertMaterial({color:'#5a5a4a',emissive:'#000000'}));b.position.y=.78;l.add(b);l.bulb=b;return l});
+ DCH.moon=new THREE.Mesh(new THREE.SphereGeometry(6,20,14),new THREE.MeshBasicMaterial({color:'#fff6d0',fog:false}));DCH.moon.position.set(-60,40,-90);g.add(DCH.moon);
+ DCH.stars=new THREE.Group();for(let i=0;i<120;i++){const a=rand(0,6.28),e=rand(.15,1.2),r=150;sph(DCH.stars,rand(.25,.6),new THREE.MeshBasicMaterial({color:'#ffffff',fog:false}),Math.cos(a)*Math.cos(e)*r,Math.sin(e)*r,Math.sin(a)*Math.cos(e)*r,4)}g.add(DCH.stars);
+ DCH.guests=['#2a2a2a','#ffffff','#c88a4a','#8a8a9a'].map(col=>{const q=makeCat(col,1);q.coat.visible=false;q.dirt.visible=false;q.g.visible=false;g.add(q.g);return q})}
+function mrpPatS(){const o=mrpS();if(!o.pat||o.pat.n!==mrpNight())o.pat={n:mrpNight(),got:[]};return o.pat}
+{const t0=DCH.tick;DCH.tick=dt=>{t0(dt);const n=isNight();DCH.moon.visible=n;DCH.stars.visible=n;const pt=mrpPatS();
+  DCH.lan.forEach((l,i)=>{const on=n&&pt.got.includes(i);l.bulb.material.emissive.setRGB(on?1:n?.15:0,on?.8:n?.12:0,on?.3:0);l.visible=true});
+  if(n){const all=DCH.cats.concat(DCH.guests);all.forEach((q,i)=>{const a=i/all.length*Math.PI*2;q.g.visible=true;q.g.position.set(DCH_MEET[0]+Math.cos(a)*2.2,0,DCH_MEET[1]+Math.sin(a)*2.2);q.g.rotation.y=Math.atan2(Math.sin(a),-Math.cos(a));try{poseCat(q,'idle',T*2+i,false)}catch(e){}q.g.position.y=Math.abs(Math.sin(T*2+i))*.04})}
+  else{DCH.guests.forEach(q=>q.g.visible=false);DCH.cats.forEach((q,i)=>{const k=DCH_CATS[i];q.g.position.set(k.x,k.h,k.z)})}
+  if(MRP.on&&n&&S.scene==='dachy'){DCH_PAT.forEach(([x,z,h],i)=>{if(!pt.got.includes(i)&&Math.hypot(P.x-x,P.z-z)<1&&Math.abs(P.jy-h)<.5){pt.got.push(i);sfx('chime');float(L3(`🏮 Patrol ${pt.got.length}/${DCH_PAT.length}`,`🏮 Patrol ${pt.got.length}/${DCH_PAT.length}`,`🏮 巡逻 ${pt.got.length}/${DCH_PAT.length}`),x,h+1.3,z,'#ffe28a',22);
+    if(pt.got.length===DCH_PAT.length){achBump('mrpPatrol');sfx('fanfare');toast(_t('🏮 Nocny patrol zakończony! Wszystkie latarenki na dachach świecą. Wyspa może spać spokojnie.','🏮 Night patrol complete! All the rooftop lanterns are lit. The island can sleep soundly.','🏮 夜间巡逻完成！屋顶上的灯笼全亮了。全岛可以安心睡觉了。'),5)}}})}}}
+{const s0=DCH.spots;DCH.spots=()=>{let r=s0();if(!isNight())return r;r=r.filter(s=>!s.dch);const sp=sp3(DCH_MEET[0],DCH_MEET[1],_t('🌙 Kocie Spotkanie — koncert miauczenia do księżyca','🌙 The Cat Gathering — a meowing concert to the moon','🌙 猫咪聚会——对着月亮的喵喵音乐会'),mrpConcert,3);sp.cat=1;r.push(sp);return r}}
+// kocie oczy w nocy
+{const e0=updateEnv;updateEnv=function(){e0.apply(this,arguments);try{if(!MRP.on||!isNight())return;const L=LV[view];if(L&&L.hemi&&!L.indoor)L.hemi.intensity=Math.max(L.hemi.intensity,.85)}catch(e){}}}
+// koncert miauczenia
+const MRPC_F=[392,440,523,587];
+function mrpConcert(){if(!MRP.on)return;const o=mrpS();
+ const U=xG2(_t('🌙 Koncert miauczenia','🌙 The meowing concert','🌙 喵喵音乐会'),_t('Nuty spadają do kocich pyszczków. Naciśnij 1–4 (albo strzałki ← ↓ ↑ →, albo kliknij tor), gdy nuta jest na złotej linii!','Notes fall to the cats’ mouths. Press 1–4 (or arrows ← ↓ ↑ →, or click a lane) when a note is on the golden line!','音符落向猫咪的嘴。音符到金线时按1–4（或方向键← ↓ ↑ →，或点击轨道）！'),(dt,G,U)=>{const s=U.st;
+  if(!s.n){s.n=[];s.t=0;s.hit=0;s.miss=0;s.tot=0;s.fx=[];s.cmb=0;s.best=0;let t=1.5;for(let i=0;i<36;i++){s.n.push({t,l:(i*7+((i*i)%5))%4,st:0});t+=i%6===5?.9:.55}s.end=t+1.5}
+  s.t+=dt;const LX=l=>250+l*100,HY=380,SP=260;
+  const g=c.createLinearGradient(0,0,0,450);g.addColorStop(0,'#0a0a2a');g.addColorStop(1,'#2a2050');c.fillStyle=g;c.fillRect(0,0,800,450);circ(680,70,40,'#fff6d0');for(let i=0;i<40;i++)circ((i*97)%800,(i*53)%240,1.4,'rgba(255,255,255,.7)');
+  R(0,400,800,50,'#3a3a48');for(let l=0;l<4;l++){R(LX(l)-38,0,76,400,'rgba(255,255,255,.04)');G.btn.push([LX(l)-48,0,96,450,()=>press(U,l)])}
+  R(190,HY-3,420,6,'#ffd84a');
+  ['#ef9d48','#d8d8d8','#5a4a3a','#e8802a'].forEach((col,l)=>{const x=LX(l),y=HY+42,f=s.fx[l]>0;circ(x,y,26,col);[-1,1].forEach(k=>poly([[x+k*22,y-14],[x+k*12,y-36],[x+k*4,y-18]],col));circ(x-9,y-4,4,'#1a1a1a');circ(x+9,y-4,4,'#1a1a1a');if(f){circ(x,y+10,7,'#3a1a1a');txt('♪',x+30,y-40,22,'#fff')}else ln(x-5,y+9,x+5,y+9,'#3a1a1a',2);txt(''+(l+1),x,y+38,12,'rgba(255,255,255,.6)','center',800,FB);s.fx[l]=Math.max(0,(s.fx[l]||0)-dt)});
+  for(const q of s.n){if(q.st)continue;const y=HY-(q.t-s.t)*SP;if(y>HY+60){q.st=2;s.miss++;s.tot++;s.cmb=0}else if(y>-30){circ(LX(q.l),y,18,['#ff8ab8','#8ad0ff','#ffd84a','#a8e88a'][q.l]);txt('♪',LX(q.l),y+7,20,'#2a1a3a','center',900,FB)}}
+  v9Pill(L3(`🎵 ${s.hit}/${s.n.length}`,`🎵 ${s.hit}/${s.n.length}`,`🎵 ${s.hit}/${s.n.length}`),14,8);if(s.cmb>2)txt(L3(`seria ×${s.cmb}`,`streak ×${s.cmb}`,`连击 ×${s.cmb}`),400,40,20,'#ffd84a','center',900,FB);
+  if(!U.over&&s.t>s.end){const p=Math.round(s.hit/s.n.length*100),st=p>=85?3:p>=60?2:p>=35?1:0;o.conc=Math.max(o.conc||0,p);achBump('mrpConcert');if(st)up('ghappy',3);
+   U.finish((st?v9Star(st)+' ':'')+L3(`Trafione nuty: ${p}%`,`Notes hit: ${p}%`,`命中音符：${p}%`),[st>=3?_t('Księżyc bije brawo! Nawet gołębie się obudziły.','The moon applauds! Even the pigeons woke up.','月亮在鼓掌！连鸽子都醒了。'):st?_t('Ładnie! Sąsiad otworzył okno… żeby lepiej słyszeć.','Nice! The neighbour opened the window… to hear better.','不错！邻居打开窗……为了听得更清楚。'):_t('Fałszujemy, ale z uczuciem.','Off-key, but with feeling.','跑调了，但很有感情。'),L3(`Najdłuższa seria: ${s.best}`,`Longest streak: ${s.best}`,`最长连击：${s.best}`)],st<3?mrpConcert:null)}},
+  (k,G,U)=>{const m={Digit1:0,Digit2:1,Digit3:2,Digit4:3,ArrowLeft:0,ArrowDown:1,ArrowUp:2,ArrowRight:3,KeyA:0,KeyS:1,KeyW:2,KeyD:3}[k];if(m!=null)press(U,m)});
+ const press=(U,l)=>{const s=U.st;if(U.over||!s.n)return;s.fx[l]=.25;let best=null,bd=.22;for(const q of s.n){if(q.st||q.l!==l)continue;const d=Math.abs(q.t-s.t);if(d<bd){bd=d;best=q}}
+  try{tone(MRPC_F[l]*(best?1:.5),.25,{type:'triangle'})}catch(e){}if(best){best.st=1;s.hit++;s.cmb++;s.best=Math.max(s.best,s.cmb)}else s.cmb=0};
+ window.__mrpC=U}
+// podpowiedź po zmroku
+{const st1=mrpStart;mrpStart=function(){const was=MRP.on;st1.apply(this,arguments);if(!was&&MRP.on&&isNight())setTimeout(()=>toast(_t('🌙 Noc! Kocie oczy widzą w ciemności. Na Kocich Dachach trwa Kocie Spotkanie i czeka nocny patrol latarenek 🏮.','🌙 Night! Cat eyes see in the dark. On the Cat Rooftops there’s a Cat Gathering and a lantern night patrol 🏮 waiting.','🌙 夜晚！猫眼能在黑暗中看见东西。猫咪屋顶上正在举行猫咪聚会，还有灯笼夜间巡逻🏮等着你。'),6),9500)}}
+{const f0=lindorDraw;lindorDraw=function(){f0();try{if(!MRP.on||!isNight()||S.scene!=='dachy'||paused||mode!=='play')return;const pt=mrpPatS();txt(L3(`🏮 Patrol: ${pt.got.length}/${DCH_PAT.length}`,`🏮 Patrol: ${pt.got.length}/${DCH_PAT.length}`,`🏮 巡逻：${pt.got.length}/${DCH_PAT.length}`),480,140,14,'#ffe28a','center',800,FB)}catch(e){}}}
+[['mrpnoc','🏮',_t('Nocny strażnik','Night watchman','守夜猫'),_t('Zapal wszystkie latarenki nocnego patrolu na Kocich Dachach','Light all the night-patrol lanterns on the Cat Rooftops','点亮猫咪屋顶上夜间巡逻的所有灯笼'),()=>achCnt('mrpPatrol')>=1,['night','star'],()=>mrpPatS().got.length/DCH_PAT.length],
+ ['mrpkon','🎤',_t('Kocia diva','Cat diva','猫咪歌后'),_t('Traf co najmniej 85% nut w koncercie miauczenia','Hit at least 85% of the notes in the meowing concert','在喵喵音乐会中命中至少85%的音符'),()=>(S.mrp&&S.mrp.conc||0)>=85,['fest','moon'],()=>(S.mrp&&S.mrp.conc||0)/85]
+].forEach(([id,e,n,d,cond,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]='special';ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
+window.__v302={concert:mrpConcert,pat:mrpPatS,PAT:DCH_PAT};
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
