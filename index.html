@@ -131,7 +131,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='300';
+window.CG_VERSION='301';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -14160,6 +14160,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+['301','Grywalny Mruczek, cz. 3 — kot na posyłki: przy zamianie babcia prosi Mruczka o pomoc. Okulary spod łóżka, pilot spod kanapy, kłębek zza szafy, kapelusz porwany na Kocie Dachy (zanosi się je w pyszczku do drzemiącej babci) albo złodziejaszek skradający się do babci na dworze, którego przegania miauknięcie.','Playable Mruczek, part 3 — the errand cat: when you swap, Grandma asks Mruczek for help. Glasses from under the bed, the remote from under the sofa, the yarn from behind the wardrobe, the hat blown onto the Cat Rooftops (carried in his mouth to the dozing Grandma) or a pickpocket sneaking up on Grandma outdoors, chased off with a meow.','可操作的米鲁切克（三）——跑腿的猫：变身时奶奶会请米鲁切克帮忙。床底下的眼镜、沙发底下的遥控器、衣柜后的毛线团、被风吹到猫咪屋顶上的帽子（叼在嘴里送给打盹的奶奶），或者在户外偷偷靠近奶奶的小偷，喵一声就把他吓跑。'],
 ['300','Grywalny Mruczek, cz. 2 — Kocie Dachy: kocia ścieżka z ogródka i rynna z ulicy Morskiej prowadzą na dachy dostępne tylko dla kota. Skakanie po stopniach coraz wyżej aż na wieżę ciśnień, szczelina między dachami, 8 rybek do zebrania, gołębie i Kocia Rada: cztery koty do rozmowy w kociej mowie.','Playable Mruczek, part 2 — the Cat Rooftops: a cat path from the garden and a drainpipe from Sea Street lead to rooftops only a cat can reach. Hopping step by step up to the water tower, a gap between the roofs, 8 fish to collect, pigeons and the Cat Council: four cats to chat with in cat-speak.','可操作的米鲁切克（二）——猫咪屋顶：从小菜园的猫咪小路和海街的水管可以爬上只有猫能去的屋顶。一级一级跳上水塔，跳过屋顶间的缝隙，收集8条小鱼，看鸽子，还有猫咪议会：四只猫可以用猫语聊天。'],
 ['299','Poprawka grywalnego Mruczka: w kocim widoku nie widać już rąk babci, laski, balkonika ani parasola.','Playable Mruczek fix: the cat view no longer shows Grandma’s hands, cane, walking frame or umbrella.','可操作米鲁切克修复：猫的视角里不再出现奶奶的手、拐杖、助行器和雨伞。'],
 ['298','Grywalny Mruczek, cz. 1 — kocia zamiana: klawisz H zamienia babcię w Mruczka. Kocie oczy tuż nad podłogą, szybki bieg, wysoki skok, miauczenie (F), pięć codziennych kocich spraw (drapanie fotela, zrzucanie kubka, gapienie się na rybki, drzemka na łóżku, polowanie na myszkę) i powrót do drzemiącej babci.','Playable Mruczek, part 1 — the cat swap: H turns Grandma into Mruczek. Cat eyes just above the floor, fast running, high jumps, meowing (F), five daily bits of cat business (scratching the armchair, knocking off the mug, staring at the fish, a nap on the bed, a mouse hunt) and a return to the dozing Grandma.','可操作的米鲁切克（一）——猫咪互换：按H把奶奶换成米鲁切克。贴近地面的猫眼视角、快速奔跑、高高跳起、喵喵叫（F）、每天五件猫的事务（挠扶手椅、推杯子、盯鱼、在床上打盹、抓老鼠），最后回到打盹的奶奶身边。'],
@@ -22577,6 +22578,77 @@ window.__v300={DCH,floor:mrpFloor,cats:DCH_CATS,fish:DCH_FISH};
 [['mrpdach','🏠',_t('Dachowiec','Rooftop cat','屋顶猫'),_t('Zbierz wszystkie 8 rybek na Kocich Dachach jednego dnia','Collect all 8 fish on the Cat Rooftops in one day','一天之内收齐猫咪屋顶上的全部8条鱼'),()=>achCnt('mrpFishAll')>=1,['sun','fish'],()=>((S.mrp&&S.mrp.fish&&S.mrp.fish.d===S.day?S.mrp.fish.got.length:0)/8)],
  ['mrprada','👑',_t('Kocia Rada','The Cat Council','猫咪议会'),_t('Porozmawiaj po kociemu ze wszystkimi czterema kotami z dachów','Chat in cat-speak with all four rooftop cats','用猫语和屋顶上的四只猫都聊一聊'),()=>Object.keys((S.mrp&&S.mrp.talk)||{}).length>=4,['night','crown'],()=>Object.keys((S.mrp&&S.mrp.talk)||{}).length/4]
 ].forEach(([id,e,n,d,cond,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]='special';ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
+
+/* ===== v301: GRYWALNY MRUCZEK cz. 3 — KOT NA POSYŁKI =====
+   Codzienna prośba babci przy zamianie w kota: `mrpS().help={d,id,st:'on'|'done'}`, wybór `mrpHelpPick()` z `MRP_H` (zależy od miejsca, gdzie babcia drzemie).
+   Rzeczy `MRP_H[id]={e,n,w(gdzie),sc,x,z,h,mk}` leżą w scenie jako siatki `MRPI[id]` (pokazuje `mrpItemSync` w extTick), podnoszone przez kocie spoty (`s.cat=1`), noszone w pyszczku (`MRP.carry`), oddawane przy babci (opakowany `nearSpot`) → `mrpHelpDone`.
+   Złodziejaszek (`id:'thief'`): gdy babcia drzemie na dworze (`MRP_OUT`), w jej scenie skrada się `MRPT` (makeThief) — miauknięcie (F) z bliska go przegania. */
+const MRP_OUT=['garden','street','park'];
+const MRP_H={
+ glasses:{e:'👓',n:_t('okulary','glasses','眼镜'),w:_t('pod łóżkiem w sypialni','under the bed in the bedroom','卧室的床底下'),sc:'bed',x:.5,z:-.85,h:0,sx:.5,sz:-.4,
+  say:_t('„Mruczku, skoro już biegasz… zgubiłam okulary! Chyba wpadły pod łóżko. Ja tam za nic nie wejdę.”','„Mruczek, since you’re running around… I’ve lost my glasses! I think they fell under the bed. I’ll never get in there.”','“米鲁切克，既然你到处跑……我的眼镜丢了！好像掉到床底下了。我可钻不进去。”'),
+  mk:g=>{[-.07,.07].forEach(z=>{const t=new THREE.Mesh(new THREE.TorusGeometry(.055,.012,6,14),mat('#3a2a1a'));t.rotation.x=Math.PI/2;t.position.set(0,.02,z);g.add(t)});box(g,.02,.012,.05,'#3a2a1a',0,.02,0)}},
+ remote:{e:'📺',n:_t('pilot do telewizora','the TV remote','电视遥控器'),w:_t('pod kanapą w salonie','under the sofa in the living room','客厅的沙发底下'),sc:'living',x:-.8,z:-2.1,h:0,sx:-.9,sz:-1.7,
+  say:_t('„Mruczku, pilot znowu uciekł pod kanapę. Dziś jest mój serial! Ratuj.”','„Mruczek, the remote has escaped under the sofa again. My series is on today! Rescue it.”','“米鲁切克，遥控器又溜到沙发底下了。今天有我的连续剧！救救它。”'),
+  mk:g=>{box(g,.22,.035,.07,'#1a1a1e',0,.02,0);[[-.06,'#e83a3a'],[0,'#5ab05a'],[.06,'#3a7ae8']].forEach(([x,c])=>box(g,.025,.01,.025,c,x,.042,0))}},
+ yarn:{e:'🧶',n:_t('kłębek wełny','the ball of yarn','毛线团'),w:_t('za szafą w korytarzu','behind the wardrobe in the hallway','走廊的衣柜后面'),sc:'hall',x:-3.6,z:1.12,h:0,sx:-3.6,sz:.75,
+  say:_t('„Mruczku, mój najlepszy kłębek wturlał się za szafę. Tylko się nim nie baw po drodze! No… może trochę.”','„Mruczek, my best ball of yarn rolled behind the wardrobe. Don’t play with it on the way! Well… maybe a little.”','“米鲁切克，我最好的毛线团滚到衣柜后面去了。路上别玩它！嗯……玩一会儿也行。”'),
+  mk:g=>{sph(g,.09,'#d8304a',0,.09,0,10);for(let k=0;k<3;k++){const t=new THREE.Mesh(new THREE.TorusGeometry(.09,.008,4,16),mat('#a8203a'));t.position.y=.09;t.rotation.set(k,k*.7,0);g.add(t)}}},
+ hat:{e:'👒',n:_t('kapelusz babci','Grandma’s hat','奶奶的帽子'),w:_t('na szopie na Kocich Dachach','on the shed on the Cat Rooftops','猫咪屋顶的小棚上'),sc:'dachy',x:6,z:-12.2,h:2.5,sx:6,sz:-12.2,
+  say:_t('„Mruczku! Wiatr porwał mi kapelusz prosto na dachy. Tylko kot może go stamtąd zdjąć.”','„Mruczek! The wind blew my hat right up onto the rooftops. Only a cat can get it down.”','“米鲁切克！风把我的帽子直接吹到屋顶上了。只有猫能把它拿下来。”'),
+  mk:g=>{cyl(g,.22,.22,.02,'#8a5ab0',0,.01,0,16);cyl(g,.12,.13,.12,'#8a5ab0',0,.02,0,14);const f=sph(g,.04,'#ff8ad0',.1,.12,.05,8)}},
+ thief:{e:'🦹',n:_t('złodziejaszek','the pickpocket','小偷'),w:_t('przy drzemiącej babci','by the dozing Grandma','在打盹的奶奶旁边'),
+  say:_t('„Mruczku, rozejrzyj się… mam wrażenie, że ktoś się tu kręci. Ja tylko na chwilkę zamknę oczy.”','„Mruczek, have a look around… I feel like someone’s lurking here. I’ll just close my eyes for a moment.”','“米鲁切克，四处看看……我觉得有人在这儿转悠。我就闭一会儿眼。”')}};
+const MRPI={};
+function mrpHelpPick(g){const o=mrpS();if(o.help&&o.help.d===S.day)return o.help;const home=HOME.has(g.sc)||g.sc==='garden'||g.sc==='street';let c=[];
+ if(home)c=['glasses','remote','yarn','hat'];if(MRP_OUT.includes(g.sc))c.push('thief');if(!c.length){o.help={d:S.day,id:null,st:'none'};return o.help}
+ o.help={d:S.day,id:c[S.day%c.length],st:'on'};return o.help}
+function mrpHelpCur(){const o=mrpS();return o.help&&o.help.d===S.day&&o.help.st==='on'?o.help:null}
+function mrpItem(id){const d=MRP_H[id];if(MRPI[id])return MRPI[id];const g=new THREE.Group();d.mk(g);MRPI[id]=g;return g}
+function mrpItemSync(){for(const id in MRP_H){const d=MRP_H[id];if(!d.mk)continue;const h=mrpHelpCur(),act=MRP.on&&h&&h.id===id;const g=MRPI[id];
+  if(!act){if(g){g.visible=false;if(g.parent===cat.g){cat.g.remove(g)}}continue}const m=mrpItem(id);m.visible=true;
+  if(MRP.carry===id){if(m.parent!==cat.g){cat.g.add(m);m.position.set(.34,.22,0);m.scale.setScalar(1)}}
+  else{const L=LV[d.sc];if(m.parent!==L.g){L.g.add(m);m.position.set(d.x,d.h,d.z);m.scale.setScalar(1.7)}m.rotation.y=T*.6}}}
+function mrpPick(id){const d=MRP_H[id];if(Math.abs(P.jy-d.h)>.5){mrpSay(_t('Mrrr… (za wysoko — trzeba wskoczyć)','Mrrr… (too high — need to jump up)','呼噜……（太高了——得跳上去）'),2);return}
+ activity('mrppick',d.h?1:2,{title:d.e+' '+(d.h?_t('Łapię!','Got it!','抓住了！'):_t('Wyciąganie łapką…','Fishing it out with a paw…','用爪子往外掏……')),joy:0,look:[d.x,d.h+.1,d.z],done:()=>{MRP.carry=id;sfx('pop');float(d.e,P.x,.9+P.jy,P.z,'#ffe2a0',26);
+  mrpSay(L3(`Mam! (${d.n} w pyszczku — teraz do babci)`,`Got it! (${d.n} in my mouth — now to Grandma)`,`拿到了！（${d.n}叼在嘴里——现在去找奶奶）`),3)}})}
+function mrpHelpDone(){const h=mrpHelpCur();if(!h)return;const d=MRP_H[h.id];h.st='done';MRP.carry=null;achBump('mrpHelp');S.money+=3;up('ghappy',8);sfx('fanfare');
+ const o=mrpS();o.hd=o.hd||{};o.hd[S.day]=1;
+ toast(L3(`${d.e} Zadanie wykonane: ${d.n}! Babcia przez sen mruczy „dobry kotek”. (+3 zł, radość babci ↑)`,`${d.e} Job done: ${d.n}! Grandma murmurs „good kitty” in her sleep. (+3 zł, Grandma’s joy ↑)`,`${d.e} 任务完成：${d.n}！奶奶在梦里嘟囔“好猫咪”。（+3兹罗提，奶奶的快乐↑）`),5);
+ try{diaryAdd('🐈',_t('Kot na posyłki','The errand cat','跑腿的猫'),L3(`Drzemałam chwilkę, a Mruczek załatwił sprawę: ${d.n}. Ten kot jest wart więcej niż cała szuflada pilotów.`,`I dozed off for a moment and Mruczek sorted it out: ${d.n}. That cat is worth more than a whole drawer of remotes.`,`我打了个盹，米鲁切克就把事办好了：${d.n}。这只猫比一抽屉遥控器还值钱。`))}catch(e){}}
+// spoty: podnoszenie i oddawanie
+{
+ const add=(L,sc)=>{const s0=L.spots;L.spots=()=>{const r=s0();const h=MRP.on&&mrpHelpCur();if(h&&MRP_H[h.id].sc===sc&&MRP.carry!==h.id){const d=MRP_H[h.id];const sp=sp3(d.sx,d.sz,'🐾 '+d.e+' '+L3(`Wyciągnij: ${d.n}`,`Fetch: ${d.n}`,`取回：${d.n}`),()=>mrpPick(h.id),1.2);sp.cat=1;r.unshift(sp)}return r}};
+ add(LV.bed,'bed');add(LV.living,'living');add(LV.hall,'hall');add(DCH,'dachy')}
+{const n4=nearSpot;nearSpot=function(){if(MRP.on&&MRP.carry&&MRP.g&&MRP.g.sc===S.scene&&Math.hypot(P.x-MRP.g.x,P.z-MRP.g.z)<1.6){const d=MRP_H[MRP.carry];return sp3(MRP.g.x,MRP.g.z,'🎁 '+L3(`Oddaj babci: ${d.n}`,`Give Grandma: ${d.n}`,`交给奶奶：${d.n}`),mrpHelpDone,1.6)}
+  if(MRP.on&&MRP.carry){const s=n4();return s}return n4()}}
+// start: babcia prosi o pomoc
+{const st0=mrpStart;mrpStart=function(){const was=MRP.on;st0.apply(this,arguments);if(!was&&MRP.on){MRP.carry=null;const h=mrpHelpPick(MRP.g);if(h.st==='on'){const d=MRP_H[h.id];setTimeout(()=>toast('👵 '+d.say,7),2600);if(h.id==='thief')MRPT.t=rand(8,14)}}}}
+{const f2=mrpFinish;mrpFinish=function(){if(MRP.carry){MRP.carry=null;toast(_t('Mruczek zgubił coś po drodze… Zguba wróciła na swoje miejsce.','Mruczek dropped something on the way… It’s back where it was.','米鲁切克路上把东西弄掉了……它又回到原处了。'),3)}mrpThiefKill();return f2()}}
+// złodziejaszek
+const MRPT={o:null,t:0,st:'wait',x:0,z:0,walk:0};
+function mrpThiefKill(){if(MRPT.o){MRPT.o.g.parent&&MRPT.o.g.parent.remove(MRPT.o.g);MRPT.o=null}MRPT.st='wait'}
+function mrpThiefTick(dt){const h=mrpHelpCur();if(!MRP.on||!h||h.id!=='thief'||S.scene!==MRP.g.sc){if(MRPT.o)mrpThiefKill();return}const g=MRP.g,L=LV[S.scene];
+ if(!MRPT.o){MRPT.t-=dt;if(MRPT.t>0)return;MRPT.o=makeThief();L.g.add(MRPT.o.g);const a=rand(0,6.28);[MRPT.x,MRPT.z]=collide(L,g.x+Math.cos(a)*9,g.z+Math.sin(a)*9);MRPT.st='sneak';
+  mrpSay(_t('Mrrr?! Ktoś skrada się do babci! (podbiegnij i miauknij — F)','Mrrr?! Someone is sneaking up on Grandma! (run over and meow — F)','呼噜？！有人在偷偷靠近奶奶！（跑过去喵一声——F）'),4);sfx('meow')}
+ const o=MRPT.o;let dx=g.x-MRPT.x,dz=g.z-MRPT.z,d=Math.hypot(dx,dz)||.01,mv=0;
+ if(MRPT.st==='sneak'){if(d>1.2){const s=.9*dt;[MRPT.x,MRPT.z]=collide(L,MRPT.x+dx/d*s,MRPT.z+dz/d*s);mv=1}else{MRPT.st='dig'}}
+ else if(MRPT.st==='dig'){o.arms.forEach((a,i)=>a.rotation.z=-1.2+Math.sin(T*10+i)*.3);if(Math.random()<dt*.6)float(_t('*szur szur*','*rustle rustle*','*窸窸窣窣*'),MRPT.x,1.9,MRPT.z,'#cfcfcf',13)}
+ else if(MRPT.st==='flee'){MRPT.x+=MRPT.fx*5*dt;MRPT.z+=MRPT.fz*5*dt;mv=1;dx=MRPT.fx;dz=MRPT.fz;MRPT.ft-=dt;if(MRPT.ft<=0){mrpThiefKill();mrpHelpDone();return}}
+ if(mv){MRPT.walk+=dt*9;o.legs.forEach((l,i)=>l.rotation.z=Math.sin(MRPT.walk+(i?Math.PI:0))*.5)}
+ o.g.position.set(MRPT.x,L.gh?L.gh(MRPT.x,MRPT.z):0,MRPT.z);o.g.rotation.y=Math.atan2(-dz,dx)}
+{const m0=mrpMeow;mrpMeow=function(){const was=MRP.meow;m0();if(was>0)return;if(MRPT.o&&MRPT.st!=='flee'&&Math.hypot(P.x-MRPT.x,P.z-MRPT.z)<3.2){const dx=MRPT.x-P.x,dz=MRPT.z-P.z,d=Math.hypot(dx,dz)||1;MRPT.st='flee';MRPT.fx=dx/d;MRPT.fz=dz/d;MRPT.ft=2.2;MRPT.o.arms.forEach(a=>a.rotation.z=-2.6);
+  float(_t('AAA! KOT!','AAAH! A CAT!','啊！猫！'),MRPT.x,2.1,MRPT.z,'#ffffff',22);sfx('thump');shake=.12}}}
+{const f0=extTick;extTick=function(dt){f0(dt);try{mrpItemSync();mrpThiefTick(dt)}catch(e){window.__cgErr=e.stack}}}
+// HUD: prośba babci
+{const f0=lindorDraw;lindorDraw=function(){f0();try{if(!MRP.on||mode!=='play'||paused||view==='dream'||view==='lucid')return;const h=mrpHelpCur(),o=mrpS();let t;
+  if(h){const d=MRP_H[h.id];t=MRP.carry?L3(`${d.e} W pyszczku: ${d.n} — zanieś babci`,`${d.e} In mouth: ${d.n} — take it to Grandma`,`${d.e} 嘴里叼着：${d.n}——交给奶奶`):h.id==='thief'?L3(`📋 Prośba babci: pilnuj jej drzemki`,`📋 Grandma’s request: guard her nap`,`📋 奶奶的请求：守护她打盹`):L3(`📋 Prośba babci: ${d.n} — ${d.w}`,`📋 Grandma’s request: ${d.n} — ${d.w}`,`📋 奶奶的请求：${d.n}——${d.w}`)}
+  else if(o.help&&o.help.d===S.day&&o.help.st==='done')t=_t('✅ Prośba babci na dziś spełniona','✅ Today’s request from Grandma is done','✅ 今天奶奶的请求已完成');if(!t)return;
+  c.font=`800 13px ${FB}`;const w=c.measureText(t).width+28;rr(480-w/2,466,w,26,12,'rgba(30,50,40,.8)');txt(t,480,484,13,'#d8ffd8','center',800,FB)}catch(e){}}}
+[['mrph1','📬',_t('Kot na posyłki','The errand cat','跑腿的猫'),_t('Spełnij pierwszą prośbę babci jako Mruczek','Fulfil Grandma’s first request as Mruczek','作为米鲁切克完成奶奶的第一个请求'),()=>achCnt('mrpHelp')>=1,['pink','paws'],()=>achCnt('mrpHelp')],
+ ['mrph10','🦸',_t('Niezastąpiony Mruczek','Irreplaceable Mruczek','不可替代的米鲁切克'),_t('Spełnij 10 próśb babci jako Mruczek','Fulfil 10 of Grandma’s requests as Mruczek','作为米鲁切克完成奶奶的10个请求'),()=>achCnt('mrpHelp')>=10,['gold','hero'],()=>achCnt('mrpHelp')/10]
+].forEach(([id,e,n,d,cond,art,prog])=>{ACH.push([id,e,n,d,cond]);ACH_CAT[id]='special';ART_MAP[id]=art;ACH_PROG[id]=()=>Math.min(.99,prog())});
+window.__v301={H:MRP_H,pick:mrpHelpPick,cur:mrpHelpCur,T:MRPT};
 
 /* ================= rescue button ================= */
 try{glc.addEventListener('webglcontextlost',e=>{e.preventDefault();try{toast(_t('Karta graficzna zgubiła obraz gry… Odśwież stronę (F5) — zapis gry zostaje.','The graphics card lost the game picture… Refresh the page (F5) — your save stays.','显卡丢失了游戏画面……刷新页面（F5）— 存档不会丢失。'),10)}catch(_){}});}catch(e){}
