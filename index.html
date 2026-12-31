@@ -131,7 +131,7 @@ kbd{font-family:var(--body);font-weight:800;background:var(--panel2);color:var(-
 </style>
 <script>
 /* Numer wersji gry — podbijaj przy każdej nowej wersji (pokazywany na ekranie ładowania i w HUD nad porą roku) */
-window.CG_VERSION='286';
+window.CG_VERSION='287';
 (()=>{
 const box=document.getElementById('cgLoader'),cv=document.getElementById('cgLoadCv'),c=cv.getContext('2d');
 if(location.hash==='#dev'){box.remove();return}
@@ -14160,6 +14160,7 @@ WARM.add('b675');WARM.add('b6warp');LIND_NO.push('b6warp','b675');
    dla każdego dnia roku (stan S przywracany), kolekcje = LTYPES, FISH_B, LIB_B, BSETS, OB_O, MU_EX, NM_SONGS, CH_OPP, ML_CAT.
    Przy KAŻDEJ nowej wersji gry dopisz wpis NA POCZĄTKU LIFE_LOG: [wersja, pl, en, zh]. */
 const LIFE_LOG=[
+['287','Poprawka: dźwięk nie może już wywołać błędu przy starcie gry (SMS od Kasi o narodzinach Kajtka).','Fix: sound can no longer cause an error when the game starts (Kasi’s text about Kajtek’s birth).','修复：声音不会再在游戏启动时报错（卡霞关于开特克出生的短信）。'],
 ['286','Karta wyniku po mleku i herbatce ma własne zdania, a nie te z gotowania.','The result card after milk and tea now has its own lines instead of the cooking ones.','牛奶和茶的结果卡片现在有自己的句子，不再用做菜的。'],
 ['285','Ciepłe mleko z ekspresu i herbatka babci to teraz mini-gry: nalewanie i spienianie mleka parą oraz gotowanie wody, nalewanie, parzenie i plasterek cytryny.','Warm milk from the coffee machine and Grandma’s tea are now mini-games: pouring and steaming the milk, and boiling the water, pouring, brewing and adding a lemon slice.','咖啡机热牛奶和奶奶的茶现在是小游戏：倒牛奶、蒸汽打奶泡，以及烧水、倒水、泡茶、放柠檬片。'],
 ['284','Nowe sny: lodowa góra, dżungla, kocia biblioteka, tęczowa wrotkarnia, lampiony i koszmarek ze skarpetkami. Nowe świadome sny: ciasteczka, bałwanki i kłębki.','New dreams: the ice-cream mountain, the jungle, the cats’ library, the rainbow roller rink, lanterns and a sock nightmare. New lucid dreams: cookies, snowmen and yarn balls.','新梦：冰淇淋山、丛林、猫咪图书馆、彩虹轮滑场、灯笼和袜子噩梦。新清醒梦：饼干、雪人和毛线球。'],
@@ -21824,7 +21825,7 @@ const SFX={
   stolat:()=>{const N=[[67,1],[64,1],[67,1],[64,1],[67,1],[69,.5],[67,.5],[65,1],[64,1],[65,2],[65,1],[62,1],[65,1],[62,1],[65,1],[67,.5],[65,.5],[64,1],[62,1],[64,2]];let t=now()+.05;N.forEach(([m,d])=>{const f=440*2**((m-69)/12);tone(f,d*.2,{t,v:.12,type:'triangle',rev:1});tone(f*2,d*.18,{t,v:.04,rev:1});t+=d*.21})},
   blow:()=>noise(.6,{f:900,q:.5,v:.25,a:.05}),choo:()=>{tone(700,.5,{type:'square',v:.06,lp:1800,vib:6});tone(880,.5,{type:'square',v:.05,lp:1800,d:.55})},dice:()=>{for(let i=0;i<4;i++)noise(.03,{f:2500,q:2,v:.2,d:i*rr0(.06,.1)})},car:()=>noise(1.2,{f:400,fto:150,q:.8,v:.12,a:.4}),
 };
-function sfx(n,...a){if(!AU.ctx||!AU.on)return;try{SFX[n]&&SFX[n](...a)}catch(e){}}
+function sfx(n,...a){try{if(!AU.ctx||!AU.on)return;SFX[n]&&SFX[n](...a)}catch(e){}} // v287: try obejmuje też AU — dźwięk nigdy nie wywraca gry
 
 /* ---- v204: dream sounds — every dream has its own little sound script (DREAM_SND), played over the dream music ---- */
 const dMel=(notes,o={})=>{const sp=o.sp||.2,vv=o.v||1;let t=now()+(o.d||0);notes.forEach(([m,d])=>{const du=d*sp;if(m){const f=midi(m);
